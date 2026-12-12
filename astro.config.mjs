@@ -46,6 +46,10 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'install' } }],
         },
         {
+          label: 'User guide',
+          items: [{ autogenerate: { directory: 'guide' } }],
+        },
+        {
           label: 'Admin guide',
           items: [{ autogenerate: { directory: 'admin' } }],
         },

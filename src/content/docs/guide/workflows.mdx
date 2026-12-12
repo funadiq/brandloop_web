@@ -1,0 +1,64 @@
+---
+title: Workflows
+description: Automate follow-ups in BrandLoop CRM — one trigger, a list of steps, published and tracked per contact.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A **workflow** runs steps by itself when something happens to a contact. For example: *when a
+contact is created, send a welcome message, wait 2 days, then add a task to call them*. Workflows are
+built by admins; everyone sees their effect on contacts.
+
+## Build a workflow
+
+1. **Workflows → New workflow**, and give it a name, for example *Welcome new leads*.
+2. Under **When this happens**, choose the trigger.
+3. **Add step** for each thing to do, in order. Move steps up and down as needed.
+4. **Publish.** The workflow is now **Live**. **Pause** stops new runs.
+
+A workflow that is not ready shows the steps to fix in red.
+
+### Triggers
+
+| Trigger | Options |
+| --- | --- |
+| Contact created | |
+| Tag added | A tag, or any tag |
+| Deal created, Deal stage changed, Deal won, Deal lost | Pipeline and stage |
+| Message received | Channel |
+| Form sent | One form, or any |
+| Appointment booked, Appointment cancelled | One calendar, or any |
+| Social comment received | Account, and words the comment contains |
+| Webhook received | A secret URL any system can post to ([details](/developers/inbound-webhooks/)) |
+| Added by hand or API | From the **Runs** tab (**Add contact**) or the API |
+
+### Steps
+
+| Group | Steps |
+| --- | --- |
+| Communicate | Send message, Send WhatsApp template, Notify a user |
+| Contact | Add tag, Remove tag, Assign owner, Add note, Add task |
+| Deals | Create deal, Move deal |
+| Flow | Wait (minutes, hours or days), Send webhook |
+
+Text fields take **merge fields**: choose **Insert field**, or type for example
+`{{contact.first_name}}`. Forms and webhooks add their own fields, such as `{{payload.message}}`.
+
+<Aside type="caution">
+  WhatsApp only delivers free text within 24 hours of the contact's last message. To reach contacts
+  after that, use a **Send WhatsApp template** step.
+</Aside>
+
+## Runs
+
+The **Runs** tab lists every contact that went through the workflow: in progress, waiting (with the
+time of the next step), completed or failed, with a step-by-step log. You can **Stop run** for one
+contact.
+
+- A contact runs through a workflow **once**, unless **Allow re-entry** is on in the workflow's
+  settings (then at most 10 times an hour).
+- A failed step stops that run.
+- Contacts who opted out are not messaged.
+- Editing a live workflow does not change runs in progress: each run keeps the steps it started with.
