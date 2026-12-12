@@ -5,7 +5,12 @@ const year = new Date().getFullYear();
 ---
 
 <Default />
-<div class="site-footer">
+<div
+  class="site-footer"
+  data-sales-email={siteConfig.salesEmail}
+  data-sales-whatsapp={siteConfig.salesWhatsApp}
+  data-product={siteConfig.productName}
+>
   <nav aria-label="Legal">
     <a href="/legal/eula/">License agreement</a>
     <a href="/legal/privacy/">Privacy</a>
@@ -14,6 +19,11 @@ const year = new Date().getFullYear();
   </nav>
   <p>© {year} {siteConfig.companyName}. {siteConfig.productName} is self-hosted software.</p>
 </div>
+
+<script>
+  import { initContact } from '../scripts/contact';
+  initContact();
+</script>
 
 <style>
   .site-footer {

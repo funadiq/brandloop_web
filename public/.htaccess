@@ -17,7 +17,7 @@ Options -Indexes
   <FilesMatch "\.(css|js|woff2|svg|png|jpg|webp|avif|pf_meta|pf_index|pf_fragment)$">
     Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

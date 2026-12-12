@@ -25,6 +25,22 @@ environment variable at build time, e.g. when the site moves to its own domain:
 SITE_URL=https://new-domain.example pnpm build
 ```
 
+## Changing the sales email or WhatsApp on the server
+
+The site reads `/contact.json` in the browser, so the contact can be changed on the server without a
+rebuild: in cPanel → File Manager, edit `contact.json` in the document root:
+
+```json
+{
+  "email": "sales@example.com",
+  "whatsapp": "923001234567"
+}
+```
+
+WhatsApp is the international number, digits only. An empty `"whatsapp": ""` hides the WhatsApp
+buttons. A broken file is ignored and the values from `site.config.mjs` are used. A new upload of the
+site replaces `contact.json` with the values from `site.config.mjs`, so change them there too.
+
 ## Pages
 
 - `src/content/docs/` — pages (Markdown/MDX). The sidebar is set in `astro.config.mjs`.
