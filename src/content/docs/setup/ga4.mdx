@@ -1,0 +1,44 @@
+---
+title: Google Analytics 4
+description: Show GA4 website visits next to your leads in BrandLoop CRM, with a free read-only Google service account.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The **Website** tab on the **Links** page shows GA4 visits next to the leads BrandLoop gets from
+forms, booking pages and chat. Each sub-account uses its own Google **service account**: free,
+read-only, with no Google sign-in or app verification.
+
+<Steps>
+
+1. In **Google Cloud Console**, pick or create a project and turn on the **Google Analytics Data
+   API** for it.
+
+2. Under **IAM & Admin → Service accounts**, create a service account. Open it, go to **Keys → Add key
+   → Create new key**, choose **JSON** and download the file.
+
+3. In **GA4 → Admin → Property access management**, add the service account's email address (it ends
+   in `iam.gserviceaccount.com`) as a **Viewer**.
+
+4. Note the **Property ID** (a number) from **GA4 → Admin → Property details**.
+
+5. In BrandLoop, as a sub-account admin: **Links → Website**. Enter the Property ID and upload the
+   key file.
+
+</Steps>
+
+BrandLoop checks the key and property with a small report, stores the key encrypted and reads the
+last 90 days. After that it re-reads the last 3 days every 6 hours, because GA4 still changes them.
+
+## How leads are matched
+
+Leads are matched to GA4 rows by their first visit's UTM values (source, medium, campaign). A Google
+Ads click without UTM values counts as `google / cpc`. Use UTM values on your links (BrandLoop's
+short links can add them) for the best match.
+
+## If it stops
+
+If reading stops (key deleted, access removed), the tab shows why and admins get an
+*Google Analytics stopped reading* alert. Fix the access in Google, or upload a new key.

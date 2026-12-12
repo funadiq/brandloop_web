@@ -50,6 +50,14 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'admin' } }],
         },
         {
+          label: 'Setup guides',
+          items: [{ autogenerate: { directory: 'setup' } }],
+        },
+        {
+          label: 'Developers',
+          items: [{ autogenerate: { directory: 'developers' } }],
+        },
+        {
           label: 'Legal',
           collapsed: true,
           items: [

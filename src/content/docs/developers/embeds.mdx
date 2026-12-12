@@ -1,0 +1,62 @@
+---
+title: Chat widget and form embeds
+description: Put the BrandLoop CRM web chat widget and lead forms on any website with a few lines of HTML.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Both embeds are plain HTML and JavaScript served by your own install. They work on any website:
+WordPress, Wix, Shopify, plain HTML and others that let you add HTML.
+
+## Web chat widget
+
+1. In the sub-account: **Settings → Channels → Connect channel → Web chat**.
+2. Under **allowed websites**, add the sites that may show the widget (for example
+   `https://www.example.com`). Leave the list empty to allow any site.
+3. Copy the embed code and paste it before `</body>` on every page:
+
+```html
+<script src="https://your-crm.example.com/api/v1/widget/loader.js" data-key="wc_…" async></script>
+```
+
+Visitors chat from the bubble; conversations appear in the inbox and replies arrive live. The widget
+runs in its own frame, so your site's styles and scripts cannot break it, and it cannot read your
+page.
+
+## Forms
+
+Each form has its own public page at `https://your-crm/f/<link>`, to share as a link. To show it
+inside your website, use **Copy embed code** on the form:
+
+```html
+<div data-brandloop-form="contact-us"></div>
+<script src="https://your-crm.example.com/embed/form.js" async></script>
+```
+
+- `data-brandloop-form` is the form's link name.
+- The form follows its own height, so there is no inner scroll bar.
+- It is light by default; add `data-theme="dark"` to the `div` for a dark form.
+- Several forms on one page need the script only once.
+
+When a visitor sends the form, the `div` fires a `brandloop:submitted` event, for example to show a
+thank-you message or count a conversion:
+
+```js
+document.querySelector('[data-brandloop-form="contact-us"]')
+  .addEventListener('brandloop:submitted', (e) => {
+    console.log('Form sent:', e.detail.form);
+  });
+```
+
+## Lead sources
+
+Both embeds remember the visit's UTM values (`utm_source`, `utm_campaign`…), `gclid` and `fbclid` on
+your website for 30 days, so leads from forms and chat show where they came from in BrandLoop's
+lead sources report.
+
+<Aside>
+  Forms are protected from spam without third parties: a hidden honeypot field, rate limits and a
+  small proof-of-work the browser solves in the background. No CAPTCHA for your visitors.
+</Aside>
