@@ -40,7 +40,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
    - Leave `MAIL_FROM` empty to send from the `SMTP_USER` address.
    - Send from an address on the mail server's own domain. A sender on another domain fails SPF and
      Gmail files the mail as spam; `brandloop doctor` warns about it.
-   - On cPanel, an email account such as `noreply@your-domain` on `mail.your-domain` works.
+   - An email account such as `noreply@your-domain` at your email or hosting provider works.
 
    Until this is set, no password reset or alert email is sent. Mailboxes for talking to customers
    are separate: each sub-account connects its own in **Settings → Channels**.
@@ -72,9 +72,6 @@ import { Steps, Aside } from '@astrojs/starlight/components';
    ```bash
    ufw allow OpenSSH && ufw allow 80,443/tcp && ufw enable
    ```
-
-   Behind Apache or Nginx, leave the firewall to your panel; BrandLoop's port listens on
-   `127.0.0.1` only.
 
 7. ### Check backups
 

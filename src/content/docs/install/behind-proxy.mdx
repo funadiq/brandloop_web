@@ -1,19 +1,26 @@
 ---
-title: Behind Apache or Nginx
-description: Install BrandLoop CRM on a server where cPanel/WHM, Plesk, Apache or Nginx already uses ports 80 and 443.
+title: "Advanced: behind another web server"
+description: Optional. Install BrandLoop CRM on a server where Apache, Nginx or a hosting panel already uses ports 80 and 443.
 sidebar:
-  order: 3
+  label: "Advanced: other web server"
+  order: 9
+  badge:
+    text: Optional
+    variant: note
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-When another web server already holds ports 80 and 443, BrandLoop runs behind it. BrandLoop then
+**Most installs do not need this page.** The recommended setup is a VPS that runs only BrandLoop:
+see [Install on a server](/install/server/).
+
+This page is only for a server that must also keep another web server (Apache, Nginx or a hosting
+panel such as cPanel/WHM or Plesk) on ports 80 and 443. BrandLoop then runs behind it. BrandLoop then
 listens on one local port (`127.0.0.1:<port>`, plain HTTP) and the web server in front forwards your
 domain to it and keeps the HTTPS certificate (AutoSSL, Let's Encrypt).
 
 <Aside>
-  This needs root access to the server (a VPS or dedicated server with cPanel/WHM, Plesk or similar).
-  Shared hosting accounts without root cannot run BrandLoop.
+  This still needs root access to the server. Shared hosting accounts cannot run BrandLoop.
 </Aside>
 
 ## 1. Install with a local port
@@ -34,7 +41,28 @@ sudo ./deploy/install.sh --domain crm.example.com --behind-proxy 18080 --memory 
 These choices are saved in `.env` (`BRANDLOOP_PROXY_PORT`, `BRANDLOOP_MEMORY_GB`, `BRANDLOOP_CPUS`),
 so re-runs and updates keep them.
 
-## 2a. Apache on cPanel/WHM
+## 2a. Nginx
+
+In the domain's HTTPS `server` block:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:18080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 300s;
+    client_max_body_size 100m;
+}
+```
+
+Then reload Nginx (`nginx -t && systemctl reload nginx`). On Plesk or another panel, put the
+forwarding in the panel's place for the domain's own Apache or Nginx settings.
+
+## 2b. Apache (cPanel/WHM)
 
 <Steps>
 
@@ -72,27 +100,6 @@ so re-runs and updates keep them.
 CSF rejects connections from the server to itself on ports missing from `TCP_OUT`, and Docker reaches
 BrandLoop that way. Add the port to `TCP_OUT` in `/etc/csf/csf.conf` and run `csf -r`. This opens
 nothing to the internet. The installer warns when it finds the port missing.
-
-## 2b. Nginx
-
-In the domain's HTTPS `server` block:
-
-```nginx
-location / {
-    proxy_pass http://127.0.0.1:18080;
-    proxy_http_version 1.1;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto https;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "upgrade";
-    proxy_read_timeout 300s;
-    client_max_body_size 100m;
-}
-```
-
-Then reload Nginx (`nginx -t && systemctl reload nginx`). On Plesk or another panel, put the
-forwarding in the panel's place for the domain's own Apache or Nginx settings.
 
 ## 3. Check
 

@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Fixes for common BrandLoop CRM install problems — ports, DNS, certificates, CSF, email and disk.
+description: Fixes for common BrandLoop CRM install problems — ports, DNS, certificates, email and disk.
 sidebar:
   order: 6
 ---
@@ -22,7 +22,7 @@ sudo brandloop logs api
 | *Docker is not installed* / *not running* | Install Docker Engine, or start it: `systemctl start docker` |
 | *Docker Compose v2 is missing* | Install the `docker-compose-plugin` package |
 | *At least 2 CPUs / 4 GB of memory / 20 GB of free disk is needed* | Use a bigger server. `--skip-checks` installs anyway, but the app may be slow or stop |
-| *Port 80 (or 443) is in use* | Another web server runs. Install [behind it](/install/behind-proxy/) with `--behind-proxy <port>` |
+| *Port 80 (or 443) is in use* | Another program (often a web server such as Apache or Nginx) uses the port. Use a fresh VPS, or stop that program. If you must keep it, see [Advanced: behind another web server](/install/behind-proxy/) |
 | *Run it as root* | Use `sudo` |
 
 ## The domain shows an error or no certificate
@@ -32,13 +32,6 @@ sudo brandloop logs api
 - Ports 80 and 443 must be open in the server's and the provider's firewall: the certificate is
   issued over them.
 - `brandloop logs caddy` shows certificate errors.
-- Behind Apache or Nginx: the web server in front must forward to `127.0.0.1:<port>`; `doctor` says
-  whether that port answers.
-
-## cPanel: the site cannot reach BrandLoop (CSF)
-
-CSF blocks the server's own connections to ports missing from `TCP_OUT`. Add BrandLoop's port in
-`/etc/csf/csf.conf` (`TCP_OUT = "…,18080"`) and run `csf -r`.
 
 ## No password reset or invitation emails
 
