@@ -1,0 +1,56 @@
+---
+title: Installation overview
+description: How a BrandLoop CRM install works, and the steps from an empty server to the first sign-in.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { Steps, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+BrandLoop CRM runs on your own Linux server with Docker. One installer sets everything up: the app,
+the database, the cache, the background worker and HTTPS. You do not need to know Docker to use it.
+
+## What gets installed
+
+Everything runs in Docker containers on one server, from the folder `/opt/brandloop`:
+
+| Service | What it does |
+| --- | --- |
+| `caddy` | Web server in front: HTTPS certificates (Let's Encrypt), renewed automatically |
+| `web` | The dashboard (what your team uses in the browser) |
+| `api` | The API, public pages, webhooks and live updates |
+| `worker` | Background jobs: sending, workflows, reminders, backups, the daily license check |
+| `postgres` | The database (PostgreSQL 17), reachable only inside the server |
+| `valkey` | Cache and job queue, reachable only inside the server |
+
+The installer also adds the [`brandloop` command](/install/cli/) for day-to-day tasks, and a
+timer that starts updates you ask for in the dashboard.
+
+## Steps
+
+<Steps>
+
+1. **Get a server** that meets the [requirements](/requirements/): Linux, 2 vCPU, 4 GB memory, 20 GB
+   free disk, root access.
+
+2. **Point a domain** (for example `crm.your-agency.com`) to the server with a DNS **A record**.
+
+3. **Install Docker** Engine and the Compose v2 plugin.
+
+4. **Run the installer** with your domain. On a server where Apache or Nginx already uses ports 80
+   and 443 (cPanel, Plesk), install [behind that web server](/install/behind-proxy/) instead.
+
+5. **Open `https://your-domain/setup`** and create the agency owner account.
+
+6. **Finish the first setup:** system email, your license key, keys stored safely, firewall and
+   backups.
+
+</Steps>
+
+<CardGrid>
+  <LinkCard title="Install on a server" href="/install/server/" description="The standard install, with HTTPS by BrandLoop." />
+  <LinkCard title="Behind Apache or Nginx" href="/install/behind-proxy/" description="cPanel/WHM, Plesk or a server shared with other sites." />
+  <LinkCard title="After installing" href="/install/first-setup/" description="Owner account, system email, license, keys, firewall." />
+  <LinkCard title="The brandloop command" href="/install/cli/" description="Status, logs, restart, doctor, backups, updates." />
+</CardGrid>

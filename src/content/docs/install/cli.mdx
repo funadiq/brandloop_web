@@ -1,0 +1,58 @@
+---
+title: The brandloop command
+description: Reference for the brandloop command on a BrandLoop CRM server — status, logs, restart, doctor, backups, license and updates.
+sidebar:
+  order: 5
+---
+
+The installer adds the `brandloop` command to the server. Most commands need `sudo` because they read
+`/opt/brandloop/.env`.
+
+## Everyday
+
+| Command | What it does |
+| --- | --- |
+| `brandloop status` | Services and their health, version, disk, age of the last backup |
+| `brandloop logs [service] [-f]` | Recent logs of all services, or one: `api`, `worker`, `web`, `caddy`, `postgres`, `valkey`, `migrate`. `-f` follows |
+| `brandloop start` | Start everything |
+| `brandloop stop` | Stop everything (data is kept) |
+| `brandloop restart [service]` | Restart everything or one service, e.g. after editing `.env` |
+| `brandloop doctor` | Check the server and the app, and say what to fix |
+| `brandloop version` | Installed version |
+| `brandloop help` | The list of commands |
+
+## Keys and database
+
+| Command | What it does |
+| --- | --- |
+| `brandloop show-keys` | Print the secrets to keep safely off the server (root only) |
+| `brandloop psql` | Open a database shell |
+
+## Backups
+
+| Command | What it does |
+| --- | --- |
+| `brandloop backup` | Back up now (database and uploaded files) and wait |
+| `brandloop backups [--file f]` | List the backups on this server, or in a downloaded `.tar` or a copied repository folder |
+| `brandloop restore <id\|latest> [--file f] [--yes]` | Stop the app, back up the current data, replace the database and files with the backup, then start again |
+
+See [Backups](/admin/backups/) for schedules, offsite copies and moving servers.
+
+## License
+
+| Command | What it does |
+| --- | --- |
+| `brandloop license` | Status: plan, domain, sub-accounts, updates until, last check |
+| `brandloop license activate <key>` | Activate a key on this domain |
+| `brandloop license check` | Ask the license server now |
+| `brandloop license deactivate` | Free this domain to move the license |
+
+## Updates
+
+| Command | What it does |
+| --- | --- |
+| `brandloop update --check` | Newer releases, and which ones your license includes |
+| `brandloop update` | Install the newest included release (asks first; `--yes` to skip) |
+| `brandloop update --to 1.4.2` | Install a given release |
+
+See [Updates](/admin/updates/) for what an update does and how rollback works.

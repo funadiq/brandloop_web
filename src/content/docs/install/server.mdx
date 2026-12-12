@@ -1,0 +1,99 @@
+---
+title: Install on a server
+description: Install BrandLoop CRM on a Linux VPS with one command; BrandLoop handles HTTPS itself.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+This is the standard install: BrandLoop's own web server (Caddy) uses ports 80 and 443 and gets the
+HTTPS certificate. If another web server already uses those ports, follow
+[Behind Apache or Nginx](/install/behind-proxy/) instead.
+
+## Before you start
+
+- A server that meets the [requirements](/requirements/), and SSH access as `root` (or a user with
+  `sudo`).
+- A domain or subdomain with a DNS **A record** pointing to the server's IP address. The certificate
+  is issued once the domain resolves to the server.
+- The BrandLoop release bundle, a file named like `brandloop-1.0.6.tar`, which you receive with your
+  license or trial.
+
+## 1. Install Docker
+
+If Docker is not on the server yet, install Docker Engine and the Compose plugin following
+[Docker's guide for your Linux distribution](https://docs.docker.com/engine/install/). Check both:
+
+```bash
+docker --version
+docker compose version
+```
+
+## 2. Unpack the bundle
+
+Copy the bundle to the server (for example with `scp` or SFTP), then unpack it:
+
+```bash
+mkdir -p ~/brandloop-release && cd ~/brandloop-release
+tar xf /path/to/brandloop-1.0.6.tar
+```
+
+## 3. Run the installer
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --email you@example.com
+```
+
+- `--domain`: the address of your CRM. Without `http://` and without a path.
+- `--email`: where Let's Encrypt sends notices about the certificate.
+- Add `--license BL-XXXX-XXXX-XXXX-XXXX` to activate your license key right away. You can also do it
+  later in the dashboard.
+
+Without options the installer asks for the domain and the email.
+
+<Steps>
+
+1. **Checks the server:** Docker and Compose, 2 CPUs, 4 GB memory, 20 GB free disk, free ports 80
+   and 443, and whether the domain points to this server. A failed check stops the install and says
+   what to fix.
+2. **Writes `/opt/brandloop/.env`** with new random passwords and keys, readable by root only. A
+   re-run never overwrites them.
+3. **Tunes the database** for the server's memory.
+4. **Loads the images** from the bundle and **starts** everything. Database migrations run first;
+   the installer waits until the app answers.
+5. **Installs the `brandloop` command** and the update timer.
+
+</Steps>
+
+At the end it prints the next steps. Open `https://crm.example.com/setup` and continue with
+[After installing](/install/first-setup/).
+
+<Aside type="caution" title="Save your keys now">
+  `/opt/brandloop/.env` holds `ENCRYPTION_KEY`. Saved integration keys (WhatsApp, email, AI, social,
+  Google) and all backups are encrypted with it. Without it they cannot be read, also not by us. Run
+  `sudo brandloop show-keys` and keep the output in a password manager, away from the server.
+</Aside>
+
+## Installer options
+
+| Option | What it does |
+| --- | --- |
+| `--domain <name>` | Domain for the app, e.g. `crm.example.com` |
+| `--email <address>` | Email for certificate notices |
+| `--license <key>` | Activate this license key once the app runs |
+| `--behind-proxy <port>` | Apache or Nginx already holds ports 80/443: listen on `127.0.0.1:<port>` only ([details](/install/behind-proxy/)) |
+| `--memory <GB>` | Memory for all of BrandLoop, split over its containers (shared servers) |
+| `--cpus <n>` | CPUs each container may use (shared servers) |
+| `--dir <path>` | Install folder (default `/opt/brandloop`) |
+| `--no-start` | Write the files only; start later with `brandloop start` |
+| `--skip-checks` | Warn instead of stopping on low CPU, memory, disk or busy ports |
+| `-y`, `--yes` | Do not ask; use the options given |
+| `-h`, `--help` | List all options |
+
+## Running it again
+
+Running the installer again is safe. It keeps the secrets, the data and the settings chosen before
+(proxy port, memory and CPU limits), refreshes the files and restarts the app. The domain stays the
+installed one; to change it, edit `APP_DOMAIN`, `APP_URL` and `WEBAUTHN_RP_ID` in
+`/opt/brandloop/.env` and run `brandloop restart`.

@@ -1,0 +1,75 @@
+---
+title: License
+description: Activate, check and move a BrandLoop CRM license; what happens when a trial or subscription ends.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Each install needs a license key, which looks like `BL-XXXX-XXXX-XXXX-XXXX`. You get it by email
+after buying. A new install runs a **14-day trial** with Starter limits (3 sub-accounts) until a key
+is activated.
+
+## Activate a key
+
+- In **Settings → License** (agency owner): enter the key and press **Activate**, or
+- on the server: `sudo brandloop license activate BL-…`, or
+- at install time: `install.sh --license BL-…`.
+
+The license server binds the key to the domain of the install. One key runs on one production domain
+(more if your plan says so). Staging and local domains (`localhost`, `*.test`, `*.local`, IP
+addresses, `staging.`, `dev.` or `test.` subdomains) are free extras, up to 3.
+
+The License page shows the plan and type, who it is licensed to, the domain, sub-accounts used, the
+"updates until" date (and for subscriptions the "paid until" date), and the last check.
+
+## Daily check
+
+The install checks in with the license server about once a day. Each answer is signed and valid for
+30 days, so BrandLoop keeps working when the license server cannot be reached. After a week without
+an answer the owner is warned; check that the server can reach the internet. **Check now** on the
+License page (or `brandloop license check`) asks at once.
+
+## When the license is not active
+
+If the trial ends, the key is revoked or moved, or there has been no check for 30 days:
+
+- **everything keeps working:** contacts, inbox, workflows and sending;
+- **new sub-accounts and updates stop;**
+- the owner sees a banner and gets a notification.
+
+## Subscriptions (yearly and monthly)
+
+The License page shows the "paid until" day.
+
+- **Grace:** for 7 days after that day everything keeps working; owners get a notification and a
+  yellow banner.
+- **Read-only:** after the grace days, staff and API keys can sign in, look and export, but not change
+  anything, and everyone sees a red banner. Incoming messages, form entries and bookings are still
+  saved. Nothing goes out: messages and social posts wait and go once renewed; workflows, campaigns
+  and reminders pause; the AI assistant does not reply.
+- **Still works when read-only:** each user's own profile and security, the license, backups and
+  updates.
+- **Renewing:** once we renew your subscription, press **Check now**; read-only lifts at once.
+
+The end date is part of the signed license, so it applies offline too.
+
+## Lifetime licenses and updates
+
+A lifetime license never ends. It includes every release up to its "updates until" date (6 months
+after purchase unless your plan says otherwise). After that date you keep what you have and still get
+security fixes for your version line for 18 months after that line's first release. New features need
+a renewal. See [Updates](/admin/updates/).
+
+## Move to another server or domain
+
+1. On the old server: **Deactivate** on the License page, or `sudo brandloop license deactivate`.
+2. On the new server: activate the same key.
+
+A server restored from a backup **on the same domain** takes the license over by itself.
+
+<Aside>
+  Upgrading from Starter to Agency or Unlimited, or adding domains, is done on our side: [contact
+  us](/contact/), then press **Check now**.
+</Aside>

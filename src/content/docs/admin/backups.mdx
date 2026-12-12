@@ -1,0 +1,90 @@
+---
+title: Backups
+description: Daily encrypted backups, offsite copies, restore and moving BrandLoop CRM to a new server.
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+BrandLoop backs up the database and the uploaded files of all sub-accounts every day, encrypted with
+the server's `ENCRYPTION_KEY`. Backups use [restic](https://restic.net): each backup only stores what
+changed, so daily backups stay small.
+
+## Settings → Backups
+
+Agency owner only. The page shows:
+
+- the last good backup, the next one and the size of the repository;
+- **Back up now**;
+- **Schedule:** one backup a day at a time you choose, and how many to keep (default: 7 daily,
+  4 weekly, 6 monthly); whether to include uploaded files;
+- **History:** the last 30 backups. **Prepare download** makes any backup into a `.tar` file you
+  can download (kept 24 hours);
+- **Offsite copies** and the **restore test** (below).
+
+Safety backups made before a restore or an update are kept for 30 days. If a backup, an offsite copy
+or the restore test fails, the owner is notified in the app, by email and by push.
+
+<Aside type="caution" title="Backups only on the server are not enough">
+  If the server is lost, its backups are lost with it. Add an offsite copy, or download a backup now
+  and then. And keep `ENCRYPTION_KEY` (`sudo brandloop show-keys`) somewhere safe: without it no
+  backup can be read.
+</Aside>
+
+## Offsite copies
+
+**Settings → Backups → Offsite copies**: add one or more destinations. After every backup the new
+backups are copied there, still encrypted, and the same keep rules apply.
+
+- **Google Drive** (free up to 15 GB): create an OAuth client of type *Web application* in Google
+  Cloud Console, enable the Google Drive API, add the redirect URI the dialog shows, then paste the
+  client ID and secret and allow access. BrandLoop can only see the files it creates.
+- **SFTP:** another server, a NAS or an office PC, with a password or a private key.
+- **S3-compatible:** Backblaze B2, Wasabi, Cloudflare R2, AWS S3 and others (endpoint, bucket, access
+  key).
+
+## Restore test
+
+Once a month BrandLoop checks part of the stored data, restores the newest database backup into a
+scratch database, counts its tables and drops it again. The result is on the page; **Test now** runs
+it at once.
+
+## Restore
+
+A restore replaces **all** data with a backup. It runs on the server; the current data is backed up
+first:
+
+```bash
+sudo brandloop backups                 # list them
+sudo brandloop restore latest          # or a backup id
+```
+
+From a downloaded file or a folder copied from an offsite destination:
+
+```bash
+sudo brandloop restore latest --file /path/to/brandloop-backup-….tar
+sudo brandloop restore latest --file /path/to/folder
+```
+
+The app stops, the data is replaced and the app starts again. If the backup is from an older version,
+the newer database changes run on start.
+
+## Move to a new server
+
+<Steps>
+
+1. [Install BrandLoop](/install/server/) on the new server.
+2. Put the old server's `ENCRYPTION_KEY` in the new server's `/opt/brandloop/.env`, then run
+   `sudo brandloop restart`.
+3. Copy a downloaded backup (or an offsite folder) to the new server and run
+   `sudo brandloop restore latest --file …`.
+4. Point the domain's DNS to the new server. On the same domain the license moves by itself; for a
+   new domain, deactivate it on the old server first ([License](/admin/license/)).
+
+</Steps>
+
+## On the server
+
+`brandloop status` shows the age of the last good backup. `brandloop doctor` warns when no backup
+has worked in 48 hours. `brandloop backup` backs up now and waits.
