@@ -1,0 +1,63 @@
+---
+title: AI keys
+description: Connect Claude or any OpenAI-compatible AI service to the BrandLoop CRM AI assistant with your own key.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The AI assistant, reply drafts and AI captions use **your own AI account**. Usage is billed by the AI
+service to you. Keys are stored encrypted; only the last 4 characters are shown.
+
+## Add an AI service
+
+**AI assistant → AI services → Add AI service** (sub-account admins). The agency owner can add one
+and tick **Share with all sub-accounts**: every sub-account can then use it, and only the owner can
+change it.
+
+### Claude
+
+<Steps>
+
+1. Create an API key in the **Claude Console** (console.anthropic.com) and add billing there.
+2. Type **Claude**. Leave the API address empty for the official Claude API.
+3. Paste the key and enter the chat model, for example `claude-opus-5-5`, or `claude-haiku-5-5` for
+   lower cost.
+4. Press **Test**.
+
+</Steps>
+
+### OpenAI-compatible services
+
+Type **OpenAI-compatible** works with OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama and other
+services that offer the same API. Choose the service from the list, or enter its **API address**: the
+address that ends before `/chat/completions`. Enter the key and the model name as the service writes
+it, then **Test**.
+
+| Service | API address |
+| --- | --- |
+| OpenAI | `https://api.openai.com/v1` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Groq | `https://api.groq.com/openai/v1` |
+| OpenRouter | `https://openrouter.ai/api/v1` |
+| DeepSeek | `https://api.deepseek.com/v1` |
+| Ollama (your own server) | `http://your-ollama-host:11434/v1` (no key needed) |
+
+### Search by meaning (optional)
+
+Small knowledge bases are sent to the AI whole. Larger ones are searched by keyword, and also **by
+meaning** when the service has an **embedding model** (for example `text-embedding-3-small` on
+OpenAI). Set it on the AI service, then choose it under the assistant's *Search by meaning with*.
+
+## Control the cost
+
+- The **Usage** tab shows tokens, estimated cost, runs per day, kind and model.
+- The agency sets a **monthly token limit** for each sub-account on **Settings → Sub-accounts**. At
+  the limit the assistant hands conversations to the team; admins get alerts at 80 % and 100 %.
+- A daily reply limit per conversation stops loops.
+
+<Aside>
+  Many services also let you set a monthly spending limit in their own console. It is a good second
+  safety net.
+</Aside>

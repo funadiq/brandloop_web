@@ -1,0 +1,72 @@
+---
+title: Facebook and Instagram
+description: Create the agency's Meta app for the BrandLoop social planner, comments, Messenger and Instagram DMs.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The social planner publishes to **Facebook Pages** and **Instagram business accounts**, and brings in
+comments and direct messages. The agency creates **one Meta app**; every sub-account then connects its
+own Pages with it.
+
+## What you need
+
+- A Meta Business account and access to developers.facebook.com.
+- Facebook Pages, and Instagram **business** (or creator) accounts linked to those Pages.
+- BrandLoop reachable on the internet over HTTPS: Meta downloads photos and videos from your server.
+
+## 1. Create the app
+
+<Steps>
+
+1. On **developers.facebook.com**, create an app of type **Business** and add the
+   **Facebook Login for Business** product.
+2. In BrandLoop, as agency owner, open **Settings → Agency → Meta app**. Copy the **Valid OAuth
+   redirect URI** shown there.
+3. In the app's **Facebook Login settings**, add that address as a valid OAuth redirect URI.
+4. Copy the **App ID** and **App secret** from **App settings → Basic**, paste them in BrandLoop and
+   save.
+
+</Steps>
+
+## 2. Permissions and App Review
+
+Request these permissions in **App Review**. Until they are approved, only the app's admins and
+testers can connect accounts.
+
+| For | Permissions |
+| --- | --- |
+| Publishing | `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`, `instagram_basic`, `instagram_content_publish` |
+| Numbers (Analytics tab) | `read_insights`, `instagram_manage_insights` |
+| Comments and DMs | `pages_manage_metadata`, `pages_read_user_content`, `pages_manage_engagement`, `pages_messaging`, `instagram_manage_comments`, `instagram_manage_messages` |
+
+For comments and DMs with real customers, request **Advanced Access** for `pages_messaging`,
+`pages_manage_engagement`, `instagram_manage_comments` and `instagram_manage_messages`, and the
+**Human Agent** feature to reply after 24 hours.
+
+## 3. Webhooks for comments and DMs
+
+<Steps>
+
+1. Add the **Messenger** and **Instagram** products to the app.
+2. The Meta app card in BrandLoop shows a **Callback URL** (`/api/v1/webhooks/meta`) and a
+   **Verify token**.
+3. In the app's **Webhooks**, add them for the **Page** object (fields `feed`, `messages`,
+   `message_echoes`, `messaging_postbacks`, `message_reads`) and the **Instagram** object (`comments`,
+   `messages`).
+
+</Steps>
+
+Without webhooks, comments on recent posts are read every 15 minutes, and DMs do not arrive.
+
+## 4. Connect accounts
+
+In each sub-account, an admin opens **Social → Accounts → Connect Facebook & Instagram**, signs in
+with Facebook and picks the Pages and Instagram accounts to use.
+
+<Aside>
+  Accounts connected before a permission was added show **Connect again**. When a token stops working
+  (password change, removed access), the account shows **Reconnect** and admins get an alert.
+</Aside>

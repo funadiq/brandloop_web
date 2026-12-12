@@ -1,0 +1,30 @@
+---
+title: Setup guides
+description: Connect your own accounts and keys (BYOK) to BrandLoop CRM — WhatsApp, Facebook and Instagram, email, Google Analytics, AI and backups.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { LinkCard, CardGrid, Aside } from '@astrojs/starlight/components';
+
+BrandLoop does not resell any paid service. Every service is connected with **your own account and
+key**, and the provider bills you directly. Keys are stored encrypted on your server (with
+`ENCRYPTION_KEY`) and are never shown again after saving.
+
+None of these are needed on day one. Connect them when you need them.
+
+<CardGrid>
+  <LinkCard title="WhatsApp Cloud API" href="/setup/whatsapp/" description="Meta app, phone number, permanent token and webhook." />
+  <LinkCard title="Facebook and Instagram" href="/setup/facebook-instagram/" description="The agency's Meta app for posts, comments and DMs." />
+  <LinkCard title="Email: IMAP, SMTP and SPF" href="/setup/email/" description="Mailboxes in the inbox, and deliverable system email." />
+  <LinkCard title="Google Analytics 4" href="/setup/ga4/" description="A free read-only service account." />
+  <LinkCard title="AI keys" href="/setup/ai/" description="Claude or any OpenAI-compatible service." />
+  <LinkCard title="Offsite backups" href="/setup/backups/" description="Google Drive, SFTP or S3-compatible storage." />
+</CardGrid>
+
+<Aside>
+  Who does what: channels (WhatsApp, email, web chat), the AI assistant and Google Analytics are set
+  up per sub-account by its admins. The Meta app for Facebook and Instagram, shared AI services and
+  backups are set up once by the agency owner.
+</Aside>

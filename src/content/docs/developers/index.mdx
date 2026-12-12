@@ -1,0 +1,31 @@
+---
+title: Developer overview
+description: Connect your own code, n8n, Zapier or Make to BrandLoop CRM — API keys, REST API, webhooks and embeds.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Every BrandLoop install has the same tools for connecting other systems:
+
+<CardGrid>
+  <LinkCard title="API keys" href="/developers/api-keys/" description="Scoped keys per sub-account or for the agency." />
+  <LinkCard title="REST API" href="/developers/rest-api/" description="JSON over HTTPS, with a full OpenAPI reference on your install." />
+  <LinkCard title="Outgoing webhooks" href="/developers/webhooks/" description="Events to your URL, signed with Standard Webhooks." />
+  <LinkCard title="Start a workflow by webhook" href="/developers/inbound-webhooks/" description="A secret URL that any system can POST to." />
+  <LinkCard title="Chat widget and form embeds" href="/developers/embeds/" description="Paste-in code for any website." />
+</CardGrid>
+
+## Base address
+
+All API addresses are on your own install:
+
+```
+https://your-crm.example.com/api/v1/
+```
+
+The full, always up-to-date reference of every endpoint is served by your install at
+**`https://your-crm.example.com/api/docs`** (Swagger UI), with the OpenAPI file at
+`/api/docs/openapi.json`. These docs explain the concepts; the reference lists every field.

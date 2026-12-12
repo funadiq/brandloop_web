@@ -1,0 +1,81 @@
+---
+title: WhatsApp Cloud API
+description: Connect a WhatsApp Business number to BrandLoop CRM with your own Meta app and the official WhatsApp Cloud API.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+BrandLoop uses the official **WhatsApp Cloud API** from Meta. Each sub-account connects its own
+number with its own Meta app. Meta bills you per conversation on your WhatsApp Business account.
+
+## What you need
+
+- A Meta Business account (business.facebook.com).
+- A phone number that is not in use on the WhatsApp or WhatsApp Business app (or one you move from
+  it).
+- Access to developers.facebook.com with that business.
+
+## 1. Create the Meta app
+
+<Steps>
+
+1. On **developers.facebook.com**, create an app of type **Business** and connect it to your Meta
+   Business account.
+2. Add the **WhatsApp** product to the app.
+3. Under **WhatsApp → API Setup**, add and verify your phone number. Note the **Phone number ID** and
+   the **WhatsApp Business Account ID**.
+4. Copy the **App secret** from **App settings → Basic**.
+
+</Steps>
+
+## 2. Create a permanent access token
+
+The temporary token on the API Setup page expires within a day. Create one that does not expire:
+
+<Steps>
+
+1. In **Meta Business Settings → Users → System users**, add a system user (role *Admin*).
+2. Assign it your app and your WhatsApp Business Account, with full control.
+3. **Generate new token** for the app, with the permissions `whatsapp_business_messaging` and
+   `whatsapp_business_management`, and no expiry.
+
+</Steps>
+
+## 3. Connect in BrandLoop
+
+<Steps>
+
+1. In the sub-account: **Settings → Channels → Connect WhatsApp**.
+2. Enter a name (for example *Main WhatsApp*), the **Phone number ID**, the **WhatsApp Business
+   Account ID**, the **permanent access token** and the **App secret**.
+3. BrandLoop shows a **Callback URL** and a **Verify token**.
+4. In your Meta app: **WhatsApp → Configuration → Webhook → Edit**. Paste both values, press
+   **Verify and save**, then subscribe to the **messages** field.
+
+</Steps>
+
+Send a message to the number from your own phone: it appears in the inbox, and replies go out from
+BrandLoop. Delivery and read ticks come back over the same webhook.
+
+## 4. Templates
+
+Outside the 24-hour window after a customer's last message, WhatsApp allows only **approved
+templates**. Create them in **WhatsApp Manager** and wait for Meta's approval, then press
+**Sync templates** on the channel in BrandLoop. Templates are used for campaigns, workflow steps and
+appointment reminders.
+
+For sign-in codes and staff alerts on WhatsApp, see
+[Agency settings](/admin/agency/#whatsapp-for-sign-in-codes-and-alerts).
+
+<Aside type="caution">
+  Keep the app secret and the token private. If they leak, create new ones in Meta, then use
+  **Replace token** on the channel.
+</Aside>
+
+## Opt-outs
+
+A customer who sends only `STOP` (also *unsubscribe* and the Urdu and Arabic equivalents) is opted
+out of WhatsApp campaigns; `START` opts them back in. Opted-out contacts are never messaged by
+campaigns or workflows.

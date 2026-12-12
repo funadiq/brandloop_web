@@ -1,0 +1,63 @@
+---
+title: API keys
+description: Create scoped BrandLoop CRM API keys for a sub-account or for the agency.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+An API key lets a program act in BrandLoop without a user's password. Keys look like `blp_…` and are
+sent in the `Authorization` header:
+
+```http
+Authorization: Bearer blp_…
+```
+
+## Two kinds of keys
+
+| Kind | Created in | Works on |
+| --- | --- | --- |
+| **Sub-account key** | The sub-account: **Settings → API keys** (account admins) | That sub-account only |
+| **Agency key** | **Settings → API keys** at agency level (agency owner) | Any sub-account, chosen per request with the `X-Sub-Account-Id` header; can also manage sub-accounts |
+
+## Create a key
+
+1. **Settings → API keys → New API key.**
+2. Give it a name (what uses it), choose the **scopes** and, if you want, an expiry in days.
+3. **Copy the key now.** It is shown once; BrandLoop only keeps a hash of it.
+
+The list shows each key's scopes and when it was last used. **Revoke** stops a key at once.
+
+## Scopes
+
+Give each key only what it needs. `read` scopes can only read; `write` scopes can also create, change
+and delete.
+
+| Scope | Covers |
+| --- | --- |
+| `contacts:read`, `contacts:write` | Contacts, tags, custom fields, notes, tasks |
+| `pipelines:read`, `pipelines:write` | Pipelines and stages |
+| `opportunities:read`, `opportunities:write` | Deals |
+| `conversations:read`, `conversations:write` | Inbox conversations |
+| `messages:send` | Sending messages |
+| `webhooks:read`, `webhooks:write` | Outgoing webhooks (for REST hooks) |
+| `workflows:read`, `workflows:write` | Workflows, runs, adding a contact to a workflow |
+| `calendars:read`, `calendars:write` | Booking calendars |
+| `appointments:read`, `appointments:write` | Appointments |
+| `forms:read`, `forms:write` | Forms, submissions and files |
+| `campaigns:read`, `campaigns:write` | Broadcast campaigns |
+| `ai:read`, `ai:write` | AI assistant settings, knowledge, runs, usage |
+| `social:read`, `social:write` | Social accounts, media and posts |
+| `links:read`, `links:write` | Short links and the lead sources report |
+| `sub_accounts:read`, `sub_accounts:write` | Sub-accounts (agency keys only) |
+
+## Limits
+
+Each key may make **100 requests per minute**. Responses carry `RateLimit-Limit` and
+`RateLimit-Remaining` headers; above the limit the API answers `429`.
+
+<Aside type="caution">
+  Treat a key like a password: keep it on the server side, never in a web page or a mobile app. When
+  the license is read-only, keys can still read and export but not change anything.
+</Aside>
