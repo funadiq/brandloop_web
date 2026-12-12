@@ -38,8 +38,7 @@ timer that starts updates you ask for in the dashboard.
 
 3. **Install Docker** Engine and the Compose v2 plugin.
 
-4. **Run the installer** with your domain. On a server where Apache or Nginx already uses ports 80
-   and 443 (cPanel, Plesk), install [behind that web server](/install/behind-proxy/) instead.
+4. **Run the installer** with your domain.
 
 5. **Open `https://your-domain/setup`** and create the agency owner account.
 
@@ -50,7 +49,10 @@ timer that starts updates you ask for in the dashboard.
 
 <CardGrid>
   <LinkCard title="Install on a server" href="/install/server/" description="The standard install, with HTTPS by BrandLoop." />
-  <LinkCard title="Behind Apache or Nginx" href="/install/behind-proxy/" description="cPanel/WHM, Plesk or a server shared with other sites." />
   <LinkCard title="After installing" href="/install/first-setup/" description="Owner account, system email, license, keys, firewall." />
   <LinkCard title="The brandloop command" href="/install/cli/" description="Status, logs, restart, doctor, backups, updates." />
 </CardGrid>
+
+The standard setup is a VPS that runs only BrandLoop. If your server already runs another web server
+(Apache, Nginx, a hosting panel), see
+[Advanced: behind another web server](/install/behind-proxy/).
