@@ -1,0 +1,104 @@
+---
+title: Behind Apache or Nginx
+description: Install BrandLoop CRM on a server where cPanel/WHM, Plesk, Apache or Nginx already uses ports 80 and 443.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+When another web server already holds ports 80 and 443, BrandLoop runs behind it. BrandLoop then
+listens on one local port (`127.0.0.1:<port>`, plain HTTP) and the web server in front forwards your
+domain to it and keeps the HTTPS certificate (AutoSSL, Let's Encrypt).
+
+<Aside>
+  This needs root access to the server (a VPS or dedicated server with cPanel/WHM, Plesk or similar).
+  Shared hosting accounts without root cannot run BrandLoop.
+</Aside>
+
+## 1. Install with a local port
+
+Pick a free port (`ss -ltn` lists the ports in use), for example `18080`:
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --behind-proxy 18080 --memory 8 --cpus 4
+```
+
+- `--behind-proxy <port>`: BrandLoop answers on `127.0.0.1:<port>` only. No certificate email is
+  asked: the web server in front has the certificate. The database and cache still publish no port
+  at all.
+- `--memory <GB>` (at least 3): on a server shared with other sites, caps BrandLoop's memory. It is
+  split over the containers: database 35 %, worker 30 %, API 15 %, dashboard 10 %, cache 10 %.
+- `--cpus <n>`: each container uses at most this many CPUs.
+
+These choices are saved in `.env` (`BRANDLOOP_PROXY_PORT`, `BRANDLOOP_MEMORY_GB`, `BRANDLOOP_CPUS`),
+so re-runs and updates keep them.
+
+## 2a. Apache on cPanel/WHM
+
+<Steps>
+
+1. In cPanel, create the domain or subdomain so that AutoSSL gives it a certificate.
+
+2. Make sure Apache has `mod_proxy`, `mod_proxy_http`, `mod_proxy_wstunnel` and `mod_headers`
+   (WHM → EasyApache 4).
+
+3. Create an include file for the domain's HTTPS virtual host, at
+   `/etc/apache2/conf.d/userdata/ssl/2_4/<cpanel user>/<domain>/brandloop.conf`:
+
+   ```apache
+   ProxyPreserveHost On
+   RequestHeader set X-Forwarded-Proto "https"
+   ProxyPass        /.well-known/ !
+   ProxyPass        / http://127.0.0.1:18080/ upgrade=websocket timeout=300
+   ProxyPassReverse / http://127.0.0.1:18080/
+   ```
+
+4. Rebuild and reload Apache:
+
+   ```bash
+   /scripts/rebuildhttpdconf && /scripts/restartsrv_httpd --graceful
+   ```
+
+</Steps>
+
+- `/.well-known/` stays with Apache so that AutoSSL can renew the certificate.
+- `upgrade=websocket` carries the live inbox; the long timeout lets large backup downloads finish.
+- To send plain HTTP to HTTPS, add `Redirect permanent / https://<domain>/` in the same folder under
+  `std/` instead of `ssl/`.
+
+### CSF firewall (cPanel)
+
+CSF rejects connections from the server to itself on ports missing from `TCP_OUT`, and Docker reaches
+BrandLoop that way. Add the port to `TCP_OUT` in `/etc/csf/csf.conf` and run `csf -r`. This opens
+nothing to the internet. The installer warns when it finds the port missing.
+
+## 2b. Nginx
+
+In the domain's HTTPS `server` block:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:18080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 300s;
+    client_max_body_size 100m;
+}
+```
+
+Then reload Nginx (`nginx -t && systemctl reload nginx`). On Plesk or another panel, put the
+forwarding in the panel's place for the domain's own Apache or Nginx settings.
+
+## 3. Check
+
+```bash
+brandloop doctor
+```
+
+It checks both the local port and HTTPS through the web server in front. When both are fine, open
+`https://crm.example.com/setup` and continue with [After installing](/install/first-setup/).

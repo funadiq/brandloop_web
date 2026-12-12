@@ -6,8 +6,11 @@ const path = Astro.url.pathname;
 
 <nav class="header-links" aria-label="Main">
   {
-    navLinks.map(({ label, href }) => (
-      <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+    navLinks.map(({ label, href, also = [] }) => (
+      <a
+        href={href}
+        aria-current={[href, ...also].some((p) => path.startsWith(p)) ? 'page' : undefined}
+      >
         {label}
       </a>
     ))

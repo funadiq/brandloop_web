@@ -1,0 +1,41 @@
+---
+title: Admin guide
+description: How to run a BrandLoop CRM install — agency, sub-accounts, team, security, license, branding, backups and updates.
+sidebar:
+  label: Overview
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+One BrandLoop install is one **agency**. The agency runs any number of **sub-accounts** (within its
+license): one for each client or business, each with its own contacts, inbox, channels, workflows
+and team.
+
+This guide is for the people who run the install: the agency owner and agency admins. How to use the
+modules day to day (inbox, workflows, forms…) is in the user guide.
+
+## Where to find things
+
+Everything is under **Settings** in the sidebar. What you see there depends on your role.
+
+| Page | Who | What |
+| --- | --- | --- |
+| Agency | Owner | Agency name, default colour theme, two-factor rules, WhatsApp for sign-in codes, Meta app |
+| Sub-accounts | Owner, agency admin | Add, rename, suspend; AI usage limits |
+| Team | Owner, admins | Invite people, set roles, disable accounts |
+| License | Owner | Key, plan, domain, updates until |
+| Branding | Owner | Your own name, logo, icon and colour (Agency and Unlimited) |
+| Backups | Owner | Schedule, history, downloads, offsite copies, restore test |
+| Updates | Owner | New versions, update history, night-time fixes |
+| Security, Profile, Notifications | Everyone | Own password, two-factor, sessions, alerts |
+
+<CardGrid>
+  <LinkCard title="Team and roles" href="/admin/team/" />
+  <LinkCard title="Sub-accounts" href="/admin/sub-accounts/" />
+  <LinkCard title="Agency settings and security" href="/admin/agency/" />
+  <LinkCard title="License" href="/admin/license/" />
+  <LinkCard title="White-label branding" href="/admin/branding/" />
+  <LinkCard title="Backups" href="/admin/backups/" />
+  <LinkCard title="Updates" href="/admin/updates/" />
+</CardGrid>

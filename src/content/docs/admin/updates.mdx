@@ -1,0 +1,66 @@
+---
+title: Updates
+description: How BrandLoop CRM updates work — from the dashboard or the server, with a backup first and automatic rollback.
+sidebar:
+  order: 8
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Updates come from the license server and need an active license. Every release is signed and checked
+before it is installed.
+
+## From the dashboard
+
+**Settings → Updates** (agency owner) shows the installed version and newer releases, marked as
+*Fixes* or *Features*. **Update to x.y.z** asks the server to install it; the server's update timer
+starts it within a minute. The app is down for one or two minutes and the page comes back by itself.
+
+Releases your license does not include are marked *Needs a license renewal*.
+
+If the page says the update timer is not running, run on the server:
+
+```bash
+sudo systemctl enable --now brandloop-updater.timer
+```
+
+Without systemd, add a cron line that runs `brandloop update --pending` every minute.
+
+## From the server
+
+```bash
+sudo brandloop update --check      # newer releases, and which ones your license includes
+sudo brandloop update              # install the newest included release (asks first; --yes to skip)
+sudo brandloop update --to 1.4.2   # install a given release
+```
+
+## What an update does
+
+<Steps>
+
+1. **Check:** at least 3 GB of free disk and a healthy app.
+2. **Download** the release and check its size and checksum.
+3. **Stop** the app and make a backup (kept 30 days).
+4. **Install** the new version; database changes run, then a health check.
+5. **On any failure, go back by itself:** the old version, and the database and files from the
+   backup, then a start and a health check.
+
+</Steps>
+
+Every update (from the dashboard, the night-time fixes or the server) is listed under **History**
+with its outcome and the end of its log. Full logs are in `/opt/brandloop/updates/`.
+
+## Night-time fixes
+
+Off by default. With **Install fixes by themselves at night** on, a fixes-only release of the version
+you run (for example 1.4.2 on 1.4.x) installs at about 03:00 UTC, with the same backup and rollback.
+New features are always installed by hand. A fix that failed once is not tried again by itself.
+
+## What your license includes
+
+- Every release up to the license's "updates until" date (subscriptions: while paid).
+- After that date, security fixes (x.y.**z**) for the version line you are on, for 18 months after
+  that line's first release.
+- New features (x.**y**) need a renewal.
+
+When the license is not active, updates stop and everything else keeps working.

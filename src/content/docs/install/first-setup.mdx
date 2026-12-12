@@ -1,0 +1,98 @@
+---
+title: After installing
+description: Create the agency owner, set up system email, activate the license, store your keys and lock down the server.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. ### Create the agency owner
+
+   Open `https://your-domain/setup`. Enter the agency name, the first sub-account (a client or
+   business; you can add more later), your name, email and a password of at least 10 characters.
+   This page works only once: after that it is closed for good.
+
+   The owner has every right, including license, backups, updates and branding. Invite the rest of
+   the team later from **Settings → Team** (see [Team and roles](/admin/team/)).
+
+2. ### Turn on two-factor sign-in
+
+   In **Settings → Security**, add an authenticator app or a passkey and keep the backup codes
+   somewhere safe. The owner and agency admins may only use these strong methods.
+
+3. ### Set up system email
+
+   Password resets, invitations and alerts need one SMTP mailbox. Edit `/opt/brandloop/.env`:
+
+   ```ini
+   SMTP_HOST=mail.your-domain.com
+   SMTP_PORT=587
+   SMTP_USER=noreply@your-domain.com
+   SMTP_PASSWORD=…
+   MAIL_FROM=
+   ```
+
+   Then run `sudo brandloop restart`.
+
+   - Leave `MAIL_FROM` empty to send from the `SMTP_USER` address.
+   - Send from an address on the mail server's own domain. A sender on another domain fails SPF and
+     Gmail files the mail as spam; `brandloop doctor` warns about it.
+   - On cPanel, an email account such as `noreply@your-domain` on `mail.your-domain` works.
+
+   Until this is set, no password reset or alert email is sent. Mailboxes for talking to customers
+   are separate: each sub-account connects its own in **Settings → Channels**.
+
+4. ### Activate your license
+
+   A new install runs a 14-day trial with Starter limits (3 sub-accounts). Enter your key in
+   **Settings → License**, or on the server:
+
+   ```bash
+   sudo brandloop license activate BL-XXXX-XXXX-XXXX-XXXX
+   ```
+
+   The key is bound to the domain of the install. See [License](/admin/license/).
+
+5. ### Store your keys off the server
+
+   ```bash
+   sudo brandloop show-keys
+   ```
+
+   Keep the output in a password manager. Above all `ENCRYPTION_KEY`: without it, saved integration
+   keys and backups cannot be read on a new server.
+
+6. ### Close the firewall
+
+   Allow only SSH, HTTP and HTTPS, for example with `ufw`:
+
+   ```bash
+   ufw allow OpenSSH && ufw allow 80,443/tcp && ufw enable
+   ```
+
+   Behind Apache or Nginx, leave the firewall to your panel; BrandLoop's port listens on
+   `127.0.0.1` only.
+
+7. ### Check backups
+
+   The first daily backup runs by itself. Choose the time and add an offsite copy (Google Drive,
+   SFTP or S3) in **Settings → Backups**. See [Backups](/admin/backups/).
+
+8. ### Check everything
+
+   ```bash
+   brandloop doctor
+   ```
+
+   It checks Docker, `.env`, disk, every service, the API, HTTPS, system email and backups, and says
+   what to fix.
+
+</Steps>
+
+<Aside type="tip">
+  Want to look around first? On a sub-account without contacts, the dashboard offers **Add sample
+  data**: 14 example contacts, 10 deals, tasks and notes. **Remove sample data** deletes them again.
+</Aside>

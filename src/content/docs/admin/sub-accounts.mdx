@@ -1,0 +1,48 @@
+---
+title: Sub-accounts
+description: Add and manage the businesses an agency runs in BrandLoop CRM.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A sub-account is one business: a client of your agency, or your own company. Each has its own
+contacts, pipelines, inbox and channels, workflows, calendars, forms, campaigns, AI assistant, social
+accounts, links, API keys and webhooks. Data never mixes between sub-accounts.
+
+## Add a sub-account
+
+**Settings → Sub-accounts**, then add one with its name, time zone, currency and language. People get
+access to it through [Team](/admin/team/). The switcher at the top of the sidebar moves between
+sub-accounts.
+
+How many you can have depends on the license:
+
+| License | Sub-accounts |
+| --- | --- |
+| Trial | 3 |
+| Starter | 3 |
+| Agency | 25 |
+| Unlimited | No limit |
+
+At the limit, adding one more is refused until the license is upgraded. When the license is not
+active, existing sub-accounts keep working but new ones cannot be added. See [License](/admin/license/).
+
+## Suspend a sub-account
+
+**Suspend** closes a sub-account to its own team, for example when a client stops paying you: its
+users can no longer open it. The agency owner and agency admins still can. **Activate** opens it
+again. Its data is kept.
+
+## AI usage limits
+
+If the AI assistant is used, the agency can set a **monthly token limit** for each sub-account on
+the same page, and sees each sub-account's use this month. At the limit, the assistant hands new
+conversations to the team; admins get alerts at 80 % and 100 %. The agency owner can also share one
+AI service with every sub-account.
+
+<Aside type="tip">
+  A new sub-account shows a **Get started** checklist on its dashboard: contacts, a deal, a channel,
+  a booking calendar, a form and a workflow. It ticks itself off and can be hidden.
+</Aside>

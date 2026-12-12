@@ -42,6 +42,14 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Installation',
+          items: [{ autogenerate: { directory: 'install' } }],
+        },
+        {
+          label: 'Admin guide',
+          items: [{ autogenerate: { directory: 'admin' } }],
+        },
+        {
           label: 'Legal',
           collapsed: true,
           items: [

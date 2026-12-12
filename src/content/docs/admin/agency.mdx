@@ -1,0 +1,56 @@
+---
+title: Agency settings and security
+description: Agency name, default theme, two-factor rules and WhatsApp sign-in codes in BrandLoop CRM.
+sidebar:
+  order: 4
+---
+
+**Settings → Agency** (agency owner).
+
+## Name and theme
+
+- **Agency name.**
+- **Default colour theme**, and whether users may **choose their own theme**. When they may not,
+  everyone gets the agency's theme.
+
+## Two-factor rules
+
+**Require two-factor for roles** sets, per role:
+
+- **Required:** people in that role must set up a second step before they can continue.
+- **Strong only:** only an authenticator app or a passkey counts, not email or WhatsApp codes.
+
+The agency owner and agency admins always use strong methods.
+
+Methods each user can set up in **Settings → Security**:
+
+| Method | Notes |
+| --- | --- |
+| Authenticator app | Google Authenticator, Microsoft Authenticator, 1Password or similar. Strong |
+| Passkey | Face ID, Touch ID, Windows Hello or a security key. Strong |
+| Email code | A 6-digit code by email |
+| WhatsApp code | A 6-digit code on WhatsApp, once the agency sets up WhatsApp sign-in codes (below) |
+| Backup codes | Each works once; keep them offline |
+
+Users also see their **active sessions** and can sign out other devices. New sign-ins and changes to
+two-factor always send a security alert.
+
+## WhatsApp for sign-in codes and alerts
+
+Optional. Users can then verify their WhatsApp number, sign in with WhatsApp codes and get alerts on
+WhatsApp.
+
+1. Connect a WhatsApp number in a sub-account (**Settings → Channels**) and sync its templates.
+2. In WhatsApp Manager, create and get approval for two templates:
+   - an **AUTHENTICATION** template with one variable for the code and a copy-code button;
+   - a **UTILITY** template with one variable that carries the alert text.
+3. In **Settings → Agency → WhatsApp for sign-in codes and alerts**, choose the number and both
+   templates, and send yourself a test alert.
+
+Meta charges per message on your WhatsApp Business account, so WhatsApp alerts are off by default
+for each user.
+
+## Meta app
+
+Facebook and Instagram (social planner, comments, DMs) use one Meta app for the whole agency, entered
+here by the owner. The setup guide for it comes with the setup guides.
