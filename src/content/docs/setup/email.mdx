@@ -1,0 +1,53 @@
+---
+title: "Email: IMAP, SMTP and SPF"
+description: Connect mailboxes to the BrandLoop inbox, and make system and campaign email reach the inbox instead of spam.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop uses email in two places:
+
+- **System email** for password resets, invitations and alerts: one SMTP account for the whole
+  install, set on the server. See [After installing](/install/first-setup/#set-up-system-email).
+- **Email channels**: mailboxes that each sub-account connects in its inbox, over IMAP (to read) and
+  SMTP (to send). Email campaigns are sent from these.
+
+## Connect a mailbox
+
+In the sub-account: **Settings → Channels → Connect channel → Email**.
+
+1. Choose the **provider**: Gmail, Outlook (Microsoft 365), Zoho or *Other*.
+2. Enter the address, the **IMAP** server and port (incoming) and the **SMTP** server and port
+   (outgoing). *Use SSL/TLS from the start* is for ports 993 and 465.
+3. Enter the password. Tick *SMTP uses the same username and password* when it does.
+
+BrandLoop checks the mailbox every minute (**Check now** does it at once). Mail that was already in
+the mailbox is not imported; new mail appears in the inbox, and replies are sent from the mailbox.
+
+| Provider | What to do first |
+| --- | --- |
+| **Gmail / Google Workspace** | Turn on 2-step verification and create an **app password** in the Google account. The normal password does not work. IMAP `imap.gmail.com:993`, SMTP `smtp.gmail.com:465` |
+| **Outlook / Microsoft 365** | The Microsoft 365 admin must allow **IMAP** and **SMTP AUTH** for the mailbox. Some accounts only allow modern sign-in and cannot be connected this way yet |
+| **Zoho Mail** | Turn on IMAP access in Zoho Mail settings. With 2-step verification, use an app-specific password |
+| **Other (your host)** | Your host lists the settings under "IMAP/SMTP" or "mail client setup". Often `mail.your-domain` with ports 993 and 465 |
+
+## SPF, DKIM and DMARC
+
+Receiving servers check that mail really comes from your domain. Without these records, mail lands in
+spam or is refused.
+
+- **SPF:** a DNS TXT record on your domain listing who may send for it, for example
+  `v=spf1 include:_spf.google.com ~all` for Google Workspace. Your email provider tells you the exact
+  value. A domain has **one** SPF record; add new senders to it instead of adding a second.
+- **DKIM:** a signing key your email provider gives you as a DNS record. Turn it on at the provider.
+- **DMARC:** a TXT record at `_dmarc.your-domain`, for example `v=DMARC1; p=none; rua=mailto:you@your-domain`.
+
+Always send from an address on the mail server's own domain. A sender on another domain fails SPF;
+for system email `brandloop doctor` warns about it.
+
+<Aside type="tip">
+  Every campaign email has an unsubscribe link and the one-click unsubscribe headers that Gmail and
+  Outlook show as a button. Opted-out contacts are never emailed by campaigns.
+</Aside>

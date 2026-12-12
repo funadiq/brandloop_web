@@ -1,0 +1,35 @@
+---
+title: Forms
+description: Build lead forms in BrandLoop CRM, share them as a link or embed them on a website, and see every submission.
+sidebar:
+  order: 8
+---
+
+**Forms** (sidebar) are lead forms. Admins build them; everyone in the sub-account sees the
+submissions.
+
+## Build a form (admins)
+
+Fields: short and long text, email, phone, number, date, dropdown, single and multiple choice, consent
+checkbox, file upload and hidden tracking fields.
+
+- Fields can **fill the contact**: name, email, phone, company or a custom field. With an email or
+  phone, the contact is found or created and gets the form's **tags**.
+- Choose people to **notify** for each submission.
+
+## Share it
+
+- **Copy link:** each form has a public page at `/f/<link>`.
+- **Copy embed code:** puts the form on any website. See
+  [Chat widget and form embeds](/developers/embeds/).
+
+Spam is stopped without CAPTCHAs: a hidden field, rate limits and a small check the visitor's browser
+solves in the background.
+
+## Submissions
+
+- A table of all submissions; open one to see the answers, the files and **where it came from**
+  (page, referrer, campaign, ad click).
+- Uploaded files (images, PDF, Office, text; up to 25 MB) can only be downloaded by signed-in staff.
+- **Export** as CSV.
+- Workflows can start when a form is sent, and use each answer as `{{payload.<field name>}}`.

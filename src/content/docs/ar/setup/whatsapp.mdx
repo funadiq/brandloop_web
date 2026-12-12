@@ -1,0 +1,79 @@
+---
+title: WhatsApp Cloud API
+description: اربط رقم WhatsApp Business بـ BrandLoop CRM باستخدام تطبيق Meta الخاص بك وWhatsApp Cloud API الرسمية.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+يستخدم BrandLoop واجهة **WhatsApp Cloud API** الرسمية من Meta. يربط كل حساب فرعي رقمه الخاص بتطبيق
+Meta الخاص به. وتحاسبك Meta على كل محادثة في حساب WhatsApp Business الخاص بك.
+
+## ما تحتاج إليه
+
+- حساب Meta Business (business.facebook.com).
+- رقم هاتف غير مستخدم في تطبيق WhatsApp أو WhatsApp Business (أو رقم تنقله منه).
+- وصول إلى developers.facebook.com بهذا النشاط التجاري.
+
+## 1. إنشاء تطبيق Meta
+
+<Steps>
+
+1. على **developers.facebook.com**، أنشئ تطبيقًا من النوع **Business** واربطه بحساب Meta Business
+   الخاص بك.
+2. أضف منتج **WhatsApp** إلى التطبيق.
+3. تحت **WhatsApp → API Setup**، أضف رقم هاتفك ووثّقه. سجّل **Phone number ID**
+   و**WhatsApp Business Account ID**.
+4. انسخ **App secret** من **App settings → Basic**.
+
+</Steps>
+
+## 2. إنشاء رمز وصول دائم
+
+الرمز المؤقت في صفحة API Setup تنتهي صلاحيته خلال يوم. أنشئ رمزًا لا تنتهي صلاحيته:
+
+<Steps>
+
+1. في **Meta Business Settings → Users → System users**، أضف مستخدم نظام (الدور *Admin*).
+2. أسند إليه تطبيقك وحساب WhatsApp Business الخاص بك، مع تحكم كامل.
+3. اضغط **Generate new token** للتطبيق، مع الأذونات `whatsapp_business_messaging`
+   و`whatsapp_business_management`، وبلا تاريخ انتهاء.
+
+</Steps>
+
+## 3. الربط في BrandLoop
+
+<Steps>
+
+1. في الحساب الفرعي: **الإعدادات ← القنوات ← ربط واتساب**.
+2. أدخل اسمًا (مثلًا *واتساب الرئيسي*)، و**معرّف رقم الهاتف**، و**معرّف حساب واتساب للأعمال**،
+   و**رمز وصول دائم**، و**سر التطبيق**.
+3. يعرض BrandLoop **عنوان الاستدعاء** و**رمز التحقق**.
+4. في تطبيق Meta الخاص بك: **WhatsApp → Configuration → Webhook → Edit**. الصق القيمتين، واضغط
+   **Verify and save**، ثم اشترك في الحقل **messages**.
+
+</Steps>
+
+أرسل رسالة إلى الرقم من هاتفك: تظهر في صندوق الوارد، وتخرج الردود من BrandLoop. وتعود علامات التسليم
+والقراءة عبر خطاف الويب نفسه.
+
+## 4. القوالب
+
+خارج نافذة الـ 24 ساعة بعد آخر رسالة من العميل، لا يسمح WhatsApp إلا **بالقوالب المعتمدة**. أنشئها في
+**WhatsApp Manager** وانتظر موافقة Meta، ثم اضغط **مزامنة القوالب** على القناة في BrandLoop. تُستخدم
+القوالب للحملات وخطوات مسارات العمل وتذكيرات المواعيد.
+
+لرموز الدخول وتنبيهات الموظفين على WhatsApp، انظر
+[إعدادات الوكالة](/ar/admin/agency/).
+
+<Aside type="caution">
+  احفظ سر التطبيق والرمز بشكل خاص. إذا تسرّبا، أنشئ قيمًا جديدة في Meta، ثم استخدم **استبدال الرمز**
+  على القناة.
+</Aside>
+
+## إلغاء الاشتراك
+
+العميل الذي يرسل `STOP` فقط (وكذلك *unsubscribe* وما يقابلها بالأردية والعربية) يُلغى اشتراكه في
+حملات WhatsApp؛ ويعيد `START` اشتراكه. لا تُرسل الحملات ولا مسارات العمل أي رسالة إلى جهات الاتصال
+التي ألغت اشتراكها.

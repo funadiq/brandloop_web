@@ -1,0 +1,29 @@
+---
+title: أدلة الإعداد
+description: اربط حساباتك ومفاتيحك الخاصة (BYOK) بـ BrandLoop CRM — WhatsApp، وFacebook وInstagram، والبريد الإلكتروني، وGoogle Analytics، والذكاء الاصطناعي، والنسخ الاحتياطي.
+sidebar:
+  label: نظرة عامة
+  order: 1
+---
+
+import { LinkCard, CardGrid, Aside } from '@astrojs/starlight/components';
+
+لا يعيد BrandLoop بيع أي خدمة مدفوعة. كل خدمة تُربط **بحسابك ومفتاحك الخاصين**، ويحاسبك المزوّد
+مباشرة. تُحفظ المفاتيح مشفّرة على خادمك (بواسطة `ENCRYPTION_KEY`) ولا تُعرض مرة أخرى بعد الحفظ.
+
+لا تحتاج إلى أي منها في اليوم الأول. اربطها عندما تحتاج إليها.
+
+<CardGrid>
+  <LinkCard title="WhatsApp Cloud API" href="/ar/setup/whatsapp/" description="تطبيق Meta، ورقم الهاتف، ورمز الوصول الدائم، وخطاف الويب." />
+  <LinkCard title="Facebook وInstagram" href="/ar/setup/facebook-instagram/" description="تطبيق Meta الخاص بالوكالة للمنشورات والتعليقات والرسائل المباشرة." />
+  <LinkCard title="البريد الإلكتروني: IMAP وSMTP وSPF" href="/ar/setup/email/" description="صناديق البريد في صندوق الوارد، وبريد نظام يصل إلى وجهته." />
+  <LinkCard title="Google Analytics 4" href="/ar/setup/ga4/" description="حساب خدمة مجاني للقراءة فقط." />
+  <LinkCard title="مفاتيح الذكاء الاصطناعي" href="/ar/setup/ai/" description="Claude أو أي خدمة متوافقة مع OpenAI." />
+  <LinkCard title="النسخ الاحتياطية الخارجية" href="/ar/setup/backups/" description="Google Drive أو SFTP أو تخزين متوافق مع S3." />
+</CardGrid>
+
+<Aside>
+  من يفعل ماذا: القنوات (WhatsApp، والبريد الإلكتروني، ودردشة الموقع)، والمساعد الذكي، وGoogle
+  Analytics يضبطها مسؤولو كل حساب فرعي لحسابهم. أما تطبيق Meta لـ Facebook وInstagram، وخدمات الذكاء
+  الاصطناعي المشتركة، والنسخ الاحتياطي، فيضبطها مالك الوكالة مرة واحدة.
+</Aside>

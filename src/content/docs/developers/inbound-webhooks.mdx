@@ -1,0 +1,68 @@
+---
+title: Start a workflow by webhook
+description: Give a BrandLoop CRM workflow its own secret URL, and start it from a website form, n8n, Zapier or Make.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A workflow with the trigger **Webhook received** gets its own secret URL. Any system that can send a
+`POST` (a website form, n8n, Zapier, Make, your own code) can start it. No API key is needed: the URL
+itself is the secret.
+
+## Set it up
+
+1. **Workflows → New workflow**, trigger **Webhook received**.
+2. Copy the URL from the trigger settings. It looks like `https://your-crm/api/v1/hooks/whk_…`.
+3. Add the steps, then **Publish**.
+
+## Send a request
+
+```bash
+curl -X POST "https://your-crm.example.com/api/v1/hooks/whk_…" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sana@example.com","name":"Sana Malik","message":"Need a checkup"}'
+```
+
+JSON and url-encoded form bodies both work, so a plain HTML form can post straight to it.
+
+## The contact
+
+- The contact is found by **email or phone**, or created (source `webhook`). Blank names of a known
+  contact are filled in.
+- Keys such as `email`, `phone`, `mobile`, `name` and `first_name` are found by themselves, also when
+  nested. For other keys, pick the field in the trigger settings: the last request received is shown
+  there, even before the workflow is published.
+- A body without an email or phone is refused.
+
+## Use the data in steps
+
+Every field of the body is a merge field in the steps:
+
+```text
+{{payload.message}}
+{{payload.data.city}}
+```
+
+## Answers
+
+| Status | Body | Meaning |
+| --- | --- | --- |
+| `202` | `{"status":"started","contactId":"…","runId":"…"}` | The workflow started |
+| `202` | `{"status":"skipped",…}` | Not started, for example because the contact already ran through it and re-entry is off |
+| `409` | problem+json | The workflow is not published |
+| `422` | problem+json | The body has no email or phone |
+| `429` | problem+json | More than 120 requests a minute to this URL |
+
+<Aside type="caution">
+  Keep the URL secret. **New URL** in the trigger settings replaces it at once; the old URL stops
+  working.
+</Aside>
+
+## Other ways to start a workflow
+
+- **Manual** trigger: add a contact from the workflow's **Runs** tab, or with the API:
+  `POST /api/v1/workflows/{id}/enroll` with `{"contactId": "…"}` and the `workflows:write` scope.
+- Built-in triggers: contact created, tag added, deal events, message received, form sent, appointment
+  booked or cancelled, social comment received.

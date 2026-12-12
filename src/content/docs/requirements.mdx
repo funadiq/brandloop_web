@@ -17,12 +17,13 @@ everything up with one command.
 | CPU | 2 vCPU |
 | Memory | 4 GB |
 | Disk | 20 GB free |
-| Network | Ports 80 and 443 free, or Apache/Nginx in front of BrandLoop |
+| Network | Ports 80 and 443 free (BrandLoop gets and renews the HTTPS certificate itself) |
 | Domain | A domain or subdomain whose DNS A record points to the server |
 
-<Aside type="caution" title="Shared hosting is not supported">
-  Shared cPanel hosting without root access cannot run BrandLoop. A VPS on which cPanel, Plesk or
-  another app already uses ports 80 and 443 works: BrandLoop then runs behind that web server.
+<Aside type="caution" title="A VPS, not shared hosting">
+  BrandLoop needs its own VPS (or dedicated server) with root access. Shared web hosting, such as a
+  cPanel hosting account, cannot run it. A fresh VPS with only Docker installed is the simplest and
+  recommended setup.
 </Aside>
 
 HTTPS certificates are created and renewed automatically. The database, cache and background worker
@@ -49,8 +50,7 @@ account, and you pay the provider directly. Keys are stored encrypted on your se
 | Offsite backups (optional) | Google Drive, an SFTP server, or S3-compatible storage |
 
 Nothing is required on day one: start with contacts, pipelines, web chat, forms and bookings, and
-connect channels when you are ready. Step-by-step setup guides for each service are coming to these
-docs.
+connect channels when you are ready. See the [setup guides](/setup/) for each service.
 
 Ready? See [Installation](/install/).
 

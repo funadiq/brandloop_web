@@ -1,0 +1,38 @@
+---
+title: Calendar and booking pages
+description: Let customers book appointments on public booking pages, with reminders, and manage the team's week in BrandLoop CRM.
+sidebar:
+  order: 7
+---
+
+## Booking calendars (admins)
+
+**Settings → Calendars**: a calendar is a service people can book, for example *Consultation,
+30 minutes*. For each one set:
+
+- duration and weekly hours, in the calendar's own time zone, and dates with other hours;
+- buffers before and after, minimum notice, how far ahead people may book, and a daily limit;
+- an optional host (a team member);
+- the confirmation and up to 5 reminders (for example 1 day and 1 hour before), by email or WhatsApp
+  template. Texts take fields such as `{{appointment.date}}`, `{{appointment.time}}` and
+  `{{appointment.manage_url}}`.
+
+## The booking page
+
+Each calendar has a public page at `/book/<link>`. Share it on your website, WhatsApp or social media.
+
+- Visitors pick a free time **in their own time zone** and leave a name and an email or phone.
+- The contact is found or created, and gets the confirmation.
+- Two people can never take the same time, and a host's bookings in other calendars block the same
+  times.
+- The link in the confirmation lets the contact **move or cancel** the appointment, until the minimum
+  notice starts.
+
+## The team calendar
+
+**Calendar** in the sidebar shows the sub-account's appointments a week at a time.
+
+- **New appointment** books for a contact, also outside the calendar's hours (but never on top of
+  another booking).
+- Open an appointment to reschedule or cancel it, or mark it **completed** or **no-show**.
+- Workflows can start when an appointment is booked or cancelled.

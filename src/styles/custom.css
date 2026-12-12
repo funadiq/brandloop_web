@@ -23,3 +23,29 @@
 .bl-compare-table th:not(:first-child) {
   text-align: center;
 }
+
+/* Urdu: Gulzar (Nastaliq, SIL OFL 1.1, public/fonts/Gulzar-OFL.txt), the same font as the app.
+   Only for Arabic-script letters, so English words, numbers and code keep the normal font. */
+@font-face {
+  font-family: 'Gulzar';
+  src: url('/fonts/gulzar-arabic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+:root[lang='ar'] {
+  --sl-font: 'Noto Naskh Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+:root[lang='ur'] {
+  --sl-font: 'Gulzar', 'Noto Naskh Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sl-line-height: 2;
+  --sl-line-height-headings: 1.8;
+}
+:root[lang='ur'] .sl-markdown-content :is(h1, h2, h3, h4) {
+  line-height: 1.8;
+}
+/* Code, paths and commands stay left-to-right inside right-to-left pages. */
+:root[dir='rtl'] :is(pre, code, kbd) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

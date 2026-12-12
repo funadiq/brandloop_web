@@ -1,0 +1,53 @@
+---
+title: Campaigns
+description: Send a WhatsApp template or an email to many contacts at once in BrandLoop CRM, with opt-outs respected.
+sidebar:
+  order: 9
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Campaigns** (sidebar, admins) send one approved WhatsApp template or one email to many contacts.
+
+## Create a campaign
+
+1. **Channel and message:** a WhatsApp template, or an email with subject, preview text and body.
+2. **Audience:** contacts with any or all of some tags, minus contacts with other tags, plus optional
+   filters (source, owner, added between two dates, a custom field). The page shows how many it
+   reaches and why others are left out.
+3. **Test:** send it to your own number or email first. Tests are not counted.
+4. **Send now** or **schedule** it for a time in the sub-account's time zone.
+
+### Writing the email
+
+A simple text format, shown in a branded layout that works on phones:
+
+| Type | To get |
+| --- | --- |
+| `**bold**`, `*italic*` | **bold**, *italic* |
+| `# Heading` | a heading |
+| `- item` | a list |
+| `[link text](https://…)` | a link |
+| `[[Button\|https://…]]` | a button |
+
+Merge fields: `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`,
+`{{contact.email}}`, `{{contact.phone}}`, `{{contact.company}}`, `{{custom.<key>}}`,
+`{{sub_account.name}}`, `{{campaign.unsubscribe_url}}`.
+
+## While it sends
+
+- **Pace:** messages per minute (WhatsApp 60, email 30 by default), changeable while sending.
+- **Pause**, **resume** or **stop** at any time.
+- The audience is fixed when sending starts.
+- If the channel breaks, the campaign pauses and its creator is told.
+
+## Report
+
+Recipients, sent, delivered, read, failed (with the provider's reason) and skipped. Each recipient
+links to the conversation. Email has no delivery or read receipts.
+
+<Aside title="Opt-outs are always respected">
+  Contacts who opted out are never included, and are skipped if they opt out mid-campaign. On
+  WhatsApp, a reply of only `STOP` opts out and `START` opts back in. Every email has an unsubscribe
+  link and the one-click unsubscribe button in Gmail and Outlook.
+</Aside>

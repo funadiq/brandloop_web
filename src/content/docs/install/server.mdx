@@ -7,9 +7,9 @@ sidebar:
 
 import { Steps, Aside } from '@astrojs/starlight/components';
 
-This is the standard install: BrandLoop's own web server (Caddy) uses ports 80 and 443 and gets the
-HTTPS certificate. If another web server already uses those ports, follow
-[Behind Apache or Nginx](/install/behind-proxy/) instead.
+This is the standard install on a VPS: BrandLoop's own web server (Caddy) uses ports 80 and 443 and
+gets and renews the HTTPS certificate by itself. Use a fresh VPS that runs nothing else on those
+ports.
 
 ## Before you start
 
@@ -82,14 +82,15 @@ At the end it prints the next steps. Open `https://crm.example.com/setup` and co
 | `--domain <name>` | Domain for the app, e.g. `crm.example.com` |
 | `--email <address>` | Email for certificate notices |
 | `--license <key>` | Activate this license key once the app runs |
-| `--behind-proxy <port>` | Apache or Nginx already holds ports 80/443: listen on `127.0.0.1:<port>` only ([details](/install/behind-proxy/)) |
-| `--memory <GB>` | Memory for all of BrandLoop, split over its containers (shared servers) |
-| `--cpus <n>` | CPUs each container may use (shared servers) |
 | `--dir <path>` | Install folder (default `/opt/brandloop`) |
 | `--no-start` | Write the files only; start later with `brandloop start` |
 | `--skip-checks` | Warn instead of stopping on low CPU, memory, disk or busy ports |
 | `-y`, `--yes` | Do not ask; use the options given |
 | `-h`, `--help` | List all options |
+
+Advanced, only for a server that also runs another web server:
+`--behind-proxy <port>`, `--memory <GB>` and `--cpus <n>`. See
+[Advanced: behind another web server](/install/behind-proxy/).
 
 ## Running it again
 

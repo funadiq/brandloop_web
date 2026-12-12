@@ -1,0 +1,72 @@
+---
+title: Facebook اور Instagram
+description: BrandLoop کے سوشل پلانر، کمنٹس، Messenger اور Instagram DMs کے لیے ایجنسی کی Meta app بنائیں۔
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+سوشل پلانر **Facebook Pages** اور **Instagram بزنس اکاؤنٹس** پر شائع کرتا ہے، اور
+کمنٹس اور ڈائریکٹ میسجز لاتا ہے۔ ایجنسی **ایک Meta app** بناتی ہے؛ پھر ہر سب اکاؤنٹ اس کے ذریعے اپنے
+Pages جوڑتا ہے۔
+
+## آپ کو کیا چاہیے
+
+- ایک Meta Business اکاؤنٹ اور developers.facebook.com تک رسائی۔
+- Facebook Pages، اور ان Pages سے جڑے Instagram **بزنس** (یا creator) اکاؤنٹس۔
+- BrandLoop انٹرنیٹ پر HTTPS کے ذریعے قابلِ رسائی ہو: Meta تصاویر اور ویڈیوز آپ کے سرور سے ڈاؤن لوڈ کرتا ہے۔
+
+## 1. ایپ بنائیں
+
+<Steps>
+
+1. **developers.facebook.com** پر **Business** قسم کی ایپ بنائیں اور
+   **Facebook Login for Business** پروڈکٹ شامل کریں۔
+2. BrandLoop میں، ایجنسی مالک کے طور پر، **ترتیبات ← ایجنسی ← Meta app** کھولیں۔ وہاں دکھایا گیا **Valid OAuth
+   redirect URI** کاپی کریں۔
+3. ایپ کی **Facebook Login settings** میں یہ پتہ valid OAuth redirect URI کے طور پر شامل کریں۔
+4. **App settings → Basic** سے **App ID** اور **App secret** کاپی کریں، انہیں BrandLoop میں پیسٹ کریں اور
+   محفوظ کریں۔
+
+</Steps>
+
+## 2. اجازتیں اور App Review
+
+یہ اجازتیں **App Review** میں مانگیں۔ جب تک یہ منظور نہ ہوں، صرف ایپ کے ایڈمنز اور
+ٹیسٹرز اکاؤنٹس جوڑ سکتے ہیں۔
+
+| کس کے لیے | اجازتیں |
+| --- | --- |
+| پبلشنگ | `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`, `instagram_basic`, `instagram_content_publish` |
+| اعداد (Analytics ٹیب) | `read_insights`, `instagram_manage_insights` |
+| کمنٹس اور DMs | `pages_manage_metadata`, `pages_read_user_content`, `pages_manage_engagement`, `pages_messaging`, `instagram_manage_comments`, `instagram_manage_messages` |
+
+اصل گاہکوں کے ساتھ کمنٹس اور DMs کے لیے `pages_messaging`،
+`pages_manage_engagement`، `instagram_manage_comments` اور `instagram_manage_messages` کے لیے **Advanced Access** مانگیں، اور
+24 گھنٹے بعد جواب دینے کے لیے **Human Agent** فیچر۔
+
+## 3. کمنٹس اور DMs کے لیے webhooks
+
+<Steps>
+
+1. ایپ میں **Messenger** اور **Instagram** پروڈکٹس شامل کریں۔
+2. BrandLoop میں Meta app کا کارڈ ایک **کال بیک URL** (`/api/v1/webhooks/meta`) اور ایک
+   **Verify token** دکھاتا ہے۔
+3. ایپ کے **Webhooks** میں انہیں **Page** آبجیکٹ (fields `feed`، `messages`،
+   `message_echoes`، `messaging_postbacks`، `message_reads`) اور **Instagram** آبجیکٹ (`comments`،
+   `messages`) کے لیے شامل کریں۔
+
+</Steps>
+
+webhooks کے بغیر حالیہ پوسٹس کے کمنٹس ہر 15 منٹ بعد پڑھے جاتے ہیں، اور DMs نہیں آتے۔
+
+## 4. اکاؤنٹس جوڑیں
+
+ہر سب اکاؤنٹ میں ایک ایڈمن **سوشل ← اکاؤنٹس ← Facebook اور Instagram جوڑیں** کھولتا ہے، Facebook سے
+سائن اِن کرتا ہے اور استعمال کے لیے Pages اور Instagram اکاؤنٹس چنتا ہے۔
+
+<Aside>
+  جو اکاؤنٹس کسی اجازت کے شامل ہونے سے پہلے جڑے تھے ان پر **دوبارہ جوڑیں** نظر آتا ہے۔ جب token کام کرنا چھوڑ دے
+  (پاس ورڈ بدلا، رسائی ہٹائی گئی) تو اکاؤنٹ پر **دوبارہ جوڑیں** نظر آتا ہے اور ایڈمنز کو الرٹ ملتا ہے۔
+</Aside>

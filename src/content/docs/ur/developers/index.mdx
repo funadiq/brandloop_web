@@ -1,0 +1,31 @@
+---
+title: ڈویلپرز کا جائزہ
+description: "اپنا کوڈ، n8n، Zapier یا Make BrandLoop CRM سے جوڑیں: API کیز، REST API، webhooks اور ایمبیڈز۔"
+sidebar:
+  label: جائزہ
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+BrandLoop کی ہر انسٹال میں دوسرے سسٹمز جوڑنے کے لیے یہی ٹولز ہیں:
+
+<CardGrid>
+  <LinkCard title="API کیز" href="/ur/developers/api-keys/" description="ہر سب اکاؤنٹ یا ایجنسی کے لیے محدود scopes والی کیز۔" />
+  <LinkCard title="REST API" href="/ur/developers/rest-api/" description="HTTPS پر JSON، آپ کی انسٹال پر مکمل OpenAPI حوالے کے ساتھ۔" />
+  <LinkCard title="جانے والے webhooks" href="/ur/developers/webhooks/" description="آپ کے URL پر events، Standard Webhooks کے دستخط کے ساتھ۔" />
+  <LinkCard title="webhook سے ورک فلو شروع کریں" href="/ur/developers/inbound-webhooks/" description="ایک خفیہ URL جس پر کوئی بھی سسٹم POST کر سکتا ہے۔" />
+  <LinkCard title="چیٹ وجٹ اور فارم ایمبیڈز" href="/ur/developers/embeds/" description="کسی بھی ویب سائٹ کے لیے پیسٹ کرنے والا کوڈ۔" />
+</CardGrid>
+
+## بنیادی پتہ
+
+API کے تمام پتے آپ کی اپنی انسٹال پر ہیں:
+
+```
+https://your-crm.example.com/api/v1/
+```
+
+ہر endpoint کا مکمل اور ہمیشہ تازہ حوالہ آپ کی انسٹال
+**`https://your-crm.example.com/api/docs`** (Swagger UI) پر دیتی ہے، اور OpenAPI فائل
+`/api/docs/openapi.json` پر ہے۔ یہ docs تصورات سمجھاتی ہیں؛ حوالے میں ہر فیلڈ درج ہے۔

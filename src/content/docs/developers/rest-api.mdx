@@ -1,0 +1,100 @@
+---
+title: REST API
+description: How the BrandLoop CRM REST API works — requests, sub-accounts, lists and paging, errors, and examples.
+sidebar:
+  order: 3
+---
+
+The API speaks JSON over HTTPS at `https://your-crm/api/v1/`. Every endpoint, with its fields, is in
+the reference served by your own install at **`/api/docs`**.
+
+## A first request
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts?limit=20 \
+  -H "Authorization: Bearer blp_…"
+```
+
+With an **agency key**, add the sub-account to work in:
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "X-Sub-Account-Id: 6f1c…"
+```
+
+A sub-account key always works in its own sub-account; another `X-Sub-Account-Id` is refused.
+
+## Create a contact
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Sana",
+    "lastName": "Malik",
+    "email": "sana@example.com",
+    "phone": "+923001234567",
+    "tags": ["website", "vip"],
+    "source": "api"
+  }'
+```
+
+Fields: `firstName`, `lastName`, `email`, `phone`, `companyName`, `source`, `ownerUserId`, `tags`,
+`customFields`, `emailOptOut`, `whatsappOptOut`. `PATCH /contacts/{id}` takes the same fields, all
+optional.
+
+## Lists and paging
+
+Lists return a page of items and a cursor for the next page:
+
+```json
+{ "items": [ … ], "nextCursor": "eyJ…" }
+```
+
+Pass `?cursor=<nextCursor>` to get the next page; `nextCursor` is `null` on the last page. `limit`
+sets the page size (contacts: up to 200, default 50). Contact lists also take `q` (search), `tag` and
+`ownerUserId`.
+
+## Main resources
+
+| Area | Paths (under `/api/v1`) | Scopes |
+| --- | --- | --- |
+| Contacts | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| Deals | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
+| Inbox | `conversations`, messages | `conversations:*`, `messages:send` |
+| Workflows | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
+| Calendar | `calendars`, `appointments` | `calendars:*`, `appointments:*` |
+| Forms | `forms`, submissions and files | `forms:*` |
+| Campaigns | `campaigns` (`preview`, `launch`, `pause`, `resume`, `cancel`, `test`, `recipients`) | `campaigns:*` |
+| AI | `ai/*` | `ai:*` |
+| Social | `social/*` | `social:*` |
+| Links | `links`, `links/report` | `links:*` |
+| Webhooks | `webhooks` | `webhooks:*` |
+
+Check the reference on your install for the exact paths and fields.
+
+## Errors
+
+Errors use [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details, with the content type
+`application/problem+json`. Use `code` in your program; `detail` is for people:
+
+```json
+{
+  "type": "https://brandloop.dev/problems/license_read_only",
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "…",
+  "code": "license_read_only"
+}
+```
+
+| Status | Meaning |
+| --- | --- |
+| `400` | The request body or query is not valid |
+| `401` | No key, or an invalid, expired or revoked key (`invalid_api_key`) |
+| `403` | The key lacks the scope, or the action is not allowed; `license_limit` (sub-account limit), `license_read_only` (subscription ended) |
+| `404` | Not found in this sub-account |
+| `409` | Conflict, for example a duplicate |
+| `429` | Rate limit: 100 requests per minute per key |

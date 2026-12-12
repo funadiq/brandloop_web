@@ -1,0 +1,31 @@
+---
+title: Dashboard
+description: The BrandLoop CRM home page — headline numbers, today's work, the last 30 days and setup steps.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The dashboard is the first page after signing in. It shows the current sub-account.
+
+- **Four headline numbers** at the top.
+- **Today:** your open tasks that are due or overdue, today's appointments and unread conversations.
+- **Last 30 days:** new contacts and the value of won deals, one bar per day.
+- **Recent activity** and **Deals by stage**.
+
+## Get started (admins)
+
+A new sub-account shows six setup steps that tick themselves off: add contacts, a deal, a channel, a
+booking calendar, a form and a workflow. Hide the card when you no longer need it.
+
+## Sample data (admins)
+
+On a sub-account without contacts, **Add sample data** inserts example records to try things out:
+14 contacts (with `@example.com` addresses and fictional phone numbers), 10 deals over 30 days, 4 tasks
+and 3 notes. No workflow, webhook or notification runs for them. **Remove sample data** deletes the
+sample contacts and everything attached to them.
+
+<Aside type="tip">
+  Sample data is a safe way to learn the app before your real contacts are in.
+</Aside>

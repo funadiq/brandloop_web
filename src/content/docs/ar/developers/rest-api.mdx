@@ -1,0 +1,100 @@
+---
+title: REST API
+description: كيف تعمل REST API في BrandLoop CRM — الطلبات، والحسابات الفرعية، والقوائم والصفحات، والأخطاء، وأمثلة.
+sidebar:
+  order: 3
+---
+
+تتعامل الواجهة بـ JSON عبر HTTPS على `https://your-crm/api/v1/`. كل نقطة نهاية، مع حقولها، موجودة في
+المرجع الذي يقدمه تثبيتك الخاص على **`/api/docs`**.
+
+## الطلب الأول
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts?limit=20 \
+  -H "Authorization: Bearer blp_…"
+```
+
+مع **مفتاح وكالة**، أضف الحساب الفرعي الذي تعمل فيه:
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "X-Sub-Account-Id: 6f1c…"
+```
+
+يعمل مفتاح الحساب الفرعي دائمًا في حسابه الفرعي؛ ويُرفض أي `X-Sub-Account-Id` آخر.
+
+## إنشاء جهة اتصال
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Sana",
+    "lastName": "Malik",
+    "email": "sana@example.com",
+    "phone": "+923001234567",
+    "tags": ["website", "vip"],
+    "source": "api"
+  }'
+```
+
+الحقول: `firstName`، `lastName`، `email`، `phone`، `companyName`، `source`، `ownerUserId`، `tags`،
+`customFields`، `emailOptOut`، `whatsappOptOut`. يقبل `PATCH /contacts/{id}` الحقول نفسها، وكلها
+اختيارية.
+
+## القوائم والصفحات
+
+تُرجع القوائم صفحة من العناصر ومؤشرًا (cursor) للصفحة التالية:
+
+```json
+{ "items": [ … ], "nextCursor": "eyJ…" }
+```
+
+مرّر `?cursor=<nextCursor>` للحصول على الصفحة التالية؛ وتكون `nextCursor` بقيمة `null` في الصفحة
+الأخيرة. يحدد `limit` حجم الصفحة (جهات الاتصال: حتى 200، والافتراضي 50). وتقبل قوائم جهات الاتصال
+أيضًا `q` (بحث) و`tag` و`ownerUserId`.
+
+## الموارد الرئيسية
+
+| المجال | المسارات (تحت `/api/v1`) | الصلاحيات |
+| --- | --- | --- |
+| جهات الاتصال | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| الصفقات | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
+| صندوق الوارد | `conversations`، الرسائل | `conversations:*`, `messages:send` |
+| مسارات العمل | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
+| التقويم | `calendars`, `appointments` | `calendars:*`, `appointments:*` |
+| النماذج | `forms`، المدخلات والملفات | `forms:*` |
+| الحملات | `campaigns` (`preview`, `launch`, `pause`, `resume`, `cancel`, `test`, `recipients`) | `campaigns:*` |
+| الذكاء الاصطناعي | `ai/*` | `ai:*` |
+| التواصل الاجتماعي | `social/*` | `social:*` |
+| الروابط | `links`, `links/report` | `links:*` |
+| خطافات الويب | `webhooks` | `webhooks:*` |
+
+راجع المرجع على تثبيتك لمعرفة المسارات والحقول بدقة.
+
+## الأخطاء
+
+تستخدم الأخطاء تفاصيل المشكلات وفق [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)، بنوع المحتوى
+`application/problem+json`. استخدم `code` في برنامجك؛ أما `detail` فهو للأشخاص:
+
+```json
+{
+  "type": "https://brandloop.dev/problems/license_read_only",
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "…",
+  "code": "license_read_only"
+}
+```
+
+| الحالة | المعنى |
+| --- | --- |
+| `400` | محتوى الطلب أو الاستعلام غير صالح |
+| `401` | لا يوجد مفتاح، أو المفتاح غير صالح أو منتهي الصلاحية أو ملغى (`invalid_api_key`) |
+| `403` | المفتاح يفتقد الصلاحية، أو الإجراء غير مسموح؛ `license_limit` (حد الحسابات الفرعية)، `license_read_only` (انتهى الاشتراك) |
+| `404` | غير موجود في هذا الحساب الفرعي |
+| `409` | تعارض، مثلًا عنصر مكرر |
+| `429` | حد الطلبات: 100 طلب في الدقيقة لكل مفتاح |

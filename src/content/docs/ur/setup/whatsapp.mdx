@@ -1,0 +1,81 @@
+---
+title: WhatsApp Cloud API
+description: اپنی Meta app اور سرکاری WhatsApp Cloud API کے ساتھ WhatsApp Business نمبر BrandLoop CRM سے جوڑیں۔
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+BrandLoop، Meta کی سرکاری **WhatsApp Cloud API** استعمال کرتا ہے۔ ہر سب اکاؤنٹ اپنی Meta app کے ساتھ اپنا
+نمبر جوڑتا ہے۔ Meta آپ کے WhatsApp Business اکاؤنٹ پر ہر گفتگو کا بل آپ کو بھیجتا ہے۔
+
+## آپ کو کیا چاہیے
+
+- ایک Meta Business اکاؤنٹ (business.facebook.com)۔
+- ایک فون نمبر جو WhatsApp یا WhatsApp Business ایپ پر استعمال میں نہ ہو (یا جسے آپ وہاں سے
+  منتقل کریں)۔
+- اسی بزنس کے ساتھ developers.facebook.com تک رسائی۔
+
+## 1. Meta app بنائیں
+
+<Steps>
+
+1. **developers.facebook.com** پر **Business** قسم کی ایپ بنائیں اور اسے اپنے Meta
+   Business اکاؤنٹ سے جوڑیں۔
+2. ایپ میں **WhatsApp** پروڈکٹ شامل کریں۔
+3. **WhatsApp → API Setup** میں اپنا فون نمبر شامل کریں اور تصدیق کریں۔ **فون نمبر ID** اور
+   **WhatsApp بزنس اکاؤنٹ ID** نوٹ کریں۔
+4. **App settings → Basic** سے **ایپ سیکرٹ** کاپی کریں۔
+
+</Steps>
+
+## 2. مستقل access token بنائیں
+
+API Setup صفحے پر موجود عارضی token ایک دن کے اندر ختم ہو جاتا ہے۔ ایسا token بنائیں جو ختم نہ ہو:
+
+<Steps>
+
+1. **Meta Business Settings → Users → System users** میں ایک system user شامل کریں (کردار *Admin*)۔
+2. اسے اپنی ایپ اور اپنا WhatsApp Business Account دیں، مکمل کنٹرول کے ساتھ۔
+3. ایپ کے لیے **Generate new token** کریں، `whatsapp_business_messaging` اور
+   `whatsapp_business_management` اجازتوں کے ساتھ، اور بغیر میعاد کے۔
+
+</Steps>
+
+## 3. BrandLoop میں جوڑیں
+
+<Steps>
+
+1. سب اکاؤنٹ میں: **ترتیبات ← چینلز ← WhatsApp جوڑیں**۔
+2. ایک نام درج کریں (مثلاً *مین WhatsApp*)، **فون نمبر ID**، **WhatsApp بزنس
+   اکاؤنٹ ID**، **مستقل ایکسیس ٹوکن** اور **ایپ سیکرٹ**۔
+3. BrandLoop ایک **کال بیک URL** اور ایک **ویریفائی ٹوکن** دکھاتا ہے۔
+4. اپنی Meta app میں: **WhatsApp → Configuration → Webhook → Edit**۔ دونوں ویلیوز پیسٹ کریں،
+   **Verify and save** دبائیں، پھر **messages** field کو subscribe کریں۔
+
+</Steps>
+
+اپنے فون سے اس نمبر پر ایک پیغام بھیجیں: یہ ان باکس میں نظر آتا ہے، اور جوابات
+BrandLoop سے جاتے ہیں۔ ڈیلیوری اور پڑھے جانے کے ٹِک اسی webhook سے واپس آتے ہیں۔
+
+## 4. ٹیمپلیٹس
+
+گاہک کے آخری پیغام کے بعد 24 گھنٹے کی ونڈو سے باہر WhatsApp صرف **منظور شدہ
+ٹیمپلیٹس** کی اجازت دیتا ہے۔ انہیں **WhatsApp Manager** میں بنائیں اور Meta کی منظوری کا انتظار کریں، پھر
+BrandLoop میں چینل پر **ٹیمپلیٹس لائیں** دبائیں۔ ٹیمپلیٹس مہمات، ورک فلو کے مراحل اور
+اپائنٹمنٹ ریمائنڈرز کے لیے استعمال ہوتے ہیں۔
+
+WhatsApp پر سائن اِن کوڈز اور عملے کے الرٹس کے لیے دیکھیں
+[ایجنسی کی ترتیبات](/ur/admin/agency/)۔
+
+<Aside type="caution">
+  ایپ سیکرٹ اور token کو نجی رکھیں۔ اگر یہ لیک ہو جائیں تو Meta میں نئے بنائیں، پھر چینل پر
+  **ٹوکن بدلیں** استعمال کریں۔
+</Aside>
+
+## آپٹ آؤٹ
+
+جو گاہک صرف `STOP` بھیجے (یا *unsubscribe* اور اس کے اردو اور عربی متبادل) وہ WhatsApp مہمات سے
+آپٹ آؤٹ ہو جاتا ہے؛ `START` اسے دوبارہ شامل کر دیتا ہے۔ آپٹ آؤٹ کانٹیکٹس کو مہمات یا ورک فلوز
+کبھی پیغام نہیں بھیجتے۔

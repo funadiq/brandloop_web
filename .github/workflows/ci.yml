@@ -22,10 +22,14 @@ jobs:
       - run: pnpm build
       - name: Check the pages exist
         run: |
-          for f in index features pricing requirements contact legal/eula legal/privacy legal/refund; do
-            p="dist/${f}/index.html"; [ "$f" = index ] && p=dist/index.html
-            test -s "$p" || { echo "missing $p"; exit 1; }
+          for l in "" ur/ ar/; do
+            for f in index features pricing requirements contact install guide admin setup developers legal/eula legal/privacy legal/refund; do
+              p="dist/${l}${f}/index.html"; [ "$f" = index ] && p="dist/${l}index.html"
+              test -s "$p" || { echo "missing $p"; exit 1; }
+            done
           done
+          test -s dist/contact.json
+          test -s dist/fonts/gulzar-arabic.woff2
           test -s dist/pagefind/pagefind.js
           test -s dist/.htaccess
       - run: pnpm zip

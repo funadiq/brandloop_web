@@ -1,7 +1,7 @@
-export const navLinks: { label: string; href: string; also?: string[] }[] = [
-  { label: 'Features', href: '/features/' },
-  { label: 'Pricing', href: '/pricing/' },
-  { label: 'Requirements', href: '/requirements/' },
-  { label: 'Docs', href: '/install/', also: ['/admin/'] },
-  { label: 'Contact', href: '/contact/' },
+export const navLinks: { key: 'features' | 'pricing' | 'requirements' | 'docs' | 'contact'; href: string; also?: string[] }[] = [
+  { key: 'features', href: '/features/' },
+  { key: 'pricing', href: '/pricing/' },
+  { key: 'requirements', href: '/requirements/' },
+  { key: 'docs', href: '/install/', also: ['/admin/', '/guide/', '/setup/', '/developers/'] },
+  { key: 'contact', href: '/contact/' },
 ];

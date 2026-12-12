@@ -1,0 +1,59 @@
+---
+title: AI assistant
+description: Let the BrandLoop CRM AI assistant answer customers from your knowledge base, book appointments and hand over to the team.
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **AI assistant** (sidebar, admins) answers customers in the inbox from the sub-account's own
+knowledge, and hands the conversation to the team when it should. It uses your own AI key; see
+[AI keys](/setup/ai/).
+
+## Set it up
+
+1. **AI services:** add a Claude or OpenAI-compatible service, or use one the agency shares.
+2. **Knowledge:** add what the assistant may answer from: text, questions and answers, and files
+   (PDF with text, TXT, Markdown, up to 10 MB).
+3. **Automatic replies:** choose the channels it answers on. It waits a moment so that a burst of
+   messages gets one answer, and a daily limit per conversation stops loops.
+4. **Handoff message:** what it says when it passes the conversation to a person.
+5. **Try it** chats with the assistant without a real customer.
+
+## Handoff
+
+The assistant stops, sends your handoff message and notifies the team when:
+
+- the customer asks for a person;
+- the answer is not in the knowledge base;
+- the daily limit or the monthly token limit is reached;
+- the AI service fails.
+
+A staff reply also pauses it for that conversation. **Let AI answer** in the inbox turns it back on.
+
+## Actions
+
+On the **Actions** tab, each switched on separately, with a "when" rule:
+
+- **book appointments** on the calendars you choose (at most two AI bookings per customer a day);
+- **add tags** from your own list;
+- **move deals** to stages from your own list.
+
+Every action shows in **Activity** and on the contact's timeline as "AI assistant". In **Try it**,
+actions are only simulated.
+
+## Drafts for the team
+
+The **✨** button in the inbox fills the reply box with a suggested answer. Nothing is sent until a
+person presses Send.
+
+## Usage
+
+The **Usage** tab shows tokens, estimated cost, runs per day, kind and model. **Activity** shows each
+run with model, tokens and time.
+
+<Aside>
+  The agency can set a monthly token limit per sub-account. At the limit the assistant hands
+  conversations to the team, and admins are told at 80 % and 100 %.
+</Aside>

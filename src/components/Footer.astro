@@ -1,19 +1,31 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import { siteConfig } from '../../site.config.mjs';
+import { localeOf, t, href as to } from '../i18n/ui';
 const year = new Date().getFullYear();
+const locale = localeOf(Astro);
 ---
 
 <Default />
-<div class="site-footer">
+<div
+  class="site-footer"
+  data-sales-email={siteConfig.salesEmail}
+  data-sales-whatsapp={siteConfig.salesWhatsApp}
+  data-product={siteConfig.productName}
+>
   <nav aria-label="Legal">
-    <a href="/legal/eula/">License agreement</a>
-    <a href="/legal/privacy/">Privacy</a>
-    <a href="/legal/refund/">Refunds</a>
-    <a href="/contact/">Contact</a>
+    <a href={to(locale, '/legal/eula/')}>{t(locale, 'footer.eula')}</a>
+    <a href={to(locale, '/legal/privacy/')}>{t(locale, 'footer.privacy')}</a>
+    <a href={to(locale, '/legal/refund/')}>{t(locale, 'footer.refund')}</a>
+    <a href={to(locale, '/contact/')}>{t(locale, 'footer.contact')}</a>
   </nav>
-  <p>© {year} {siteConfig.companyName}. {siteConfig.productName} is self-hosted software.</p>
+  <p>© {year} {siteConfig.companyName}. <bdi>{siteConfig.productName}</bdi> {t(locale, 'footer.tagline')}</p>
 </div>
+
+<script>
+  import { initContact } from '../scripts/contact';
+  initContact();
+</script>
 
 <style>
   .site-footer {

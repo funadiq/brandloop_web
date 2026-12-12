@@ -1,0 +1,44 @@
+---
+title: Google Analytics 4
+description: BrandLoop CRM میں اپنی لیڈز کے ساتھ GA4 ویب سائٹ وزٹس دیکھیں، ایک مفت read-only Google service account کے ساتھ۔
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**لنکس** صفحے کا **ویب سائٹ** ٹیب GA4 وزٹس کو ان لیڈز کے ساتھ دکھاتا ہے جو BrandLoop کو
+فارمز، بکنگ صفحات اور چیٹ سے ملتی ہیں۔ ہر سب اکاؤنٹ اپنا Google **service account** استعمال کرتا ہے: مفت،
+صرف پڑھنے کے لیے، Google سائن اِن یا ایپ ویریفکیشن کے بغیر۔
+
+<Steps>
+
+1. **Google Cloud Console** میں کوئی پروجیکٹ چنیں یا بنائیں اور اس کے لیے **Google Analytics Data
+   API** آن کریں۔
+
+2. **IAM & Admin → Service accounts** میں ایک service account بنائیں۔ اسے کھولیں، **Keys → Add key
+   → Create new key** پر جائیں، **JSON** چنیں اور فائل ڈاؤن لوڈ کریں۔
+
+3. **GA4 → Admin → Property access management** میں service account کا ای میل پتہ (جو
+   `iam.gserviceaccount.com` پر ختم ہوتا ہے) **Viewer** کے طور پر شامل کریں۔
+
+4. **GA4 → Admin → Property details** سے **Property ID** (ایک نمبر) نوٹ کریں۔
+
+5. BrandLoop میں، سب اکاؤنٹ ایڈمن کے طور پر: **لنکس ← ویب سائٹ**۔ Property ID درج کریں اور
+   کی فائل اپ لوڈ کریں۔
+
+</Steps>
+
+BrandLoop ایک چھوٹی رپورٹ سے کی اور property چیک کرتا ہے، کی خفیہ کر کے محفوظ کرتا ہے اور
+آخری 90 دن پڑھتا ہے۔ اس کے بعد ہر 6 گھنٹے بعد آخری 3 دن دوبارہ پڑھتا ہے، کیونکہ GA4 انہیں ابھی بدلتا رہتا ہے۔
+
+## لیڈز کیسے ملائی جاتی ہیں
+
+لیڈز کو ان کے پہلے وزٹ کی UTM ویلیوز (source، medium، campaign) سے GA4 کی قطاروں سے ملایا جاتا ہے۔ UTM ویلیوز کے بغیر
+Google Ads کلک `google / cpc` گنا جاتا ہے۔ بہترین ملاپ کے لیے اپنے لنکس پر UTM ویلیوز استعمال کریں (BrandLoop کے
+شارٹ لنکس انہیں شامل کر سکتے ہیں)۔
+
+## اگر یہ رک جائے
+
+اگر پڑھنا رک جائے (کی حذف ہو گئی، رسائی ہٹا دی گئی) تو ٹیب وجہ دکھاتا ہے اور ایڈمنز کو
+*Google Analytics سے ڈیٹا آنا رک گیا* الرٹ ملتا ہے۔ Google میں رسائی ٹھیک کریں، یا نئی کی اپ لوڈ کریں۔

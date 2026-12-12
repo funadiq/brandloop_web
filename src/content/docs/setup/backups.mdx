@@ -1,0 +1,55 @@
+---
+title: Offsite backups
+description: Copy BrandLoop CRM's encrypted backups to Google Drive, an SFTP server or S3-compatible storage.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Backups are kept on the server. An **offsite copy** keeps them safe if the server is lost. After every
+backup, the new data is copied to each destination, still encrypted with the server's
+`ENCRYPTION_KEY`, and the same keep rules apply.
+
+As agency owner: **Settings → Backups → Offsite copies → Add**. You can add more than one.
+
+## Google Drive
+
+Free up to 15 GB. BrandLoop can only see the files it creates (the `drive.file` permission).
+
+<Steps>
+
+1. In **Google Cloud Console**, pick or create a project and enable the **Google Drive API**.
+2. Under **APIs & Services → OAuth consent screen**, set up the consent screen (type *External*, your
+   own email as a test user is enough).
+3. Under **Credentials → Create credentials → OAuth client ID**, choose **Web application**.
+4. Add the redirect URI that BrandLoop's dialog shows:
+   `https://your-crm/api/v1/backup-destinations/google/callback`.
+5. Paste the **client ID** and **client secret** in BrandLoop and allow access with the Google
+   account whose Drive should hold the backups.
+
+</Steps>
+
+## SFTP
+
+Another server, a NAS or an office PC. Enter the host, port, username, and a password or a private
+key, and the folder. A separate user that can only write to its own folder is best. The data is
+encrypted before it leaves the server.
+
+## S3-compatible storage
+
+Backblaze B2, Wasabi, Cloudflare R2, AWS S3 and others. Create a **bucket** and an **access key**
+limited to that bucket at your provider, then enter the endpoint, region, bucket, an optional folder in
+the bucket, the access key ID and the secret access key.
+
+| Provider | Endpoint example |
+| --- | --- |
+| Backblaze B2 | `s3.us-west-004.backblazeb2.com` |
+| Wasabi | `s3.eu-central-1.wasabisys.com` |
+| Cloudflare R2 | `<account id>.r2.cloudflarestorage.com` |
+| AWS S3 | `s3.<region>.amazonaws.com` |
+
+<Aside type="caution">
+  The offsite copy is useless without `ENCRYPTION_KEY`. Keep it (from `sudo brandloop show-keys`) in a
+  password manager. To restore from an offsite copy, see [Backups](/admin/backups/#restore).
+</Aside>

@@ -1,0 +1,51 @@
+---
+title: مسائل کا حل
+description: BrandLoop CRM انسٹال کے عام مسائل کے حل — پورٹس، DNS، سرٹیفکیٹس، ای میل اور ڈسک۔
+sidebar:
+  order: 6
+---
+
+یہاں سے شروع کریں:
+
+```bash
+sudo brandloop doctor
+sudo brandloop status
+sudo brandloop logs api
+```
+
+`doctor` ہر وہ مسئلہ اس کے حل کے ساتھ دکھاتا ہے جو اسے ملتا ہے۔ نیچے عام صورتیں دی گئی ہیں۔
+
+## انسٹالر رک جاتا ہے
+
+| پیغام | حل |
+| --- | --- |
+| *Docker is not installed* / *not running* | Docker Engine انسٹال کریں، یا اسے شروع کریں: `systemctl start docker` |
+| *Docker Compose v2 is missing* | `docker-compose-plugin` پیکیج انسٹال کریں |
+| *At least 2 CPUs / 4 GB of memory / 20 GB of free disk is needed* | بڑا سرور استعمال کریں۔ `--skip-checks` پھر بھی انسٹال کر دیتا ہے، لیکن ایپ سست ہو سکتی ہے یا رک سکتی ہے |
+| *Port 80 (or 443) is in use* | کوئی اور پروگرام (اکثر Apache یا Nginx جیسا ویب سرور) یہ پورٹ استعمال کر رہا ہے۔ نیا VPS استعمال کریں، یا وہ پروگرام روکیں۔ اگر اسے رکھنا ضروری ہے تو [ایڈوانسڈ: کسی دوسرے ویب سرور کے پیچھے](/ur/install/behind-proxy/) دیکھیں |
+| *Run it as root* | `sudo` استعمال کریں |
+
+## ڈومین پر ایرر آتا ہے یا سرٹیفکیٹ نہیں ہے
+
+- ڈومین کا DNS **A record** سرور کی طرف اشارہ کرنا چاہیے۔ سرور پر `getent hosts crm.example.com` سے
+  چیک کریں۔ نئے records کو پھیلنے میں کچھ وقت لگ سکتا ہے۔
+- پورٹس 80 اور 443 سرور اور پرووائیڈر دونوں کی فائر وال میں کھلی ہونی چاہئیں: سرٹیفکیٹ
+  انہی کے ذریعے جاری ہوتا ہے۔
+- `brandloop logs caddy` سرٹیفکیٹ کے ایررز دکھاتا ہے۔
+
+## پاس ورڈ ری سیٹ یا دعوت نامے کی ای میلز نہیں آتیں
+
+- `/opt/brandloop/.env` میں `SMTP_*` بھرے ہونے چاہئیں، پھر `brandloop restart`۔
+- بھیجنے والا میل سرور کے اپنے ڈومین پر ہونا چاہیے (SPF)۔ اگر ایسا نہ ہو تو `doctor` خبردار کرتا ہے۔
+
+## ایپ سست ہے یا رک جاتی ہے
+
+- `brandloop status` ڈسک دکھاتا ہے۔ 15 % سے کم خالی جگہ ہو تو صفائی کریں، مثلاً
+  `docker image prune` سے۔
+- میموری چیک کریں: 4 GB کم از کم ہے۔ شیئرڈ سرور پر `--memory` کے ذریعے BrandLoop کو ایک مقررہ حصہ
+  دیں۔
+
+## پھر بھی مسئلہ ہے
+
+`sudo brandloop doctor` اور `sudo brandloop logs api` کا آؤٹ پٹ [سپورٹ](/ur/contact/) کو بھیجیں۔
+`.env` یا `show-keys` کا آؤٹ پٹ نہ بھیجیں۔

@@ -1,8 +1,10 @@
 ---
 import { siteConfig } from '../../site.config.mjs';
+import { localeOf, t, href as to } from '../i18n/ui';
+const locale = localeOf(Astro);
 ---
 
 <p class="draft-banner not-content" role="note">
-  <strong>Draft.</strong> This document is a draft and has not yet been reviewed by a lawyer. It may
-  change before it is final. Questions: <a href="/contact/">contact {siteConfig.companyName}</a>.
+  <strong>{t(locale, 'draft.title')}</strong> {t(locale, 'draft.text')}
+  <a href={to(locale, '/contact/')}>{t(locale, 'draft.contact')} <bdi>{siteConfig.companyName}</bdi></a>
 </p>

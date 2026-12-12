@@ -1,0 +1,70 @@
+---
+title: Facebook وInstagram
+description: أنشئ تطبيق Meta الخاص بالوكالة لمخطط التواصل الاجتماعي والتعليقات وMessenger والرسائل المباشرة في Instagram في BrandLoop.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+ينشر مخطط التواصل الاجتماعي على **صفحات Facebook** و**حسابات Instagram التجارية**، ويجلب التعليقات
+والرسائل المباشرة. تنشئ الوكالة **تطبيق Meta واحدًا**؛ ثم يربط كل حساب فرعي صفحاته الخاصة به.
+
+## ما تحتاج إليه
+
+- حساب Meta Business ووصول إلى developers.facebook.com.
+- صفحات Facebook، وحسابات Instagram **تجارية** (أو حسابات صانعي محتوى) مرتبطة بتلك الصفحات.
+- أن يكون BrandLoop متاحًا على الإنترنت عبر HTTPS: تنزّل Meta الصور والفيديوهات من خادمك.
+
+## 1. إنشاء التطبيق
+
+<Steps>
+
+1. على **developers.facebook.com**، أنشئ تطبيقًا من النوع **Business** وأضف منتج
+   **Facebook Login for Business**.
+2. في BrandLoop، بصفتك مالك الوكالة، افتح **الإعدادات ← الوكالة ← تطبيق Meta**. انسخ
+   **Valid OAuth redirect URI** المعروض هناك.
+3. في **Facebook Login settings** الخاصة بالتطبيق، أضف هذا العنوان كعنوان إعادة توجيه OAuth صالح.
+4. انسخ **App ID** و**App secret** من **App settings → Basic**، والصقهما في BrandLoop واحفظ.
+
+</Steps>
+
+## 2. الأذونات ومراجعة التطبيق
+
+اطلب هذه الأذونات في **App Review**. إلى أن تتم الموافقة عليها، لا يستطيع ربط الحسابات إلا مسؤولو
+التطبيق ومختبروه.
+
+| من أجل | الأذونات |
+| --- | --- |
+| النشر | `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`, `instagram_basic`, `instagram_content_publish` |
+| الأرقام (تبويب التحليلات) | `read_insights`, `instagram_manage_insights` |
+| التعليقات والرسائل المباشرة | `pages_manage_metadata`, `pages_read_user_content`, `pages_manage_engagement`, `pages_messaging`, `instagram_manage_comments`, `instagram_manage_messages` |
+
+للتعليقات والرسائل المباشرة مع عملاء حقيقيين، اطلب **Advanced Access** للأذونات `pages_messaging`
+و`pages_manage_engagement` و`instagram_manage_comments` و`instagram_manage_messages`، وميزة
+**Human Agent** للرد بعد 24 ساعة.
+
+## 3. خطافات الويب للتعليقات والرسائل المباشرة
+
+<Steps>
+
+1. أضف منتجَي **Messenger** و**Instagram** إلى التطبيق.
+2. تعرض بطاقة تطبيق Meta في BrandLoop **عنوان الاستدعاء** (`/api/v1/webhooks/meta`) و**رمز
+   التحقق**.
+3. في **Webhooks** الخاصة بالتطبيق، أضفهما لكائن **Page** (الحقول `feed` و`messages`
+   و`message_echoes` و`messaging_postbacks` و`message_reads`) ولكائن **Instagram** (`comments`
+   و`messages`).
+
+</Steps>
+
+بدون خطافات الويب، تُقرأ التعليقات على المنشورات الحديثة كل 15 دقيقة، ولا تصل الرسائل المباشرة.
+
+## 4. ربط الحسابات
+
+في كل حساب فرعي، يفتح المسؤول **التواصل الاجتماعي ← الحسابات ← ربط فيسبوك وإنستغرام**، ويسجّل الدخول
+بحساب Facebook، ويختار الصفحات وحسابات Instagram التي سيستخدمها.
+
+<Aside>
+  الحسابات التي رُبطت قبل إضافة إذن ما تعرض **أعد الربط**. وعندما يتوقف رمز الوصول عن العمل (تغيير
+  كلمة المرور، أو إزالة الوصول)، يعرض الحساب **إعادة الربط** ويستلم المسؤولون تنبيهًا.
+</Aside>
