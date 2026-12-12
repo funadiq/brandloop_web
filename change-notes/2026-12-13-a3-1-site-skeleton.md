@@ -31,7 +31,7 @@ khud milte hain. Na analytics, na cookies.
   "Most popular", purani qeemat kati hui, unlimited sub-accounts, aur Buy → Contact.
 
 ## Baqi
-- Sales email aur WhatsApp number abhi placeholder hain (`sales@example.com`); asli dene par rebuild.
+- Sales contact: smkashif46@gmail.com aur WhatsApp +923462123105 (`site.config.mjs`).
 - Logo abhi text + rang wala chhota square hai; file aane par badlega.
 - Legal pages lawyer se review karwane hain.
 - A3-2 se: Installation, Admin guide, User guide, Setup guides, Developer docs.

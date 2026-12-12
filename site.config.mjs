@@ -13,10 +13,10 @@ export const siteConfig = {
   companyName: process.env.COMPANY_NAME || 'BrandLoop',
 
   // Sales contact for every "Buy" and "Contact" button.
-  salesEmail: process.env.SALES_EMAIL || 'sales@example.com',
+  salesEmail: process.env.SALES_EMAIL || 'smkashif46@gmail.com',
   // WhatsApp number in international format, digits only (for wa.me links).
   // Leave empty to hide WhatsApp.
-  salesWhatsApp: process.env.SALES_WHATSAPP || '',
+  salesWhatsApp: process.env.SALES_WHATSAPP || '923462123105',
 
   // Public plan list of the license server (CORS *), read in the browser.
   plansUrl: process.env.PUBLIC_PLANS_URL || 'https://codezero.mowjoud.com/v1/plans',
