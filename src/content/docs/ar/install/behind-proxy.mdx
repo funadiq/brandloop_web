@@ -1,0 +1,111 @@
+---
+title: "متقدم: خلف خادم ويب آخر"
+description: اختياري. ثبّت BrandLoop CRM على خادم يستخدم فيه Apache أو Nginx أو لوحة استضافة المنفذين 80 و443 مسبقًا.
+sidebar:
+  label: "متقدم: خادم ويب آخر"
+  order: 9
+  badge:
+    text: اختياري
+    variant: note
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**معظم عمليات التثبيت لا تحتاج إلى هذه الصفحة.** الإعداد الموصى به هو VPS لا يشغّل سوى BrandLoop:
+راجع [التثبيت على خادم](/ar/install/server/).
+
+هذه الصفحة فقط لخادم يجب أن يحتفظ أيضًا بخادم ويب آخر (Apache أو Nginx أو لوحة
+استضافة مثل cPanel/WHM أو Plesk) على المنفذين 80 و443. عندها يعمل BrandLoop خلفه، ويستمع
+على منفذ محلي واحد (`127.0.0.1:<port>`، عبر HTTP عادي)، ويقوم خادم الويب الأمامي بتحويل نطاقك
+إليه ويحتفظ بشهادة HTTPS (AutoSSL أو Let's Encrypt).
+
+<Aside>
+  هذا لا يزال يتطلب صلاحيات root على الخادم. حسابات الاستضافة المشتركة لا يمكنها تشغيل BrandLoop.
+</Aside>
+
+## 1. التثبيت مع منفذ محلي
+
+اختر منفذًا غير مستخدم (الأمر `ss -ltn` يعرض المنافذ المستخدمة)، مثل `18080`:
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --behind-proxy 18080 --memory 8 --cpus 4
+```
+
+- `--behind-proxy <port>`: يجيب BrandLoop على `127.0.0.1:<port>` فقط. لا يُطلب بريد إلكتروني
+  للشهادة: فالشهادة لدى خادم الويب الأمامي. وتبقى قاعدة البيانات والذاكرة المؤقتة دون أي منفذ
+  منشور.
+- `--memory <GB>` (3 على الأقل): على خادم مشترك مع مواقع أخرى، يحدّ من ذاكرة BrandLoop. وتُوزَّع
+  على الحاويات: قاعدة البيانات 35 %، والعامل 30 %، وAPI 15 %، ولوحة التحكم 10 %، والذاكرة المؤقتة 10 %.
+- `--cpus <n>`: تستخدم كل حاوية هذا العدد من المعالجات كحد أقصى.
+
+تُحفظ هذه الخيارات في `.env` (`BRANDLOOP_PROXY_PORT` و`BRANDLOOP_MEMORY_GB` و`BRANDLOOP_CPUS`)،
+لذلك تحتفظ بها إعادات التشغيل والتحديثات.
+
+## 2a. Nginx
+
+في كتلة `server` الخاصة بـ HTTPS للنطاق:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:18080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 300s;
+    client_max_body_size 100m;
+}
+```
+
+ثم أعد تحميل Nginx (`nginx -t && systemctl reload nginx`). في Plesk أو أي لوحة أخرى، ضع
+إعداد التحويل في المكان المخصص في اللوحة لإعدادات Apache أو Nginx الخاصة بالنطاق.
+
+## 2b. Apache (cPanel/WHM)
+
+<Steps>
+
+1. في cPanel، أنشئ النطاق أو النطاق الفرعي حتى يمنحه AutoSSL شهادة.
+
+2. تأكد من أن Apache يحتوي على `mod_proxy` و`mod_proxy_http` و`mod_proxy_wstunnel` و`mod_headers`
+   (WHM ← EasyApache 4).
+
+3. أنشئ ملف تضمين للمضيف الافتراضي HTTPS الخاص بالنطاق، في
+   `/etc/apache2/conf.d/userdata/ssl/2_4/<cpanel user>/<domain>/brandloop.conf`:
+
+   ```apache
+   ProxyPreserveHost On
+   RequestHeader set X-Forwarded-Proto "https"
+   ProxyPass        /.well-known/ !
+   ProxyPass        / http://127.0.0.1:18080/ upgrade=websocket timeout=300
+   ProxyPassReverse / http://127.0.0.1:18080/
+   ```
+
+4. أعد بناء إعدادات Apache وأعد تحميله:
+
+   ```bash
+   /scripts/rebuildhttpdconf && /scripts/restartsrv_httpd --graceful
+   ```
+
+</Steps>
+
+- يبقى `/.well-known/` مع Apache حتى يتمكن AutoSSL من تجديد الشهادة.
+- `upgrade=websocket` ينقل صندوق الوارد المباشر؛ والمهلة الطويلة تسمح باكتمال تنزيل النسخ الاحتياطية الكبيرة.
+- لتحويل HTTP العادي إلى HTTPS، أضف `Redirect permanent / https://<domain>/` في المجلد نفسه تحت
+  `std/` بدلًا من `ssl/`.
+
+### جدار الحماية CSF (cPanel)
+
+يرفض CSF اتصالات الخادم بنفسه على المنافذ غير الموجودة في `TCP_OUT`، وDocker يصل إلى
+BrandLoop بهذه الطريقة. أضف المنفذ إلى `TCP_OUT` في `/etc/csf/csf.conf` وشغّل `csf -r`. هذا لا يفتح
+أي شيء على الإنترنت. ويحذّرك المثبّت عندما يجد أن المنفذ غير مضاف.
+
+## 3. التحقق
+
+```bash
+brandloop doctor
+```
+
+يفحص المنفذ المحلي وHTTPS عبر خادم الويب الأمامي. عندما يكون كلاهما سليمًا، افتح
+`https://crm.example.com/setup` وتابع مع [بعد التثبيت](/ar/install/first-setup/).

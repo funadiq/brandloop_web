@@ -1,0 +1,63 @@
+---
+title: API کیز
+description: کسی سب اکاؤنٹ یا ایجنسی کے لیے محدود اجازتوں (scopes) والی BrandLoop CRM API کیز بنائیں۔
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+API key کسی پروگرام کو صارف کے پاس ورڈ کے بغیر BrandLoop میں کام کرنے دیتی ہے۔ کیز `blp_…` جیسی دکھتی ہیں اور
+`Authorization` header میں بھیجی جاتی ہیں:
+
+```http
+Authorization: Bearer blp_…
+```
+
+## کیز کی دو قسمیں
+
+| قسم | کہاں بنتی ہے | کس پر کام کرتی ہے |
+| --- | --- | --- |
+| **سب اکاؤنٹ کی** | سب اکاؤنٹ میں: **ترتیبات ← API کیز** (اکاؤنٹ ایڈمنز) | صرف اسی سب اکاؤنٹ پر |
+| **ایجنسی کی** | ایجنسی سطح پر **ترتیبات ← API کیز** (ایجنسی مالک) | کوئی بھی سب اکاؤنٹ، جو ہر request میں `X-Sub-Account-Id` header سے چنا جاتا ہے؛ سب اکاؤنٹس کو سنبھال بھی سکتی ہے |
+
+## کی بنائیں
+
+1. **ترتیبات ← API کیز ← نئی API کی۔**
+2. اسے نام دیں (کون اسے استعمال کرے گا)، **scopes** چنیں اور، اگر چاہیں، دنوں میں میعاد۔
+3. **کی ابھی کاپی کر لیں۔** یہ ایک ہی بار دکھائی جاتی ہے؛ BrandLoop اس کا صرف hash رکھتا ہے۔
+
+فہرست میں ہر کی کے scopes اور آخری استعمال کا وقت نظر آتا ہے۔ **منسوخ کریں** کسی کی کو فوراً روک دیتا ہے۔
+
+## Scopes (اجازتیں)
+
+ہر کی کو صرف وہی دیں جس کی اسے ضرورت ہے۔ `read` scopes صرف پڑھ سکتے ہیں؛ `write` scopes بنا، بدل
+اور حذف بھی کر سکتے ہیں۔
+
+| Scope | کیا شامل ہے |
+| --- | --- |
+| `contacts:read`, `contacts:write` | کانٹیکٹس، ٹیگز، کسٹم فیلڈز، نوٹس، ٹاسکس |
+| `pipelines:read`, `pipelines:write` | پائپ لائنز اور مراحل |
+| `opportunities:read`, `opportunities:write` | ڈیلز |
+| `conversations:read`, `conversations:write` | ان باکس کی گفتگوئیں |
+| `messages:send` | پیغامات بھیجنا |
+| `webhooks:read`, `webhooks:write` | جانے والے webhooks (REST hooks کے لیے) |
+| `workflows:read`, `workflows:write` | ورک فلوز، رنز، کسی کانٹیکٹ کو ورک فلو میں شامل کرنا |
+| `calendars:read`, `calendars:write` | بکنگ کیلنڈرز |
+| `appointments:read`, `appointments:write` | اپائنٹمنٹس |
+| `forms:read`, `forms:write` | فارمز، جمع شدہ اینٹریز اور فائلیں |
+| `campaigns:read`, `campaigns:write` | براڈکاسٹ مہمات |
+| `ai:read`, `ai:write` | AI اسسٹنٹ کی سیٹنگز، نالج، رنز، استعمال |
+| `social:read`, `social:write` | سوشل اکاؤنٹس، میڈیا اور پوسٹس |
+| `links:read`, `links:write` | شارٹ لنکس اور لیڈ سورسز رپورٹ |
+| `sub_accounts:read`, `sub_accounts:write` | سب اکاؤنٹس (صرف ایجنسی کیز) |
+
+## حدیں
+
+ہر کی **فی منٹ 100 requests** کر سکتی ہے۔ جوابات میں `RateLimit-Limit` اور
+`RateLimit-Remaining` headers ہوتے ہیں؛ حد سے اوپر API `429` جواب دیتی ہے۔
+
+<Aside type="caution">
+  کی کو پاس ورڈ کی طرح سنبھالیں: اسے سرور کی طرف رکھیں، کبھی کسی ویب صفحے یا موبائل ایپ میں نہیں۔ جب
+  لائسنس صرف پڑھنے کی حالت میں ہو تو کیز پڑھ اور ایکسپورٹ کر سکتی ہیں مگر کچھ بدل نہیں سکتیں۔
+</Aside>

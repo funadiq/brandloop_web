@@ -1,0 +1,31 @@
+---
+title: نظرة عامة للمطورين
+description: اربط الكود الخاص بك أو n8n أو Zapier أو Make بـ BrandLoop CRM — مفاتيح API وREST API وخطافات الويب والتضمينات.
+sidebar:
+  label: نظرة عامة
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+يحتوي كل تثبيت لـ BrandLoop على الأدوات نفسها لربط الأنظمة الأخرى:
+
+<CardGrid>
+  <LinkCard title="مفاتيح API" href="/ar/developers/api-keys/" description="مفاتيح بصلاحيات محددة لكل حساب فرعي أو للوكالة." />
+  <LinkCard title="REST API" href="/ar/developers/rest-api/" description="JSON عبر HTTPS، مع مرجع OpenAPI كامل على تثبيتك." />
+  <LinkCard title="خطافات الويب الصادرة" href="/ar/developers/webhooks/" description="أحداث تُرسل إلى رابطك، موقَّعة بمعيار Standard Webhooks." />
+  <LinkCard title="بدء مسار عمل عبر خطاف ويب" href="/ar/developers/inbound-webhooks/" description="رابط سري يمكن لأي نظام إرسال POST إليه." />
+  <LinkCard title="أداة الدردشة وتضمين النماذج" href="/ar/developers/embeds/" description="كود جاهز للصق في أي موقع." />
+</CardGrid>
+
+## العنوان الأساسي
+
+كل عناوين API موجودة على تثبيتك الخاص:
+
+```
+https://your-crm.example.com/api/v1/
+```
+
+المرجع الكامل والمحدَّث دائمًا لكل نقطة نهاية يقدمه تثبيتك على
+**`https://your-crm.example.com/api/docs`** (Swagger UI)، مع ملف OpenAPI على
+`/api/docs/openapi.json`. يشرح هذا التوثيق المفاهيم؛ ويسرد المرجع كل حقل.

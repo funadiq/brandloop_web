@@ -1,0 +1,111 @@
+---
+title: "ایڈوانسڈ: کسی دوسرے ویب سرور کے پیچھے"
+description: اختیاری۔ BrandLoop CRM ایسے سرور پر انسٹال کریں جہاں Apache، Nginx یا کوئی ہوسٹنگ پینل پہلے سے پورٹس 80 اور 443 استعمال کر رہا ہو۔
+sidebar:
+  label: "ایڈوانسڈ: دوسرا ویب سرور"
+  order: 9
+  badge:
+    text: اختیاری
+    variant: note
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**زیادہ تر انسٹالز کو اس پیج کی ضرورت نہیں۔** تجویز کردہ سیٹ اپ ایک ایسا VPS ہے جس پر صرف BrandLoop چلے:
+[سرور پر انسٹال کریں](/ur/install/server/) دیکھیں۔
+
+یہ پیج صرف ایسے سرور کے لیے ہے جس پر پورٹس 80 اور 443 پر کوئی اور ویب سرور (Apache، Nginx یا cPanel/WHM یا Plesk
+جیسا ہوسٹنگ پینل) بھی رکھنا ضروری ہو۔ تب BrandLoop اس کے پیچھے چلتا ہے۔ BrandLoop پھر
+ایک لوکل پورٹ (`127.0.0.1:<port>`، سادہ HTTP) پر سنتا ہے اور سامنے والا ویب سرور آپ کا ڈومین اس کی طرف
+بھیجتا ہے اور HTTPS سرٹیفکیٹ (AutoSSL، Let's Encrypt) اپنے پاس رکھتا ہے۔
+
+<Aside>
+  اس کے لیے بھی سرور پر root رسائی چاہیے۔ شیئرڈ ہوسٹنگ اکاؤنٹس BrandLoop نہیں چلا سکتے۔
+</Aside>
+
+## 1. لوکل پورٹ کے ساتھ انسٹال کریں
+
+ایک خالی پورٹ چنیں (`ss -ltn` استعمال میں موجود پورٹس دکھاتا ہے)، مثلاً `18080`:
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --behind-proxy 18080 --memory 8 --cpus 4
+```
+
+- `--behind-proxy <port>`: BrandLoop صرف `127.0.0.1:<port>` پر جواب دیتا ہے۔ سرٹیفکیٹ کی ای میل
+  نہیں پوچھی جاتی: سرٹیفکیٹ سامنے والے ویب سرور کے پاس ہے۔ ڈیٹا بیس اور کیش اب بھی کوئی پورٹ
+  باہر نہیں کھولتے۔
+- `--memory <GB>` (کم از کم 3): دوسری سائٹس کے ساتھ شیئر کیے گئے سرور پر BrandLoop کی میموری کی حد مقرر کرتا ہے۔ یہ
+  containers میں تقسیم ہوتی ہے: ڈیٹا بیس 35 %، ورکر 30 %، API 15 %، ڈیش بورڈ 10 %، کیش 10 %۔
+- `--cpus <n>`: ہر container زیادہ سے زیادہ اتنے CPUs استعمال کرتا ہے۔
+
+یہ انتخاب `.env` (`BRANDLOOP_PROXY_PORT`، `BRANDLOOP_MEMORY_GB`، `BRANDLOOP_CPUS`) میں محفوظ ہوتے ہیں،
+اس لیے دوبارہ چلانے اور اپ ڈیٹس پر برقرار رہتے ہیں۔
+
+## 2a. Nginx
+
+ڈومین کے HTTPS `server` بلاک میں:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:18080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 300s;
+    client_max_body_size 100m;
+}
+```
+
+پھر Nginx ری لوڈ کریں (`nginx -t && systemctl reload nginx`)۔ Plesk یا کسی دوسرے پینل پر یہ
+فارورڈنگ پینل میں ڈومین کی اپنی Apache یا Nginx سیٹنگز والی جگہ پر لکھیں۔
+
+## 2b. Apache (cPanel/WHM)
+
+<Steps>
+
+1. cPanel میں ڈومین یا سب ڈومین بنائیں تاکہ AutoSSL اسے سرٹیفکیٹ دے سکے۔
+
+2. یقینی بنائیں کہ Apache میں `mod_proxy`، `mod_proxy_http`، `mod_proxy_wstunnel` اور `mod_headers` موجود ہوں
+   (WHM → EasyApache 4)۔
+
+3. ڈومین کے HTTPS virtual host کے لیے ایک include فائل بنائیں، اس جگہ:
+   `/etc/apache2/conf.d/userdata/ssl/2_4/<cpanel user>/<domain>/brandloop.conf`:
+
+   ```apache
+   ProxyPreserveHost On
+   RequestHeader set X-Forwarded-Proto "https"
+   ProxyPass        /.well-known/ !
+   ProxyPass        / http://127.0.0.1:18080/ upgrade=websocket timeout=300
+   ProxyPassReverse / http://127.0.0.1:18080/
+   ```
+
+4. Apache کو دوبارہ بنائیں اور ری لوڈ کریں:
+
+   ```bash
+   /scripts/rebuildhttpdconf && /scripts/restartsrv_httpd --graceful
+   ```
+
+</Steps>
+
+- `/.well-known/` Apache کے پاس رہتا ہے تاکہ AutoSSL سرٹیفکیٹ کی تجدید کر سکے۔
+- `upgrade=websocket` لائیو ان باکس کو چلاتا ہے؛ لمبا timeout بڑے بیک اپ ڈاؤن لوڈز کو مکمل ہونے دیتا ہے۔
+- سادہ HTTP کو HTTPS پر بھیجنے کے لیے، اسی فولڈر میں `ssl/` کے بجائے `std/` کے تحت
+  `Redirect permanent / https://<domain>/` شامل کریں۔
+
+### CSF فائر وال (cPanel)
+
+CSF سرور سے خود اپنی طرف ان پورٹس پر کنکشن رد کر دیتا ہے جو `TCP_OUT` میں نہ ہوں، اور Docker اسی طرح
+BrandLoop تک پہنچتا ہے۔ `/etc/csf/csf.conf` میں پورٹ کو `TCP_OUT` میں شامل کریں اور `csf -r` چلائیں۔ اس سے
+انٹرنیٹ کے لیے کچھ نہیں کھلتا۔ اگر پورٹ موجود نہ ہو تو انسٹالر خبردار کرتا ہے۔
+
+## 3. چیک کریں
+
+```bash
+brandloop doctor
+```
+
+یہ لوکل پورٹ اور سامنے والے ویب سرور کے ذریعے HTTPS دونوں چیک کرتا ہے۔ جب دونوں ٹھیک ہوں تو
+`https://crm.example.com/setup` کھولیں اور [انسٹال کرنے کے بعد](/ur/install/first-setup/) کے ساتھ آگے بڑھیں۔

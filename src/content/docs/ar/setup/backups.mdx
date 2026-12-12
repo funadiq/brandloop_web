@@ -1,0 +1,56 @@
+---
+title: النسخ الاحتياطية الخارجية
+description: انسخ النسخ الاحتياطية المشفّرة لـ BrandLoop CRM إلى Google Drive أو خادم SFTP أو تخزين متوافق مع S3.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+تُحفظ النسخ الاحتياطية على الخادم. وتحميها **النسخة الخارجية** إذا فُقد الخادم. بعد كل نسخة احتياطية،
+تُنسخ البيانات الجديدة إلى كل وجهة، وتبقى مشفّرة بمفتاح الخادم `ENCRYPTION_KEY`، وتنطبق قواعد الحفظ
+نفسها.
+
+بصفتك مالك الوكالة: **الإعدادات ← النسخ الاحتياطي ← النسخ الخارجية ← إضافة**. يمكنك إضافة أكثر من
+وجهة.
+
+## Google Drive
+
+مجاني حتى 15 GB. لا يرى BrandLoop إلا الملفات التي ينشئها (إذن `drive.file`).
+
+<Steps>
+
+1. في **Google Cloud Console**، اختر مشروعًا أو أنشئ واحدًا، وفعّل **Google Drive API**.
+2. تحت **APIs & Services → OAuth consent screen**، اضبط شاشة الموافقة (النوع *External*، ويكفي
+   بريدك الخاص كمستخدم اختبار).
+3. تحت **Credentials → Create credentials → OAuth client ID**، اختر **Web application**.
+4. أضف عنوان إعادة التوجيه الذي تعرضه نافذة BrandLoop:
+   `https://your-crm/api/v1/backup-destinations/google/callback`.
+5. الصق **client ID** و**client secret** في BrandLoop، واسمح بالوصول بحساب Google الذي يجب أن يحفظ
+   Drive الخاص به النسخ الاحتياطية.
+
+</Steps>
+
+## SFTP
+
+خادم آخر، أو جهاز NAS، أو حاسوب في المكتب. أدخل المضيف، والمنفذ، واسم المستخدم، وكلمة مرور أو مفتاحًا
+خاصًا، والمجلد. الأفضل مستخدم منفصل لا يستطيع الكتابة إلا في مجلده. تُشفَّر البيانات قبل أن تغادر
+الخادم.
+
+## تخزين متوافق مع S3
+
+Backblaze B2 وWasabi وCloudflare R2 وAWS S3 وغيرها. أنشئ **حاوية (bucket)** و**مفتاح وصول (access
+key)** مقصورًا على تلك الحاوية لدى مزوّدك، ثم أدخل نقطة النهاية، والمنطقة، والحاوية، ومجلدًا اختياريًا
+داخل الحاوية، ومعرّف مفتاح الوصول، ومفتاح الوصول السري.
+
+| المزوّد | مثال على نقطة النهاية |
+| --- | --- |
+| Backblaze B2 | `s3.us-west-004.backblazeb2.com` |
+| Wasabi | `s3.eu-central-1.wasabisys.com` |
+| Cloudflare R2 | `<account id>.r2.cloudflarestorage.com` |
+| AWS S3 | `s3.<region>.amazonaws.com` |
+
+<Aside type="caution">
+  النسخة الخارجية بلا فائدة دون `ENCRYPTION_KEY`. احفظه (من `sudo brandloop show-keys`) في مدير
+  كلمات مرور. للاستعادة من نسخة خارجية، انظر [النسخ الاحتياطي](/ar/admin/backups/).
+</Aside>

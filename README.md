@@ -25,6 +25,19 @@ environment variable at build time, e.g. when the site moves to its own domain:
 SITE_URL=https://new-domain.example pnpm build
 ```
 
+## Languages
+
+English is at the root, Urdu under `/ur/` and Arabic under `/ar/` (both right-to-left).
+
+- Page text: `src/content/docs/ur/…` and `src/content/docs/ar/…`, same paths as the English pages.
+  A page missing in a language shows the English text with a notice.
+- Header, footer, pricing and contact strings: `src/i18n/ui.ts`.
+- Starlight's own UI strings in Urdu: `src/content/i18n/ur.json` (Arabic ships with Starlight).
+- Fonts are served by the site itself: Gulzar for Urdu (`public/fonts/`, SIL OFL) and Noto Naskh Arabic
+  (`@fontsource/noto-naskh-arabic`).
+
+When an English page changes, update its Urdu and Arabic copies too.
+
 ## Changing the sales email or WhatsApp on the server
 
 The site reads `/contact.json` in the browser, so the contact can be changed on the server without a

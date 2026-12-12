@@ -1,0 +1,68 @@
+---
+title: webhook سے ورک فلو شروع کریں
+description: BrandLoop CRM کے کسی ورک فلو کو اس کا اپنا خفیہ URL دیں، اور اسے ویب سائٹ فارم، n8n، Zapier یا Make سے شروع کریں۔
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+جس ورک فلو کا trigger **ویب ہُک موصول ہوا** ہو اسے اپنا خفیہ URL ملتا ہے۔ کوئی بھی سسٹم جو
+`POST` بھیج سکے (ویب سائٹ فارم، n8n، Zapier، Make، آپ کا اپنا کوڈ) اسے شروع کر سکتا ہے۔ کسی API key کی ضرورت نہیں: URL
+خود ہی راز ہے۔
+
+## سیٹ اپ کریں
+
+1. **ورک فلوز ← نیا ورک فلو**، trigger **ویب ہُک موصول ہوا**۔
+2. trigger کی سیٹنگز سے URL کاپی کریں۔ یہ `https://your-crm/api/v1/hooks/whk_…` جیسا دکھتا ہے۔
+3. مراحل شامل کریں، پھر **شائع کریں**۔
+
+## request بھیجیں
+
+```bash
+curl -X POST "https://your-crm.example.com/api/v1/hooks/whk_…" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sana@example.com","name":"Sana Malik","message":"Need a checkup"}'
+```
+
+JSON اور url-encoded فارم body دونوں چلتی ہیں، اس لیے سادہ HTML فارم سیدھا اس پر post کر سکتا ہے۔
+
+## کانٹیکٹ
+
+- کانٹیکٹ **ای میل یا فون** سے ڈھونڈا جاتا ہے، یا بنایا جاتا ہے (source `webhook`)۔ کسی معلوم
+  کانٹیکٹ کے خالی نام بھر دیے جاتے ہیں۔
+- `email`، `phone`، `mobile`، `name` اور `first_name` جیسی keys خود پہچان لی جاتی ہیں، nested ہوں تب بھی۔
+  دوسری keys کے لیے trigger کی سیٹنگز میں فیلڈ چنیں: آخری موصول شدہ request وہاں نظر آتی ہے، ورک فلو
+  شائع ہونے سے پہلے بھی۔
+- جس body میں ای میل یا فون نہ ہو وہ رد کر دی جاتی ہے۔
+
+## مراحل میں ڈیٹا استعمال کریں
+
+body کا ہر فیلڈ مراحل میں merge field ہے:
+
+```text
+{{payload.message}}
+{{payload.data.city}}
+```
+
+## جوابات
+
+| Status | Body | مطلب |
+| --- | --- | --- |
+| `202` | `{"status":"started","contactId":"…","runId":"…"}` | ورک فلو شروع ہو گیا |
+| `202` | `{"status":"skipped",…}` | شروع نہیں ہوا، مثلاً کیونکہ کانٹیکٹ پہلے ہی اس سے گزر چکا ہے اور دوبارہ داخلہ بند ہے |
+| `409` | problem+json | ورک فلو شائع نہیں ہوا |
+| `422` | problem+json | body میں ای میل یا فون نہیں |
+| `429` | problem+json | اس URL پر ایک منٹ میں 120 سے زیادہ requests |
+
+<Aside type="caution">
+  URL کو خفیہ رکھیں۔ trigger کی سیٹنگز میں **نیا URL** اسے فوراً بدل دیتا ہے؛ پرانا URL کام کرنا
+  چھوڑ دیتا ہے۔
+</Aside>
+
+## ورک فلو شروع کرنے کے دوسرے طریقے
+
+- **دستی** trigger: ورک فلو کے **رنز** ٹیب سے کانٹیکٹ شامل کریں، یا API سے:
+  `POST /api/v1/workflows/{id}/enroll`، `{"contactId": "…"}` اور `workflows:write` scope کے ساتھ۔
+- بلٹ اِن triggers: کانٹیکٹ بنا، ٹیگ لگا، ڈیل کے events، پیغام آیا، فارم بھیجا گیا، اپائنٹمنٹ
+  بک یا منسوخ ہوئی، سوشل کمنٹ آیا۔

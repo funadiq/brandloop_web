@@ -2,7 +2,7 @@
   "name": "brandloop-web",
   "private": true,
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "packageManager": "pnpm@10.10.0",
   "engines": {
     "node": ">=22.12"
@@ -17,6 +17,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/starlight": "^0.43.3",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
     "astro": "^7.5.1",
     "sharp": "^0.35.6"
   },

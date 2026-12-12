@@ -1,0 +1,100 @@
+---
+title: REST API
+description: "BrandLoop CRM کی REST API کیسے کام کرتی ہے: requests، سب اکاؤنٹس، فہرستیں اور صفحہ بندی، errors اور مثالیں۔"
+sidebar:
+  order: 3
+---
+
+API، HTTPS پر `https://your-crm/api/v1/` پر JSON میں بات کرتی ہے۔ ہر endpoint اپنے فیلڈز کے ساتھ
+اس حوالے میں ہے جو آپ کی اپنی انسٹال **`/api/docs`** پر دیتی ہے۔
+
+## پہلی request
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts?limit=20 \
+  -H "Authorization: Bearer blp_…"
+```
+
+**ایجنسی کی** کے ساتھ وہ سب اکاؤنٹ شامل کریں جس میں کام کرنا ہے:
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "X-Sub-Account-Id: 6f1c…"
+```
+
+سب اکاؤنٹ کی ہمیشہ اپنے ہی سب اکاؤنٹ میں کام کرتی ہے؛ کوئی دوسرا `X-Sub-Account-Id` رد کر دیا جاتا ہے۔
+
+## کانٹیکٹ بنائیں
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Sana",
+    "lastName": "Malik",
+    "email": "sana@example.com",
+    "phone": "+923001234567",
+    "tags": ["website", "vip"],
+    "source": "api"
+  }'
+```
+
+فیلڈز: `firstName`، `lastName`، `email`، `phone`، `companyName`، `source`، `ownerUserId`، `tags`،
+`customFields`، `emailOptOut`، `whatsappOptOut`۔ `PATCH /contacts/{id}` یہی فیلڈز لیتا ہے، سب
+اختیاری۔
+
+## فہرستیں اور صفحہ بندی
+
+فہرستیں آئٹمز کا ایک صفحہ اور اگلے صفحے کے لیے ایک cursor لوٹاتی ہیں:
+
+```json
+{ "items": [ … ], "nextCursor": "eyJ…" }
+```
+
+اگلا صفحہ لینے کے لیے `?cursor=<nextCursor>` بھیجیں؛ آخری صفحے پر `nextCursor` کی ویلیو `null` ہوتی ہے۔ `limit`
+صفحے کا سائز طے کرتا ہے (کانٹیکٹس: 200 تک، ڈیفالٹ 50)۔ کانٹیکٹس کی فہرستیں `q` (تلاش)، `tag` اور
+`ownerUserId` بھی لیتی ہیں۔
+
+## اہم resources
+
+| شعبہ | Paths (`/api/v1` کے تحت) | Scopes |
+| --- | --- | --- |
+| کانٹیکٹس | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| ڈیلز | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
+| ان باکس | `conversations`، پیغامات | `conversations:*`, `messages:send` |
+| ورک فلوز | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
+| کیلنڈر | `calendars`, `appointments` | `calendars:*`, `appointments:*` |
+| فارمز | `forms`، جمع شدہ اینٹریز اور فائلیں | `forms:*` |
+| مہمات | `campaigns` (`preview`, `launch`, `pause`, `resume`, `cancel`, `test`, `recipients`) | `campaigns:*` |
+| AI | `ai/*` | `ai:*` |
+| سوشل | `social/*` | `social:*` |
+| لنکس | `links`, `links/report` | `links:*` |
+| Webhooks | `webhooks` | `webhooks:*` |
+
+صحیح paths اور فیلڈز کے لیے اپنی انسٹال پر حوالہ دیکھیں۔
+
+## Errors (غلطیاں)
+
+Errors میں [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) problem details استعمال ہوتی ہیں، content type
+`application/problem+json` کے ساتھ۔ اپنے پروگرام میں `code` استعمال کریں؛ `detail` لوگوں کے لیے ہے:
+
+```json
+{
+  "type": "https://brandloop.dev/problems/license_read_only",
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "…",
+  "code": "license_read_only"
+}
+```
+
+| Status | مطلب |
+| --- | --- |
+| `400` | request کی body یا query درست نہیں |
+| `401` | کوئی کی نہیں، یا کی غلط، میعاد ختم یا منسوخ ہے (`invalid_api_key`) |
+| `403` | کی کے پاس یہ scope نہیں، یا یہ کام اجازت میں نہیں؛ `license_limit` (سب اکاؤنٹ کی حد)، `license_read_only` (سبسکرپشن ختم) |
+| `404` | اس سب اکاؤنٹ میں نہیں ملا |
+| `409` | ٹکراؤ، مثلاً کوئی ڈپلیکیٹ |
+| `429` | Rate limit: ہر کی کے لیے فی منٹ 100 requests |

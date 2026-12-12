@@ -1,21 +1,23 @@
 ---
 // Replaces Starlight's social icons slot in the header with the site's main links.
 import { navLinks } from './nav';
-const path = Astro.url.pathname;
+import { localeOf, t, href as to } from '../i18n/ui';
+const locale = localeOf(Astro);
+const path = Astro.url.pathname.replace(/^\/(ur|ar)(?=\/)/, '');
 ---
 
-<nav class="header-links" aria-label="Main">
+<nav class="header-links" aria-label={t(locale, 'nav.menu')}>
   {
-    navLinks.map(({ label, href, also = [] }) => (
+    navLinks.map(({ key, href, also = [] }) => (
       <a
-        href={href}
+        href={to(locale, href)}
         aria-current={[href, ...also].some((p) => path.startsWith(p)) ? 'page' : undefined}
       >
-        {label}
+        {t(locale, `nav.${key}`)}
       </a>
     ))
   }
-  <a class="header-cta" href="/pricing/">Get a license</a>
+  <a class="header-cta" href={to(locale, '/pricing/')}>{t(locale, 'nav.cta')}</a>
 </nav>
 
 <style>

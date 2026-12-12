@@ -1,0 +1,55 @@
+---
+title: آف سائٹ بیک اپ
+description: BrandLoop CRM کے خفیہ کردہ بیک اپ Google Drive، کسی SFTP سرور یا S3-compatible اسٹوریج پر کاپی کریں۔
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+بیک اپ سرور پر رکھے جاتے ہیں۔ **آف سائٹ کاپی** انہیں محفوظ رکھتی ہے اگر سرور ضائع ہو جائے۔ ہر
+بیک اپ کے بعد نیا ڈیٹا ہر جگہ کاپی ہوتا ہے، سرور کی `ENCRYPTION_KEY` سے خفیہ حالت ہی میں،
+اور رکھنے کے وہی اصول لاگو ہوتے ہیں۔
+
+ایجنسی مالک کے طور پر: **ترتیبات ← بیک اپ ← آف سائٹ کاپیاں ← شامل کریں**۔ آپ ایک سے زیادہ جگہیں شامل کر سکتے ہیں۔
+
+## Google Drive
+
+15 GB تک مفت۔ BrandLoop صرف وہی فائلیں دیکھ سکتا ہے جو وہ خود بناتا ہے (`drive.file` اجازت)۔
+
+<Steps>
+
+1. **Google Cloud Console** میں کوئی پروجیکٹ چنیں یا بنائیں اور **Google Drive API** فعال کریں۔
+2. **APIs & Services → OAuth consent screen** میں consent screen سیٹ کریں (قسم *External*، ٹیسٹ یوزر کے طور پر
+   اپنی ای میل کافی ہے)۔
+3. **Credentials → Create credentials → OAuth client ID** میں **Web application** چنیں۔
+4. وہ redirect URI شامل کریں جو BrandLoop کا ڈائیلاگ دکھاتا ہے:
+   `https://your-crm/api/v1/backup-destinations/google/callback`۔
+5. BrandLoop میں **client ID** اور **client secret** پیسٹ کریں اور اس Google
+   اکاؤنٹ سے رسائی کی اجازت دیں جس کی Drive میں بیک اپ رکھنے ہیں۔
+
+</Steps>
+
+## SFTP
+
+کوئی دوسرا سرور، NAS یا دفتر کا PC۔ host، port، username، اور پاس ورڈ یا پرائیویٹ
+کی، اور فولڈر درج کریں۔ بہتر ہے کہ ایک الگ یوزر ہو جو صرف اپنے فولڈر میں لکھ سکے۔ ڈیٹا سرور
+سے نکلنے سے پہلے خفیہ کر دیا جاتا ہے۔
+
+## S3-compatible اسٹوریج
+
+Backblaze B2، Wasabi، Cloudflare R2، AWS S3 اور دیگر۔ اپنے فراہم کنندہ کے ہاں ایک **bucket** اور اسی bucket تک محدود
+ایک **access key** بنائیں، پھر endpoint، region، bucket، bucket میں ایک اختیاری فولڈر،
+access key ID اور secret access key درج کریں۔
+
+| فراہم کنندہ | endpoint کی مثال |
+| --- | --- |
+| Backblaze B2 | `s3.us-west-004.backblazeb2.com` |
+| Wasabi | `s3.eu-central-1.wasabisys.com` |
+| Cloudflare R2 | `<account id>.r2.cloudflarestorage.com` |
+| AWS S3 | `s3.<region>.amazonaws.com` |
+
+<Aside type="caution">
+  `ENCRYPTION_KEY` کے بغیر آف سائٹ کاپی بے کار ہے۔ اسے (`sudo brandloop show-keys` سے لے کر) کسی
+  پاس ورڈ مینیجر میں رکھیں۔ آف سائٹ کاپی سے ری اسٹور کرنے کے لیے دیکھیں [بیک اپ](/ur/admin/backups/)۔
+</Aside>

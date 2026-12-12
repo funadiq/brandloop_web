@@ -1,0 +1,51 @@
+---
+title: حل المشكلات
+description: حلول لمشكلات تثبيت BrandLoop CRM الشائعة — المنافذ، وDNS، والشهادات، والبريد الإلكتروني، والقرص.
+sidebar:
+  order: 6
+---
+
+ابدأ بما يلي:
+
+```bash
+sudo brandloop doctor
+sudo brandloop status
+sudo brandloop logs api
+```
+
+يعرض `doctor` كل مشكلة يجدها مع طريقة إصلاحها. الحالات أدناه هي الأكثر شيوعًا.
+
+## المثبّت يتوقف
+
+| الرسالة | الحل |
+| --- | --- |
+| *Docker is not installed* / *not running* | ثبّت Docker Engine، أو شغّله: `systemctl start docker` |
+| *Docker Compose v2 is missing* | ثبّت الحزمة `docker-compose-plugin` |
+| *At least 2 CPUs / 4 GB of memory / 20 GB of free disk is needed* | استخدم خادمًا أكبر. الخيار `--skip-checks` يثبّت رغم ذلك، لكن قد يكون التطبيق بطيئًا أو يتوقف |
+| *Port 80 (or 443) is in use* | برنامج آخر (غالبًا خادم ويب مثل Apache أو Nginx) يستخدم المنفذ. استخدم VPS جديدًا، أو أوقف ذلك البرنامج. وإذا كان لا بد من إبقائه، فراجع [متقدم: خلف خادم ويب آخر](/ar/install/behind-proxy/) |
+| *Run it as root* | استخدم `sudo` |
+
+## النطاق يعرض خطأ أو لا توجد شهادة
+
+- يجب أن يشير **سجل A** في DNS للنطاق إلى الخادم. تحقق بالأمر `getent hosts crm.example.com`
+  على الخادم. قد تستغرق السجلات الجديدة بعض الوقت حتى تنتشر.
+- يجب أن يكون المنفذان 80 و443 مفتوحين في جدار حماية الخادم وجدار حماية المزوّد: فالشهادة
+  تُصدَر عبرهما.
+- يعرض `brandloop logs caddy` أخطاء الشهادة.
+
+## لا تصل رسائل إعادة تعيين كلمة المرور أو الدعوات
+
+- يجب ملء `SMTP_*` في `/opt/brandloop/.env`، ثم تشغيل `brandloop restart`.
+- يجب أن يكون المرسِل على نطاق خادم البريد نفسه (SPF). ويحذّر `doctor` عندما لا يكون كذلك.
+
+## التطبيق بطيء أو يتوقف
+
+- يعرض `brandloop status` حالة القرص. إذا قلّت المساحة الفارغة عن 15 %، فنظّف القرص، مثلًا بالأمر
+  `docker image prune`.
+- تحقق من الذاكرة: 4 GB هي الحد الأدنى. على خادم مشترك، خصّص لـ BrandLoop حصة ثابتة باستخدام
+  `--memory`.
+
+## ما زلت عالقًا
+
+أرسل ناتج `sudo brandloop doctor` و`sudo brandloop logs api` إلى [الدعم](/ar/contact/).
+لا ترسل `.env` ولا ناتج `show-keys`.
