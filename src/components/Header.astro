@@ -1,0 +1,72 @@
+---
+// Starlight's header, plus a small menu on phones for pages without a sidebar
+// (the home page), where Starlight shows no mobile menu.
+import Default from '@astrojs/starlight/components/Header.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { navLinks } from './nav';
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="bl-header">
+  <div class="bl-header-main"><Default /></div>
+  {
+    !hasSidebar && (
+      <details class="bl-mobile-nav md:sl-hidden">
+        <summary aria-label="Menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" />
+          </svg>
+        </summary>
+        <div class="bl-mobile-panel">
+          {navLinks.map(({ label, href }) => <a href={href}>{label}</a>)}
+          <div class="bl-mobile-theme"><ThemeSelect /></div>
+        </div>
+      </details>
+    )
+  }
+</div>
+
+<style>
+  .bl-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+  }
+  .bl-header-main {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+  }
+  .bl-mobile-nav summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    padding: 0.5rem;
+    color: var(--sl-color-text-accent);
+  }
+  .bl-mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .bl-mobile-panel {
+    position: fixed;
+    inset-inline: 0;
+    top: var(--sl-nav-height);
+    background: var(--sl-color-bg-nav);
+    border-bottom: 1px solid var(--sl-color-hairline-shade);
+    padding: 1rem var(--sl-nav-pad-x);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .bl-mobile-panel a {
+    color: var(--sl-color-white);
+    text-decoration: none;
+    padding: 0.6rem 0;
+    font-size: var(--sl-text-lg);
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .bl-mobile-theme {
+    padding-top: 0.75rem;
+  }
+</style>
