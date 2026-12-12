@@ -1,0 +1,329 @@
+---
+// Live plans from the license server, read in the visitor's browser.
+// Hidden plans are never returned by the API; the API also sends them in the
+// admin's order (position), which is kept here. If the request fails or no
+// plan is visible, a "Contact us" card is shown instead.
+import { siteConfig } from '../../site.config.mjs';
+---
+
+<div class="bl-pricing not-content" data-plans-url={siteConfig.plansUrl}>
+  <div class="bl-toggle" role="tablist" aria-label="License type" hidden>
+    <button type="button" role="tab" data-type="lifetime">Lifetime</button>
+    <button type="button" role="tab" data-type="yearly">Yearly</button>
+    <button type="button" role="tab" data-type="monthly">Monthly</button>
+  </div>
+  <p class="bl-type-note" hidden></p>
+
+  <div class="bl-cards" aria-live="polite">
+    <p class="bl-loading">Loading current prices…</p>
+  </div>
+
+  <template id="bl-fallback">
+    <div class="bl-card bl-fallback">
+      <h3>Prices on request</h3>
+      <p>
+        Tell us how many businesses (sub-accounts) you want to run and whether you prefer a one-time
+        license or a subscription. We reply with a quote and a license key.
+      </p>
+      <a class="bl-buy" href="/contact/">Contact us</a>
+    </div>
+  </template>
+
+  <noscript>
+    <div class="bl-card bl-fallback">
+      <h3>Prices on request</h3>
+      <p>Prices load with JavaScript. Contact us for a quote.</p>
+      <a class="bl-buy" href="/contact/">Contact us</a>
+    </div>
+  </noscript>
+</div>
+
+<script>
+  type PlanType = 'lifetime' | 'yearly' | 'monthly';
+  interface PublicPlan {
+    id: string;
+    tier: string;
+    type: PlanType;
+    name: string;
+    price: number;
+    compareAt: number | null;
+    currency: string;
+    maxSubAccounts: number | null;
+    maxDomains: number;
+    updateMonths: number;
+    features: string[];
+    popular: boolean;
+  }
+
+  const TYPES: PlanType[] = ['lifetime', 'yearly', 'monthly'];
+  const PERIOD: Record<PlanType, string> = {
+    lifetime: 'one-time',
+    yearly: '/ year',
+    monthly: '/ month',
+  };
+  const NOTE: Record<PlanType, string> = {
+    lifetime: 'Pay once, use forever. Includes the months of updates shown on each plan.',
+    yearly: 'Updates while subscribed. After the paid period: 7 days of grace, then read-only until renewed.',
+    monthly: 'Updates while subscribed. After the paid period: 7 days of grace, then read-only until renewed.',
+  };
+
+  function isPlan(p: unknown): p is PublicPlan {
+    if (!p || typeof p !== 'object') return false;
+    const o = p as Record<string, unknown>;
+    return (
+      typeof o.name === 'string' &&
+      typeof o.price === 'number' &&
+      typeof o.currency === 'string' &&
+      TYPES.includes(o.type as PlanType)
+    );
+  }
+
+  function money(cents: number, currency: string): string {
+    const amount = cents / 100;
+    try {
+      return new Intl.NumberFormat('en', {
+        style: 'currency',
+        currency,
+        minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+      }).format(amount);
+    } catch {
+      return `${amount.toFixed(2)} ${currency}`;
+    }
+  }
+
+  function el<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className?: string,
+    text?: string,
+  ): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function card(plan: PublicPlan): HTMLElement {
+    const root = el('div', 'bl-card' + (plan.popular ? ' bl-popular' : ''));
+    if (plan.popular) root.append(el('span', 'bl-badge', 'Most popular'));
+    root.append(el('h3', undefined, plan.name));
+
+    const price = el('p', 'bl-price');
+    if (plan.compareAt && plan.compareAt > plan.price) {
+      const old = el('s', 'bl-compare', money(plan.compareAt, plan.currency));
+      old.setAttribute('aria-label', 'Was ' + money(plan.compareAt, plan.currency));
+      price.append(old, ' ');
+    }
+    price.append(el('strong', undefined, money(plan.price, plan.currency)), ' ');
+    price.append(el('span', 'bl-period', PERIOD[plan.type]));
+    root.append(price);
+
+    const facts = el('ul', 'bl-facts');
+    const subs = plan.maxSubAccounts == null ? 'Unlimited sub-accounts' : `${plan.maxSubAccounts} sub-accounts`;
+    facts.append(el('li', undefined, subs));
+    const domains = plan.maxDomains || 1;
+    facts.append(el('li', undefined, `${domains} production domain${domains === 1 ? '' : 's'}`));
+    facts.append(
+      el(
+        'li',
+        undefined,
+        plan.type === 'lifetime'
+          ? `${plan.updateMonths} months of updates`
+          : 'Updates while subscribed',
+      ),
+    );
+    for (const f of Array.isArray(plan.features) ? plan.features : []) {
+      if (typeof f === 'string' && f.trim()) facts.append(el('li', undefined, f));
+    }
+    root.append(facts);
+
+    const label = `${plan.name}, ${plan.type}`;
+    const buy = el('a', 'bl-buy', 'Buy');
+    buy.href = '/contact/?plan=' + encodeURIComponent(label);
+    buy.setAttribute('aria-label', 'Buy ' + label);
+    root.append(buy);
+    return root;
+  }
+
+  function showFallback(cards: HTMLElement) {
+    const tpl = document.getElementById('bl-fallback') as HTMLTemplateElement | null;
+    cards.replaceChildren();
+    if (tpl) cards.append(tpl.content.cloneNode(true));
+  }
+
+  async function init(root: HTMLElement) {
+    const cards = root.querySelector<HTMLElement>('.bl-cards')!;
+    const toggle = root.querySelector<HTMLElement>('.bl-toggle')!;
+    const note = root.querySelector<HTMLElement>('.bl-type-note')!;
+
+    let plans: PublicPlan[] = [];
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      const res = await fetch(root.dataset.plansUrl!, {
+        signal: ctrl.signal,
+        credentials: 'omit',
+        headers: { accept: 'application/json' },
+      });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const body = await res.json();
+      plans = Array.isArray(body?.plans) ? body.plans.filter(isPlan) : [];
+    } catch {
+      plans = [];
+    }
+
+    if (plans.length === 0) {
+      showFallback(cards);
+      return;
+    }
+
+    const available = TYPES.filter((t) => plans.some((p) => p.type === t));
+    const buttons = Array.from(toggle.querySelectorAll<HTMLButtonElement>('button'));
+
+    const select = (type: PlanType) => {
+      for (const b of buttons) {
+        const on = b.dataset.type === type;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      }
+      note.textContent = NOTE[type];
+      note.hidden = false;
+      cards.replaceChildren(...plans.filter((p) => p.type === type).map(card));
+    };
+
+    for (const b of buttons) {
+      const type = b.dataset.type as PlanType;
+      if (!available.includes(type)) {
+        b.remove();
+        continue;
+      }
+      b.addEventListener('click', () => select(type));
+    }
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const live = Array.from(toggle.querySelectorAll<HTMLButtonElement>('button'));
+      const i = live.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+      const next = live[(i + (e.key === 'ArrowRight' ? 1 : live.length - 1)) % live.length];
+      next.focus();
+      next.click();
+    });
+
+    toggle.hidden = available.length < 2;
+    select(available[0]);
+  }
+
+  document.querySelectorAll<HTMLElement>('.bl-pricing').forEach((r) => void init(r));
+</script>
+
+<style>
+  .bl-pricing {
+    margin-block: 1.5rem;
+  }
+  .bl-toggle {
+    display: inline-flex;
+    padding: 0.25rem;
+    gap: 0.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 999px;
+  }
+  .bl-toggle[hidden] {
+    display: none;
+  }
+  .bl-toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .bl-toggle button[aria-selected='true'] {
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-weight: 600;
+  }
+  .bl-type-note {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .bl-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .bl-pricing :global(.bl-card) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    background: var(--sl-color-black);
+    margin: 0;
+  }
+  .bl-pricing :global(.bl-fallback) {
+    max-width: 34rem;
+  }
+  .bl-pricing :global(.bl-popular) {
+    border-color: var(--sl-color-text-accent);
+    box-shadow: 0 0 0 1px var(--sl-color-text-accent);
+  }
+  .bl-pricing :global(.bl-card h3) {
+    margin: 0;
+    font-size: var(--sl-text-h4);
+  }
+  .bl-pricing :global(.bl-badge) {
+    position: absolute;
+    top: -0.7rem;
+    inset-inline-end: 1rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+  }
+  .bl-pricing :global(.bl-price) {
+    margin: 0;
+  }
+  .bl-pricing :global(.bl-price strong) {
+    font-size: var(--sl-text-h2);
+    color: var(--sl-color-white);
+  }
+  .bl-pricing :global(.bl-compare) {
+    color: var(--sl-color-gray-3);
+  }
+  .bl-pricing :global(.bl-period) {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .bl-pricing :global(.bl-facts) {
+    padding-inline-start: 1.1rem;
+    margin: 0;
+    flex: 1;
+    font-size: var(--sl-text-sm);
+  }
+  .bl-pricing :global(.bl-facts li) {
+    margin: 0.2rem 0;
+  }
+  .bl-pricing :global(.bl-buy) {
+    margin-top: 0.75rem;
+    text-align: center;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .bl-pricing :global(.bl-buy:hover) {
+    opacity: 0.9;
+  }
+  .bl-loading {
+    color: var(--sl-color-gray-3);
+  }
+</style>

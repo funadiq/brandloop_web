@@ -1,0 +1,59 @@
+---
+title: Requirements
+description: What you need to run BrandLoop CRM — a Linux VPS with Docker, a domain, and your own keys for the services you connect.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop is self-hosted: it runs on a server you control. The installer checks the server and sets
+everything up with one command.
+
+## Server
+
+| | Minimum |
+| --- | --- |
+| Server | A Linux VPS or dedicated server with root access (Ubuntu or Debian recommended) |
+| Software | Docker Engine with the Compose v2 plugin |
+| CPU | 2 vCPU |
+| Memory | 4 GB |
+| Disk | 20 GB free |
+| Network | Ports 80 and 443 free, or Apache/Nginx in front of BrandLoop |
+| Domain | A domain or subdomain whose DNS A record points to the server |
+
+<Aside type="caution" title="Shared hosting is not supported">
+  Shared cPanel hosting without root access cannot run BrandLoop. A VPS on which cPanel, Plesk or
+  another app already uses ports 80 and 443 works: BrandLoop then runs behind that web server.
+</Aside>
+
+HTTPS certificates are created and renewed automatically. The database, cache and background worker
+all run in Docker on the same server.
+
+## Email for the system
+
+Password resets, invitations and alerts need one SMTP mailbox, for example `noreply@your-domain` at
+your mail host. Send from an address on the same domain as the mail server, or receiving servers may
+mark the mail as spam.
+
+## Your own keys (BYOK)
+
+BrandLoop does not resell any paid service. Each service you want to use is connected with your own
+account, and you pay the provider directly. Keys are stored encrypted on your server.
+
+| To use | You need |
+| --- | --- |
+| WhatsApp inbox, templates, campaigns | A Meta app with the WhatsApp Cloud API and a phone number |
+| Facebook and Instagram (posts, comments, DMs) | A Meta app with Facebook Login for Business, through App Review for real customers |
+| Email channels | An IMAP and SMTP mailbox for each address |
+| AI assistant | A key for Claude or any OpenAI-compatible API (or your own Ollama server) |
+| Google Analytics 4 report | A free Google Cloud service account with Viewer access to the property |
+| Offsite backups (optional) | Google Drive, an SFTP server, or S3-compatible storage |
+
+Nothing is required on day one: start with contacts, pipelines, web chat, forms and bookings, and
+connect channels when you are ready. Step-by-step setup guides for each service are coming to these
+docs.
+
+## Browsers
+
+The dashboard works in current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile.
+It can be installed as an app, and push notifications work on iPhone and iPad from iOS 16.4 when
+added to the Home Screen.

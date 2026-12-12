@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Check the pages exist
+        run: |
+          for f in index features pricing requirements contact legal/eula legal/privacy legal/refund; do
+            p="dist/${f}/index.html"; [ "$f" = index ] && p=dist/index.html
+            test -s "$p" || { echo "missing $p"; exit 1; }
+          done
+          test -s dist/pagefind/pagefind.js
+          test -s dist/.htaccess
+      - run: pnpm zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brandloop-site
+          path: brandloop-site-*.zip
+          retention-days: 14

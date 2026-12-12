@@ -1,0 +1,50 @@
+---
+// Replaces Starlight's social icons slot in the header with the site's main links.
+import { navLinks } from './nav';
+const path = Astro.url.pathname;
+---
+
+<nav class="header-links" aria-label="Main">
+  {
+    navLinks.map(({ label, href }) => (
+      <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+        {label}
+      </a>
+    ))
+  }
+  <a class="header-cta" href="/pricing/">Get a license</a>
+</nav>
+
+<style>
+  .header-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: var(--sl-text-sm);
+    white-space: nowrap;
+  }
+  .header-links a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  .header-links a:hover,
+  .header-links a[aria-current='page'] {
+    color: var(--sl-color-white);
+  }
+  .header-links a.header-cta {
+    color: var(--sl-color-black);
+    background: var(--sl-color-text-accent);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .header-links a.header-cta:hover {
+    color: var(--sl-color-black);
+    opacity: 0.9;
+  }
+  @media (max-width: 72rem) {
+    .header-links .header-cta {
+      display: none;
+    }
+  }
+</style>

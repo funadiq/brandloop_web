@@ -1,0 +1,114 @@
+---
+title: Features
+description: Everything in BrandLoop CRM, module by module.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+BrandLoop CRM is one self-hosted app for an agency and the businesses it runs. Each business is a
+**sub-account** with its own team, channels and data. All modules below are in every license; the
+license tier sets how many sub-accounts you can run and whether you can white-label.
+
+## Contacts, pipelines and dashboard
+
+- Contacts with tags, owners, custom fields, notes, tasks and a timeline of everything that happened.
+- Deal pipelines with stages; deals can be created and moved by hand or by workflows.
+- Dashboard: four headline numbers, today's tasks, appointments and unread conversations, the last
+  30 days of new contacts and won deals, recent activity and deals by stage.
+- A **Get started** checklist for new sub-accounts and one-click sample data to try things out.
+
+## Inbox
+
+- **WhatsApp** through the official WhatsApp Cloud API, with your own Meta app and number. Approved
+  templates for messages outside the 24-hour window.
+- **Email** channels over IMAP and SMTP (any provider), checked every minute.
+- **Web chat** widget for any website: one embed code, live replies.
+- **Facebook Messenger and Instagram DMs**, plus comments on your posts.
+- Real-time updates for the team, and browser push notifications (also on iPhone as a Home Screen app),
+  with quiet hours.
+
+## Workflows
+
+- Triggers: contact created, tag added, deal created, moved, won or lost, message received, form
+  sent, appointment booked or cancelled, social comment received, an inbound webhook, or manual.
+- Steps: send a message or WhatsApp template, add or remove a tag, assign an owner, create or move a
+  deal, add a note or task, notify a user, wait, and send a webhook.
+- Merge fields such as `{{contact.first_name}}`, a step-by-step log for each run, and safe editing:
+  runs in progress keep the steps they started with.
+
+## Calendar and booking pages
+
+- Services people can book, with weekly hours in their own time zone, buffers, minimum notice and
+  daily limits.
+- A public booking page for each calendar; visitors pick a time in their own time zone.
+- Confirmations and up to five reminders by email or WhatsApp, and a link to move or cancel.
+- A team calendar to book, reschedule and mark appointments completed or no-show.
+
+## Forms
+
+- Lead forms with text, email, phone, number, date, choice, consent, file upload and hidden tracking
+  fields.
+- A public page for each form and an embed code for any website.
+- Attribution (page, referrer, UTM values, ad click IDs) kept with each submission.
+- Spam protection without third parties: a honeypot, rate limits and a self-hosted proof of work.
+- Submissions table, details and CSV export.
+
+## Broadcast campaigns
+
+- One approved WhatsApp template or one email to many contacts, chosen by tags and filters.
+- Opt-out is always respected, including `STOP` replies on WhatsApp and one-click unsubscribe in email.
+- Send now or schedule, control the pace, pause and resume, and send a test first.
+- A report with sent, delivered, read, failed and skipped recipients.
+
+## AI assistant
+
+- Answers customers in the inbox from each sub-account's knowledge base (text, Q&A and files).
+- Works with Claude or any OpenAI-compatible API (OpenAI, Gemini, Groq, OpenRouter, DeepSeek,
+  Ollama), using your own key.
+- Hands the conversation to the team when the customer asks for a person or the answer is not known.
+- Optional actions: book appointments, add tags and move deals.
+- Reply drafts for staff, usage and cost per sub-account, and a monthly token limit set by the agency.
+
+## Social planner
+
+- Plan, schedule and publish posts, reels and stories to Facebook Pages and Instagram business
+  accounts, with platform rules checked before anything goes out.
+- Media library, AI captions, and a month calendar of posts.
+- Team approval and client approval links (no login needed for the client).
+- Post and account numbers, comments with public and private replies, and DMs in the inbox.
+
+## Links, lead sources and Google Analytics
+
+- Short links that count clicks without keeping IP addresses.
+- Lead attribution for forms, booking pages, chat, WhatsApp and social: each contact keeps its first
+  and latest source.
+- A lead sources report: leads, customers and won value by source, campaign, channel, link or post.
+- GA4 website visits next to your leads, through a free read-only Google service account.
+
+## Integrations and API
+
+- REST API with scoped API keys and OpenAPI documentation.
+- Outgoing webhooks for n8n, Zapier and Make, signed with the Standard Webhooks format, retried for
+  about 22 hours, with a delivery log.
+- Inbound webhooks that start a workflow from any system that can send a `POST`.
+
+## Agency, security and white-label
+
+- Sub-accounts, teams and roles; the agency can see and manage every sub-account.
+- Two-factor sign-in with an authenticator app, email codes, passkeys or WhatsApp codes, backup codes,
+  and a list of active sessions.
+- **White-label** (Agency and Unlimited): your own name, logos, icon, colour and support contact in
+  the app, emails and public pages. Unlimited can also hide "Powered by BrandLoop".
+- English, Urdu and Arabic, with right-to-left layout.
+
+## Backups and updates
+
+- Daily encrypted backups on the server, kept 7 daily, 4 weekly and 6 monthly.
+- Offsite copies to Google Drive, SFTP or any S3-compatible storage (Backblaze B2, Wasabi,
+  Cloudflare R2, AWS S3).
+- A monthly restore test, alerts when something fails, and one command to restore or move servers.
+- Updates from the dashboard or the command line, with a backup first and automatic rollback on
+  failure.
+
+See [Requirements](/requirements/) for what you need to run it, and [Pricing](/pricing/) for the
+licenses.

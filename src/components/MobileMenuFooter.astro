@@ -1,0 +1,21 @@
+---
+// The mobile menu already lists every page in the sidebar: keep only the
+// theme and language pickers here.
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+---
+
+<div class="mobile-preferences sl-flex">
+  <ThemeSelect />
+  <LanguageSelect />
+</div>
+
+<style>
+  .mobile-preferences {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--sl-color-gray-6);
+    column-gap: 1rem;
+    padding: 0.5rem 0;
+  }
+</style>
