@@ -1,0 +1,74 @@
+---
+title: Moving a sub-account
+description: Export a BrandLoop CRM sub-account with all its data and files, and import it on another server.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The agency owner can move a sub-account to another BrandLoop server (or copy it on the same one).
+**Export** puts one sub-account, with all its data and files, in a single file that **Import** reads.
+Both are under **Settings → Sub-accounts**.
+
+## What is in the file
+
+| In the file | Left out |
+| --- | --- |
+| Setup (pipelines, workflows, forms, calendars, custom fields, tags, AI agent, knowledge base), contacts, notes, tasks, deals, conversations and messages, appointments, form answers, campaigns, social posts and comments, short links, media and uploaded files | History that belongs to this server: audit log, notifications, webhook deliveries, workflow run logs, usage counters and API keys |
+
+## Export
+
+<Steps>
+
+1. **Settings → Sub-accounts → Export** on the sub-account.
+2. Choose a **password** of at least 10 characters. Channel, social, AI and other keys are encrypted
+   in the file with it.
+3. The export runs in the background. When it is ready, download the file
+   (`*.brandloop-sub-account.tar.gz`). It stays ready for **24 hours**.
+
+</Steps>
+
+## Import
+
+<Steps>
+
+1. On the target server: **Settings → Sub-accounts → Import**.
+2. Upload the file and enter the same password. Keys then work without connecting again.
+3. When the import is done, read the list of what was changed on arrival and who to invite.
+
+</Steps>
+
+A wrong password stops the import before anything is written. The upload is kept for 3 days, so
+**Try again** does not need it uploaded again.
+
+- **Always a new sub-account.** An import never changes an existing one. Every record gets a new id,
+  and the links between them follow. The license must allow one more sub-account.
+- **People** are matched by email. A user with the same email on the target server gets the same
+  role; the others are listed after the import, to invite. Passwords never travel.
+
+## Made safe on arrival
+
+- Scheduled campaigns are paused, and scheduled posts go back to drafts.
+- A channel whose number or mailbox is already connected on this server is switched off.
+- Booking and form addresses, short link codes and secret links (webhook triggers, approval and
+  booking links) that are already used here get new ones.
+- On the same server, the copy skips pending appointment reminders (the original still sends them).
+
+Each of these is listed under the finished import.
+
+## After moving server
+
+Set the webhook and sign-in (redirect) addresses at Meta, Google and LinkedIn to the new server, and
+check the channels and social accounts.
+
+## Size and disk space
+
+Exports and uploads are kept in the backups folder (`BACKUP_DIR/transfers`), so leave free disk space
+of about **twice the sub-account's size**. A file is at most **20 GB**, and one from a newer BrandLoop
+version is refused.
+
+<Aside type="caution">
+  The import sends the whole file in one upload. If BrandLoop runs behind Apache or Nginx, allow
+  large uploads there: see [Behind another web server](/install/behind-proxy/#large-uploads).
+</Aside>

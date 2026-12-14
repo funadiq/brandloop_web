@@ -1,0 +1,100 @@
+---
+title: n8n node
+description: Use the official n8n-nodes-brandloop community node to work with BrandLoop CRM from n8n, and to start n8n workflows from BrandLoop events.
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+[`n8n-nodes-brandloop`](https://www.npmjs.com/package/n8n-nodes-brandloop) is the official n8n
+community node for BrandLoop. It adds two nodes:
+
+- **BrandLoop:** work with contacts, deals, messages, workflows and appointments.
+- **BrandLoop Trigger:** start an n8n workflow when something happens in BrandLoop (new contact, form
+  submitted, message received, deal won and more).
+
+## Install
+
+In n8n (self-hosted): **Settings → Community Nodes → Install**, enter `n8n-nodes-brandloop`, tick the
+box and install.
+
+From the command line instead (for example n8n in Docker or queue mode), install it in n8n's nodes
+folder, then restart n8n:
+
+```bash
+cd ~/.n8n/nodes
+npm install n8n-nodes-brandloop
+```
+
+## Credential
+
+Create a **BrandLoop API** credential:
+
+| Field | Value |
+| --- | --- |
+| BrandLoop URL | The address you open BrandLoop at, for example `https://crm.example.com` |
+| API Key | BrandLoop → **Settings → API keys** → New key (starts with `blp_`). See [API keys](/developers/api-keys/). |
+| Sub-Account ID | Only for agency keys: the sub-account to work in |
+
+Give the key only the scopes the workflow needs:
+
+| To | Scopes |
+| --- | --- |
+| Contacts (with tags and notes) | `contacts:read`, `contacts:write` |
+| Deals | `opportunities:read`, `opportunities:write`, `pipelines:read` |
+| Send messages | `conversations:read`, `conversations:write`, `messages:send` |
+| Add a contact to a workflow | `workflows:read`, `workflows:write` |
+| Appointments | `calendars:read`, `appointments:read`, `appointments:write` |
+| BrandLoop Trigger | `webhooks:read`, `webhooks:write` |
+
+**Test connection** checks the key (with `GET /api/v1/api-keys/current`, which any key may call) and
+shows an error if the URL or key is wrong.
+
+## BrandLoop node
+
+| Resource | Operations |
+| --- | --- |
+| Contact | Create, **Create or Update** (matches email or phone), Get, Get Many (search, tag), Update, Delete, Add Tags, Remove Tags, Add Note |
+| Deal | Create, Get, Get for Contact, Update, Move to Stage, Delete |
+| Message | Send (WhatsApp, SMS, email… from a chosen channel; text or WhatsApp template) |
+| Workflow | Add Contact (start a BrandLoop workflow for a contact) |
+| Appointment | Create, Get, Cancel |
+
+Pipelines, stages, channels, workflows and calendars are picked from lists loaded from BrandLoop.
+
+- Deal values are in the currency's main unit (`1250.50`); BrandLoop stores them in cents.
+- On **Update** and **Create or Update**, *Tags* replaces the contact's tags. Use **Add Tags** to keep
+  the existing ones.
+- WhatsApp only allows free text within 24 hours of the contact's last message; otherwise send an
+  approved template.
+- Errors show BrandLoop's own message, for example *Bad request: This contact has no phone number for
+  WhatsApp*.
+
+## BrandLoop Trigger
+
+Choose the events and activate the n8n workflow. n8n creates a webhook in BrandLoop
+(**Settings → Webhooks**, named `n8n: <workflow name>`) and removes it when the workflow is turned
+off. Every delivery is checked against the webhook's signing secret
+([Standard Webhooks](/developers/webhooks/#verify-the-signature), HMAC-SHA256, 5-minute window);
+anything else gets `401`.
+
+The **Event Data** output gives the event's data (for example `contact`, `opportunity`, `message`)
+plus:
+
+- `_contactId`: the contact the event is about, ready for the next BrandLoop step;
+- `_event`, `_eventId`, `_createdAt`.
+
+The **Full Event** output gives the whole event as BrandLoop sent it.
+
+## Anything else: HTTP Request node
+
+For any other part of the [REST API](/developers/rest-api/) (see `/api/docs` on your install), use
+n8n's **HTTP Request** node with **Authentication → Predefined credential type → BrandLoop API**. It
+uses the same credential.
+
+<Aside type="caution">
+  **n8n on the same server or a private network:** BrandLoop does not send webhooks to private or
+  local addresses (`localhost`, `10.x`, `192.168.x`) unless `WEBHOOK_ALLOW_PRIVATE_HOSTS=true` is set
+  in BrandLoop's `.env`. With n8n on its public HTTPS address this is not needed.
+</Aside>

@@ -1,0 +1,60 @@
+---
+title: LinkedIn اور Google Business Profile
+description: BrandLoop کے سوشل پلانر کے لیے ایجنسی کی LinkedIn ایپ اور Google Business Profile تک رسائی سیٹ کریں۔
+sidebar:
+  order: 3.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Facebook اور Instagram کے علاوہ سوشل پلانر **LinkedIn** (ذاتی پروفائلز اور کمپنی پیجز) اور
+**Google Business Profile** (کاروباری مقامات) پر بھی پوسٹ کرتا ہے، اور ان کے کمنٹس اور ریویوز لاتا ہے۔
+ایجنسی مالک ایپس ایک بار سیٹ کرتا ہے؛ پھر ہر سب اکاؤنٹ اپنے اکاؤنٹس خود جوڑتا ہے۔
+
+## LinkedIn ایپ (ایجنسی مالک)
+
+<Steps>
+
+1. **linkedin.com/developers** پر ایجنسی کے لیے ایک ایپ بنائیں۔
+2. Products میں **Sign In with LinkedIn using OpenID Connect** اور **Share on LinkedIn** شامل کریں۔ ذاتی
+   پروفائلز کے لیے یہ کافی ہیں۔
+3. BrandLoop میں **ترتیبات ← ایجنسی** کھولیں۔ **LinkedIn ایپ** کارڈ **Redirect URL** اور
+   مانگی گئی اجازتیں دکھاتا ہے۔ یہ redirect URL LinkedIn ایپ میں شامل کریں۔
+4. ایپ کا **Client ID** اور **Client secret** کارڈ میں پیسٹ کر کے محفوظ کریں۔
+5. کمپنی پیجز کے لیے LinkedIn پر **Community Management API** کی درخواست دیں۔ جب LinkedIn ایپ کو
+   منظور کر دے تو کارڈ میں **کمپنی پیجز** آن کریں۔
+
+</Steps>
+
+## Google Business Profile (ایجنسی مالک)
+
+Google Business Profile ایجنسی کی اسی Google ایپ سے سائن اِن کرتا ہے جو
+[کیلنڈر sync](/ur/setup/calendar-sync/) میں استعمال ہوتی ہے۔ پہلے وہ ایپ سیٹ کریں۔
+
+<Steps>
+
+1. Google Cloud میں اس ایپ کے لیے **Business Profile APIs** آن کریں۔ پہلے Google کی طرف سے رسائی کی
+   منظوری ضروری ہے۔
+2. **ترتیبات ← ایجنسی** میں LinkedIn کارڈ پر دکھایا گیا **Google redirect URL**
+   (`/api/v1/social/oauth/google/callback`) ایپ کے redirect URIs میں شامل کریں۔
+
+</Steps>
+
+## اکاؤنٹس جوڑیں (سب اکاؤنٹ ایڈمنز)
+
+**سوشل ← اکاؤنٹس** میں ہر سیٹ کی گئی ایپ کے لیے ایک جوڑنے کا بٹن ہوتا ہے۔
+
+- **LinkedIn** آپ کی پروفائل اور وہ کمپنی پیجز دکھاتا ہے جن کے آپ ایڈمن ہیں۔
+- **Google** کاروباری مقامات دکھاتا ہے۔
+
+وہ چنیں جو یہ سب اکاؤنٹ استعمال کرتا ہے۔
+
+## Tokens اور دوبارہ جوڑنا
+
+Tokens خفیہ کر کے محفوظ ہوتے ہیں اور میعاد ختم ہونے سے پہلے تازہ کر دیے جاتے ہیں۔ refresh token کے بغیر LinkedIn
+tokens **60 دن** چلتے ہیں؛ پھر اکاؤنٹ **دوبارہ جوڑیں** کا کہتا ہے۔
+
+<Aside>
+  LinkedIn اور Google Business Profile صرف فیڈ پوسٹس لیتے ہیں (ریلز یا اسٹوریز نہیں)۔ LinkedIn کی ذاتی
+  پروفائلز پوسٹ کے نمبر یا کمنٹس نہیں دیتیں؛ کمپنی پیجز دیتے ہیں۔
+</Aside>

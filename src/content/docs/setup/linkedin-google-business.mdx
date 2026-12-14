@@ -1,0 +1,60 @@
+---
+title: LinkedIn and Google Business Profile
+description: Set up the agency's LinkedIn app and Google Business Profile access for the BrandLoop social planner.
+sidebar:
+  order: 3.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Besides Facebook and Instagram, the social planner posts to **LinkedIn** (personal profiles and
+Company Pages) and **Google Business Profile** (business locations), and brings in their comments and
+reviews. The agency owner sets up the apps once; each sub-account then connects its own accounts.
+
+## LinkedIn app (agency owner)
+
+<Steps>
+
+1. On **linkedin.com/developers**, create an app for the agency.
+2. Add the products **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn**. These
+   are enough for personal profiles.
+3. In BrandLoop, open **Settings → Agency**. The **LinkedIn** card shows the **redirect URL** and the
+   permissions asked for. Add the redirect URL to the LinkedIn app.
+4. Paste the app's **Client ID** and **Client secret** in the card and save.
+5. For Company Pages, apply for the **Community Management API** on LinkedIn. Once LinkedIn has
+   approved the app, turn on **Company Pages** in the card.
+
+</Steps>
+
+## Google Business Profile (agency owner)
+
+Google Business Profile signs in with the agency's Google app from
+[calendar sync](/setup/calendar-sync/). Set that app up first.
+
+<Steps>
+
+1. In Google Cloud, turn on the **Business Profile APIs** for that app. Google must approve access
+   first.
+2. Add the Google redirect URL shown on the LinkedIn card in **Settings → Agency**
+   (`/api/v1/social/oauth/google/callback`) to the app's redirect URIs.
+
+</Steps>
+
+## Connect accounts (sub-account admins)
+
+In **Social → Accounts** there is one connect button per app that is set up.
+
+- **LinkedIn** lists your profile and the Company Pages you administer.
+- **Google** lists the business locations.
+
+Pick the ones this sub-account uses.
+
+## Tokens and reconnecting
+
+Tokens are stored encrypted and refreshed before they expire. LinkedIn tokens without a refresh token
+last **60 days**; the account then asks to **Reconnect**.
+
+<Aside>
+  LinkedIn and Google Business Profile take feed posts only (no reels or stories). LinkedIn personal
+  profiles give no post numbers or comments; Company Pages do.
+</Aside>

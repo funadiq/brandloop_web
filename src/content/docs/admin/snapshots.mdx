@@ -1,0 +1,50 @@
+---
+title: Snapshots
+description: Keep a sub-account's setup as a template in BrandLoop CRM, and use it to set up a new client in minutes.
+sidebar:
+  order: 3.3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A **snapshot** is a sub-account's setup kept as a template, to set up a new client in minutes.
+Snapshots are under **Settings → Snapshots** (agency admins).
+
+## What is copied
+
+| Copied | Never copied |
+| --- | --- |
+| Pipelines and stages, workflows, forms, calendars, custom fields, tags, the AI agent's instructions and rules, and (if ticked) the AI knowledge base | Contacts, conversations, deals, appointments, channels, keys and people |
+
+## Take a snapshot
+
+**New snapshot**, then choose the sub-account to copy. Usually this is an empty "template"
+sub-account built for this purpose.
+
+## Use a snapshot
+
+- **When adding a sub-account:** choose **Start from a snapshot**. The new sub-account then has no
+  default "Sales" pipeline.
+- **On an existing sub-account:** **Put into a sub-account**. Items with the same name are skipped
+  and nothing already there is changed, so putting a snapshot in twice adds nothing.
+
+Links follow the copies: a workflow's form, calendar, pipeline and stage point at the new copies, and
+forms and calendars get new public links.
+
+## Finish by hand
+
+Channels, people, social accounts and the AI provider are cleared and listed under **To finish by
+hand**. Workflows come in as **drafts** and the AI agent comes in **off**, so nothing runs until you
+have checked it.
+
+## Move a snapshot to another install
+
+**Download file** gives a `*.brandloop-snapshot.json` file, which **Import file** reads on another
+BrandLoop install.
+
+<Aside>
+  A snapshot file is at most 5 MB. A file from a newer BrandLoop version is refused: update the
+  target install first.
+</Aside>
+
+To move a whole sub-account with its data, see [Moving a sub-account](/admin/moving-sub-accounts/).

@@ -1,0 +1,97 @@
+---
+title: عقدة n8n
+description: استخدم عقدة المجتمع الرسمية n8n-nodes-brandloop للعمل مع BrandLoop CRM من n8n، ولبدء مسارات عمل n8n من أحداث BrandLoop.
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+[`n8n-nodes-brandloop`](https://www.npmjs.com/package/n8n-nodes-brandloop) هي عقدة المجتمع الرسمية
+لـ BrandLoop في n8n. وتضيف عقدتين:
+
+- **BrandLoop:** العمل مع جهات الاتصال والصفقات والرسائل ومسارات العمل والمواعيد.
+- **BrandLoop Trigger:** بدء مسار عمل n8n عندما يحدث شيء في BrandLoop (جهة اتصال جديدة، أو إرسال
+  نموذج، أو استلام رسالة، أو صفقة رابحة، وغير ذلك).
+
+## التثبيت
+
+في n8n (المستضاف ذاتيًا): **Settings → Community Nodes → Install**، أدخل `n8n-nodes-brandloop`، وحدّد
+المربع، ثم ثبّت.
+
+أو من سطر الأوامر بدلًا من ذلك (مثلًا n8n في Docker أو في وضع queue)، ثبّتها في مجلد العقد الخاص بـ
+n8n، ثم أعد تشغيل n8n:
+
+```bash
+cd ~/.n8n/nodes
+npm install n8n-nodes-brandloop
+```
+
+## بيانات الاعتماد
+
+أنشئ بيانات اعتماد من النوع **BrandLoop API**:
+
+| الحقل | القيمة |
+| --- | --- |
+| BrandLoop URL | العنوان الذي تفتح عليه BrandLoop، مثل `https://crm.example.com` |
+| API Key | BrandLoop ← **الإعدادات ← مفاتيح API** ← مفتاح جديد (يبدأ بـ `blp_`). انظر [مفاتيح API](/ar/developers/api-keys/). |
+| Sub-Account ID | لمفاتيح الوكالة فقط: الحساب الفرعي الذي تعمل فيه |
+
+امنح المفتاح الصلاحيات التي يحتاجها مسار العمل فقط:
+
+| من أجل | الصلاحيات |
+| --- | --- |
+| جهات الاتصال (مع الوسوم والملاحظات) | `contacts:read`, `contacts:write` |
+| الصفقات | `opportunities:read`, `opportunities:write`, `pipelines:read` |
+| إرسال الرسائل | `conversations:read`, `conversations:write`, `messages:send` |
+| إضافة جهة اتصال إلى مسار عمل | `workflows:read`, `workflows:write` |
+| المواعيد | `calendars:read`, `appointments:read`, `appointments:write` |
+| BrandLoop Trigger | `webhooks:read`, `webhooks:write` |
+
+يتحقق **Test connection** من المفتاح (عبر `GET /api/v1/api-keys/current`، الذي يمكن لأي مفتاح
+استدعاؤه) ويعرض خطأً إذا كان العنوان أو المفتاح خاطئًا.
+
+## عقدة BrandLoop
+
+| المورد | العمليات |
+| --- | --- |
+| Contact | Create، و**Create or Update** (يطابق البريد الإلكتروني أو الهاتف)، وGet، وGet Many (بحث، وسم)، وUpdate، وDelete، وAdd Tags، وRemove Tags، وAdd Note |
+| Deal | Create، وGet، وGet for Contact، وUpdate، وMove to Stage، وDelete |
+| Message | Send (WhatsApp أو SMS أو البريد الإلكتروني… من قناة مختارة؛ نص أو قالب WhatsApp) |
+| Workflow | Add Contact (بدء مسار عمل BrandLoop لجهة اتصال) |
+| Appointment | Create، وGet، وCancel |
+
+تُختار مسارات البيع والمراحل والقنوات ومسارات العمل والتقويمات من قوائم تُحمَّل من BrandLoop.
+
+- قيم الصفقات بالوحدة الرئيسية للعملة (`1250.50`)؛ ويخزّنها BrandLoop بالسنتات.
+- في **Update** و**Create or Update**، يستبدل الحقل *Tags* وسوم جهة الاتصال. استخدم **Add Tags**
+  للاحتفاظ بالوسوم الحالية.
+- لا يسمح WhatsApp بالنص الحر إلا خلال 24 ساعة من آخر رسالة لجهة الاتصال؛ وإلا فأرسل قالبًا معتمدًا.
+- تعرض الأخطاء رسالة BrandLoop نفسها، مثل
+  *Bad request: This contact has no phone number for WhatsApp*.
+
+## BrandLoop Trigger
+
+اختر الأحداث وفعّل مسار عمل n8n. ينشئ n8n خطاف ويب في BrandLoop (**الإعدادات ← خطافات الويب**،
+باسم `n8n: <workflow name>`) ويحذفه عند إيقاف مسار العمل. يُتحقق من كل تسليم مقابل سر التوقيع الخاص
+بخطاف الويب ([Standard Webhooks](/ar/developers/webhooks/#التحقق-من-التوقيع)، وHMAC-SHA256، ونافذة
+5 دقائق)؛ وأي شيء آخر يحصل على `401`.
+
+يعطي المخرج **Event Data** بيانات الحدث (مثل `contact` و`opportunity` و`message`) إضافةً إلى:
+
+- `_contactId`: جهة الاتصال التي يخصها الحدث، جاهزة لخطوة BrandLoop التالية؛
+- `_event`، و`_eventId`، و`_createdAt`.
+
+ويعطي المخرج **Full Event** الحدث كاملًا كما أرسله BrandLoop.
+
+## أي شيء آخر: عقدة HTTP Request
+
+لأي جزء آخر من [REST API](/ar/developers/rest-api/) (انظر `/api/docs` على تثبيتك)، استخدم عقدة
+**HTTP Request** في n8n مع **Authentication → Predefined credential type → BrandLoop API**. وهي
+تستخدم بيانات الاعتماد نفسها.
+
+<Aside type="caution">
+  **n8n على الخادم نفسه أو على شبكة خاصة:** لا يرسل BrandLoop خطافات الويب إلى العناوين الخاصة أو
+  المحلية (`localhost`، و`10.x`، و`192.168.x`) ما لم يُضبط `WEBHOOK_ALLOW_PRIVATE_HOSTS=true` في ملف
+  `.env` الخاص بـ BrandLoop. ومع n8n على عنوان HTTPS العام الخاص به، لا حاجة إلى ذلك.
+</Aside>

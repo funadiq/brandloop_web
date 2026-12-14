@@ -22,7 +22,8 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 | الصفحة | من | ماذا |
 | --- | --- | --- |
 | الوكالة | المالك | اسم الوكالة، وسمة الألوان الافتراضية، وقواعد التحقق بخطوتين، وWhatsApp لرموز الدخول، وتطبيق Meta |
-| الحسابات الفرعية | المالك، مسؤول الوكالة | الإضافة، وإعادة التسمية، والإيقاف؛ وحدود استخدام الذكاء الاصطناعي |
+| الحسابات الفرعية | المالك، مسؤول الوكالة | الإضافة، وإعادة التسمية، والإيقاف؛ وحدود استخدام الذكاء الاصطناعي؛ والتصدير والاستيراد (المالك) |
+| اللقطات | مسؤولو الوكالة | قوالب الحسابات الفرعية |
 | الفريق | المالك، المسؤولون | دعوة الأشخاص، وتحديد الأدوار، وتعطيل الحسابات |
 | الترخيص | المالك | المفتاح، والخطة، والنطاق، والتحديثات حتى |
 | العلامة التجارية | المالك | اسمك وشعارك وأيقونتك ولونك (Agency وUnlimited) |
@@ -33,6 +34,8 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 <CardGrid>
   <LinkCard title="الفريق والأدوار" href="/ar/admin/team/" />
   <LinkCard title="الحسابات الفرعية" href="/ar/admin/sub-accounts/" />
+  <LinkCard title="اللقطات" href="/ar/admin/snapshots/" />
+  <LinkCard title="نقل حساب فرعي" href="/ar/admin/moving-sub-accounts/" />
   <LinkCard title="إعدادات الوكالة والأمان" href="/ar/admin/agency/" />
   <LinkCard title="الترخيص" href="/ar/admin/license/" />
   <LinkCard title="العلامة البيضاء" href="/ar/admin/branding/" />

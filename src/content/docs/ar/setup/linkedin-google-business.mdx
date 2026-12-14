@@ -1,0 +1,60 @@
+---
+title: LinkedIn وGoogle Business Profile
+description: اضبط تطبيق LinkedIn الخاص بالوكالة والوصول إلى Google Business Profile لمخطط التواصل الاجتماعي في BrandLoop.
+sidebar:
+  order: 3.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+إلى جانب Facebook وInstagram، ينشر مخطط التواصل الاجتماعي على **LinkedIn** (الملفات الشخصية وصفحات
+الشركات) و**Google Business Profile** (مواقع الأنشطة التجارية)، ويجلب تعليقاتها ومراجعاتها. يضبط
+مالك الوكالة التطبيقات مرة واحدة؛ ثم يربط كل حساب فرعي حساباته الخاصة.
+
+## تطبيق LinkedIn (مالك الوكالة)
+
+<Steps>
+
+1. على **linkedin.com/developers**، أنشئ تطبيقًا للوكالة.
+2. أضف المنتجين **Sign In with LinkedIn using OpenID Connect** و**Share on LinkedIn**. وهما يكفيان
+   للملفات الشخصية.
+3. في BrandLoop، افتح **الإعدادات ← الوكالة**. تعرض بطاقة **تطبيق LinkedIn** **رابط إعادة
+   التوجيه** و**الأذونات المطلوبة**. أضف رابط إعادة التوجيه إلى تطبيق LinkedIn.
+4. الصق **Client ID** و**Client secret** الخاصين بالتطبيق في البطاقة واحفظ.
+5. لصفحات الشركات، قدّم طلبًا للحصول على **Community Management API** لدى LinkedIn. وبعد أن يوافق
+   LinkedIn على التطبيق، فعّل **صفحات الشركات** في البطاقة.
+
+</Steps>
+
+## Google Business Profile (مالك الوكالة)
+
+يسجّل Google Business Profile الدخول بتطبيق Google الخاص بالوكالة من
+[مزامنة التقويم](/ar/setup/calendar-sync/). اضبط ذلك التطبيق أولًا.
+
+<Steps>
+
+1. في Google Cloud، فعّل **Business Profile APIs** لذلك التطبيق. يجب أن توافق Google على الوصول
+   أولًا.
+2. أضف **رابط إعادة التوجيه لـ Google** المعروض في بطاقة LinkedIn في **الإعدادات ← الوكالة**
+   (`/api/v1/social/oauth/google/callback`) إلى عناوين إعادة التوجيه في التطبيق.
+
+</Steps>
+
+## ربط الحسابات (مسؤولو الحساب الفرعي)
+
+في **التواصل الاجتماعي ← الحسابات** يوجد زر ربط لكل تطبيق مضبوط.
+
+- **LinkedIn** يعرض ملفك الشخصي وصفحات الشركات التي تديرها.
+- **Google** يعرض مواقع الأنشطة التجارية.
+
+اختر ما يستخدمه هذا الحساب الفرعي.
+
+## الرموز وإعادة الربط
+
+تُحفظ الرموز مشفّرة وتُجدَّد قبل انتهاء صلاحيتها. رموز LinkedIn التي ليس لها رمز تحديث تدوم
+**60 يومًا**؛ ثم يطلب الحساب **إعادة الربط**.
+
+<Aside>
+  يقبل LinkedIn وGoogle Business Profile منشورات الخلاصة فقط (لا reels ولا stories). ولا تقدّم
+  الملفات الشخصية في LinkedIn أرقامًا للمنشورات ولا تعليقات؛ أما صفحات الشركات فتقدّمها.
+</Aside>

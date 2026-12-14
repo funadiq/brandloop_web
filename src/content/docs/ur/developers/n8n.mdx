@@ -1,0 +1,100 @@
+---
+title: n8n نوڈ
+description: سرکاری n8n-nodes-brandloop کمیونٹی نوڈ کے ذریعے n8n سے BrandLoop CRM میں کام کریں، اور BrandLoop کے events سے n8n ورک فلوز شروع کریں۔
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+[`n8n-nodes-brandloop`](https://www.npmjs.com/package/n8n-nodes-brandloop) BrandLoop کے لیے n8n کا سرکاری
+کمیونٹی نوڈ ہے۔ یہ دو نوڈز شامل کرتا ہے:
+
+- **BrandLoop:** کانٹیکٹس، ڈیلز، پیغامات، ورک فلوز اور اپائنٹمنٹس کے ساتھ کام کریں۔
+- **BrandLoop Trigger:** جب BrandLoop میں کچھ ہو (نیا کانٹیکٹ، فارم جمع ہوا، پیغام آیا، ڈیل جیتی گئی
+  اور بہت کچھ) تو n8n ورک فلو شروع کریں۔
+
+## انسٹال کریں
+
+n8n (سیلف ہوسٹڈ) میں: **Settings → Community Nodes → Install**، `n8n-nodes-brandloop` درج کریں، باکس
+ٹِک کریں اور انسٹال کریں۔
+
+یا کمانڈ لائن سے (مثلاً Docker میں یا queue mode میں چلنے والا n8n)، اسے n8n کے nodes فولڈر میں انسٹال کریں،
+پھر n8n ری اسٹارٹ کریں:
+
+```bash
+cd ~/.n8n/nodes
+npm install n8n-nodes-brandloop
+```
+
+## Credential
+
+ایک **BrandLoop API** credential بنائیں:
+
+| فیلڈ | ویلیو |
+| --- | --- |
+| BrandLoop URL | وہ پتہ جس پر آپ BrandLoop کھولتے ہیں، مثلاً `https://crm.example.com` |
+| API Key | BrandLoop ← **ترتیبات ← API کیز** ← نئی کی (`blp_` سے شروع ہوتی ہے)۔ دیکھیں [API کیز](/ur/developers/api-keys/)۔ |
+| Sub-Account ID | صرف ایجنسی کیز کے لیے: وہ سب اکاؤنٹ جس میں کام کرنا ہے |
+
+key کو صرف وہی scopes دیں جو ورک فلو کو چاہییں:
+
+| کس کے لیے | Scopes |
+| --- | --- |
+| کانٹیکٹس (ٹیگز اور نوٹس کے ساتھ) | `contacts:read`, `contacts:write` |
+| ڈیلز | `opportunities:read`, `opportunities:write`, `pipelines:read` |
+| پیغامات بھیجنا | `conversations:read`, `conversations:write`, `messages:send` |
+| کانٹیکٹ کو ورک فلو میں شامل کرنا | `workflows:read`, `workflows:write` |
+| اپائنٹمنٹس | `calendars:read`, `appointments:read`, `appointments:write` |
+| BrandLoop Trigger | `webhooks:read`, `webhooks:write` |
+
+**Test connection** key کو جانچتا ہے (`GET /api/v1/api-keys/current` کے ساتھ، جسے کوئی بھی key کال کر سکتی ہے) اور
+اگر URL یا key غلط ہو تو error دکھاتا ہے۔
+
+## BrandLoop نوڈ
+
+| Resource | Operations |
+| --- | --- |
+| Contact | Create، **Create or Update** (ای میل یا فون سے ملاتا ہے)، Get، Get Many (تلاش، ٹیگ)، Update، Delete، Add Tags، Remove Tags، Add Note |
+| Deal | Create، Get، Get for Contact، Update، Move to Stage، Delete |
+| Message | Send (منتخب چینل سے WhatsApp، SMS، ای میل…؛ متن یا WhatsApp ٹیمپلیٹ) |
+| Workflow | Add Contact (کسی کانٹیکٹ کے لیے BrandLoop ورک فلو شروع کریں) |
+| Appointment | Create، Get، Cancel |
+
+پائپ لائنز، مراحل، چینلز، ورک فلوز اور کیلنڈرز BrandLoop سے لوڈ ہونے والی فہرستوں سے چنے جاتے ہیں۔
+
+- ڈیل کی قیمتیں کرنسی کی بڑی اکائی میں ہوتی ہیں (`1250.50`)؛ BrandLoop انہیں سینٹس میں محفوظ کرتا ہے۔
+- **Update** اور **Create or Update** پر *Tags* کانٹیکٹ کے ٹیگز کو بدل دیتا ہے۔ موجودہ ٹیگز رکھنے کے لیے
+  **Add Tags** استعمال کریں۔
+- WhatsApp آزاد متن کی اجازت صرف کانٹیکٹ کے آخری پیغام کے 24 گھنٹے کے اندر دیتا ہے؛ ورنہ کوئی
+  منظور شدہ ٹیمپلیٹ بھیجیں۔
+- Errors میں BrandLoop کا اپنا پیغام دکھتا ہے، مثلاً *Bad request: This contact has no phone number for
+  WhatsApp*۔
+
+## BrandLoop Trigger
+
+events چنیں اور n8n ورک فلو فعال کریں۔ n8n، BrandLoop میں ایک webhook بناتا ہے
+(**ترتیبات ← ویب ہُکس**، نام `n8n: <workflow name>`) اور ورک فلو بند ہونے پر اسے ہٹا دیتا ہے۔
+ہر ڈیلیوری کو webhook کے سائننگ سیکرٹ سے جانچا جاتا ہے
+([Standard Webhooks](/ur/developers/webhooks/#دستخط-کی-تصدیق-کریں)، HMAC-SHA256، 5 منٹ کی ونڈو)؛
+باقی سب کو `401` ملتا ہے۔
+
+**Event Data** آؤٹ پٹ event کا ڈیٹا دیتا ہے (مثلاً `contact`، `opportunity`، `message`)
+اور ساتھ میں:
+
+- `_contactId`: وہ کانٹیکٹ جس کے بارے میں event ہے، اگلے BrandLoop مرحلے کے لیے تیار؛
+- `_event`، `_eventId`، `_createdAt`۔
+
+**Full Event** آؤٹ پٹ پورا event ویسا ہی دیتا ہے جیسا BrandLoop نے بھیجا۔
+
+## باقی سب کچھ: HTTP Request نوڈ
+
+[REST API](/ur/developers/rest-api/) کے کسی بھی دوسرے حصے کے لیے (اپنی انسٹال پر `/api/docs` دیکھیں)،
+n8n کا **HTTP Request** نوڈ **Authentication → Predefined credential type → BrandLoop API** کے ساتھ استعمال کریں۔
+یہ وہی credential استعمال کرتا ہے۔
+
+<Aside type="caution">
+  **اسی سرور یا نجی نیٹ ورک پر n8n:** BrandLoop نجی یا لوکل پتوں (`localhost`، `10.x`، `192.168.x`) پر
+  webhooks نہیں بھیجتا، جب تک BrandLoop کی `.env` میں `WEBHOOK_ALLOW_PRIVATE_HOSTS=true` نہ ہو۔
+  اگر n8n اپنے پبلک HTTPS پتے پر ہو تو اس کی ضرورت نہیں۔
+</Aside>

@@ -1,0 +1,75 @@
+---
+title: کیلنڈر sync (Google اور Outlook)
+description: BrandLoop CRM کی بکنگز اور ٹیم ممبرز کے اپنے Google یا Outlook کیلنڈرز کے درمیان دو طرفہ sync۔
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+ٹیم ممبرز اپنا **Google Calendar** یا **Outlook** کیلنڈر جوڑ سکتے ہیں:
+
+- **مصروف اوقات:** جب کسی بکنگ کیلنڈر کا کوئی میزبان ہو تو اس کے جڑے ہوئے کیلنڈرز کے مصروف اوقات
+  بکنگ پیج پر اور AI ایجنٹ کے لیے سلاٹ بند کر دیتے ہیں۔ فارغ (free) ایونٹس سلاٹ بند نہیں کرتے۔ عملہ پھر بھی ان
+  اوقات پر بکنگ کر سکتا ہے۔
+- **بکنگز:** ممبر جس بکنگ کا میزبان ہو وہ اس کے چنے ہوئے کیلنڈر میں ایک ایونٹ کے طور پر شامل ہوتی ہے (عنوان،
+  کانٹیکٹ کی تفصیلات، نوٹس، مقام)۔ وقت بدلنے، منسوخ کرنے، مکمل نشان زد کرنے یا نوٹس بدلنے سے ایونٹ
+  اپ ڈیٹ ہوتا ہے یا ہٹ جاتا ہے۔
+
+ایجنسی مالک apps ایک بار سیٹ کرتا ہے؛ پھر ہر ممبر اپنا کیلنڈر خود جوڑتا ہے۔
+
+## 1. apps بنائیں (ایجنسی مالک)
+
+ایجنسی **اپنی** Google اور/یا Microsoft app استعمال کرتی ہے۔ ایک یا دونوں سیٹ کریں۔
+
+BrandLoop میں **ترتیبات ← ایجنسی ← کیلنڈر sync کی apps** کھولیں۔ ہر app اپنا **Redirect URI** دکھاتی ہے:
+
+| App | Redirect URI |
+| --- | --- |
+| Google | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/google/callback` |
+| Microsoft | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/microsoft/callback` |
+
+### Google
+
+<Steps>
+
+1. Google Cloud میں web application کے لیے ایک OAuth client بنائیں۔
+2. BrandLoop میں دکھایا گیا Google redirect URI شامل کریں۔
+3. `calendar.readonly` اور `calendar.events` scopes مانگیں۔
+4. **Client ID** اور **Client secret** کو **کیلنڈر sync کی apps** میں پیسٹ کر کے محفوظ کریں۔
+
+</Steps>
+
+### Microsoft (Outlook)
+
+<Steps>
+
+1. Microsoft Entra (Azure) میں ایک app رجسٹر کریں اور BrandLoop میں دکھایا گیا Microsoft redirect URI شامل کریں۔
+2. delegated permissions `Calendars.ReadWrite`، `User.Read`، `offline_access`، `openid` اور
+   `email` شامل کریں۔
+3. **Application (client) ID**، **Client secret** اور **Directory** کو **کیلنڈر sync کی apps** میں پیسٹ کر کے
+   محفوظ کریں۔
+
+</Steps>
+
+<Aside>
+  یہی Google app سوشل پلانر میں [Google Business Profile](/ur/setup/linkedin-google-business/) جوڑنے
+  کے لیے بھی استعمال ہوتی ہے۔
+</Aside>
+
+## 2. کیلنڈر جوڑیں (ہر ممبر)
+
+<Steps>
+
+1. **ترتیبات ← پروفائل ← جڑے ہوئے کیلنڈر** کھولیں۔
+2. **Google Calendar جوڑیں** یا **Outlook جوڑیں** پر کلک کریں اور سائن اِن کریں۔
+3. چنیں کہ بکنگز کس کیلنڈر میں جائیں (یا کسی میں نہیں)، اور کن کیلنڈرز میں ٹکراؤ دیکھا جائے۔
+
+</Steps>
+
+کنکشن صارف کا ہوتا ہے، اس لیے یہ ہر اس سب اکاؤنٹ میں شمار ہوتا ہے جہاں وہ کسی کیلنڈر کا میزبان ہو۔
+Tokens خفیہ کر کے محفوظ ہوتے ہیں۔
+
+- جو سائن اِن کام کرنا چھوڑ دے اس پر **دوبارہ جوڑیں** لکھا آتا ہے۔
+- الگ کرنے پر پہلے سے شامل ایونٹس رہتے ہیں۔
+- جو کیلنڈر پڑھا نہ جا سکے اسے چھوڑ دیا جاتا ہے، تاکہ بکنگ پیج چلتا رہے۔

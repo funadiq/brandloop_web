@@ -72,6 +72,10 @@ sets the page size (contacts: up to 200, default 50). Contact lists also take `q
 | Social | `social/*` | `social:*` |
 | Links | `links`, `links/report` | `links:*` |
 | Webhooks | `webhooks` | `webhooks:*` |
+| Reports | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`; `agency/reports/overview` for agency keys | `reports:read`; `sub_accounts:read` for the overview |
+| Snapshots (agency keys) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
+| Sub-account transfers | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | Agency owner |
+| The key itself | `api-keys/current`: the key's own name, scopes and sub-account | Any key |
 
 Check the reference on your install for the exact paths and fields.
 

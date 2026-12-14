@@ -13,8 +13,8 @@ sidebar:
 - duration and weekly hours, in the calendar's own time zone, and dates with other hours;
 - buffers before and after, minimum notice, how far ahead people may book, and a daily limit;
 - an optional host (a team member);
-- the confirmation and up to 5 reminders (for example 1 day and 1 hour before), by email or WhatsApp
-  template. Texts take fields such as `{{appointment.date}}`, `{{appointment.time}}` and
+- the confirmation and up to 5 reminders (for example 1 day and 1 hour before), by email, WhatsApp
+  template or SMS. With an SMS channel, you can also send an SMS confirmation after booking. Texts take fields such as `{{appointment.date}}`, `{{appointment.time}}` and
   `{{appointment.manage_url}}`.
 
 ## The booking page
@@ -36,3 +36,18 @@ Each calendar has a public page at `/book/<link>`. Share it on your website, Wha
   another booking).
 - Open an appointment to reschedule or cancel it, or mark it **completed** or **no-show**.
 - Workflows can start when an appointment is booked or cancelled.
+
+## Connect your Google or Outlook calendar
+
+Each team member can connect their own calendar in **Settings → Profile → Connected calendars**:
+**Connect Google Calendar** or **Connect Outlook**. The agency sets this up once (see
+[Calendar sync](/setup/calendar-sync/)).
+
+- Choose which calendar your bookings go to (or none), and which calendars are checked for conflicts.
+- **Busy times:** when you are the host of a calendar, busy times in your connected calendars block
+  those times on the booking page and for the AI assistant. Events marked free do not block. Staff
+  can still book over them.
+- **Bookings:** each booking you host is added to your calendar as an event. Moving, cancelling or
+  completing the booking, or editing its notes, updates or removes the event.
+- If the sign-in stops working, the calendar shows **Connect again**. Disconnecting leaves the events
+  already added.

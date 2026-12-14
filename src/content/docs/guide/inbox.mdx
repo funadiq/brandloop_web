@@ -1,14 +1,14 @@
 ---
 title: Inbox
-description: Answer WhatsApp, email, web chat, Messenger and Instagram messages from one shared inbox in BrandLoop CRM.
+description: Answer WhatsApp, SMS, email, web chat, Messenger and Instagram messages from one shared inbox in BrandLoop CRM.
 sidebar:
   order: 5
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-The **Inbox** brings every conversation of the sub-account into one place: WhatsApp, email, web chat,
-Facebook Messenger and Instagram DMs. New messages and replies appear live for the whole team.
+The **Inbox** brings every conversation of the sub-account into one place: WhatsApp, SMS, email, web
+chat, Facebook Messenger and Instagram DMs. New messages and replies appear live for the whole team.
 
 Channels are connected by admins in **Settings → Channels** (see the [setup guides](/setup/)).
 
@@ -38,6 +38,16 @@ the preview and send.
   On Messenger and Instagram, replies are allowed for 24 hours, then for up to 7 days as a team member.
   After 7 days, wait for the person to write again.
 </Aside>
+
+## SMS
+
+SMS channels are connected by an admin in **Settings → Channels** (see [SMS](/setup/sms/)).
+
+- SMS is **text only**, up to 1600 characters.
+- The box shows how many SMS parts the text takes: 160 characters per part, or 70 for Urdu, Arabic
+  or emoji.
+- A customer who replies **STOP** is opted out of SMS (WhatsApp is separate); **START** opts them
+  back in.
 
 ## Assign and close
 
