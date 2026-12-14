@@ -1,0 +1,75 @@
+---
+title: Calendar sync (Google and Outlook)
+description: Two-way sync between BrandLoop CRM bookings and team members' own Google or Outlook calendars.
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Team members can connect their own **Google Calendar** or **Outlook** calendar:
+
+- **Busy times:** when a booking calendar has a host, the host's busy times in their connected
+  calendars block slots on the booking page and for the AI agent. Free events do not block. Staff can
+  still book over them.
+- **Bookings:** each booking a member hosts is added to their chosen calendar as an event (title,
+  contact details, notes, location). Moving, cancelling, marking completed or editing notes updates or
+  removes the event.
+
+The agency owner sets up the apps once; then each member connects their own calendar.
+
+## 1. Create the apps (agency owner)
+
+The agency uses **its own** Google and/or Microsoft app. Set up one or both.
+
+In BrandLoop, open **Settings → Agency → Calendar sync apps**. Each app shows its **redirect URI**:
+
+| App | Redirect URI |
+| --- | --- |
+| Google | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/google/callback` |
+| Microsoft | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/microsoft/callback` |
+
+### Google
+
+<Steps>
+
+1. In Google Cloud, create an OAuth client for a web application.
+2. Add the Google redirect URI shown in BrandLoop.
+3. Request the scopes `calendar.readonly` and `calendar.events`.
+4. Paste the **client ID** and **client secret** in **Calendar sync apps** and save.
+
+</Steps>
+
+### Microsoft (Outlook)
+
+<Steps>
+
+1. In Microsoft Entra (Azure), register an app and add the Microsoft redirect URI shown in BrandLoop.
+2. Add the delegated permissions `Calendars.ReadWrite`, `User.Read`, `offline_access`, `openid` and
+   `email`.
+3. Paste the **client ID**, **client secret** and the **directory** in **Calendar sync apps** and
+   save.
+
+</Steps>
+
+<Aside>
+  The Google app is also used to connect [Google Business Profile](/setup/linkedin-google-business/)
+  in the social planner.
+</Aside>
+
+## 2. Connect a calendar (each member)
+
+<Steps>
+
+1. Open **Settings → Profile → Connected calendars**.
+2. Click **Connect Google Calendar** or **Connect Outlook** and sign in.
+3. Choose which calendar bookings go to (or none), and which calendars are checked for conflicts.
+
+</Steps>
+
+A connection belongs to the user, so it counts in every sub-account where they host a calendar.
+Tokens are stored encrypted.
+
+- A sign-in that stops working is marked **Connect again**.
+- Disconnecting leaves the events already added.
+- A calendar that cannot be read is skipped, so the booking page keeps working.

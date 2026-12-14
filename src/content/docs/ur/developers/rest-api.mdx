@@ -72,6 +72,10 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 | سوشل | `social/*` | `social:*` |
 | لنکس | `links`, `links/report` | `links:*` |
 | Webhooks | `webhooks` | `webhooks:*` |
+| رپورٹس | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`؛ ایجنسی کیز کے لیے `agency/reports/overview` | `reports:read`؛ overview کے لیے `sub_accounts:read` |
+| اسنیپ شاٹس (ایجنسی کیز) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
+| سب اکاؤنٹ کی منتقلی | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | ایجنسی مالک |
+| خود key | `api-keys/current`: key کا اپنا نام، scopes اور سب اکاؤنٹ | کوئی بھی key |
 
 صحیح paths اور فیلڈز کے لیے اپنی انسٹال پر حوالہ دیکھیں۔
 

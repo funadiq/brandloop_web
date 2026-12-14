@@ -1,0 +1,56 @@
+---
+title: SMS
+description: Connect an SMS channel to BrandLoop CRM with Twilio, Vonage, an Android phone or any HTTP SMS gateway.
+sidebar:
+  order: 2.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Each sub-account brings its **own SMS provider** and pays it directly. BrandLoop works with four kinds
+of provider: **Twilio**, **Vonage**, an **Android phone** (with the free SMS Gateway for Android app)
+or any **HTTP gateway**.
+
+## Connect the channel
+
+<Steps>
+
+1. In the sub-account: **Settings → Channels → Connect channel → SMS**.
+2. Choose the provider and enter its details (see the table below).
+3. Save, then open **Webhook & test** on the channel. It shows the channel's **webhook URL** and sends
+   a test SMS.
+4. Set that webhook URL at the provider, as shown in the last column of the table, so incoming SMS
+   (and delivery reports, where the provider sends them) reach BrandLoop.
+
+</Steps>
+
+| Provider | What to enter | Incoming SMS and delivery reports |
+| --- | --- | --- |
+| Twilio | Account SID, auth token, a Twilio number or a Messaging Service SID (`MG…`) | Paste the webhook URL under the number's **A message comes in**. Delivery reports come by themselves (the signature is checked). |
+| Vonage | API key and secret, a number or a sender name of up to 11 letters | Paste the URL as both the **inbound** and the **delivery receipt** webhook. |
+| Android phone | Username and password of the [SMS Gateway for Android](https://sms-gate.app) cloud (or private) server; optional signing key | Set on the phone gateway for you. With a signing key, every webhook is checked. |
+| HTTP gateway | A send URL with `{to}`, `{to_digits}`, `{from}`, `{text}`; GET or POST (form or JSON body); secret headers; optional success text | Any gateway that can forward incoming SMS to the URL (GET or POST with `from` and `text`). |
+
+Each channel has its own webhook URL with a secret token, in the form
+`/api/v1/webhooks/sms/<channel>/<token>`. Keep it private.
+
+## Using SMS
+
+- **Inbox:** text only, up to 1600 characters. The composer shows how many SMS parts a text takes
+  (160 characters per part, 70 for Urdu, Arabic or emoji).
+- **Workflows:** the **Send message** step on an SMS channel.
+- **Campaigns:** **Campaigns → New campaign → SMS**. The text takes merge fields and, by default, a
+  *Reply STOP to opt out* line in the sub-account's language.
+- **Appointments:** a calendar's messages can use an SMS channel, with an optional SMS confirmation
+  after booking and SMS reminders.
+
+## Opt-outs
+
+A contact who sends `STOP` is opted out of SMS; `START` opts them back in. This is separate from
+WhatsApp. Contacts who opted out of SMS are left out of SMS campaigns.
+
+<Aside type="caution">
+  BrandLoop refuses gateways on private network addresses (for example `192.168.x` or `10.x`, such as
+  a private SMS Gateway server on your own network). To allow them, the server admin sets
+  `WEBHOOK_ALLOW_PRIVATE_HOSTS=true` in BrandLoop's `.env`.
+</Aside>

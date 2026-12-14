@@ -41,21 +41,48 @@ A workflow that is not ready shows the steps to fix in red.
 | Communicate | Send message, Send WhatsApp template, Notify a user |
 | Contact | Add tag, Remove tag, Assign owner, Add note, Add task |
 | Deals | Create deal, Move deal |
-| Flow | Wait (minutes, hours or days), Send webhook |
+| Flow | Condition (if / else), Wait (minutes, hours or days), Wait for reply, Stop workflow, Send webhook |
 
 Text fields take **merge fields**: choose **Insert field**, or type for example
 `{{contact.first_name}}`. Forms and webhooks add their own fields, such as `{{payload.message}}`.
+
+**Send message** also sends SMS: choose an SMS channel. A reply of **STOP** opts the contact out of
+SMS, and **START** opts them back in.
 
 <Aside type="caution">
   WhatsApp only delivers free text within 24 hours of the contact's last message. To reach contacts
   after that, use a **Send WhatsApp template** step.
 </Aside>
 
+## Conditions, wait for reply and stop
+
+- **Condition (if / else)** checks up to 10 conditions, with **all** or **any** of them true. It then
+  runs its **Yes** or **No** steps, and goes on with the steps below it. A condition can sit inside
+  another one, up to 3 levels deep. A workflow has at most 100 steps in all.
+- **Wait for reply** waits up to the time you set, and goes on as soon as the contact writes on any
+  channel. Put a condition **Contact replied is Yes / No** after it to decide what comes next.
+- **Stop workflow** ends the run there.
+
+A condition can check:
+
+- a tag;
+- email, phone, name, company or source;
+- a custom field;
+- a form answer or webhook field, such as `payload.budget`;
+- the owner;
+- the deal's pipeline, stage, status or value (the trigger's deal, else the contact's latest deal);
+- the channel and text of the message;
+- whether the contact replied;
+- the hour or weekday, in the sub-account's time zone.
+
+Rules: **is**, **is not**, **contains**, **is empty**, **greater than** and **less than** (for numbers
+and dates). A value such as `price, qeemat` means any one of them.
+
 ## Runs
 
 The **Runs** tab lists every contact that went through the workflow: in progress, waiting (with the
-time of the next step), completed or failed, with a step-by-step log. You can **Stop run** for one
-contact.
+time of the next step), completed or failed, with a step-by-step log. The log shows which branch a
+run took and which conditions held. You can **Stop run** for one contact.
 
 - A contact runs through a workflow **once**, unless **Allow re-entry** is on in the workflow's
   settings (then at most 10 times an hour).

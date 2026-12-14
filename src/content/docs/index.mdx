@@ -4,7 +4,7 @@ description: Self-hosted, white-label CRM and marketing automation for agencies 
 template: splash
 hero:
   title: BrandLoop CRM
-  tagline: Self-hosted, white-label CRM and marketing automation for agencies and small businesses. Inbox, workflows, bookings, forms, campaigns, social and an AI assistant, on your own server.
+  tagline: Self-hosted, white-label CRM and marketing automation for agencies and small businesses. Inbox, workflows, bookings, forms, campaigns, social, reports and an AI assistant, on your own server.
   actions:
     - text: See pricing
       link: /pricing/
@@ -20,28 +20,29 @@ import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
 
 <CardGrid>
   <Card title="Shared inbox" icon="comment">
-    WhatsApp (Cloud API), email, web chat, Facebook Messenger and Instagram DMs in one inbox, with live
-    updates for the whole team.
+    WhatsApp (Cloud API), email, SMS, web chat, Facebook Messenger and Instagram DMs in one inbox, with
+    live updates for the whole team.
   </Card>
   <Card title="Contacts and pipelines" icon="list-format">
-    Contacts with tags and custom fields, deal pipelines with stages, tasks and notes, and a dashboard
-    of what needs attention today.
+    Contacts with tags and custom fields, deal pipelines with stages, tasks and notes, a dashboard of
+    what needs attention today, and reports on sales, leads and the team.
   </Card>
   <Card title="Workflows" icon="random">
     Triggers such as a new contact, a tag, a deal stage, a message, a form or a booking start steps:
-    send a message, tag, assign, create a deal, wait, call a webhook.
+    send a message, tag, assign, create a deal, wait, call a webhook, with if/else conditions and
+    wait-for-reply.
   </Card>
   <Card title="AI assistant" icon="star">
     Answers customers from your own knowledge base, books appointments and hands over to a person
     when it should. Claude or any OpenAI-compatible service, with your own key.
   </Card>
   <Card title="Bookings, forms and campaigns" icon="document">
-    Public booking pages with reminders, embeddable lead forms with spam protection, and WhatsApp or
-    email broadcasts that always respect opt-outs.
+    Public booking pages synced with Google and Outlook calendars, multi-step lead forms with spam
+    protection, and WhatsApp, email or SMS broadcasts that always respect opt-outs.
   </Card>
   <Card title="Social planner" icon="instagram">
-    Plan, approve and publish posts to Facebook Pages and Instagram, answer comments, and see the
-    numbers for each post.
+    Plan, approve and publish posts to Facebook, Instagram, LinkedIn and Google Business Profile,
+    answer comments and reviews, and see the numbers for each post.
   </Card>
 </CardGrid>
 
@@ -49,7 +50,8 @@ import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
 
 <CardGrid>
   <Card title="Sub-accounts" icon="puzzle">
-    Run each client business as its own sub-account, with its own team, channels and data.
+    Run each client business as its own sub-account, with its own team, channels and data. Start new
+    clients from a snapshot and move a sub-account to another server with all its data.
   </Card>
   <Card title="White-label" icon="pencil">
     On Agency and Unlimited licenses, put your own name, logo, icon and colour on the app, the emails
@@ -60,8 +62,9 @@ import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
     updates with automatic rollback.
   </Card>
   <Card title="Bring your own keys" icon="padlock">
-    Every paid service (WhatsApp, Meta, email, AI, Google) uses your own account and key. No
-    per-message markup from us.
+    Every paid service (WhatsApp, Meta, email, SMS, AI, Google) uses your own account and key. No
+    per-message markup from us. Connect anything else through the API, webhooks or the official n8n
+    node.
   </Card>
 </CardGrid>
 

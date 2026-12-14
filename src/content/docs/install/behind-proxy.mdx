@@ -95,6 +95,13 @@ forwarding in the panel's place for the domain's own Apache or Nginx settings.
 - To send plain HTTP to HTTPS, add `Redirect permanent / https://<domain>/` in the same folder under
   `std/` instead of `ssl/`.
 
+### Large uploads
+
+Importing a big sub-account (**Settings → Sub-accounts → Import**, see
+[Moving a sub-account](/admin/moving-sub-accounts/)) sends the whole export file in one upload. Raise
+`client_max_body_size` in the Nginx block above (for example `2g`), or in Apache set
+`LimitRequestBody 0` (no limit) or a size in bytes in the same include file.
+
 ### CSF firewall (cPanel)
 
 CSF rejects connections from the server to itself on ports missing from `TCP_OUT`, and Docker reaches

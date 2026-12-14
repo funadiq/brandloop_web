@@ -1,17 +1,19 @@
 ---
 title: Campaigns
-description: Send a WhatsApp template or an email to many contacts at once in BrandLoop CRM, with opt-outs respected.
+description: Send a WhatsApp template, an SMS or an email to many contacts at once in BrandLoop CRM, with opt-outs respected.
 sidebar:
   order: 9
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-**Campaigns** (sidebar, admins) send one approved WhatsApp template or one email to many contacts.
+**Campaigns** (sidebar, admins) send one approved WhatsApp template, one SMS or one email to many
+contacts.
 
 ## Create a campaign
 
-1. **Channel and message:** a WhatsApp template, or an email with subject, preview text and body.
+1. **Channel and message:** a WhatsApp template, an SMS text, or an email with subject, preview text
+   and body.
 2. **Audience:** contacts with any or all of some tags, minus contacts with other tags, plus optional
    filters (source, owner, added between two dates, a custom field). The page shows how many it
    reaches and why others are left out.
@@ -34,6 +36,12 @@ Merge fields: `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full
 `{{contact.email}}`, `{{contact.phone}}`, `{{contact.company}}`, `{{custom.<key>}}`,
 `{{sub_account.name}}`, `{{campaign.unsubscribe_url}}`.
 
+### Writing the SMS
+
+Choose **Campaigns → New campaign → SMS** and an SMS channel. The text takes the same merge fields.
+By default a *Reply STOP to opt out* line is added, in the sub-account's language. Contacts who opted
+out of SMS are left out.
+
 ## While it sends
 
 - **Pace:** messages per minute (WhatsApp 60, email 30 by default), changeable while sending.
@@ -48,6 +56,6 @@ links to the conversation. Email has no delivery or read receipts.
 
 <Aside title="Opt-outs are always respected">
   Contacts who opted out are never included, and are skipped if they opt out mid-campaign. On
-  WhatsApp, a reply of only `STOP` opts out and `START` opts back in. Every email has an unsubscribe
-  link and the one-click unsubscribe button in Gmail and Outlook.
+  WhatsApp and SMS, a reply of only `STOP` opts out and `START` opts back in. Every email has an
+  unsubscribe link and the one-click unsubscribe button in Gmail and Outlook.
 </Aside>

@@ -10,6 +10,9 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 A webhook sends an HTTP `POST` to your URL whenever something happens in a sub-account: a new
 contact, a deal won, a message received and more.
 
+For n8n, the easiest way is the [BrandLoop Trigger node](/developers/n8n/#brandloop-trigger): it
+creates the webhook and checks the signature for you.
+
 ## Create a webhook
 
 **Settings → Webhooks → New webhook** (account admins): enter the **endpoint URL** and pick the

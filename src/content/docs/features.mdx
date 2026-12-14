@@ -23,6 +23,8 @@ license tier sets how many sub-accounts you can run and whether you can white-la
   templates for messages outside the 24-hour window.
 - **Email** channels over IMAP and SMTP (any provider), checked every minute.
 - **Web chat** widget for any website: one embed code, live replies.
+- **SMS** through Twilio, Vonage, an Android phone (SMS Gateway for Android) or any HTTP SMS gateway,
+  with `STOP` and `START` replies handled.
 - **Facebook Messenger and Instagram DMs**, plus comments on your posts.
 - Real-time updates for the team, and browser push notifications (also on iPhone as a Home Screen app),
   with quiet hours.
@@ -33,21 +35,27 @@ license tier sets how many sub-accounts you can run and whether you can white-la
   sent, appointment booked or cancelled, social comment received, an inbound webhook, or manual.
 - Steps: send a message or WhatsApp template, add or remove a tag, assign an owner, create or move a
   deal, add a note or task, notify a user, wait, and send a webhook.
+- **Conditions (if / else)** on tags, contact fields, custom fields, form answers, the deal, the
+  message, replies or the time of day, nested up to 3 levels; **wait for reply** and **stop**.
 - Merge fields such as `{{contact.first_name}}`, a step-by-step log for each run, and safe editing:
-  runs in progress keep the steps they started with.
+  runs in progress keep the steps they started with. The log shows which branch each run took.
 
 ## Calendar and booking pages
 
 - Services people can book, with weekly hours in their own time zone, buffers, minimum notice and
   daily limits.
 - A public booking page for each calendar; visitors pick a time in their own time zone.
-- Confirmations and up to five reminders by email or WhatsApp, and a link to move or cancel.
+- Confirmations and up to five reminders by email, WhatsApp or SMS, and a link to move or cancel.
+- **Google Calendar and Outlook sync:** each team member's busy times block slots, and their bookings
+  are added to their own calendar.
 - A team calendar to book, reschedule and mark appointments completed or no-show.
 
 ## Forms
 
 - Lead forms with text, email, phone, number, date, choice, consent, file upload and hidden tracking
   fields.
+- **Multi-step forms** with a progress bar, and questions or steps shown only when an earlier answer
+  fits.
 - A public page for each form and an embed code for any website.
 - Attribution (page, referrer, UTM values, ad click IDs) kept with each submission.
 - Spam protection without third parties: a honeypot, rate limits and a self-hosted proof of work.
@@ -55,8 +63,9 @@ license tier sets how many sub-accounts you can run and whether you can white-la
 
 ## Broadcast campaigns
 
-- One approved WhatsApp template or one email to many contacts, chosen by tags and filters.
-- Opt-out is always respected, including `STOP` replies on WhatsApp and one-click unsubscribe in email.
+- One approved WhatsApp template, one email or one SMS to many contacts, chosen by tags and filters.
+- Opt-out is always respected, including `STOP` replies on WhatsApp and SMS and one-click unsubscribe in
+  email.
 - Send now or schedule, control the pace, pause and resume, and send a test first.
 - A report with sent, delivered, read, failed and skipped recipients.
 
@@ -73,9 +82,12 @@ license tier sets how many sub-accounts you can run and whether you can white-la
 
 - Plan, schedule and publish posts, reels and stories to Facebook Pages and Instagram business
   accounts, with platform rules checked before anything goes out.
+- **LinkedIn** (personal profiles and Company Pages) and **Google Business Profile** posts, with the
+  numbers each platform shares.
 - Media library, AI captions, and a month calendar of posts.
 - Team approval and client approval links (no login needed for the client).
 - Post and account numbers, comments with public and private replies, and DMs in the inbox.
+- LinkedIn Company Page comments and Google reviews, answered from the same place.
 
 ## Links, lead sources and Google Analytics
 
@@ -85,16 +97,29 @@ license tier sets how many sub-accounts you can run and whether you can white-la
 - A lead sources report: leads, customers and won value by source, campaign, channel, link or post.
 - GA4 website visits next to your leads, through a free read-only Google service account.
 
+## Reports
+
+- Sales, leads, team, conversations, appointments and workflows for any period, compared with the
+  period before, in each sub-account's time zone and currency.
+- An all-sub-accounts view for the agency, CSV download and a clean printout.
+- A summary email every Monday for admins and agency owners.
+
 ## Integrations and API
 
 - REST API with scoped API keys and OpenAPI documentation.
 - Outgoing webhooks for n8n, Zapier and Make, signed with the Standard Webhooks format, retried for
   about 22 hours, with a delivery log.
 - Inbound webhooks that start a workflow from any system that can send a `POST`.
+- The official **n8n node** (`n8n-nodes-brandloop`): contacts, deals, messages, workflows and
+  appointments, and a trigger for BrandLoop events.
 
 ## Agency, security and white-label
 
 - Sub-accounts, teams and roles; the agency can see and manage every sub-account.
+- **Snapshots:** keep a sub-account's setup (pipelines, workflows, forms, calendars, fields, tags, AI
+  instructions) as a template for new clients, also as a file for another install.
+- **Move a sub-account** to another BrandLoop server with all its data and files, keys protected by
+  a password.
 - Two-factor sign-in with an authenticator app, email codes, passkeys or WhatsApp codes, backup codes,
   and a list of active sessions.
 - **White-label** (Agency and Unlimited): your own name, logos, icon, colour and support contact in
