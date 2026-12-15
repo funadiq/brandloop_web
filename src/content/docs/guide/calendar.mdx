@@ -17,6 +17,19 @@ sidebar:
   template or SMS. With an SMS channel, you can also send an SMS confirmation after booking. Texts take fields such as `{{appointment.date}}`, `{{appointment.time}}` and
   `{{appointment.manage_url}}`.
 
+## Payment when booking
+
+A calendar can ask for a deposit or the full price before a booking is confirmed: in the calendar's
+settings, switch on **Pay when booking** and set the amount, the currency and how long the time is
+held (10 minutes to 24 hours, 30 minutes by default). Online payment for that currency must be set
+up first in **Settings → Payments** (see [Online payments](/setup/payments/)).
+
+- The booking page says how much is paid now, and the button reads **Continue to payment**.
+- Booking holds the time and takes the customer to the payment page. Once paid, the booking is
+  confirmed and the confirmation and reminders go out as usual.
+- If it is not paid in time, the booking is cancelled (*Not paid in time*) and the time is free again.
+- Bookings made by the team, the API or the AI assistant need no payment.
+
 ## The booking page
 
 Each calendar has a public page at `/book/<link>`. Share it on your website, WhatsApp or social media.

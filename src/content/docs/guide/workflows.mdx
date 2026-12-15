@@ -31,6 +31,9 @@ A workflow that is not ready shows the steps to fix in red.
 | Form sent | One form, or any |
 | Appointment booked, Appointment cancelled | One calendar, or any |
 | Social comment received | Account, and words the comment contains |
+| Invoice paid, Invoice overdue | Overdue starts once per invoice, the day after its due date |
+| Quote accepted, Quote declined | |
+| Payment link paid | One payment link, or any |
 | Webhook received | A secret URL any system can post to ([details](/developers/inbound-webhooks/)) |
 | Added by hand or API | From the **Runs** tab (**Add contact**) or the API |
 
@@ -41,10 +44,18 @@ A workflow that is not ready shows the steps to fix in red.
 | Communicate | Send message, Send WhatsApp template, Notify a user |
 | Contact | Add tag, Remove tag, Assign owner, Add note, Add task |
 | Deals | Create deal, Move deal |
+| Payments | Send an invoice |
 | Flow | Condition (if / else), Wait (minutes, hours or days), Wait for reply, Stop workflow, Send webhook |
 
 Text fields take **merge fields**: choose **Insert field**, or type for example
 `{{contact.first_name}}`. Forms and webhooks add their own fields, such as `{{payload.message}}`.
+Invoice, quote and payment link triggers add `{{invoice.number}}`, `{{invoice.total}}`,
+`{{invoice.due_amount}}`, `{{invoice.due_date}}`, `{{invoice.link}}`, `{{quote.number}}`,
+`{{quote.total}}`, `{{quote.link}}` and `{{payment_link.title}}`.
+
+**Send an invoice** bills the contact: a product (or your own description), the amount and currency,
+sent by email and/or WhatsApp with the messages set in **Settings → Payments**. Later steps can use
+`{{invoice.link}}`. See [Invoices](/guide/invoices/).
 
 **Send message** also sends SMS: choose an SMS channel. A reply of **STOP** opts the contact out of
 SMS, and **START** opts them back in.

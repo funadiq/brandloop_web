@@ -1,0 +1,115 @@
+---
+title: Websites and landing pages
+description: Build a business website, landing pages and a blog in BrandLoop CRM from ready sections and templates, with SEO checks, schema markup and your own domain.
+sidebar:
+  order: 11.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Websites** in the sidebar (sub-account admins) builds a small website or a landing page from ready
+sections. Pages are made on the server, so they load fast and search engines read them well. The
+agency can switch websites off for a business in its plan (see [Billing](/admin/billing/)).
+
+## Create a website
+
+1. **Websites → New website** and give it a name.
+2. Under **Start from**, choose **Blank** or a template: **Clinic/dentist**, **Real estate/builders**,
+   **Travel/tours** or **Agency/services**.
+3. A template adds Home, About, Services and Contact pages and one landing page, with its look, menu
+   and footer. The text is an example to change; there are no photos, add your own. The business's
+   first form and booking calendar are linked in where they fit.
+
+Every page starts as a **draft**. Nothing is public until you publish it.
+
+A business can have up to 10 websites, 50 pages per website and 40 sections per page.
+
+## The page editor
+
+- **Left:** the page's sections. Move them up or down, copy or delete them (with **Undo**).
+- **Middle:** a live preview as desktop, tablet or phone. Click a section to select it.
+- **Right:** the settings of the selected section.
+
+Changes are saved by themselves a second after you stop typing, as long as every field is valid.
+Fields with a problem turn red.
+
+### Sections
+
+Hero, Features, About, Stats, Testimonials, Pricing, FAQ, Gallery, Team, Logos, Video, Call to action,
+Form, Booking, Contact, Text, Latest posts and Custom HTML. Most have two or three layouts. Each
+section also has a background (default, light, brand, dark or an image), spacing, an anchor name for
+menu links, and can be hidden on phones or on computers.
+
+- **Form** and **Booking** show the business's own forms and booking calendars. Booking can open the
+  booking page or show it **on the page**.
+- **Video** takes YouTube (without cookies) or Vimeo links.
+- **Custom HTML** runs in a closed frame: its scripts cannot reach the page or the visitor's cookies.
+- Images come from the media library, an upload or an `https://` address.
+
+### Write with AI
+
+Each section (except Custom HTML) has **Write with AI**. Describe the business in a line or two and
+the AI writes new text for that section, in the website's language. Layout, images, icons and links
+stay as they are, and **Undo** brings the old text back. It uses the sub-account's AI service (see
+[AI keys](/setup/ai/)).
+
+## Publish and versions
+
+- **Publish** makes the draft live. Later changes stay in the draft until you **Publish changes**.
+- **Unpublish** takes the page off the website.
+- **Versions** keeps the last 20 publishes; any of them can be brought back into the draft.
+- **Page settings:** title, address (`about`, `services/dental`; empty is the home page), layout
+  (with the website's menu and footer, or **blank** for a landing page) and search settings.
+
+## Website settings
+
+Name, address and language (English, Urdu or Arabic, right to left); the look (brand colour or your
+own, font, corners, buttons); the menu bar (logo, title, links, a button, sticky or not); the footer
+(text, links, social profiles); search and sharing defaults and favicon; a WhatsApp button; and your
+Google Analytics 4 ID and Meta Pixel.
+
+**Business** fills the business details search engines show: type (dentist, clinic, real estate
+agency, travel agency and more), name, phone, email, address, opening hours and price range.
+
+## Where the website is shown
+
+- Without its own domain, a website opens at `/p/<website>/` on the agency's or the business's
+  domain.
+- To use your own domain, add it in **Settings → Domains** and set **Shows** to the website (see
+  [Custom domains](/admin/domains/)).
+
+## Search engines and AI search
+
+- **SEO** in the editor's toolbar gives the page a score out of 100, a preview of how it looks in
+  Google, and what to fix: title and description length, one main heading, enough words, image
+  descriptions, a share image, broken links, the same title as another page, and business details
+  on the home page.
+- Each live page carries schema.org data (website, business, breadcrumbs and FAQ) for search engines.
+- Each website has `sitemap.xml`, `robots.txt` and `llms.txt`, a short guide to the site for AI
+  assistants (it can be switched off under search and sharing).
+- A page can be hidden from search engines (**noindex**).
+
+## Blog
+
+The **Blog** tab of a website switches the blog on and lists its posts.
+
+- **New post**, or **Write with AI**: give a topic and some points, and the AI writes a full draft.
+- The post editor has headings, bold and italic, links, lists, quotes, images from the media library
+  (with a description) and YouTube videos. The side panel sets the address, summary, cover image,
+  category, author and search settings.
+- **Publish** now, **schedule** for later, or **unpublish**. Changes to a live post go live when you
+  publish again.
+- Categories group posts. Deleting a category keeps its posts.
+- The website gets `/blog`, a page per category, a page per post with related posts, and an RSS feed
+  (`/rss.xml`). A **Blog** link is added to the menu.
+- The **Latest posts** section shows the newest posts (all or one category) on any page.
+
+## Visits
+
+The **Pages** tab shows visits over the last 30 days, in total and per live page. Visits are counted
+without cookies and without keeping anything about the visitor.
+
+<Aside>
+  Snapshots include websites (their pages come in as drafts), and moving a sub-account to another
+  server takes its websites along. Blog posts are content, so snapshots leave them out.
+</Aside>

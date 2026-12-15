@@ -1,0 +1,73 @@
+---
+title: Custom domains
+description: Give each business its own domain in BrandLoop CRM — for its public pages, its website and a branded dashboard, with automatic HTTPS.
+sidebar:
+  order: 6.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Each sub-account can use its own domains, for example `go.clinic.com`. A domain can show either the
+business's **dashboard** (with its public pages: forms, booking pages, short links, the chat widget)
+or one of its **websites**. A sub-account can have up to 10 domains.
+
+Sub-account domains do not count against the license's production domains: only the agency's own
+domain does.
+
+## Add a domain
+
+**Settings → Domains** (sub-account admins):
+
+1. Type the domain and choose **Add domain**.
+2. Add the DNS record the page shows, at the business's DNS provider:
+   - a subdomain (`go.clinic.com`): a **CNAME** to the agency's domain;
+   - a root domain (`clinic.com`): an **A record** to the agency's server IP.
+3. Choose **Verify**. BrandLoop checks the DNS and shows **Verified**, or why not (record not found,
+   pointing somewhere else, a DNS error).
+
+The HTTPS certificate is made by itself on the first visit, and the domain then shows **HTTPS
+active**. Only the agency's domain and verified domains get a certificate, so nobody else can point
+a domain at your server and get one.
+
+## What a domain shows
+
+**Shows** sets what each domain is for:
+
+- **Dashboard:** the business's dashboard and public pages. The **primary** domain (the first one,
+  or the one you choose with **Make primary**) is used in every link BrandLoop makes for the
+  business once it is verified: form and booking links, booking manage links, client approval links,
+  short links (`/go/…`) and unsubscribe links in campaign emails.
+- **A website:** that website, at the root of the domain (see
+  [Websites](/guide/websites/)). Forms, booking pages and short links still work on it.
+
+A domain only opens the pages of its own business; another business's page is *not found* there.
+
+## A branded dashboard
+
+On a business's own domain, its people sign in and work in that business only, under the business's
+own brand:
+
+- **Settings → Business branding:** name, logos, icon, colour and support contact, like the
+  agency's [white-label branding](/admin/branding/). Anything left empty uses the agency's.
+- It needs an **Agency** or **Unlimited** license. The agency owner and admins can always change it;
+  the business's own admins only if the agency switches on **Let this business's admins change it**.
+- The brand shows only on the business's own domains: sign-in page, dashboard, browser tab, the
+  installed phone app, and emails sent from there (password reset, sign-in codes). On the agency's
+  domain everything stays the agency's.
+- Only people with access to that business can sign in there. Agency settings (sub-accounts, team,
+  license…) are not shown there; use the agency's own domain for them.
+
+<Aside type="caution">
+  **Passkeys** belong to one domain. A passkey made on the agency's domain does not work on a
+  business's domain, and the other way round. Add a passkey on each domain you use, or use an
+  authenticator app, email or WhatsApp codes, which work everywhere.
+</Aside>
+
+## Behind Apache or Nginx
+
+If BrandLoop runs [behind a proxy](/install/behind-proxy/), ports 80 and 443 belong to Apache or Nginx,
+so BrandLoop cannot get certificates itself. Add each custom domain there too (in cPanel, as an
+alias or addon domain of the BrandLoop domain, so AutoSSL gives it a certificate), and forward it
+to the same port with `ProxyPreserveHost On` (Apache) or `proxy_set_header Host $host` (Nginx).
+
+Moving a sub-account to another server does not take its domains along: add them again there.
