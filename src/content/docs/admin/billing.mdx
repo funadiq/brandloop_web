@@ -1,0 +1,89 @@
+---
+title: Billing your sub-accounts
+description: Bill the businesses you run in BrandLoop CRM — plans, automatic invoices, reminders, online payment, saved cards and a hold for unpaid accounts.
+sidebar:
+  order: 6.8
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+An agency can bill its businesses (sub-accounts) inside BrandLoop: plans, an invoice each period,
+reminders, payment online or by hand, and a hold when an invoice stays unpaid. It is set up in
+**Settings → Billing** by the agency owner and agency admins.
+
+## Settings
+
+- **Bill businesses:** switches billing on or off. Off removes every hold.
+- Your details on invoices (name, address, email, phone, tax number), the invoice number prefix
+  (`INV-000001`) and **How to pay** (bank account and so on), printed on every unpaid invoice.
+- **Days to pay** (7 by default), **grace days** before a hold (7) and **reminder days** (3 days
+  before, on the day, 3 days after).
+- **Tax rates:** your own, for example *GST 16%*. Tax is added on top of the price.
+- **Online payments:** your own Stripe, Square, Mollie or Tap account, and PayFast, JazzCash or
+  Easypaisa for PKR (see [Online payments](/setup/payments/)).
+
+## Plans
+
+A plan has a monthly or yearly price, an optional setup fee, trial days, a tax rate, and what it
+includes:
+
+- **Websites** on or off;
+- **own branding** on or off (the business's own name and logo on its domain);
+- a monthly **AI token** limit.
+
+These apply as soon as a business gets the plan, and change when its plan changes. A plan that was
+ever used cannot be deleted, only archived. A new price applies from the next invoice.
+
+## Businesses
+
+The **Businesses** tab lists each business with its plan, next invoice date and what it owes, and
+on top: monthly revenue, what is owed, what is overdue and how many are on hold.
+
+- **Set plan:** choose the plan, the billing email and the first invoice date, and whether to skip
+  the setup fee.
+- **New invoice** for a one-off charge.
+- **Cancel at period end** or **cancel now**, and **resume**.
+- A business with a saved card shows *Card on file*.
+
+## Invoices
+
+- An invoice is made at the **start** of each period (paid in advance). Periods count from the day the
+  plan was set, for example the 15th to the 15th. The setup fee is on the first invoice only.
+- New invoices, reminders and receipts go to the business's billing email; business admins also get
+  a notification.
+- On an invoice: view and print (PDF), **record a payment** (part payments too), **give more time**
+  (a new due date; reminders start again and any hold is lifted), send again, **charge saved card**,
+  and **void** (only before any payment).
+
+## Online payment and saved cards
+
+With a payment service connected, each open invoice has **Pay now** for the business. When paying,
+or with **Save a card** on their Billing page, a business can keep a card (with Mollie, also a bank
+account). Its next invoices are then charged by themselves on their date, up to 3 tries 3 days apart.
+If a charge fails, the business gets an email with the reason and the agency a notification.
+
+PayFast, JazzCash and Easypaisa take **Pay now** only, for PKR invoices.
+
+## Hold
+
+When an invoice is still unpaid after its due date plus the grace days, the business is put **on
+hold**:
+
+- its people can only open **Billing** and their own profile, security and notifications; the API
+  answers `billing_hold` (also for API keys);
+- workflows, broadcasts and AI replies stop;
+- its websites, forms, booking pages and incoming messages keep working;
+- agency staff are never held.
+
+The business sees a warning before the hold and a clear notice during it. The hold is lifted the
+moment the invoice is paid, and a receipt is emailed.
+
+## What the business sees
+
+Business admins get **Billing** in the sidebar: their plan, next invoice, what they owe, how to pay,
+their invoices to view and print, **Pay now**, and their saved card (change or remove).
+
+<Aside>
+  Moving a sub-account to another server does not take its billing along. Plan limits cover websites,
+  branding and AI tokens; they do not limit users or contacts.
+</Aside>

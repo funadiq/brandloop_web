@@ -72,6 +72,8 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 | التواصل الاجتماعي | `social/*` | `social:*` |
 | الروابط | `links`, `links/report` | `links:*` |
 | خطافات الويب | `webhooks` | `webhooks:*` |
+| المواقع | `sites`, `sites/{id}/pages`, `sites/pages/{pageId}` (`publish`, `unpublish`, `versions`), `sites/{id}/posts`, `sites/{id}/categories` | `sites:*` |
+| الفواتير | `invoices` (`send`, `void`, `payments`), `quotes` (`send`, `void`, `accept`), `payment-links`, `products` | `invoices:*` |
 | التقارير | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`؛ و`agency/reports/overview` لمفاتيح الوكالة | `reports:read`؛ و`sub_accounts:read` للنظرة العامة |
 | اللقطات (مفاتيح الوكالة) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | نقل الحسابات الفرعية | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | مالك الوكالة |

@@ -1,0 +1,87 @@
+---
+title: Invoices, quotes and payment links
+description: Bill your customers from BrandLoop CRM — invoices, quotes they accept online, payment links, reminders and online payment into the business's own account.
+sidebar:
+  order: 9.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Invoices** in the sidebar is where a business bills its own customers. Customers pay online into
+the **business's own** payment account (Stripe, Square, Mollie, Tap, or PayFast, JazzCash and
+Easypaisa for PKR), or by cash or bank transfer that you record. Admins set it up once in
+**Settings → Payments** (see [Online payments](/setup/payments/)).
+
+The page has four tabs: **Invoices**, **Quotes**, **Payment links** and **Products and services**.
+At the top: what is owed, what is overdue, and what was paid in the last 30 days.
+
+## Products and services
+
+A list of what you sell, with name, price, currency and tax. Pick a product when writing an invoice,
+a quote or a payment link and its line is filled in.
+
+## Invoices
+
+1. **New → Invoice**, choose the contact, and add lines (or pick products).
+2. Set the currency, a discount, the tax (name and %), the due date and notes. The total is worked
+   out as you type; tax is added after the discount.
+3. The invoice is a **draft** until you send it: the customer cannot see it, and you can change or
+   delete it.
+4. **Send** gives it a number (your own prefix, for example `INV-000001`) and a link for the
+   customer. It goes by **email** and/or **WhatsApp** through the business's own channels. Without
+   a channel you can still make the link and share it yourself.
+
+After sending, only the due date and notes can change. For anything else, **Void** it and make a new
+one.
+
+On an invoice you can also **record a payment** (cash, bank transfer, part payments too), remove a
+payment recorded by mistake, copy the link, and print or save it as PDF.
+
+**Reminders** go by themselves before, on and after the due date (by default 3 days before, on the
+day and 3 days after).
+
+## What the customer sees
+
+The link opens the invoice without signing in, in English, Urdu or Arabic. The customer can print it
+and **Pay now**: on the payment service's page or card form, or, for PKR invoices, with PayFast,
+JazzCash or Easypaisa. They come back to the invoice, which now shows the payment.
+
+## Quotes
+
+A quote (estimate) is written like an invoice, with a **Valid until** date (30 days by default).
+
+- **Send** gives it its own number (`QUO-000001`) and a link. The customer reads it and **accepts**
+  by typing their name, or **declines** with an optional reason.
+- An accepted quote becomes an invoice right away, which the customer can pay on the spot.
+- You can also **mark it accepted** (when the customer said yes on the phone) or **withdraw** it.
+  After its date it can no longer be accepted.
+- Status: Draft, Sent, Expired, Accepted, Declined or Withdrawn.
+
+Quote numbers, validity, terms and messages are in **Settings → Payments → Invoices**.
+
+## Payment links
+
+A payment link is one fixed amount that anyone can pay, as often as needed. Share it on WhatsApp,
+social media or your website.
+
+- Set a name, description, currency and amount (or a product), and whether a phone number is needed.
+- The customer gives a name and an email or phone, then pays. They are found or added as a contact,
+  and get their own invoice, numbered once paid.
+- The list shows how many payments each link took and how much. **Archive** closes a link.
+- If online payment is not set up for the link's currency, the page says so and takes no payment.
+
+## Automation
+
+- Invoices, quotes and payment links appear on the contact's **timeline**: sent, paid, overdue,
+  voided, accepted, declined.
+- **Workflows** can start on *Invoice paid*, *Invoice overdue*, *Quote accepted*, *Quote declined* or
+  *Payment link paid*, and the **Send an invoice** step bills a contact (see
+  [Workflows](/guide/workflows/)).
+- **Booking calendars** can take a deposit or the full price when someone books (see
+  [Calendar](/guide/calendar/#payment-when-booking)).
+- [Outgoing webhooks](/developers/webhooks/) send the same events to other systems.
+
+<Aside>
+  Who sees what: team members can see and write invoices, quotes and payment links. Only sub-account
+  admins change **Settings → Payments**.
+</Aside>

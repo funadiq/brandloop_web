@@ -32,9 +32,10 @@ license tier sets how many sub-accounts you can run and whether you can white-la
 ## Workflows
 
 - Triggers: contact created, tag added, deal created, moved, won or lost, message received, form
-  sent, appointment booked or cancelled, social comment received, an inbound webhook, or manual.
+  sent, appointment booked or cancelled, social comment received, invoice paid or overdue, quote
+  accepted or declined, payment link paid, an inbound webhook, or manual.
 - Steps: send a message or WhatsApp template, add or remove a tag, assign an owner, create or move a
-  deal, add a note or task, notify a user, wait, and send a webhook.
+  deal, add a note or task, notify a user, send an invoice, wait, and send a webhook.
 - **Conditions (if / else)** on tags, contact fields, custom fields, form answers, the deal, the
   message, replies or the time of day, nested up to 3 levels; **wait for reply** and **stop**.
 - Merge fields such as `{{contact.first_name}}`, a step-by-step log for each run, and safe editing:
@@ -48,6 +49,8 @@ license tier sets how many sub-accounts you can run and whether you can white-la
 - Confirmations and up to five reminders by email, WhatsApp or SMS, and a link to move or cancel.
 - **Google Calendar and Outlook sync:** each team member's busy times block slots, and their bookings
   are added to their own calendar.
+- **Payment when booking:** a deposit or the full price, paid online; the time is held while the
+  customer pays and freed if they do not.
 - A team calendar to book, reschedule and mark appointments completed or no-show.
 
 ## Forms
@@ -60,6 +63,16 @@ license tier sets how many sub-accounts you can run and whether you can white-la
 - Attribution (page, referrer, UTM values, ad click IDs) kept with each submission.
 - Spam protection without third parties: a honeypot, rate limits and a self-hosted proof of work.
 - Submissions table, details and CSV export.
+
+## Invoices, quotes and payment links
+
+- Invoices to the business's own customers, with products, discounts and tax, sent by email or
+  WhatsApp, with reminders before and after the due date.
+- Quotes the customer accepts online by typing their name; an accepted quote becomes an invoice.
+- Payment links: one amount anyone can pay, as often as needed, each payer kept as a contact.
+- Online payment into the business's **own** Stripe, Square, Mollie or Tap account, or PayFast,
+  JazzCash and Easypaisa in Pakistan. Cash and bank payments recorded by hand.
+- Events on the contact's timeline, in workflows and in webhooks.
 
 ## Broadcast campaigns
 
@@ -88,6 +101,18 @@ license tier sets how many sub-accounts you can run and whether you can white-la
 - Team approval and client approval links (no login needed for the client).
 - Post and account numbers, comments with public and private replies, and DMs in the inbox.
 - LinkedIn Company Page comments and Google reviews, answered from the same place.
+
+## Websites and landing pages
+
+- Websites and landing pages built from 18 ready sections, with a live preview on desktop, tablet and
+  phone, autosave, publishing and versions.
+- Four templates (clinic, real estate, travel, agency) and AI-written text for any section.
+- Forms and booking calendars inside the pages, a WhatsApp button, GA4 and Meta Pixel.
+- A **blog** with categories, scheduled posts, AI drafts, RSS and a *Latest posts* section.
+- Search ready: an SEO score per page, schema.org data, `sitemap.xml`, `robots.txt` and `llms.txt`
+  for AI search.
+- Each website on the business's own domain, with HTTPS made by itself. Visits counted without
+  cookies.
 
 ## Links, lead sources and Google Analytics
 
@@ -124,6 +149,10 @@ license tier sets how many sub-accounts you can run and whether you can white-la
   and a list of active sessions.
 - **White-label** (Agency and Unlimited): your own name, logos, icon, colour and support contact in
   the app, emails and public pages. Unlimited can also hide "Powered by BrandLoop".
+- **Custom domains** for each business, with automatic HTTPS: its public pages, its website, and a
+  dashboard under the business's own brand.
+- **Billing your sub-accounts:** plans, automatic invoices, reminders, online payment with saved
+  cards, and a hold for unpaid accounts.
 - English, Urdu and Arabic, with right-to-left layout.
 
 ## Backups and updates
