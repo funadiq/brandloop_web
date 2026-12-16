@@ -34,6 +34,7 @@ A workflow that is not ready shows the steps to fix in red.
 | Invoice paid, Invoice overdue | Overdue starts once per invoice, the day after its due date |
 | Quote accepted, Quote declined | |
 | Payment link paid | One payment link, or any |
+| Listing enquiry, Booking requested, Booking confirmed, Booking request declined, Booking cancelled, Site visit booked | One list, or any ([details](/guide/listings/#automation)) |
 | Webhook received | A secret URL any system can post to ([details](/developers/inbound-webhooks/)) |
 | Added by hand or API | From the **Runs** tab (**Add contact**) or the API |
 
@@ -51,7 +52,9 @@ Text fields take **merge fields**: choose **Insert field**, or type for example
 `{{contact.first_name}}`. Forms and webhooks add their own fields, such as `{{payload.message}}`.
 Invoice, quote and payment link triggers add `{{invoice.number}}`, `{{invoice.total}}`,
 `{{invoice.due_amount}}`, `{{invoice.due_date}}`, `{{invoice.link}}`, `{{quote.number}}`,
-`{{quote.total}}`, `{{quote.link}}` and `{{payment_link.title}}`.
+`{{quote.total}}`, `{{quote.link}}` and `{{payment_link.title}}`. Listing triggers add
+`{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` and `{{request.date}}`,
+`{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` and more.
 
 **Send an invoice** bills the contact: a product (or your own description), the amount and currency,
 sent by email and/or WhatsApp with the messages set in **Settings → Payments**. Later steps can use

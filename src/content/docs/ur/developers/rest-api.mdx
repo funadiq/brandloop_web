@@ -74,6 +74,7 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 | Webhooks | `webhooks` | `webhooks:*` |
 | ویب سائٹس | `sites`, `sites/{id}/pages`, `sites/pages/{pageId}` (`publish`, `unpublish`, `versions`), `sites/{id}/posts`, `sites/{id}/categories` | `sites:*` |
 | انوائسز | `invoices` (`send`, `void`, `payments`), `quotes` (`send`, `void`, `accept`), `payment-links`, `products` | `invoices:*` |
+| لسٹنگز | `listings/collections` (اور ان کے `items` اور `categories`)، `listings/items/{id}` (`publish`, `unpublish`, `archive`, `copy`)، `listings/requests` (`confirm`, `decline`, `cancel`, `balance`) | `listings:*` |
 | رپورٹس | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`؛ ایجنسی کیز کے لیے `agency/reports/overview` | `reports:read`؛ overview کے لیے `sub_accounts:read` |
 | اسنیپ شاٹس (ایجنسی کیز) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | سب اکاؤنٹ کی منتقلی | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | ایجنسی مالک |
