@@ -34,6 +34,7 @@ import { Aside } from '@astrojs/starlight/components';
 | تم دفع الفاتورة، فاتورة متأخرة | يبدأ «متأخرة» مرة واحدة لكل فاتورة، في اليوم التالي لتاريخ استحقاقها |
 | تم قبول عرض السعر، تم رفض عرض السعر | |
 | تم الدفع عبر رابط الدفع | رابط دفع واحد، أو أي رابط |
+| استفسار عن عرض، طلب حجز، تأكيد الحجز، رفض طلب الحجز، إلغاء الحجز، حُجزت زيارة موقع | قائمة واحدة، أو أي قائمة ([التفاصيل](/ar/guide/listings/#الأتمتة)) |
 | استلام خطاف ويب | رابط URL سري يمكن لأي نظام الإرسال إليه ([التفاصيل](/ar/developers/inbound-webhooks/)) |
 | إضافة يدوية أو عبر API | من تبويب **التشغيلات** (**إضافة جهة اتصال**) أو عبر API |
 
@@ -51,7 +52,9 @@ import { Aside } from '@astrojs/starlight/components';
 `{{contact.first_name}}`. وتضيف النماذج وخطافات الويب حقولها الخاصة، مثل `{{payload.message}}`.
 وتضيف مُشغّلات الفواتير وعروض الأسعار وروابط الدفع `{{invoice.number}}` و`{{invoice.total}}`
 و`{{invoice.due_amount}}` و`{{invoice.due_date}}` و`{{invoice.link}}` و`{{quote.number}}`
-و`{{quote.total}}` و`{{quote.link}}` و`{{payment_link.title}}`.
+و`{{quote.total}}` و`{{quote.link}}` و`{{payment_link.title}}`. وتضيف مُشغّلات القوائم
+`{{listing.title}}` و`{{listing.link}}` و`{{listing.price}}` و`{{request.date}}`
+و`{{request.people}}` و`{{request.total}}` و`{{request.advance}}` و`{{request.pay_link}}` وغيرها.
 
 **إرسال فاتورة** يصدر فاتورة لجهة الاتصال: منتج (أو وصفك الخاص)، والمبلغ والعملة، وتُرسل عبر البريد
 الإلكتروني و/أو WhatsApp بالرسائل المضبوطة في **الإعدادات ← المدفوعات**. ويمكن للخطوات اللاحقة استخدام

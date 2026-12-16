@@ -34,6 +34,7 @@ import { Aside } from '@astrojs/starlight/components';
 | انوائس ادا ہو گئی، انوائس کی تاریخ گزر گئی | تاریخ گزرنے والا ٹرگر ہر انوائس کے لیے ایک بار چلتا ہے، آخری تاریخ کے اگلے دن |
 | کوٹیشن منظور، کوٹیشن نامنظور | |
 | پیمنٹ لنک سے ادائیگی | ایک پیمنٹ لنک، یا کوئی بھی |
+| لسٹنگ کے بارے میں سوال، بکنگ کی درخواست، بکنگ کنفرم، بکنگ کی درخواست نامنظور، بکنگ منسوخ، سائٹ وزٹ بک ہوا | ایک لسٹ، یا کوئی بھی ([تفصیل](/ur/guide/listings/#آٹومیشن)) |
 | ویب ہُک موصول ہوا | ایک خفیہ URL جس پر کوئی بھی سسٹم بھیج سکتا ہے ([تفصیل](/ur/developers/inbound-webhooks/)) |
 | ہاتھ سے یا API سے شامل | **رنز** ٹیب سے (**کانٹیکٹ شامل کریں**) یا API سے |
 
@@ -51,7 +52,9 @@ import { Aside } from '@astrojs/starlight/components';
 `{{contact.first_name}}`۔ فارمز اور webhooks اپنے فیلڈز بھی دیتے ہیں، جیسے `{{payload.message}}`۔
 انوائس، کوٹیشن اور پیمنٹ لنک والے ٹرگرز `{{invoice.number}}`، `{{invoice.total}}`،
 `{{invoice.due_amount}}`، `{{invoice.due_date}}`، `{{invoice.link}}`، `{{quote.number}}`،
-`{{quote.total}}`، `{{quote.link}}` اور `{{payment_link.title}}` شامل کرتے ہیں۔
+`{{quote.total}}`، `{{quote.link}}` اور `{{payment_link.title}}` شامل کرتے ہیں۔ لسٹنگ والے ٹرگرز
+`{{listing.title}}`، `{{listing.link}}`، `{{listing.price}}` اور `{{request.date}}`،
+`{{request.people}}`، `{{request.total}}`، `{{request.advance}}`، `{{request.pay_link}}` وغیرہ شامل کرتے ہیں۔
 
 **انوائس بھیجیں** رابطے کو بل کرتا ہے: ایک پروڈکٹ (یا آپ کی اپنی تفصیل)، رقم اور کرنسی، جو **ترتیبات ← ادائیگیاں**
 میں سیٹ کیے گئے پیغامات کے ساتھ ای میل اور/یا WhatsApp سے بھیجی جاتی ہے۔ بعد کے مراحل `{{invoice.link}}`

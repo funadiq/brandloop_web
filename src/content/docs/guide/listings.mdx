@@ -1,0 +1,165 @@
+---
+title: Listings
+description: Show properties, projects, travel packages, courses and services on your BrandLoop CRM websites, and turn enquiries, booking requests and site visits into contacts and deals.
+sidebar:
+  order: 11.7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Listings** in the sidebar is where a business keeps the things it sells or rents: properties,
+housing projects, travel packages, courses, services or anything else. Each list shows on every
+website of the business, with a page for each item. Visitors ask about an item, send a booking
+request or book a site visit, and each one becomes a contact and a deal in the CRM.
+
+Listings appear when websites are on for the business. Every team member can add and edit items;
+admins make the lists and change their settings.
+
+<Aside>
+BrandLoop shows and sells. It does not keep stock, take orders into a cart or arrange hotels and
+visas: your team does that, and confirms each booking itself.
+</Aside>
+
+## Make a list
+
+1. **New listings**, then choose what you will list:
+
+   | Kind | For | Its own fields |
+   | --- | --- | --- |
+   | **Properties** | Houses, flats, plots and shops | Sale or rent, type, size (sq ft, sq m, marla, kanal, sq yd), bedrooms, bathrooms, parking, floor, furnished, features, floor plans, part of a project |
+   | **Projects** | Housing schemes and buildings | Developer, status (upcoming, under construction, ready), possession, unit types, payment plan, amenities |
+   | **Travel packages** | Umrah, Hajj, tours and trips | Destinations, days and nights, leaves from, day by day plan, hotels, included and not included, transport, visa |
+   | **Courses** | Classes and courses | Taught in person or online, duration, level, language, certificate, syllabus, batches |
+   | **Services** | Treatments and services | Duration in minutes and a booking calendar |
+   | **Other** | Anything else | Your own facts (label and value) |
+
+2. Give it a **name** and a **website address** (for example `properties`). The list opens at
+   `/properties` on your websites, and each item at `/properties/<item>`. The address cannot be the
+   same as a page of a website or the blog.
+
+A business can have up to 20 lists, with up to 2,000 items each.
+
+Inside a list, **Items**, **Requests**, **Categories** and **Settings** are the tabs.
+
+- **Categories** group items (for example *Umrah* and *International*, or *Residential* and
+  *Commercial*). Visitors filter by them.
+- **Settings** (admins): the currency for new items, the **pipeline and stage** where each enquiry
+  becomes a deal (or *No deal, contact only*), and who gets a notification for each enquiry.
+
+## Items
+
+**New item**, then fill in:
+
+- **Title** and **Short description** (shown on cards and in search results).
+- **Photos:** up to 40 from the media library, with a description each. The first is the cover.
+- **Details:** the fields of the list's kind.
+- **Description:** text, headings, lists, links, photos and videos.
+- **Price:** an amount, or empty for *Price on request*. Choose whether it is the total, per person,
+  per month or per sq ft, and whether to show it as *From …*. **Price options** add choices such as
+  Double, Triple and Quad, or Adult and Child.
+- **Departure dates** (packages) or **Batches** (courses): a start date, and for batches the days and
+  times (for example *Mon–Wed 6–8 PM*). Or tick *Dates on request* when each customer chooses.
+- **Location:** city, area, country and address.
+- **On the website:** availability (Available, Few left, Booked, Sold, Closed), featured, category and
+  the item's address.
+- **Search engines:** the title, description and share image used by Google and social media.
+
+Edits stay a **draft** until you **Publish**. After that, new edits show as *Live, edited* until you
+choose **Publish changes**. From **More**: **Unpublish**, **Archive**, **Make a copy** or **Delete**.
+
+### Write with AI
+
+**Write with AI** (under the short description) writes the short description, the description and
+the search engine texts from the item's details, prices, dates and location, in the website's
+language. Add what to stress if you like (for example *near the park, families*). The texts fill the
+editor: check them, then save. Search texts you already wrote are kept.
+
+It uses the business's own AI service, set on the **AI assistant** page (see
+[AI assistant](/guide/ai-assistant/)).
+
+## On your websites
+
+- **List page** (`/<list>`): cards with photo, price and the main facts, filters (category, city,
+  price, sale or rent, departure month, availability), sorting (newest, price low to high, high to
+  low) and pages. It works without JavaScript too.
+- **Item page** (`/<list>/<item>`): photos with a full-screen view, facts, prices and options, dates,
+  the day by day plan or syllabus, what is included, the location, the description, similar items,
+  and the enquiry or booking form.
+- The **Listings** website section shows items from a list on any page: choose the list, a category,
+  featured only, how many and the layout, with a *View all* button. See
+  [Websites](/guide/websites/).
+- Items are in the website's `sitemap.xml` and `llms.txt`, with schema.org data for search engines.
+
+Only published items show. If websites are turned off for the business, the list pages are gone too.
+
+## Enquiries
+
+Every item page has **Ask about this**: name, email or phone, a message, and for packages and courses
+the option, date and how many people. It is protected against spam like your forms.
+
+An enquiry finds or adds the **contact** (source *Listing enquiry*, with the ad or link it came from),
+opens a **deal** in the list's pipeline at the item's price, adds it to the contact's timeline and
+notifies the people chosen in Settings. Reply from the contact's conversation.
+
+## Booking requests (travel packages)
+
+Turn on **Settings → Booking requests**. Package pages then get a **Book now** tab: the visitor picks
+the travel date and how many travellers for each price option, and sees an estimate. **No money is
+taken.**
+
+1. The request shows under **Requests** as *Requested*, with a contact and a deal at the estimate.
+2. Your team arranges the trip (hotels, transport, visas).
+3. **Confirm:** set the final total and the advance (filled in from Settings: a share of the total, or
+   an amount per traveller), and a pay-by date. The customer gets a real **invoice** for the advance
+   by email or WhatsApp, with reminders. The request is now *Awaiting advance*.
+4. When the advance is paid, online or marked paid, the request is **Confirmed** and the deal moves
+   to the stage chosen in Settings. **Invoice the balance** asks for the rest.
+
+**Decline** (the trip cannot be arranged) or **Cancel booking** voids unpaid invoices and marks the
+deal lost. Money already paid is refunded by hand.
+
+Online payment is set up in **Settings → Payments** (see [Online payments](/setup/payments/)).
+Without it, the invoice shows your bank or cash instructions and you mark it paid.
+
+## Enrollment requests (courses)
+
+The same steps as booking requests: **Settings → Enrollment requests** gives course pages an
+**Enroll** tab where the visitor picks a batch or start date and the number of students. You confirm
+with the fee (or an advance per student), and the paid invoice confirms the seat.
+
+## Site visits (properties and projects)
+
+In **Settings → Site visits**, choose a **Calendar for site visits**. Every item page then gets
+**Book a site visit**, which opens that calendar's booking page with the item's name on it.
+
+A booked visit adds the contact and a deal, and shows under **Requests** as *Site visit*. It follows
+its appointment: if the appointment is cancelled, so is the request; if it moves, the request's date
+moves too. If the calendar asks for payment when booking, the visit is confirmed once it is paid.
+
+## Services
+
+A service can name a **Booking calendar**. Its page then has **Book an appointment**, which opens that
+calendar's booking page. Without a calendar, visitors send an enquiry.
+
+## Website templates
+
+The **Real estate/builders** template adds a **Properties** list with 3 example properties, and the
+**Travel and tours** template a **Tours** list with 2 example packages (booking requests on). The
+examples are **drafts** without prices: change them, add your photos and prices, and publish. The
+Home page shows the list. If the business already has a list of that kind, the template uses it.
+
+## Automation
+
+**Workflows** can start on *Listing enquiry*, *Booking requested*, *Booking confirmed*,
+*Booking request declined*, *Booking cancelled* and *Site visit booked*, for one list or all. Messages
+can use `{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}`, `{{request.date}}`,
+`{{request.return_date}}`, `{{request.people}}`, `{{request.total}}`, `{{request.advance}}`,
+`{{request.pay_link}}` and `{{request.reason}}`. See [Workflows](/guide/workflows/).
+
+Outgoing webhooks send `listing.published`, `listing.enquiry`, `listing.booking_requested`,
+`listing.booking_confirmed`, `listing.booking_declined`, `listing.booking_cancelled` and
+`listing.visit_booked` (see [Outgoing webhooks](/developers/webhooks/)).
+
+**Snapshots** copy each list with its settings and categories, but not its items (see
+[Snapshots](/admin/snapshots/)). Moving a sub-account to another install copies everything,
+items and requests included.
