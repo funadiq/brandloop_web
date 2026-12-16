@@ -1,0 +1,90 @@
+---
+title: Your agency's website
+description: Sell your CRM with BrandLoop CRM itself — a website with a page for each kind of business, your plans with live prices, demo websites and a book-a-demo page, with leads coming into your own business.
+sidebar:
+  order: 3.2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+You can sell your CRM with BrandLoop itself. Your own website runs in one of your sub-accounts,
+your **agency's own business**, so its leads, demo calls and pipeline are where you already work.
+It can show your [billing plans](/admin/billing/) with their live prices, a page for each
+[kind of business](/admin/business-types/), and a demo website for each kind.
+
+## 1. Choose the agency's own business
+
+Only the **agency owner** can do this.
+
+1. Add a sub-account for your agency if you do not have one yet (**Something else** is fine as its
+   kind), see [Sub-accounts](/admin/sub-accounts/).
+2. **Settings → Sub-accounts**, then **Agency's own business** on its row.
+3. Leave **Also add the agency's ready setup** ticked to add:
+   - a **Clients** pipeline: New lead → Demo booked → Proposal sent → Won / Lost;
+   - fields for the kind of business, company and team size;
+   - a **Book a demo** form that asks the kind of business (a list to choose from);
+   - a **Demo call** booking calendar (30 minutes);
+   - workflows as **drafts** and a "Sales assistant" AI agent, **off**, told never to promise
+     features, prices or discounts that are not written down.
+
+Items with the same name are skipped. The row then shows **Agency's own**.
+
+Only one business can be the agency's own: choosing another one moves it there. **Not the agency's
+own** removes it, and its websites stop showing your plans. Deleting the business removes it too.
+
+## 2. Show your plans on the website
+
+1. **Settings → Billing → Plans**, open a plan and switch on **Show on website**. The list marks it
+   "(on website)".
+2. In a website of the agency's own business, add a **Pricing** section (or open one), and set
+   **Prices from** to **Agency plans**.
+3. Optionally choose a plan to **highlight** and one **button** for every plan, for example
+   "Book a demo" going to `/contact`.
+
+The cards show each plan's name, price, month or year, trial days and setup fee, cheapest first, up
+to six. Archived plans never show. When you change a price in Billing, the website changes with it.
+
+<Aside type="caution">
+  Your plans show only on websites of the agency's own business. In any other business the
+  **Agency plans** choice is not offered, and a section set to it stays hidden.
+</Aside>
+
+**Written here** keeps the old way: plans you type into the section yourself.
+
+## 3. Make the demo websites
+
+Demos let a customer see what their kind of business gets.
+
+1. Switch to the agency's own business and open **Websites → Demo websites**.
+2. Tick the kinds you want (all eight are ticked) and **Make**.
+
+Each demo is a **published** website from that kind's template, at `/p/demo-<kind>` on your
+domain, for example `/p/demo-clinic` or `/p/demo-real-estate`. Its footer says the names, prices and
+pictures are examples. Change any demo in the editor like any other website.
+
+- Demos have **no lists** (properties, tours, classes): a list belongs to the whole business and
+  would also show on your real website.
+- Demos have **no booking**: visitors write through a **Demo enquiry** form, and every contact from
+  it gets the tag `demo`, so demo leads never mix with real ones.
+- A kind that already has its demo is skipped, as is one whose address another business uses. A
+  business can have 10 websites; past that the rest are skipped and the dialog says so.
+
+## 4. Build the "Sell your CRM" website
+
+**Websites → New website**, then the **Sell your CRM** template (offered only in the agency's own
+business). It adds:
+
+- **Home:** what the CRM does, a card for every kind of business, your plans, testimonials,
+  questions and a demo call booking;
+- **a page for each kind**, for example `/for/clinics`, `/for/real-estate`, `/for/gyms`: its
+  benefits, the pipeline its ready setup brings, what comes ready (fields, form, calendar, AI
+  assistant), your plans, **Book a demo** and **See the demo website**;
+- **Pricing** with your plans, **Contact**, and a **Book a demo** landing page.
+
+<Aside type="tip">
+  Make the demos first. The kind pages link to the demos that exist when the website is made; for a
+  demo made later, add its link to that page's buttons in the editor.
+</Aside>
+
+Every page starts as a draft: change the words to yours (or use **Write with AI**), add pictures,
+then publish. Put the website on your own domain under [Domains](/admin/domains/).
