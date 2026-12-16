@@ -32,7 +32,8 @@ includes:
 - a monthly **AI token** limit.
 
 **Show on website** puts the plan, with its live price, on the websites of the agency's own
-business. See [Your agency's website](/admin/agency-website/).
+business. See [Your agency's website](/admin/agency-website/). With [self sign-up](#self-sign-up) on,
+its button there opens your sign-up page.
 
 These apply as soon as a business gets the plan, and change when its plan changes. A plan that was
 ever used cannot be deleted, only archived. A new price applies from the next invoice.
@@ -66,6 +67,51 @@ account). Its next invoices are then charged by themselves on their date, up to 
 If a charge fails, the business gets an email with the reason and the agency a notification.
 
 PayFast, JazzCash and Easypaisa take **Pay now** only, for PKR invoices.
+
+## Self sign-up
+
+Businesses can sign themselves up from your website and pay before their account opens. In
+**Settings → Billing → Settings**, with billing on:
+
+- **Businesses can sign themselves up from your website** (off by default). Off: the sign-up page
+  says sign-up is closed.
+- **Free trials start without paying** (off by default). Off: signing up gives no trial; the first
+  period is paid at once, and your website and the sign-up page show no trial. On: a plan's trial
+  starts as soon as the email is confirmed, and the business opens at once.
+
+The sign-up page is `/signup` on your own address, for example `https://app.youragency.com/signup`.
+It offers the plans marked **Show on website**. On [your website](/admin/agency-website/) each
+plan's button opens it with that plan chosen.
+
+1. The visitor picks a plan and what their business does, and gives the business name, their name,
+   email and password. A spam check, a hidden field and rate limits keep bots out.
+2. They get an email with a link, valid for 48 hours. If the address already has an account, they
+   get a "sign in" email instead, so nobody can find out which addresses have accounts.
+3. The link makes the business with its type's [ready setup](/admin/business-types/) (workflows as
+   drafts, AI off), makes them its admin, puts it on the plan and makes the first invoice (setup fee
+   and first period). They are signed in and land on **Billing**.
+4. Until that invoice is paid the business is **awaiting payment**: its people see only Billing and
+   their own settings, the API answers `signup_pending`, and no workflow, broadcast or AI reply runs
+   for it.
+5. Once it is paid in full, by **Pay now** or recorded by you, the business opens at once.
+
+Unpaid after 48 hours, the business is removed, with its person if they have no other access, and
+its place in your license comes back. Sign-ups whose email was never confirmed are forgotten after
+48 hours.
+
+What you see:
+
+- a notification for each sign-up, and again when it pays;
+- **Awaiting payment** or **Signed up** next to the business in **Settings → Sub-accounts**.
+  **Activate** opens a waiting business without payment;
+- in your own business (see [Your agency's website](/admin/agency-website/)), the person as a contact
+  tagged `signup` and a deal in your Clients pipeline (or your first pipeline), moved to won when
+  they pay.
+
+<Aside type="caution">
+  Each signed-up business takes a sub-account of your license, also while it waits for payment. When
+  the license is full, sign-up stops before anyone pays, and you get a notification.
+</Aside>
 
 ## Hold
 
