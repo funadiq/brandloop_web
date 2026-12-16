@@ -12,7 +12,8 @@ the **business's own** payment account (Stripe, Square, Mollie, Tap, or PayFast,
 Easypaisa for PKR), or by cash or bank transfer that you record. Admins set it up once in
 **Settings → Payments** (see [Online payments](/setup/payments/)).
 
-The page has four tabs: **Invoices**, **Quotes**, **Payment links** and **Products and services**.
+The page has five tabs: **Invoices**, **Repeating**, **Quotes**, **Payment links** and **Products and
+services**.
 At the top: what is owed, what is overdue, and what was paid in the last 30 days.
 
 ## Products and services
@@ -39,6 +40,49 @@ payment recorded by mistake, copy the link, and print or save it as PDF.
 
 **Reminders** go by themselves before, on and after the due date (by default 3 days before, on the
 day and 3 days after).
+
+## Repeating invoices and installment plans
+
+**New → Repeating invoice** sends the same invoice again and again: a monthly gym membership, a
+monthly school fee, a retainer. **New → Installment plan** splits one total into equal invoices: a
+course fee in 3 parts, a property in 12.
+
+Both are written like an invoice (contact, lines, discount, tax), plus:
+
+- a **name**, for example *Monthly membership*;
+- the **first invoice date**: today or later, in the business's time zone. Today sends the first one
+  at once;
+- **every** N weeks, months or years;
+- for a repeating invoice, when it **ends**: never, after a number of invoices, or on a date;
+- for an installment plan, **how many installments** (2 to 60). The total after its discount is
+  split evenly and the last one takes any rounding ($333.33, $333.33, $333.34). Each installment is
+  one line, *Course fee — Installment 2 of 3*, with tax added on each;
+- **due after** how many days (empty: as in your invoice settings), and whether to send by **email**
+  and/or **WhatsApp**.
+
+On its day each invoice is made, numbered and sent like any other, with the usual reminders, and the
+customer pays each one on its own. A monthly invoice that starts on the 31st comes on the last day of
+shorter months, then on the 31st again.
+
+The **Repeating** tab lists them with the customer, how often, the next date and amount, how many
+were made, and the status: **Active**, **Paused**, **Finished** or **Stopped**. If one could not be
+sent (for example no email channel), the reason shows under its name. From its menu:
+
+- **Invoices:** the invoices it made. Those invoices link back to it, and an installment shows
+  *2 / 6* next to its number.
+- **Edit:** changes apply from the next invoice, and you can move the next date. Once the first
+  installment is made, the amounts and the number of installments are fixed.
+- **Pause** and **Resume:** nothing is sent while paused. If its next date has not come yet, it
+  keeps that date. If it has passed, a repeating invoice moves to its next date in its own calendar,
+  and an installment plan sends the next installment today, with the rest following from there.
+- **Stop** ends it for good.
+
+The contact's page shows its active and paused ones. If the contact is deleted, it stops by itself.
+
+<Aside>
+  Customers pay each invoice themselves (Pay now, cash or bank transfer). Saved cards are not charged
+  by themselves.
+</Aside>
 
 ## What the customer sees
 
@@ -79,6 +123,8 @@ social media or your website.
   [Workflows](/guide/workflows/)).
 - **Booking calendars** can take a deposit or the full price when someone books (see
   [Calendar](/guide/calendar/#payment-when-booking)).
+- Each invoice a repeating invoice or installment plan makes fires the same triggers;
+  `{{invoice.installment}}` gives *2 / 6* (empty for other invoices).
 - [Outgoing webhooks](/developers/webhooks/) send the same events to other systems.
 
 <Aside>

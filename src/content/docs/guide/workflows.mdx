@@ -51,7 +51,8 @@ A workflow that is not ready shows the steps to fix in red.
 Text fields take **merge fields**: choose **Insert field**, or type for example
 `{{contact.first_name}}`. Forms and webhooks add their own fields, such as `{{payload.message}}`.
 Invoice, quote and payment link triggers add `{{invoice.number}}`, `{{invoice.total}}`,
-`{{invoice.due_amount}}`, `{{invoice.due_date}}`, `{{invoice.link}}`, `{{quote.number}}`,
+`{{invoice.due_amount}}`, `{{invoice.due_date}}`, `{{invoice.link}}`, `{{invoice.installment}}`,
+`{{quote.number}}`,
 `{{quote.total}}`, `{{quote.link}}` and `{{payment_link.title}}`. Listing triggers add
 `{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` and `{{request.date}}`,
 `{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` and more.
