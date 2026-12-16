@@ -1,0 +1,76 @@
+---
+title: Business types and ready setups
+description: Start each new business in BrandLoop CRM from its kind (clinic, real estate, travel, salon, gym, school and more) with a ready pipeline, form, calendar, list and website.
+sidebar:
+  order: 3.1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Every sub-account can say what kind of business it is. The kind decides the **ready setup** a new
+business starts with, and which kinds of [listings](/guide/listings/) it is offered first.
+
+## The kinds
+
+| Kind | Pipeline | Booking calendar | List | Website |
+| --- | --- | --- | --- | --- |
+| **Clinic** | Patients: New enquiry → Appointment booked → Visited → Treatment plan → Won / Lost | Consultation | Treatments | Clinic |
+| **Dentist** | Patients: New enquiry → Consultation booked → Treatment plan → In treatment → Won / Lost | Dental check-up | Treatments | Clinic |
+| **Real estate** | Buyers and tenants: New lead → Contacted → Site visit → Negotiation → Booked / Lost | Site visit | Properties (3 examples, site visits on) | Real estate |
+| **Travel & tours** | Bookings: Enquiry → Call booked → Quote sent → Advance paid → Travelled / Lost | Trip planning call | Tours (2 examples, booking requests on) | Travel |
+| **Agency / services** | Deals: New lead → Call booked → Proposal sent → Won / Lost | Discovery call | Services | Agency |
+| **Salon / spa** | Clients: New enquiry → Appointment booked → Visited → Regular / Lost | Appointment (45 min) | Treatments (3 examples, booked on the calendar) | Salon |
+| **Gym / fitness** | Members: New lead → Trial booked → Trial done → Member / Lost | Free trial class (60 min) | Classes (3 examples) | Gym |
+| **Education / coaching** | Students: Enquiry → Counselling booked → Counselled → Enrolled / Lost | Counselling session (30 min) | Courses (2 examples, enrollment requests on) | Education |
+| **Something else** | The default "Sales" pipeline | None | Any kind | None |
+
+**Something else** takes your own word for the business (for example "Restaurant"). It is only a
+label: the business starts empty, as before, and is offered every kind of list.
+
+## What a ready setup adds
+
+In the business's language (English, Urdu or Arabic):
+
+- the pipeline above, a few **custom fields** (for example budget and city for real estate, goal
+  and membership for a gym, course and guardian phone for a school) and **tags**;
+- an **enquiry form** with name, email, phone, one question of its kind and a message;
+- a **booking calendar** (weekdays 9–5, Saturday 10–2) that you can change;
+- two **workflows**: a filled form makes a deal, sends a welcome and adds a call task; a booked
+  appointment moves the deal on;
+- the **AI agent's instructions** for its kind, with limits of their own: no medical, skin or diet
+  advice, no promises about admission or results;
+- a **list** with its pipeline and stage already chosen, and for some kinds example items as
+  **drafts** without prices;
+- a **website** from the kind's template, if the agency has websites on for the business and it has
+  none yet (see [Websites](/guide/websites/)).
+
+<Aside type="caution">
+  Nothing runs by itself. Workflows come in as **drafts**, the AI agent comes in **off**, and
+  messages have no channel yet. A dialog lists what is left **to finish by hand**: choose a channel
+  for the calendar and the workflows, choose an AI provider, then switch them on.
+</Aside>
+
+## Add a business with its kind
+
+1. **Settings → Sub-accounts → Add**.
+2. Give the name, then choose its **Kind of business**.
+3. Under **Start from** choose one of:
+   - **Ready setup for …** (chosen for you when you pick a kind);
+   - one of your **snapshots** (snapshots of the same kind are listed first);
+   - **Empty** (the "Sales" pipeline only).
+4. **Create**. A dialog shows what was added and what is left to finish.
+
+When a snapshot is chosen, only the snapshot is put in, not the ready setup.
+
+## Change a business's kind
+
+Each sub-account row shows its kind. **Business type** changes it. Tick **Also add this type's
+ready setup** to add the setup too. Items with the same name are skipped, so adding it twice changes
+nothing. Businesses made before kinds existed have no kind, and nothing about them changes.
+
+## Snapshots and kinds
+
+A new [snapshot](/admin/snapshots/) remembers the kind of the business it was taken from, and
+**Rename** can change it (or set it to **Any business**). When you add a business of that kind, your
+own snapshots of it are offered first: once you have improved a setup for, say, dental clinics, use
+your snapshot instead of the ready one.
