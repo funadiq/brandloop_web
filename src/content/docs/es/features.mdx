@@ -1,0 +1,227 @@
+---
+title: Funciones
+description: Todo lo que hay en BrandLoop CRM, módulo por módulo.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+BrandLoop CRM es una sola app autoalojada para una agencia y los negocios que gestiona. Cada negocio
+es una **subcuenta** con su propio equipo, canales y datos. Todos los módulos de abajo están en todas
+las licencias; el nivel de licencia determina cuántas subcuentas puedes gestionar y si puedes usar
+marca blanca.
+
+## Contactos, pipelines y panel
+
+- Contactos con etiquetas, responsables, campos personalizados, notas, tareas y una cronología de
+  todo lo que ha pasado.
+- Pipelines de oportunidades con etapas; las oportunidades se pueden crear y mover manualmente o con
+  flujos de trabajo.
+- Panel: cuatro cifras principales, las tareas, citas y conversaciones sin leer de hoy, los nuevos
+  contactos y las oportunidades ganadas de los últimos 30 días, la actividad reciente y las
+  oportunidades por etapa.
+- Una lista **Primeros pasos** para las subcuentas nuevas y datos de ejemplo con un clic para
+  probarlo todo.
+
+## Bandeja de entrada
+
+- **WhatsApp** mediante la API oficial de WhatsApp Cloud, con tu propia app de Meta y tu número.
+  Plantillas aprobadas para los mensajes fuera de la ventana de 24 horas.
+- Canales de **correo electrónico** por IMAP y SMTP (cualquier proveedor), revisados cada minuto.
+- Widget de **Chat web** para cualquier sitio web: un código de inserción, respuestas en vivo.
+- **SMS** mediante Twilio, Vonage, un teléfono Android (SMS Gateway for Android) o cualquier pasarela
+  SMS HTTP, con gestión de las respuestas `STOP` y `START`.
+- **Facebook Messenger y mensajes directos de Instagram**, además de los comentarios en tus
+  publicaciones.
+- Actualizaciones en tiempo real para el equipo, y notificaciones push del navegador (también en
+  iPhone como app de la pantalla de inicio), con horas de silencio.
+
+## Flujos de trabajo
+
+- Disparadores: contacto creado, etiqueta añadida, oportunidad creada, movida, ganada o perdida,
+  mensaje recibido, formulario enviado, cita reservada o cancelada, comentario social recibido,
+  factura pagada o vencida, presupuesto aceptado o rechazado, enlace de pago pagado, un webhook
+  entrante, o manual.
+- Pasos: enviar un mensaje o una plantilla de WhatsApp, añadir o quitar una etiqueta, asignar un
+  responsable, crear o mover una oportunidad, añadir una nota o tarea, avisar a un usuario, enviar una
+  factura, esperar y enviar un webhook.
+- **Condiciones (si / si no)** sobre etiquetas, campos del contacto, campos personalizados, respuestas
+  de formularios, la oportunidad, el mensaje, las respuestas o la hora del día, anidadas hasta 3
+  niveles; **Esperar respuesta** y **Detener**.
+- Campos de combinación como `{{contact.first_name}}`, un registro paso a paso de cada ejecución, y
+  edición segura: las ejecuciones en curso conservan los pasos con los que empezaron. El registro
+  muestra qué rama tomó cada ejecución.
+
+## Calendario y páginas de reserva
+
+- Servicios que se pueden reservar, con horario semanal en su propia zona horaria, márgenes,
+  antelación mínima y límites diarios.
+- Una página de reserva pública para cada calendario; los visitantes eligen una hora en su propia
+  zona horaria.
+- Confirmaciones y hasta cinco recordatorios por correo electrónico, WhatsApp o SMS, y un enlace para
+  cambiar o cancelar.
+- **Sincronización con Google Calendar y Outlook:** las horas ocupadas de cada miembro del equipo
+  bloquean huecos, y sus reservas se añaden a su propio calendario.
+- **Pago al reservar:** un anticipo o el precio completo, pagado online; la hora se reserva mientras
+  el cliente paga y se libera si no paga.
+- Un calendario del equipo para reservar, reprogramar y marcar citas como completadas o como no
+  presentadas.
+
+## Formularios
+
+- Formularios de leads con texto, correo electrónico, teléfono, número, fecha, opción,
+  consentimiento, subida de archivos y campos ocultos de seguimiento.
+- **Formularios de varios pasos** con barra de progreso, y preguntas o pasos que solo se muestran
+  cuando encaja una respuesta anterior.
+- Una página pública para cada formulario y un código de inserción para cualquier sitio web.
+- Atribución (página, referente, valores UTM, IDs de clic de anuncios) guardada con cada envío.
+- Protección contra spam sin terceros: un campo trampa, límites de frecuencia y una prueba de trabajo
+  autoalojada.
+- Tabla de envíos, detalles y exportación a CSV.
+
+## Facturas, presupuestos y enlaces de pago
+
+- Facturas a los propios clientes del negocio, con productos, descuentos e impuestos, enviadas por
+  correo electrónico o WhatsApp, con recordatorios antes y después del vencimiento.
+- Presupuestos que el cliente acepta online escribiendo su nombre; un presupuesto aceptado se
+  convierte en factura.
+- Enlaces de pago: un importe que cualquiera puede pagar, tantas veces como haga falta, y cada
+  pagador se guarda como contacto.
+- Facturas periódicas (cada N semanas, meses o años) y planes de pago a plazos, creados y enviados
+  solos en su día.
+- Pago online en la cuenta **propia** de Stripe, Square, Mollie o Tap del negocio, o PayFast,
+  JazzCash y Easypaisa en Pakistán. Pagos en efectivo y por banco registrados manualmente.
+- Eventos en la cronología del contacto, en los flujos de trabajo y en los webhooks.
+
+## Campañas de difusión
+
+- Una plantilla de WhatsApp aprobada, un correo o un SMS a muchos contactos, elegidos por etiquetas
+  y filtros.
+- La baja siempre se respeta, incluidas las respuestas `STOP` en WhatsApp y SMS y la baja con un clic
+  en el correo.
+- Envía ahora o programa, controla el ritmo, pausa y reanuda, y envía antes una prueba.
+- Un informe con los destinatarios enviados, entregados, leídos, fallidos y omitidos.
+
+## Asistente de IA
+
+- Responde a los clientes en la bandeja de entrada a partir de la base de conocimiento de cada
+  subcuenta (texto, preguntas y respuestas, y archivos).
+- Funciona con Claude o cualquier API compatible con OpenAI (OpenAI, Gemini, Groq, OpenRouter,
+  DeepSeek, Ollama), usando tu propia clave.
+- Pasa la conversación al equipo cuando el cliente pide una persona o no se conoce la respuesta.
+- Acciones opcionales: reservar citas, añadir etiquetas y mover oportunidades.
+- Borradores de respuesta para el personal, uso y coste por subcuenta, y un límite mensual de tokens
+  fijado por la agencia.
+
+## Planificador social
+
+- Planifica, programa y publica publicaciones, reels e historias en páginas de Facebook y cuentas
+  de empresa de Instagram, comprobando las reglas de cada plataforma antes de que salga nada.
+- Publicaciones en **LinkedIn** (perfiles personales y páginas de empresa) y en el **Perfil de
+  Empresa de Google**, con las cifras que comparte cada plataforma.
+- Biblioteca de medios, textos con IA y un calendario mensual de publicaciones.
+- Aprobación del equipo y enlaces de aprobación para el cliente (el cliente no necesita iniciar
+  sesión).
+- Cifras de publicaciones y cuentas, comentarios con respuestas públicas y privadas, y mensajes
+  directos en la bandeja de entrada.
+- Comentarios de páginas de empresa de LinkedIn y reseñas de Google, respondidos desde el mismo
+  lugar.
+
+## Sitios web y landing pages
+
+- Sitios web y landing pages construidos con 18 secciones listas, con vista previa en vivo en
+  escritorio, tableta y teléfono, guardado automático, publicación y versiones.
+- Siete plantillas (clínica, inmobiliaria, viajes, agencia, salón, gimnasio, educación) y textos
+  escritos con IA para cualquier sección.
+- Formularios y calendarios de reservas dentro de las páginas, un botón de WhatsApp, GA4 y Meta
+  Pixel.
+- Un **blog** con categorías, entradas programadas, borradores con IA, RSS y una sección *Últimas
+  entradas*.
+- Listo para buscadores: una puntuación SEO por página, datos de schema.org, `sitemap.xml`,
+  `robots.txt` y `llms.txt` para la búsqueda con IA.
+- Cada sitio web en el dominio propio del negocio, con HTTPS creado automáticamente. Visitas
+  contadas sin cookies.
+
+## Listados
+
+- Propiedades, proyectos de vivienda, paquetes de viaje (Umrah, Hajj, tours), cursos, servicios o
+  cualquier otra lista, cada tipo con sus propios campos, hasta 40 fotos, opciones de precio y
+  fechas.
+- Una página de lista con filtros y una página de elemento en cada sitio web, una sección *Listados*
+  para cualquier página, y datos de schema.org para los buscadores.
+- Las consultas se convierten en contactos y oportunidades. Los paquetes de viaje aceptan
+  **Solicitudes de reserva** y los cursos **Solicitudes de inscripción**: tu equipo confirma cada una
+  y la factura del anticipo confirma la reserva.
+- **Visitas** a propiedades y proyectos en un calendario de reservas; los servicios abren su
+  calendario.
+- *Escribir con IA* para los textos de un elemento.
+- Disparadores de flujos de trabajo, webhooks y snapshots también para los listados.
+
+## Enlaces, fuentes de leads y Google Analytics
+
+- Enlaces cortos que cuentan clics sin guardar direcciones IP.
+- Atribución de leads para formularios, páginas de reserva, chat, WhatsApp y redes sociales: cada
+  contacto guarda su primera y su última fuente.
+- Un informe de fuentes de leads: leads, clientes y valor ganado por fuente, campaña, canal, enlace o
+  publicación.
+- Visitas al sitio web de GA4 junto a tus leads, mediante una cuenta de servicio de Google gratuita
+  de solo lectura.
+
+## Informes
+
+- Ventas, leads, equipo, conversaciones, citas y flujos de trabajo para cualquier periodo, comparados
+  con el periodo anterior, en la zona horaria y la moneda de cada subcuenta.
+- Una vista de todas las subcuentas para la agencia, descarga en CSV y una impresión limpia.
+- Un correo de resumen cada lunes para los administradores y los propietarios de la agencia.
+
+## Integraciones y API
+
+- API REST con claves de API con permisos limitados y documentación OpenAPI.
+- Webhooks salientes para n8n, Zapier y Make, firmados con el formato Standard Webhooks, reintentados
+  durante unas 22 horas, con un registro de entregas.
+- Webhooks entrantes que inician un flujo de trabajo desde cualquier sistema que pueda enviar un
+  `POST`.
+- El **nodo de n8n** oficial (`n8n-nodes-brandloop`): contactos, oportunidades, mensajes, flujos de
+  trabajo y citas, y un disparador para los eventos de BrandLoop.
+
+## Agencia, seguridad y marca blanca
+
+- Subcuentas, equipos y roles; la agencia puede ver y gestionar todas las subcuentas.
+- **Tipos de negocio:** un negocio nuevo de clínica, dentista, inmobiliaria, viajes, agencia, salón,
+  gimnasio o escuela empieza con una configuración lista (pipeline, campos, formulario, calendario,
+  flujos de trabajo en borrador, instrucciones de IA, una lista y un sitio web), en cualquiera de los
+  siete idiomas.
+- **Vende tu CRM:** el sitio web propio de tu agencia con una página para cada tipo de negocio, tus
+  planes con precios en vivo, un sitio de demo por tipo y una página para reservar una demo; los
+  leads llegan a tu propio negocio.
+- **Snapshots:** guarda la configuración de una subcuenta (pipelines, flujos de trabajo,
+  formularios, calendarios, campos, etiquetas, instrucciones de IA) como plantilla para nuevos
+  clientes, también como archivo para otra instalación.
+- **Traslada una subcuenta** a otro servidor de BrandLoop con todos sus datos y archivos, con las
+  claves protegidas por una contraseña.
+- Inicio de sesión en dos pasos con una app de autenticación, códigos por correo, passkeys o códigos
+  por WhatsApp, códigos de respaldo y una lista de sesiones activas.
+- **Marca blanca** (Agency y Unlimited): tu propio nombre, logotipos, icono, color y contacto de
+  soporte en la app, los correos y las páginas públicas. Unlimited también puede ocultar "Powered by
+  BrandLoop".
+- **Dominios personalizados** para cada negocio, con HTTPS automático: sus páginas públicas, su sitio
+  web y un panel con la marca propia del negocio.
+- **Facturación a tus subcuentas:** planes, facturas automáticas, recordatorios, pago online con
+  tarjetas guardadas y suspensión de las cuentas impagadas. Los negocios también pueden
+  **registrarse solos** desde tu sitio web y pagar antes de que se abra su cuenta.
+- Siete idiomas: inglés, francés, alemán, italiano, español, urdu y árabe (urdu y árabe de derecha a
+  izquierda). Cada negocio también tiene un país, para que los números de teléfono locales reciban el
+  prefijo correcto.
+
+## Copias de seguridad y actualizaciones
+
+- Copias de seguridad diarias cifradas en el servidor, conservando 7 diarias, 4 semanales y 6
+  mensuales.
+- Copias externas en Google Drive, SFTP o cualquier almacenamiento compatible con S3 (Backblaze B2,
+  Wasabi, Cloudflare R2, AWS S3).
+- Una prueba de restauración mensual, avisos cuando algo falla, y un solo comando para restaurar o
+  cambiar de servidor.
+- Actualizaciones desde el panel o la línea de comandos, con una copia de seguridad previa y
+  reversión automática en caso de fallo.
+
+Consulta los [Requisitos](/es/requirements/) para saber qué necesitas para ejecutarlo, y
+[Precios](/es/pricing/) para las licencias.

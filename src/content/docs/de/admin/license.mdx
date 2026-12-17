@@ -1,0 +1,81 @@
+---
+title: Lizenz
+description: Eine BrandLoop-CRM-Lizenz aktivieren, prüfen und umziehen; was passiert, wenn eine Testphase oder ein Abonnement endet.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Jede Installation braucht einen Lizenzschlüssel, der so aussieht: `BL-XXXX-XXXX-XXXX-XXXX`. Sie
+erhalten ihn nach dem Kauf per E-Mail. Eine neue Installation läuft als **14-tägige Testphase** mit den
+Limits von Starter (3 Unterkonten), bis ein Schlüssel aktiviert wird.
+
+## Einen Schlüssel aktivieren
+
+- Unter **Einstellungen → Lizenz** (Agenturinhaber): Schlüssel eingeben und **Aktivieren** drücken, oder
+- auf dem Server: `sudo brandloop license activate BL-…`, oder
+- bei der Installation: `install.sh --license BL-…`.
+
+Der Lizenzserver bindet den Schlüssel an die Domain der Installation. Ein Schlüssel läuft auf einer
+Produktionsdomain (mehr, wenn Ihr Tarif es vorsieht). Staging- und lokale Domains (`localhost`,
+`*.test`, `*.local`, IP-Adressen, Subdomains `staging.`, `dev.` oder `test.`) sind kostenlose Extras,
+bis zu 3.
+
+Die Seite Lizenz zeigt Tarif und Typ, auf wen sie lizenziert ist, die Domain, die genutzten
+Unterkonten, das Datum „Updates bis“ (und bei Abonnements das Datum „bezahlt bis“) und die letzte
+Prüfung.
+
+## Tägliche Prüfung
+
+Die Installation meldet sich etwa einmal am Tag beim Lizenzserver. Jede Antwort ist signiert und 30 Tage
+gültig, sodass BrandLoop weiterläuft, wenn der Lizenzserver nicht erreichbar ist. Nach einer Woche ohne
+Antwort wird der Inhaber gewarnt; prüfen Sie, ob der Server das Internet erreicht. **Jetzt prüfen** auf
+der Seite Lizenz (oder `brandloop license check`) fragt sofort an.
+
+## Wenn die Lizenz nicht aktiv ist
+
+Wenn die Testphase endet, der Schlüssel widerrufen oder verschoben wurde oder 30 Tage keine Prüfung
+stattfand:
+
+- **alles funktioniert weiter:** Kontakte, Posteingang, Workflows und Versand;
+- **neue Unterkonten und Updates stoppen;**
+- der Inhaber sieht ein Banner und erhält eine Benachrichtigung.
+
+## Abonnements (jährlich und monatlich)
+
+Die Seite Lizenz zeigt den Tag „bezahlt bis“.
+
+- **Kulanzzeit:** 7 Tage nach diesem Tag funktioniert alles weiter; Inhaber erhalten eine
+  Benachrichtigung und ein gelbes Banner.
+- **Nur Lesen:** Nach den Kulanztagen können sich Mitarbeiter und API-Schlüssel anmelden, ansehen und
+  exportieren, aber nichts ändern, und alle sehen ein rotes Banner. Eingehende Nachrichten,
+  Formulareinträge und Buchungen werden weiterhin gespeichert. Nichts geht hinaus: Nachrichten und
+  Social-Media-Beiträge warten und gehen nach der Verlängerung raus; Workflows, Kampagnen und
+  Erinnerungen pausieren; der KI-Assistent antwortet nicht.
+- **Funktioniert auch im Nur-Lesen-Modus:** das eigene Profil und die Sicherheit jedes Benutzers, die
+  Lizenz, Backups und Updates.
+- **Verlängerung:** Sobald wir Ihr Abonnement verlängert haben, drücken Sie **Jetzt prüfen**; der
+  Nur-Lesen-Modus endet sofort.
+
+Das Enddatum ist Teil der signierten Lizenz und gilt daher auch offline.
+
+## Lebenslange Lizenzen und Updates
+
+Eine lebenslange Lizenz endet nie. Sie enthält jede Version bis zu ihrem Datum „Updates bis“ (6 Monate
+nach dem Kauf, sofern Ihr Tarif nichts anderes vorsieht). Nach diesem Datum behalten Sie, was Sie haben,
+und erhalten weiterhin Sicherheitskorrekturen für Ihre Versionslinie, und zwar 18 Monate ab der ersten
+Version dieser Linie. Neue Funktionen erfordern eine Verlängerung. Siehe [Updates](/de/admin/updates/).
+
+## Umzug auf einen anderen Server oder eine andere Domain
+
+1. Auf dem alten Server: **Deaktivieren** auf der Seite Lizenz oder `sudo brandloop license deactivate`.
+2. Auf dem neuen Server: denselben Schlüssel aktivieren.
+
+Ein Server, der aus einem Backup **auf derselben Domain** wiederhergestellt wird, übernimmt die Lizenz
+von selbst.
+
+<Aside>
+  Ein Upgrade von Starter auf Agency oder Unlimited oder das Hinzufügen von Domains erfolgt auf unserer
+  Seite: [Kontaktieren Sie uns](/de/contact/) und drücken Sie dann **Jetzt prüfen**.
+</Aside>

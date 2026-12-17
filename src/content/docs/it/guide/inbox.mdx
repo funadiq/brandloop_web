@@ -1,0 +1,74 @@
+---
+title: Posta in arrivo
+description: Rispondi ai messaggi di WhatsApp, SMS, email, chat web, Messenger e Instagram da un'unica posta in arrivo condivisa in BrandLoop CRM.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+La **Posta in arrivo** riunisce in un unico posto ogni conversazione del sottoaccount: WhatsApp, SMS,
+email, chat web, Facebook Messenger e messaggi diretti di Instagram. I nuovi messaggi e le risposte
+compaiono in tempo reale per tutto il team.
+
+I canali vengono collegati dagli amministratori in **Impostazioni → Canali** (vedi le
+[guide di configurazione](/it/setup/)).
+
+## L'elenco
+
+- Schede: **Tutte**, **Mie**, **Non assegnate**; **Aperte** e **Chiuse**.
+- Cerca per nome o numero.
+- Ogni conversazione mostra il canale, l'ultimo messaggio e i messaggi non letti.
+
+## Rispondi
+
+Scrivi nella casella e **Invia**. Puoi allegare file, e un'immagine o un file può avere una
+didascalia.
+
+- **Email:** un oggetto (lascialo vuoto per rispondere nello stesso thread) e il messaggio;
+  `Ctrl+Enter` invia. Le email possono essere mostrate formattate o come testo semplice.
+- **✨ Scrivi una bozza con l'IA** riempie la casella con una risposta suggerita in base alle
+  conoscenze dell'assistente IA. Non viene inviato nulla finché non premi Invia.
+- Le spunte dei messaggi mostrano **Invio in corso → Inviato → Consegnato → Letto**, oppure **Non
+  riuscito** con il motivo.
+
+## La finestra di 24 ore di WhatsApp
+
+WhatsApp consente risposte libere per 24 ore dopo l'ultimo messaggio del cliente; la casella mostra
+fino a quando. Dopo, si può inviare solo un **modello** approvato: scegli **Modello**, compila i suoi
+valori, controlla l'anteprima e invia.
+
+<Aside>
+  Su Messenger e Instagram, le risposte sono consentite per 24 ore, poi fino a 7 giorni come membro
+  del team. Dopo 7 giorni, attendi che la persona scriva di nuovo.
+</Aside>
+
+## SMS
+
+I canali SMS vengono collegati da un amministratore in **Impostazioni → Canali** (vedi
+[SMS](/it/setup/sms/)).
+
+- Gli SMS sono **solo testo**, fino a 1600 caratteri.
+- La casella mostra in quante parti SMS si divide il testo: 160 caratteri per parte, o 70 per urdu,
+  arabo o emoji.
+- Un cliente che risponde **STOP** viene disiscritto dagli SMS (WhatsApp è separato); **START** lo
+  riscrive.
+
+## Assegna e chiudi
+
+- **Assegna** una conversazione a un membro del team, oppure **Assegna a me**. La persona riceve una
+  notifica.
+- **Chiudi** una conversazione quando è conclusa, e **Riapri** quando serve.
+- **Apri contatto** mostra i dati e la cronologia del cliente.
+
+## L'assistente IA nella posta in arrivo
+
+Quando l'assistente IA risponde su un canale, le sue risposte sono contrassegnate con **IA**. Se passa
+la conversazione (il cliente chiede una persona, o non conosce la risposta), si ferma e il team viene
+avvisato. Anche una risposta dello staff lo mette in pausa; **Lascia rispondere l'IA** lo riattiva
+per la conversazione.
+
+## Visitatori della chat web
+
+Una chat web mostra la pagina da cui il visitatore ha iniziato e quando è stato attivo l'ultima volta.
+Un'email scritta da un visitatore viene mostrata ma non è verificata.

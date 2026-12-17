@@ -1,0 +1,73 @@
+---
+title: Mises à jour
+description: Fonctionnement des mises à jour de BrandLoop CRM — depuis le tableau de bord ou le serveur, avec une sauvegarde préalable et un retour arrière automatique.
+sidebar:
+  order: 8
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Les mises à jour proviennent du serveur de licences et nécessitent une licence active. Chaque version
+est signée et vérifiée avant d'être installée.
+
+## Depuis le tableau de bord
+
+**Paramètres → Mises à jour** (propriétaire de l'agence) affiche la version installée et les versions
+plus récentes, marquées *Correctifs* ou *Fonctionnalités*. **Mettre à jour vers x.y.z** demande au
+serveur de l'installer ; le minuteur de mise à jour du serveur la lance dans la minute. L'application
+est indisponible une ou deux minutes et la page revient d'elle-même.
+
+Les versions que votre licence n'inclut pas sont marquées *Nécessite un renouvellement de licence*.
+
+Si la page indique que le minuteur de mise à jour ne tourne pas, exécutez sur le serveur :
+
+```bash
+sudo systemctl enable --now brandloop-updater.timer
+```
+
+Sans systemd, ajoutez une ligne cron qui exécute `brandloop update --pending` chaque minute.
+
+## Depuis le serveur
+
+```bash
+sudo brandloop update --check      # newer releases, and which ones your license includes
+sudo brandloop update              # install the newest included release (asks first; --yes to skip)
+sudo brandloop update --to 1.4.2   # install a given release
+```
+
+## Ce que fait une mise à jour
+
+<Steps>
+
+1. **Vérification :** au moins 3 Go d'espace disque libre et une application en bonne santé.
+2. **Téléchargement** de la version et contrôle de sa taille et de sa somme de contrôle.
+3. **Arrêt** de l'application et création d'une sauvegarde (conservée 30 jours).
+4. **Installation** de la nouvelle version ; les modifications de la base de données s'exécutent, puis
+   un contrôle de santé.
+5. **En cas d'échec, retour arrière automatique :** l'ancienne version, ainsi que la base de données et
+   les fichiers de la sauvegarde, puis un démarrage et un contrôle de santé.
+
+</Steps>
+
+Chaque mise à jour (depuis le tableau de bord, les correctifs de nuit ou le serveur) est listée sous
+**Historique** avec son résultat et la fin de son journal. Les journaux complets se trouvent dans
+`/opt/brandloop/updates/`.
+
+## Correctifs de nuit
+
+Désactivé par défaut. Avec **Installer les correctifs automatiquement la nuit** activé, une version ne
+contenant que des correctifs de la version que vous utilisez (par exemple 1.4.2 sur 1.4.x) s'installe
+vers 03:00 UTC, avec la même sauvegarde et le même retour arrière. Les nouvelles fonctionnalités
+s'installent toujours manuellement. Un correctif qui a échoué une fois n'est pas retenté
+automatiquement.
+
+## Ce qu'inclut votre licence
+
+- Toutes les versions jusqu'à la date de fin des mises à jour de la licence (abonnements : tant
+  qu'ils sont payés).
+- Après cette date, les correctifs de sécurité (x.y.**z**) de la branche de version que vous utilisez,
+  pendant 18 mois après la première publication de cette branche.
+- Les nouvelles fonctionnalités (x.**y**) nécessitent un renouvellement.
+
+Quand la licence n'est pas active, les mises à jour s'arrêtent et tout le reste continue de
+fonctionner.

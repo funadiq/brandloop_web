@@ -1,0 +1,82 @@
+---
+title: Unternehmensarten und fertige Einrichtungen
+description: Starten Sie jedes neue Unternehmen in BrandLoop CRM anhand seiner Art (Klinik, Immobilien, Reisen, Salon, Fitnessstudio, Schule und mehr) mit fertiger Pipeline, Formular, Kalender, Liste und Website.
+sidebar:
+  order: 3.1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Jedes Unterkonto kann angeben, welche Art von Unternehmen es ist. Die Art bestimmt die **fertige
+Einrichtung**, mit der ein neues Unternehmen startet, und welche Arten von
+[Listen](/de/guide/listings/) ihm zuerst angeboten werden.
+
+## Die Arten
+
+| Art | Pipeline | Buchungskalender | Liste | Website |
+| --- | --- | --- | --- | --- |
+| **Klinik** | Patienten: Neue Anfrage → Termin gebucht → Besucht → Behandlungsplan → Gewonnen / Verloren | Beratung | Behandlungen | Klinik |
+| **Zahnarzt** | Patienten: Neue Anfrage → Beratung gebucht → Behandlungsplan → In Behandlung → Gewonnen / Verloren | Zahnkontrolle | Behandlungen | Klinik |
+| **Immobilien** | Käufer und Mieter: Neuer Lead → Kontaktiert → Besichtigung → Verhandlung → Abgeschlossen / Verloren | Besichtigung | Immobilien (3 Beispiele, Besichtigungen an) | Immobilien |
+| **Reisen & Touren** | Buchungen: Anfrage → Anruf gebucht → Angebot gesendet → Anzahlung erhalten → Gereist / Verloren | Reiseplanungsgespräch | Reisen (2 Beispiele, Buchungsanfragen an) | Reisen |
+| **Agentur / Dienstleistungen** | Deals: Neuer Lead → Anruf gebucht → Angebot gesendet → Gewonnen / Verloren | Erstgespräch | Leistungen | Agentur |
+| **Salon / Spa** | Kunden: Neue Anfrage → Termin gebucht → Besucht → Stammkunde / Verloren | Termin (45 Min.) | Leistungen (3 Beispiele, im Kalender gebucht) | Salon |
+| **Fitnessstudio** | Mitglieder: Neuer Lead → Probetraining gebucht → Probetraining erfolgt → Mitglied / Verloren | Kostenloses Probetraining (60 Min.) | Kurse (3 Beispiele) | Fitnessstudio |
+| **Bildung / Nachhilfe** | Schüler: Anfrage → Beratung gebucht → Beraten → Angemeldet / Verloren | Beratungsgespräch (30 Min.) | Kurse (2 Beispiele, Anmeldeanfragen an) | Bildung |
+| **Etwas anderes** | Die Standard-Pipeline „Vertrieb“ | Keiner | Jede Art | Keine |
+
+**Etwas anderes** übernimmt Ihre eigene Bezeichnung für das Unternehmen (zum Beispiel „Restaurant“).
+Sie ist nur ein Etikett: Das Unternehmen startet wie bisher leer, und ihm wird jede Art von Liste
+angeboten.
+
+## Was eine fertige Einrichtung hinzufügt
+
+In der Sprache des Unternehmens (eine der sieben):
+
+- die Pipeline oben, einige **benutzerdefinierte Felder** (zum Beispiel Budget und Stadt bei
+  Immobilien, Ziel und Mitgliedschaft bei einem Fitnessstudio, Kurs und Telefon der Erziehungsberechtigten
+  bei einer Schule) und **Tags**;
+- ein **Anfrageformular** mit Name, E-Mail, Telefon, einer Frage passend zur Art und einer Nachricht;
+- einen **Buchungskalender** (werktags 9–17 Uhr, samstags 10–14 Uhr), den Sie ändern können;
+- zwei **Workflows**: Ein ausgefülltes Formular erstellt einen Deal, sendet eine Begrüßung und fügt
+  eine Anrufaufgabe hinzu; ein gebuchter Termin bringt den Deal eine Stufe weiter;
+- die **Anweisungen für den KI-Agenten** passend zur Art, mit eigenen Grenzen: keine medizinische,
+  Haut- oder Ernährungsberatung, keine Versprechen zu Zulassung oder Ergebnissen;
+- eine **Liste** mit bereits gewählter Pipeline und Stufe und bei manchen Arten Beispielelemente als
+  **Entwürfe** ohne Preise;
+- eine **Website** aus der Vorlage der Art, wenn die Agentur Websites für das Unternehmen
+  eingeschaltet hat und es noch keine hat (siehe [Websites](/de/guide/websites/)).
+
+<Aside type="caution">
+  Nichts läuft von selbst. Workflows kommen als **Entwürfe**, der KI-Agent kommt **ausgeschaltet**, und
+  Nachrichten haben noch keinen Kanal. Ein Dialog listet, was noch **manuell abzuschließen** ist:
+  Wählen Sie einen Kanal für Kalender und Workflows, wählen Sie einen KI-Anbieter und schalten Sie sie
+  dann ein.
+</Aside>
+
+## Ein Unternehmen mit seiner Art hinzufügen
+
+1. **Einstellungen → Unterkonten → Hinzufügen**.
+2. Geben Sie den Namen an und wählen Sie dann die **Art des Unternehmens**.
+3. Wählen Sie unter **Starten mit** eine Option:
+   - **Fertige Einrichtung für …** (wird für Sie gewählt, wenn Sie eine Art auswählen);
+   - einen Ihrer **Snapshots** (Snapshots derselben Art stehen oben);
+   - **Leer** (nur die Pipeline „Vertrieb“).
+4. **Erstellen**. Ein Dialog zeigt, was hinzugefügt wurde und was noch fertigzustellen ist.
+
+Wird ein Snapshot gewählt, wird nur der Snapshot eingespielt, nicht die fertige Einrichtung.
+
+## Die Art eines Unternehmens ändern
+
+Jede Zeile eines Unterkontos zeigt seine Art. **Unternehmensart** ändert sie. Haken Sie **Auch die
+fertige Einrichtung dieser Art hinzufügen** an, um auch die Einrichtung hinzuzufügen. Elemente mit
+gleichem Namen werden übersprungen, sodass zweimaliges Hinzufügen nichts ändert. Unternehmen, die
+erstellt wurden, bevor es Arten gab, haben keine Art, und an ihnen ändert sich nichts.
+
+## Snapshots und Arten
+
+Ein neuer [Snapshot](/de/admin/snapshots/) merkt sich die Art des Unternehmens, aus dem er erstellt
+wurde, und **Umbenennen** kann sie ändern (oder auf **Jedes Unternehmen** setzen). Wenn Sie ein
+Unternehmen dieser Art hinzufügen, werden Ihre eigenen Snapshots dieser Art zuerst angeboten: Sobald
+Sie eine Einrichtung etwa für Zahnarztpraxen verbessert haben, verwenden Sie Ihren Snapshot statt der
+fertigen.

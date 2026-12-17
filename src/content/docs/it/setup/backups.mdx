@@ -1,0 +1,56 @@
+---
+title: Backup esterni
+description: Copia i backup crittografati di BrandLoop CRM su Google Drive, su un server SFTP o su uno storage compatibile con S3.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+I backup vengono conservati sul server. Una **copia esterna** li mette al sicuro se il server va perso.
+Dopo ogni backup, i nuovi dati vengono copiati in ogni destinazione, sempre crittografati con la
+`ENCRYPTION_KEY` del server, e valgono le stesse regole di conservazione.
+
+Come proprietario dell'agenzia: **Impostazioni → Backup → Copie esterne → Aggiungi**. Puoi aggiungerne
+più di una.
+
+## Google Drive
+
+Gratis fino a 15 GB. BrandLoop può vedere solo i file che crea (il permesso `drive.file`).
+
+<Steps>
+
+1. In **Google Cloud Console**, scegli o crea un progetto e attiva la **Google Drive API**.
+2. In **APIs & Services → OAuth consent screen**, configura la schermata di consenso (tipo
+   *External*; basta la tua email come utente di test).
+3. In **Credentials → Create credentials → OAuth client ID**, scegli **Web application**.
+4. Aggiungi l'URI di reindirizzamento mostrato nella finestra di BrandLoop:
+   `https://your-crm/api/v1/backup-destinations/google/callback`.
+5. Incolla il **client ID** e il **client secret** in BrandLoop e consenti l'accesso con l'account
+   Google il cui Drive deve contenere i backup.
+
+</Steps>
+
+## SFTP
+
+Un altro server, un NAS o un PC dell'ufficio. Inserisci host, porta, nome utente, una password o una
+chiave privata, e la cartella. La soluzione migliore è un utente separato che può scrivere solo nella
+propria cartella. I dati vengono crittografati prima di lasciare il server.
+
+## Storage compatibile con S3
+
+Backblaze B2, Wasabi, Cloudflare R2, AWS S3 e altri. Crea presso il tuo provider un **bucket** e una
+**chiave di accesso** limitata a quel bucket, poi inserisci endpoint, regione, bucket, una cartella
+facoltativa nel bucket, l'ID della chiave di accesso e la chiave di accesso segreta.
+
+| Provider | Esempio di endpoint |
+| --- | --- |
+| Backblaze B2 | `s3.us-west-004.backblazeb2.com` |
+| Wasabi | `s3.eu-central-1.wasabisys.com` |
+| Cloudflare R2 | `<account id>.r2.cloudflarestorage.com` |
+| AWS S3 | `s3.<region>.amazonaws.com` |
+
+<Aside type="caution">
+  La copia esterna è inutile senza `ENCRYPTION_KEY`. Conservala (da `sudo brandloop show-keys`) in un
+  password manager. Per ripristinare da una copia esterna, vedi [Backup](/it/admin/backups/).
+</Aside>

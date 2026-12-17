@@ -1,0 +1,64 @@
+---
+title: Chat-Widget und eingebettete Formulare
+description: Binden Sie das Webchat-Widget und Lead-Formulare von BrandLoop CRM mit wenigen Zeilen HTML in jede Website ein.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Beide Einbettungen sind reines HTML und JavaScript, ausgeliefert von Ihrer eigenen Installation. Sie
+funktionieren auf jeder Website: WordPress, Wix, Shopify, reines HTML und andere, die das Hinzufügen von
+HTML erlauben.
+
+## Webchat-Widget
+
+1. Im Unterkonto: **Einstellungen → Kanäle → Kanal verbinden → Webchat**.
+2. Fügen Sie unter **erlaubte Websites** die Seiten hinzu, die das Widget zeigen dürfen (zum Beispiel
+   `https://www.example.com`). Lassen Sie die Liste leer, um jede Seite zu erlauben.
+3. Kopieren Sie den Einbettungscode und fügen Sie ihn auf jeder Seite vor `</body>` ein:
+
+```html
+<script src="https://your-crm.example.com/api/v1/widget/loader.js" data-key="wc_…" async></script>
+```
+
+Besucher chatten über die Sprechblase; Unterhaltungen erscheinen im Posteingang, und Antworten kommen
+live an. Das Widget läuft in einem eigenen Frame, sodass die Styles und Skripte Ihrer Seite es nicht
+stören können und es Ihre Seite nicht lesen kann.
+
+## Formulare
+
+Jedes Formular hat eine eigene öffentliche Seite unter `https://your-crm/f/<link>`, die Sie als Link
+teilen können. Um es in Ihrer Website anzuzeigen, verwenden Sie **Einbettungscode kopieren** beim
+Formular:
+
+```html
+<div data-brandloop-form="contact-us"></div>
+<script src="https://your-crm.example.com/embed/form.js" async></script>
+```
+
+- `data-brandloop-form` ist der Linkname des Formulars.
+- Das Formular passt sich seiner eigenen Höhe an, es gibt also keine innere Scrollleiste.
+- Es ist standardmäßig hell; fügen Sie dem `div` `data-theme="dark"` hinzu für ein dunkles Formular.
+- Mehrere Formulare auf einer Seite brauchen das Skript nur einmal.
+
+Wenn ein Besucher das Formular absendet, löst das `div` ein Ereignis `brandloop:submitted` aus, zum
+Beispiel um eine Dankesnachricht zu zeigen oder eine Conversion zu zählen:
+
+```js
+document.querySelector('[data-brandloop-form="contact-us"]')
+  .addEventListener('brandloop:submitted', (e) => {
+    console.log('Form sent:', e.detail.form);
+  });
+```
+
+## Lead-Quellen
+
+Beide Einbettungen merken sich die UTM-Werte des Besuchs (`utm_source`, `utm_campaign` …), `gclid` und
+`fbclid` auf Ihrer Website für 30 Tage, sodass Leads aus Formularen und Chat im Bericht zu Lead-Quellen
+von BrandLoop zeigen, woher sie kamen.
+
+<Aside>
+  Formulare sind ohne Drittanbieter vor Spam geschützt: ein verstecktes Honeypot-Feld, Ratenlimits und
+  ein kleiner Proof-of-Work, den der Browser im Hintergrund löst. Kein CAPTCHA für Ihre Besucher.
+</Aside>

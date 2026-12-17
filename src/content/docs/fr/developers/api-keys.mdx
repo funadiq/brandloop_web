@@ -1,0 +1,70 @@
+---
+title: Clés API
+description: Créez des clés API BrandLoop CRM avec des portées limitées, pour un compte client ou pour l'agence.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Une clé API permet à un programme d'agir dans BrandLoop sans le mot de passe d'un utilisateur. Les clés
+ont la forme `blp_…` et sont envoyées dans l'en-tête `Authorization` :
+
+```http
+Authorization: Bearer blp_…
+```
+
+## Deux types de clés
+
+| Type | Créée dans | Fonctionne sur |
+| --- | --- | --- |
+| **Clé de compte client** | Le compte client : **Paramètres → Clés API** (admins du compte) | Ce compte client uniquement |
+| **Clé d'agence** | **Paramètres → Clés API** au niveau de l'agence (propriétaire de l'agence) | N'importe quel compte client, choisi à chaque requête avec l'en-tête `X-Sub-Account-Id` ; peut aussi gérer les comptes clients |
+
+## Créer une clé
+
+1. **Paramètres → Clés API → Nouvelle clé API.**
+2. Donnez-lui un nom (ce qui l'utilise), choisissez les **Portées** et, si vous le souhaitez, une
+   expiration en jours.
+3. **Copiez la clé tout de suite.** Elle n'est affichée qu'une fois ; BrandLoop n'en conserve qu'un
+   hachage.
+
+La liste affiche les portées de chaque clé et sa dernière utilisation. **Révoquer** arrête une clé
+immédiatement.
+
+## Portées
+
+Ne donnez à chaque clé que ce dont elle a besoin. Les portées `read` permettent seulement de lire ; les
+portées `write` permettent aussi de créer, modifier et supprimer.
+
+| Portée | Couvre |
+| --- | --- |
+| `contacts:read`, `contacts:write` | Contacts, tags, champs personnalisés, notes, tâches |
+| `pipelines:read`, `pipelines:write` | Pipelines et étapes |
+| `opportunities:read`, `opportunities:write` | Opportunités |
+| `conversations:read`, `conversations:write` | Conversations de la boîte de réception |
+| `messages:send` | Envoi de messages |
+| `webhooks:read`, `webhooks:write` | Webhooks sortants (pour les REST hooks) |
+| `workflows:read`, `workflows:write` | Workflows, exécutions, ajout d'un contact à un workflow |
+| `calendars:read`, `calendars:write` | Calendriers de réservation |
+| `appointments:read`, `appointments:write` | Rendez-vous |
+| `forms:read`, `forms:write` | Formulaires, réponses et fichiers |
+| `campaigns:read`, `campaigns:write` | Campagnes de diffusion |
+| `ai:read`, `ai:write` | Paramètres, connaissances, exécutions et consommation de l'assistant IA |
+| `social:read`, `social:write` | Comptes sociaux, médias et publications |
+| `links:read`, `links:write` | Liens courts et le rapport des sources de prospects |
+| `reports:read` | Rapports (ventes, prospects, équipe, conversations, rendez-vous, workflows) |
+| `sites:read`, `sites:write` | Sites web, pages et articles de blog |
+| `invoices:read`, `invoices:write` | Factures, devis, liens de paiement et produits |
+| `sub_accounts:read`, `sub_accounts:write` | Comptes clients (clés d'agence uniquement) |
+
+## Limites
+
+Chaque clé peut effectuer **100 requêtes par minute**. Les réponses portent les en-têtes
+`RateLimit-Limit` et `RateLimit-Remaining` ; au-delà de la limite, l'API répond `429`.
+
+<Aside type="caution">
+  Traitez une clé comme un mot de passe : gardez-la côté serveur, jamais dans une page web ou une
+  application mobile. Quand la licence est en lecture seule, les clés peuvent toujours lire et exporter
+  mais sans rien modifier.
+</Aside>

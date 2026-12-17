@@ -1,0 +1,84 @@
+---
+title: Licencia
+description: Activar, comprobar y trasladar una licencia de BrandLoop CRM; qué pasa cuando termina una prueba o una suscripción.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Cada instalación necesita una clave de licencia, con el formato `BL-XXXX-XXXX-XXXX-XXXX`. La recibes
+por correo electrónico después de la compra. Una instalación nueva funciona con una **prueba de 14
+días** con los límites de Starter (3 subcuentas) hasta que se activa una clave.
+
+## Activar una clave
+
+- En **Configuración → Licencia** (propietario de la agencia): introduce la clave y pulsa
+  **Activar**, o
+- en el servidor: `sudo brandloop license activate BL-…`, o
+- durante la instalación: `install.sh --license BL-…`.
+
+El servidor de licencias vincula la clave al dominio de la instalación. Una clave funciona en un
+dominio de producción (más si tu plan lo indica). Los dominios de staging y locales (`localhost`,
+`*.test`, `*.local`, direcciones IP, subdominios `staging.`, `dev.` o `test.`) son extras gratuitos,
+hasta 3.
+
+La página Licencia muestra el plan y el tipo, a quién está licenciada, el dominio, las subcuentas
+usadas, la fecha de "actualizaciones hasta" (y para las suscripciones la fecha de "pagado hasta") y
+la última comprobación.
+
+## Comprobación diaria
+
+La instalación contacta con el servidor de licencias más o menos una vez al día. Cada respuesta está
+firmada y es válida durante 30 días, así que BrandLoop sigue funcionando cuando no se puede llegar al
+servidor de licencias. Tras una semana sin respuesta se avisa al propietario; comprueba que el
+servidor puede acceder a internet. **Comprobar ahora** en la página Licencia (o
+`brandloop license check`) pregunta al momento.
+
+## Cuando la licencia no está activa
+
+Si termina la prueba, la clave se revoca o se traslada, o no ha habido comprobación en 30 días:
+
+- **todo sigue funcionando:** contactos, bandeja de entrada, flujos de trabajo y envíos;
+- **se detienen las subcuentas nuevas y las actualizaciones;**
+- el propietario ve un aviso en pantalla y recibe una notificación.
+
+## Suscripciones (anuales y mensuales)
+
+La página Licencia muestra el día de "pagado hasta".
+
+- **Periodo de gracia:** durante los 7 días posteriores a ese día todo sigue funcionando; los
+  propietarios reciben una notificación y un aviso amarillo.
+- **Solo lectura:** después de los días de gracia, el personal y las claves de API pueden iniciar
+  sesión, consultar y exportar, pero no cambiar nada, y todos ven un aviso rojo. Los mensajes
+  entrantes, los envíos de formularios y las reservas se siguen guardando. No sale nada: los mensajes
+  y las publicaciones sociales esperan y salen una vez renovada; los flujos de trabajo, las campañas y
+  los recordatorios se pausan; el asistente de IA no responde.
+- **Sigue funcionando en solo lectura:** el perfil y la seguridad de cada usuario, la licencia, las
+  copias de seguridad y las actualizaciones.
+- **Renovación:** una vez que renovemos tu suscripción, pulsa **Comprobar ahora**; el modo de solo
+  lectura se levanta al momento.
+
+La fecha de fin forma parte de la licencia firmada, así que también se aplica sin conexión.
+
+## Licencias de por vida y actualizaciones
+
+Una licencia de por vida nunca termina. Incluye todas las versiones publicadas hasta su fecha de
+"actualizaciones hasta" (6 meses después de la compra, salvo que tu plan diga otra cosa). Después de
+esa fecha conservas lo que tienes y sigues recibiendo correcciones de seguridad para tu línea de
+versiones durante 18 meses tras la primera versión de esa línea. Las funciones nuevas requieren una
+renovación. Consulta [Actualizaciones](/es/admin/updates/).
+
+## Trasladar a otro servidor o dominio
+
+1. En el servidor antiguo: **Desactivar** en la página Licencia, o
+   `sudo brandloop license deactivate`.
+2. En el servidor nuevo: activa la misma clave.
+
+Un servidor restaurado desde una copia de seguridad **en el mismo dominio** toma la licencia por sí
+solo.
+
+<Aside>
+  Pasar de Starter a Agency o Unlimited, o añadir dominios, se hace por nuestra parte:
+  [contáctanos](/es/contact/) y luego pulsa **Comprobar ahora**.
+</Aside>

@@ -1,0 +1,68 @@
+---
+title: Claves de API
+description: Crea claves de API de BrandLoop CRM con permisos limitados para una subcuenta o para la agencia.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Una clave de API permite que un programa actúe en BrandLoop sin la contraseña de un usuario. Las
+claves tienen el formato `blp_…` y se envían en la cabecera `Authorization`:
+
+```http
+Authorization: Bearer blp_…
+```
+
+## Dos tipos de claves
+
+| Tipo | Se crea en | Funciona en |
+| --- | --- | --- |
+| **Clave de subcuenta** | La subcuenta: **Configuración → Claves de API** (administradores de la cuenta) | Solo esa subcuenta |
+| **Clave de agencia** | **Configuración → Claves de API** a nivel de agencia (propietario de la agencia) | Cualquier subcuenta, elegida en cada solicitud con la cabecera `X-Sub-Account-Id`; también puede gestionar subcuentas |
+
+## Crear una clave
+
+1. **Configuración → Claves de API → Nueva clave de API.**
+2. Dale un nombre (qué la usa), elige los **Permisos** y, si quieres, una caducidad en días.
+3. **Copia la clave ahora.** Se muestra una sola vez; BrandLoop solo guarda un hash de ella.
+
+La lista muestra los permisos de cada clave y cuándo se usó por última vez. **Revocar** detiene una
+clave al momento.
+
+## Permisos
+
+Da a cada clave solo lo que necesita. Los permisos `read` solo pueden leer; los permisos `write`
+también pueden crear, cambiar y eliminar.
+
+| Permiso | Cubre |
+| --- | --- |
+| `contacts:read`, `contacts:write` | Contactos, etiquetas, campos personalizados, notas, tareas |
+| `pipelines:read`, `pipelines:write` | Pipelines y etapas |
+| `opportunities:read`, `opportunities:write` | Oportunidades |
+| `conversations:read`, `conversations:write` | Conversaciones de la bandeja de entrada |
+| `messages:send` | Envío de mensajes |
+| `webhooks:read`, `webhooks:write` | Webhooks salientes (para REST hooks) |
+| `workflows:read`, `workflows:write` | Flujos de trabajo, ejecuciones, añadir un contacto a un flujo de trabajo |
+| `calendars:read`, `calendars:write` | Calendarios de reservas |
+| `appointments:read`, `appointments:write` | Citas |
+| `forms:read`, `forms:write` | Formularios, envíos y archivos |
+| `campaigns:read`, `campaigns:write` | Campañas de difusión |
+| `ai:read`, `ai:write` | Configuración del asistente de IA, conocimiento, ejecuciones, uso |
+| `social:read`, `social:write` | Cuentas sociales, medios y publicaciones |
+| `links:read`, `links:write` | Enlaces cortos y el informe de fuentes de leads |
+| `reports:read` | Informes (ventas, leads, equipo, conversaciones, citas, flujos de trabajo) |
+| `sites:read`, `sites:write` | Sitios web, páginas y entradas de blog |
+| `invoices:read`, `invoices:write` | Facturas, presupuestos, enlaces de pago y productos |
+| `sub_accounts:read`, `sub_accounts:write` | Subcuentas (solo claves de agencia) |
+
+## Límites
+
+Cada clave puede hacer **100 solicitudes por minuto**. Las respuestas llevan las cabeceras
+`RateLimit-Limit` y `RateLimit-Remaining`; por encima del límite la API responde `429`.
+
+<Aside type="caution">
+  Trata una clave como una contraseña: guárdala en el lado del servidor, nunca en una página web ni
+  en una app móvil. Cuando la licencia está en solo lectura, las claves pueden seguir leyendo y
+  exportando, pero no cambiar nada.
+</Aside>

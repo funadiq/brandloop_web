@@ -1,0 +1,68 @@
+---
+title: Clés d’IA
+description: Connectez Claude ou tout service d’IA compatible OpenAI à l’assistant IA de BrandLoop CRM avec votre propre clé.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+L’assistant IA, les brouillons de réponse et les légendes IA utilisent **votre propre compte d’IA**. La
+consommation vous est facturée par le service d’IA. Les clés sont stockées chiffrées ; seuls les
+4 derniers caractères sont affichés.
+
+## Ajouter un service d’IA
+
+**Assistant IA → Services d’IA → Ajouter un service d’IA** (administrateurs du compte client). Le
+propriétaire de l’agence peut en ajouter un et cocher **Partager avec tous les comptes clients** :
+chaque compte client peut alors l’utiliser, et seul le propriétaire peut le modifier.
+
+### Claude
+
+<Steps>
+
+1. Créez une clé API dans la **Claude Console** (console.anthropic.com) et configurez-y la
+   facturation.
+2. Type **Claude**. Laissez l’adresse de l’API vide pour l’API Claude officielle.
+3. Collez la clé et saisissez le modèle de chat, par exemple `claude-opus-5-5`, ou `claude-haiku-5-5`
+   pour un coût moindre.
+4. Cliquez sur **Tester**.
+
+</Steps>
+
+### Services compatibles OpenAI
+
+Le type **Compatible OpenAI** fonctionne avec OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama et
+d’autres services qui proposent la même API. Choisissez le service dans la liste, ou saisissez son
+**Adresse de l’API** : l’adresse qui se termine juste avant `/chat/completions`. Saisissez la clé et le
+nom du modèle tel que le service l’écrit, puis **Tester**.
+
+| Service | Adresse de l’API |
+| --- | --- |
+| OpenAI | `https://api.openai.com/v1` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Groq | `https://api.groq.com/openai/v1` |
+| OpenRouter | `https://openrouter.ai/api/v1` |
+| DeepSeek | `https://api.deepseek.com/v1` |
+| Ollama (votre propre serveur) | `http://your-ollama-host:11434/v1` (aucune clé nécessaire) |
+
+### Recherche sémantique (facultatif)
+
+Les petites bases de connaissances sont envoyées entières à l’IA. Les plus grandes sont parcourues
+par mots-clés, et aussi **par le sens** lorsque le service dispose d’un **modèle d’embedding** (par
+exemple `text-embedding-3-small` chez OpenAI). Définissez-le sur le service d’IA, puis choisissez-le
+sous *Recherche sémantique avec* dans l’assistant.
+
+## Maîtriser les coûts
+
+- L’onglet **Consommation** affiche les tokens, le coût estimé, les exécutions par jour, par type et
+  par modèle.
+- L’agence définit une **limite mensuelle de tokens** pour chaque compte client dans **Paramètres →
+  Comptes clients**. Une fois la limite atteinte, l’assistant confie les conversations à l’équipe ;
+  les administrateurs reçoivent des alertes à 80 % et à 100 %.
+- Une limite quotidienne de réponses par conversation empêche les boucles.
+
+<Aside>
+  De nombreux services permettent aussi de définir une limite de dépenses mensuelle dans leur propre
+  console. C’est un bon deuxième filet de sécurité.
+</Aside>

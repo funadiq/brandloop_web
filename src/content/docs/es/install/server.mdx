@@ -1,0 +1,102 @@
+---
+title: Instalar en un servidor
+description: Instala BrandLoop CRM en un VPS Linux con un solo comando; BrandLoop gestiona HTTPS por sí mismo.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Esta es la instalación estándar en un VPS: el propio servidor web de BrandLoop (Caddy) usa los puertos
+80 y 443, y obtiene y renueva el certificado HTTPS por sí mismo. Usa un VPS nuevo que no ejecute nada
+más en esos puertos.
+
+## Antes de empezar
+
+- Un servidor que cumpla los [requisitos](/es/requirements/), y acceso SSH como `root` (o un usuario
+  con `sudo`).
+- Un dominio o subdominio con un **registro A** de DNS que apunte a la dirección IP del servidor. El
+  certificado se emite cuando el dominio resuelve al servidor.
+- El paquete de la versión de BrandLoop, un archivo con un nombre como `brandloop-1.0.6.tar`, que
+  recibes con tu licencia o prueba.
+
+## 1. Instalar Docker
+
+Si Docker aún no está en el servidor, instala Docker Engine y el plugin Compose siguiendo la
+[guía de Docker para tu distribución de Linux](https://docs.docker.com/engine/install/). Comprueba
+ambos:
+
+```bash
+docker --version
+docker compose version
+```
+
+## 2. Descomprimir el paquete
+
+Copia el paquete al servidor (por ejemplo con `scp` o SFTP) y después descomprímelo:
+
+```bash
+mkdir -p ~/brandloop-release && cd ~/brandloop-release
+tar xf /path/to/brandloop-1.0.6.tar
+```
+
+## 3. Ejecutar el instalador
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --email you@example.com
+```
+
+- `--domain`: la dirección de tu CRM. Sin `http://` y sin ruta.
+- `--email`: a dónde envía Let's Encrypt los avisos sobre el certificado.
+- Añade `--license BL-XXXX-XXXX-XXXX-XXXX` para activar tu clave de licencia de inmediato. También
+  puedes hacerlo más tarde en el panel.
+
+Sin opciones, el instalador pide el dominio y el correo.
+
+<Steps>
+
+1. **Comprueba el servidor:** Docker y Compose, 2 CPU, 4 GB de memoria, 20 GB de disco libre, puertos
+   80 y 443 libres, y si el dominio apunta a este servidor. Una comprobación fallida detiene la
+   instalación e indica qué corregir.
+2. **Escribe `/opt/brandloop/.env`** con contraseñas y claves aleatorias nuevas, legible solo por
+   root. Una nueva ejecución nunca las sobrescribe.
+3. **Ajusta la base de datos** a la memoria del servidor.
+4. **Carga las imágenes** del paquete e **inicia** todo. Primero se ejecutan las migraciones de la
+   base de datos; el instalador espera hasta que la app responde.
+5. **Instala el comando `brandloop`** y el temporizador de actualizaciones.
+
+</Steps>
+
+Al final muestra los siguientes pasos. Abre `https://crm.example.com/setup` y continúa con
+[Después de instalar](/es/install/first-setup/).
+
+<Aside type="caution" title="Guarda tus claves ahora">
+  `/opt/brandloop/.env` contiene `ENCRYPTION_KEY`. Las claves de integración guardadas (WhatsApp,
+  correo, IA, redes sociales, Google) y todas las copias de seguridad están cifradas con ella. Sin
+  ella no se pueden leer, tampoco por nosotros. Ejecuta `sudo brandloop show-keys` y guarda la salida
+  en un gestor de contraseñas, lejos del servidor.
+</Aside>
+
+## Opciones del instalador
+
+| Opción | Qué hace |
+| --- | --- |
+| `--domain <name>` | Dominio de la app, p. ej., `crm.example.com` |
+| `--email <address>` | Correo para los avisos del certificado |
+| `--license <key>` | Activa esta clave de licencia cuando la app esté en marcha |
+| `--dir <path>` | Carpeta de instalación (por defecto `/opt/brandloop`) |
+| `--no-start` | Solo escribe los archivos; inicia más tarde con `brandloop start` |
+| `--skip-checks` | Avisa en lugar de detenerse si faltan CPU, memoria o disco, o hay puertos ocupados |
+| `-y`, `--yes` | No pregunta; usa las opciones indicadas |
+| `-h`, `--help` | Lista todas las opciones |
+
+Avanzado, solo para un servidor que además ejecuta otro servidor web:
+`--behind-proxy <port>`, `--memory <GB>` y `--cpus <n>`. Consulta
+[Avanzado: detrás de otro servidor web](/es/install/behind-proxy/).
+
+## Volver a ejecutarlo
+
+Volver a ejecutar el instalador es seguro. Conserva los secretos, los datos y la configuración elegida
+antes (puerto del proxy, límites de memoria y CPU), actualiza los archivos y reinicia la app. El
+dominio sigue siendo el instalado; para cambiarlo, edita `APP_DOMAIN`, `APP_URL` y `WEBAUTHN_RP_ID`
+en `/opt/brandloop/.env` y ejecuta `brandloop restart`.

@@ -1,0 +1,61 @@
+---
+title: Paramètres et sécurité de l'agence
+description: Nom de l'agence, thème par défaut, règles de double authentification et codes de connexion WhatsApp dans BrandLoop CRM.
+sidebar:
+  order: 4
+---
+
+**Paramètres → Agence** (propriétaire de l'agence).
+
+## Nom et thème
+
+- **Nom de l'agence.**
+- **Thème de couleurs par défaut**, et si les utilisateurs peuvent **choisir leur propre thème**.
+  S'ils ne le peuvent pas, tout le monde reçoit le thème de l'agence.
+
+## Règles de double authentification
+
+**Exiger la double authentification pour les rôles** définit, pour chaque rôle :
+
+- **Obligatoire :** les personnes de ce rôle doivent configurer une seconde étape avant de pouvoir
+  continuer.
+- **Méthodes fortes uniquement :** seule une application d'authentification ou une clé d'accès
+  (passkey) compte, pas les codes par e-mail ou WhatsApp.
+
+Le propriétaire de l'agence et les admins de l'agence utilisent toujours des méthodes fortes.
+
+Méthodes que chaque utilisateur peut configurer dans **Paramètres → Sécurité** :
+
+| Méthode | Remarques |
+| --- | --- |
+| Application d'authentification | Google Authenticator, Microsoft Authenticator, 1Password ou similaire. Forte |
+| Clé d'accès (passkey) | Face ID, Touch ID, Windows Hello ou une clé de sécurité. Forte |
+| Code par e-mail | Un code à 6 chiffres par e-mail |
+| Code WhatsApp | Un code à 6 chiffres sur WhatsApp, une fois que l'agence a configuré les codes de connexion WhatsApp (ci-dessous) |
+| Codes de secours | Chacun ne sert qu'une fois ; conservez-les hors ligne |
+
+Les utilisateurs voient aussi leurs **Sessions actives** et peuvent déconnecter les autres appareils.
+Les nouvelles connexions et les changements de double authentification envoient toujours une alerte
+de sécurité.
+
+## WhatsApp pour les codes de connexion et les alertes
+
+Facultatif. Les utilisateurs peuvent alors vérifier leur numéro WhatsApp, se connecter avec des codes
+WhatsApp et recevoir des alertes sur WhatsApp.
+
+1. Connectez un numéro WhatsApp dans un compte client (**Paramètres → Canaux**) et synchronisez ses
+   modèles.
+2. Dans WhatsApp Manager, créez deux modèles et faites-les approuver :
+   - un modèle **AUTHENTICATION** avec une variable pour le code et un bouton de copie du code ;
+   - un modèle **UTILITY** avec une variable qui contient le texte de l'alerte.
+3. Dans **Paramètres → Agence → WhatsApp pour les codes de connexion et les alertes**, choisissez le
+   numéro et les deux modèles, puis envoyez-vous une alerte de test.
+
+Meta facture chaque message sur votre compte WhatsApp Business ; les alertes WhatsApp sont donc
+désactivées par défaut pour chaque utilisateur.
+
+## Application Meta
+
+Facebook et Instagram (planificateur social, commentaires, messages privés) utilisent une seule
+application Meta pour toute l'agence, saisie ici par le propriétaire. Voir
+[Facebook et Instagram](/fr/setup/facebook-instagram/).

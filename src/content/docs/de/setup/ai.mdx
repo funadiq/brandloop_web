@@ -1,0 +1,67 @@
+---
+title: KI-Schlüssel
+description: Claude oder einen beliebigen OpenAI-kompatiblen KI-Dienst mit Ihrem eigenen Schlüssel mit dem KI-Assistenten von BrandLoop CRM verbinden.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Der KI-Assistent, Antwortentwürfe und KI-Bildunterschriften nutzen **Ihr eigenes KI-Konto**. Die
+Nutzung stellt Ihnen der KI-Dienst in Rechnung. Schlüssel werden verschlüsselt gespeichert; nur die
+letzten 4 Zeichen werden angezeigt.
+
+## Einen KI-Dienst hinzufügen
+
+**KI-Assistent → KI-Dienste → KI-Dienst hinzufügen** (Admins von Unterkonten). Der Agency-Inhaber
+kann einen hinzufügen und **Mit allen Unterkonten teilen** anhaken: Dann kann jedes Unterkonto ihn
+nutzen, und nur der Inhaber kann ihn ändern.
+
+### Claude
+
+<Steps>
+
+1. Erstellen Sie in der **Claude Console** (console.anthropic.com) einen API-Schlüssel und
+   hinterlegen Sie dort die Abrechnung.
+2. Typ **Claude**. Lassen Sie die API-Adresse für die offizielle Claude API leer.
+3. Fügen Sie den Schlüssel ein und geben Sie das Chat-Modell ein, zum Beispiel `claude-opus-5-5` oder
+   `claude-haiku-5-5` für geringere Kosten.
+4. Klicken Sie auf **Testen**.
+
+</Steps>
+
+### OpenAI-kompatible Dienste
+
+Der Typ **OpenAI-kompatibel** funktioniert mit OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama und
+anderen Diensten, die dieselbe API anbieten. Wählen Sie den Dienst aus der Liste oder geben Sie seine
+**API-Adresse** ein: die Adresse, die vor `/chat/completions` endet. Geben Sie den Schlüssel und den
+Modellnamen so ein, wie der Dienst ihn schreibt, dann **Testen**.
+
+| Dienst | API-Adresse |
+| --- | --- |
+| OpenAI | `https://api.openai.com/v1` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Groq | `https://api.groq.com/openai/v1` |
+| OpenRouter | `https://openrouter.ai/api/v1` |
+| DeepSeek | `https://api.deepseek.com/v1` |
+| Ollama (Ihr eigener Server) | `http://your-ollama-host:11434/v1` (kein Schlüssel nötig) |
+
+### Semantische Suche (optional)
+
+Kleine Wissensdatenbanken werden vollständig an die KI gesendet. Größere werden nach Stichworten
+durchsucht und zusätzlich **nach Bedeutung**, wenn der Dienst ein **Embedding-Modell** hat (zum
+Beispiel `text-embedding-3-small` bei OpenAI). Legen Sie es beim KI-Dienst fest und wählen Sie es
+dann beim Assistenten unter *Semantische Suche mit*.
+
+## Die Kosten im Griff behalten
+
+- Der Tab **Nutzung** zeigt Tokens, geschätzte Kosten, Durchläufe pro Tag, Art und Modell.
+- Die Agency legt unter **Einstellungen → Unterkonten** für jedes Unterkonto ein
+  **monatliches Token-Limit** fest. Ist das Limit erreicht, übergibt der Assistent Unterhaltungen an
+  das Team; Admins erhalten Warnungen bei 80 % und 100 %.
+- Ein tägliches Antwortlimit pro Unterhaltung verhindert Schleifen.
+
+<Aside>
+  Viele Dienste lassen Sie auch in ihrer eigenen Konsole ein monatliches Ausgabenlimit festlegen. Das
+  ist ein gutes zweites Sicherheitsnetz.
+</Aside>

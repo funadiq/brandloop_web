@@ -1,0 +1,56 @@
+---
+title: Snapshots
+description: Conservez la configuration d'un compte client comme modèle dans BrandLoop CRM, et utilisez-la pour configurer un nouveau client en quelques minutes.
+sidebar:
+  order: 3.3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Un **snapshot** est la configuration d'un compte client conservée comme modèle, pour configurer un
+nouveau client en quelques minutes. Les snapshots se trouvent sous **Paramètres → Snapshots** (admins
+de l'agence).
+
+## Ce qui est copié
+
+| Copié | Jamais copié |
+| --- | --- |
+| Pipelines et étapes, workflows, formulaires, calendriers, champs personnalisés, tags, sites web, listes (les paramètres et catégories de chaque liste, pas ses éléments), les instructions et règles de l'agent IA, et (si coché) la base de connaissances IA | Contacts, conversations, opportunités, rendez-vous, canaux, clés et personnes |
+
+## Prendre un snapshot
+
+**Nouveau snapshot**, puis choisissez le compte client à copier. Il s'agit généralement d'un compte
+client « modèle » vide créé à cet effet.
+
+## Utiliser un snapshot
+
+- **À l'ajout d'un compte client :** choisissez le snapshot sous **Partir de**. Le nouveau compte client
+  n'a alors pas de pipeline « Sales » par défaut. Un snapshot mémorise le type d'entreprise dont il a été
+  tiré, et les snapshots du type de la nouvelle entreprise sont listés en premier (voir
+  [Types d'entreprise](/fr/admin/business-types/)). **Renommer** peut changer le type d'un snapshot.
+- **Sur un compte client existant :** **Appliquer à un compte client**. Les éléments portant le même
+  nom sont ignorés et rien de ce qui existe déjà n'est modifié : appliquer deux fois un snapshot n'ajoute
+  donc rien.
+
+Les liens suivent les copies : le formulaire, le calendrier, le pipeline et l'étape d'un workflow
+pointent vers les nouvelles copies, et les formulaires et calendriers reçoivent de nouveaux liens
+publics.
+
+## Terminer manuellement
+
+Les canaux, les personnes, les comptes sociaux et le fournisseur d'IA sont vidés et listés sous **À
+terminer manuellement**. Les workflows arrivent en **Brouillon** et l'agent IA arrive **Désactivé** :
+rien ne s'exécute tant que vous n'avez pas vérifié.
+
+## Déplacer un snapshot vers une autre installation
+
+**Télécharger le fichier** fournit un fichier `*.brandloop-snapshot.json`, que **Importer un fichier**
+lit sur une autre installation de BrandLoop.
+
+<Aside>
+  Un fichier de snapshot fait au maximum 5 Mo. Un fichier issu d'une version plus récente de BrandLoop
+  est refusé : mettez d'abord à jour l'installation cible.
+</Aside>
+
+Pour déplacer un compte client entier avec ses données, voir
+[Déplacer un compte client](/fr/admin/moving-sub-accounts/).

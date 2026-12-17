@@ -1,0 +1,69 @@
+---
+title: Avviare un workflow tramite webhook
+description: Dai a un workflow di BrandLoop CRM il suo URL segreto, e avvialo da un modulo di un sito web, n8n, Zapier o Make.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un workflow con il trigger **Webhook ricevuto** riceve il proprio URL segreto. Qualsiasi sistema in
+grado di inviare un `POST` (un modulo di un sito web, n8n, Zapier, Make, il tuo codice) può avviarlo.
+Non serve una chiave API: l'URL stesso è il segreto.
+
+## Configurazione
+
+1. **Workflow → Nuovo workflow**, trigger **Webhook ricevuto**.
+2. Copia l'URL dalle impostazioni del trigger. Ha la forma `https://your-crm/api/v1/hooks/whk_…`.
+3. Aggiungi i passaggi, poi **Pubblica**.
+
+## Invia una richiesta
+
+```bash
+curl -X POST "https://your-crm.example.com/api/v1/hooks/whk_…" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sana@example.com","name":"Sana Malik","message":"Need a checkup"}'
+```
+
+Funzionano sia i corpi JSON sia quelli url-encoded dei moduli, quindi un semplice modulo HTML può
+inviare direttamente a questo URL.
+
+## Il contatto
+
+- Il contatto viene trovato tramite **email o telefono**, oppure creato (fonte `webhook`). I nomi
+  vuoti di un contatto noto vengono completati.
+- Chiavi come `email`, `phone`, `mobile`, `name` e `first_name` vengono riconosciute da sole, anche
+  quando sono annidate. Per altre chiavi, scegli il campo nelle impostazioni del trigger: lì viene
+  mostrata l'ultima richiesta ricevuta, anche prima che il workflow sia pubblicato.
+- Un corpo senza email né telefono viene rifiutato.
+
+## Usa i dati nei passaggi
+
+Ogni campo del corpo è un campo di unione nei passaggi:
+
+```text
+{{payload.message}}
+{{payload.data.city}}
+```
+
+## Risposte
+
+| Stato | Corpo | Significato |
+| --- | --- | --- |
+| `202` | `{"status":"started","contactId":"…","runId":"…"}` | Il workflow è partito |
+| `202` | `{"status":"skipped",…}` | Non partito, ad esempio perché il contatto lo ha già percorso e il rientro è disattivato |
+| `409` | problem+json | Il workflow non è pubblicato |
+| `422` | problem+json | Il corpo non ha email né telefono |
+| `429` | problem+json | Più di 120 richieste al minuto a questo URL |
+
+<Aside type="caution">
+  Mantieni segreto l'URL. **Nuovo URL** nelle impostazioni del trigger lo sostituisce subito; il
+  vecchio URL smette di funzionare.
+</Aside>
+
+## Altri modi per avviare un workflow
+
+- Trigger **Manuale**: aggiungi un contatto dalla scheda **Esecuzioni** del workflow, o con l'API:
+  `POST /api/v1/workflows/{id}/enroll` con `{"contactId": "…"}` e l'ambito `workflows:write`.
+- Trigger integrati: contatto creato, tag aggiunto, eventi delle opportunità, messaggio ricevuto,
+  modulo inviato, appuntamento prenotato o annullato, commento social ricevuto.

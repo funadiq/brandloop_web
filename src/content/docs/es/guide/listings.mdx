@@ -1,0 +1,192 @@
+---
+title: Anuncios
+description: Muestra inmuebles, proyectos, paquetes de viaje, cursos y servicios en tus sitios web de BrandLoop CRM, y convierte consultas, solicitudes de reserva y visitas en contactos y oportunidades.
+sidebar:
+  order: 11.7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Anuncios** en la barra lateral es donde un negocio guarda lo que vende o alquila: inmuebles,
+proyectos de vivienda, paquetes de viaje, cursos, servicios o cualquier otra cosa. Cada lista se
+muestra en todos los sitios web del negocio, con una página para cada elemento. Los visitantes
+preguntan por un elemento, envían una solicitud de reserva o reservan una visita, y cada una de estas
+acciones se convierte en un contacto y una oportunidad en el CRM.
+
+Los anuncios aparecen cuando los sitios web están activados para el negocio. Todos los miembros del
+equipo pueden añadir y editar elementos; los administradores crean las listas y cambian su
+configuración.
+
+<Aside>
+BrandLoop muestra y vende. No gestiona inventario, no recibe pedidos en un carrito ni organiza hoteles
+y visados: eso lo hace tu equipo, que además confirma cada reserva.
+</Aside>
+
+## Crear una lista
+
+1. **Nuevos anuncios** y luego elige qué vas a anunciar:
+
+   | Tipo | Para | Sus propios campos |
+   | --- | --- | --- |
+   | **Inmuebles** | Casas, pisos, terrenos y locales | Venta o alquiler, tipo, superficie (pie², m², marla, kanal, yarda²), dormitorios, baños, aparcamiento, planta, amueblado, características, planos, parte de un proyecto |
+   | **Proyectos** | Urbanizaciones y edificios | Promotora, estado (próximamente, en construcción, terminado), entrega, tipos de unidad, plan de pago, servicios |
+   | **Paquetes de viaje** | Umrah, Hajj, tours y viajes | Destinos, días y noches, lugar de salida, plan día a día, hoteles, qué incluye y qué no, transporte, visado |
+   | **Cursos** | Clases y cursos | Presencial o en línea, duración, nivel, idioma, certificado, temario, grupos |
+   | **Servicios** | Tratamientos y servicios | Duración en minutos y un calendario de reservas |
+   | **Otro** | Cualquier otra cosa | Tus propios datos (etiqueta y valor) |
+
+2. Dale un **nombre** y una **dirección en el sitio web** (por ejemplo `properties`). La lista se abre
+   en `/properties` en tus sitios web, y cada elemento en `/properties/<item>`. La dirección no puede
+   coincidir con una página de un sitio web ni con el blog.
+
+Los tipos adecuados para el negocio aparecen primero (para un salón, Servicios; para una escuela,
+Cursos), y el resto están en **Otros tipos**. Un negocio sin tipo los ve todos. Consulta
+[Tipos de negocio](/es/admin/business-types/).
+
+Un negocio puede tener hasta 20 listas, con hasta 2.000 elementos cada una.
+
+Dentro de una lista, las pestañas son **Elementos**, **Solicitudes**, **Categorías** y
+**Configuración**.
+
+- Las **Categorías** agrupan elementos (por ejemplo *Umrah* e *Internacional*, o *Residencial* y
+  *Comercial*). Los visitantes filtran por ellas.
+- **Configuración** (administradores): la moneda de los elementos nuevos, el **embudo y la etapa**
+  donde cada consulta se convierte en una oportunidad (o *Sin oportunidad, solo contacto*), y quién
+  recibe una notificación por cada consulta.
+
+## Elementos
+
+**Nuevo elemento** y luego rellena:
+
+- **Título** y **Descripción breve** (se muestra en las tarjetas y en los resultados de búsqueda).
+- **Fotos:** hasta 40 de la biblioteca de medios, cada una con una descripción. La primera es la
+  portada.
+- **Detalles:** los campos del tipo de la lista.
+- **Descripción:** texto, títulos, listas, enlaces, fotos y vídeos.
+- **Precio:** un importe, o vacío para *Precio a consultar*. Elige si es el total, por persona, al mes
+  o por pie², y si se muestra como *Desde …*. Las **Opciones de precio** añaden opciones como Doble,
+  Triple y Cuádruple, o Adulto y Niño.
+- **Fechas de salida** (paquetes) o **Grupos** (cursos): una fecha de inicio y, para los grupos, los
+  días y horarios (por ejemplo *Lun–Mié 18:00–20:00*). O marca *Fechas a consultar* cuando cada
+  cliente elige.
+- **Ubicación:** ciudad, zona, país y dirección.
+- **En el sitio web:** disponibilidad (Disponible, Quedan pocos, Reservado, Vendido, Cerrado),
+  destacado, categoría y la dirección del elemento.
+- **Buscadores:** el título, la descripción y la imagen para compartir que usan Google y las redes
+  sociales.
+
+Los cambios quedan como **borrador** hasta que pulsas **Publicar**. Después, los nuevos cambios se
+muestran como *Publicado, editado* hasta que eliges **Publicar cambios**. Desde **Más**:
+**Despublicar**, **Archivar**, **Hacer una copia** o **Eliminar**.
+
+### Escribir con IA
+
+**Escribir con IA** (bajo la descripción breve) escribe la descripción breve, la descripción y los
+textos para buscadores a partir de los detalles, precios, fechas y ubicación del elemento, en el
+idioma del sitio web. Si quieres, añade qué destacar (por ejemplo *cerca del parque, familias*). Los
+textos se rellenan en el editor: revísalos y luego guarda. Los textos para buscadores que ya hayas
+escrito se conservan.
+
+Usa el propio servicio de IA del negocio, configurado en la página **Asistente de IA** (consulta
+[Asistente de IA](/es/guide/ai-assistant/)).
+
+## En tus sitios web
+
+- **Página de la lista** (`/<list>`): tarjetas con foto, precio y los datos principales, filtros
+  (categoría, ciudad, precio, venta o alquiler, mes de salida, disponibilidad), orden (más recientes,
+  precio de menor a mayor, de mayor a menor) y paginación. También funciona sin JavaScript.
+- **Página del elemento** (`/<list>/<item>`): fotos con vista a pantalla completa, datos, precios y
+  opciones, fechas, el plan día a día o el temario, qué incluye, la ubicación, la descripción,
+  elementos similares y el formulario de consulta o reserva.
+- La sección de sitio web **Anuncios** muestra elementos de una lista en cualquier página: elige la
+  lista, una categoría, solo destacados, cuántos y el diseño, con un botón *Ver todo*. Consulta
+  [Sitios web](/es/guide/websites/).
+- Los elementos están en el `sitemap.xml` y el `llms.txt` del sitio web, con datos de schema.org para
+  los buscadores.
+
+Solo se muestran los elementos publicados. Si los sitios web están desactivados para el negocio, las
+páginas de las listas también desaparecen.
+
+## Consultas
+
+Cada página de elemento tiene **Preguntar por esto**: nombre, correo o teléfono, un mensaje y, para
+paquetes y cursos, la opción, la fecha y cuántas personas. Está protegida contra el spam igual que tus
+formularios.
+
+Una consulta encuentra o añade el **contacto** (origen *Consulta sobre un anuncio*, con el anuncio o
+enlace del que vino), abre una **oportunidad** en el embudo de la lista con el precio del elemento, la
+añade a la cronología del contacto y avisa a las personas elegidas en Configuración. Responde desde la
+conversación del contacto.
+
+## Solicitudes de reserva (paquetes de viaje)
+
+Activa **Configuración → Solicitudes de reserva**. Las páginas de los paquetes tendrán entonces una
+pestaña **Reservar ahora**: el visitante elige la fecha del viaje y cuántos viajeros para cada opción
+de precio, y ve una estimación. **No se cobra nada.**
+
+1. La solicitud aparece en **Solicitudes** como *Solicitada*, con un contacto y una oportunidad por el
+   importe estimado.
+2. Tu equipo organiza el viaje (hoteles, transporte, visados).
+3. **Confirmar:** fija el total final y el anticipo (se rellena a partir de Configuración: una parte
+   del total o un importe por viajero), y una fecha límite de pago. El cliente recibe una **factura**
+   real por el anticipo por correo o WhatsApp, con recordatorios. La solicitud pasa a *Pendiente de
+   anticipo*.
+4. Cuando se paga el anticipo, en línea o marcado como pagado, la solicitud queda **Confirmada** y la
+   oportunidad pasa a la etapa elegida en Configuración. **Facturar el saldo** pide el resto.
+
+**Rechazar** (el viaje no se puede organizar) o **Cancelar reserva** anula las facturas sin pagar y
+marca la oportunidad como perdida. El dinero ya pagado se reembolsa manualmente.
+
+El pago en línea se configura en **Configuración → Pagos** (consulta [Pagos en línea](/es/setup/payments/)).
+Sin él, la factura muestra tus instrucciones de transferencia bancaria o pago en efectivo, y tú la
+marcas como pagada.
+
+## Solicitudes de inscripción (cursos)
+
+Los mismos pasos que las solicitudes de reserva: **Configuración → Solicitudes de inscripción** añade
+a las páginas de los cursos una pestaña **Inscribirse** donde el visitante elige un grupo o una fecha
+de inicio y el número de estudiantes. Tú confirmas con la matrícula (o un anticipo por estudiante), y
+la factura pagada confirma la plaza.
+
+## Visitas (inmuebles y proyectos)
+
+En **Configuración → Visitas**, elige un **Calendario para visitas**. Cada página de elemento tendrá
+entonces **Reservar una visita**, que abre la página de reservas de ese calendario con el nombre del
+elemento.
+
+Una visita reservada añade el contacto y una oportunidad, y aparece en **Solicitudes** como *Visita*.
+Sigue a su cita: si la cita se cancela, también la solicitud; si se mueve, la fecha de la solicitud
+también cambia. Si el calendario pide un pago al reservar, la visita se confirma una vez pagada.
+
+## Servicios
+
+Un servicio puede indicar un **Calendario de reservas**. Su página tendrá entonces **Reservar una
+cita**, que abre la página de reservas de ese calendario. Sin calendario, los visitantes envían una
+consulta.
+
+## Plantillas de sitio web
+
+La plantilla **Inmobiliaria o constructora** añade una lista **Inmuebles** con 3 inmuebles de ejemplo,
+y la plantilla **Viajes y tours** una lista **Tours** con 2 paquetes de ejemplo (solicitudes de reserva
+activadas). La plantilla **Salón o spa** añade **Tratamientos** (3 servicios), **Gimnasio o fitness**
+**Clases** (3 servicios) y **Escuela, academia o tutorías** **Cursos** (2 cursos, solicitudes de
+inscripción activadas). Los ejemplos son **borradores** sin precios: cámbialos, añade tus fotos y
+precios, y publícalos. La página de inicio muestra la lista. Si el negocio ya tiene una lista de ese
+tipo, la plantilla la usa.
+
+## Automatización
+
+Los **flujos de trabajo** pueden empezar con *Consulta sobre un anuncio*, *Reserva solicitada*,
+*Reserva confirmada*, *Solicitud de reserva rechazada*, *Reserva cancelada* y *Visita reservada*, para
+una lista o para todas. Los mensajes pueden usar `{{listing.title}}`, `{{listing.link}}`,
+`{{listing.price}}`, `{{request.date}}`, `{{request.return_date}}`, `{{request.people}}`,
+`{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` y `{{request.reason}}`. Consulta
+[Flujos de trabajo](/es/guide/workflows/).
+
+Los webhooks salientes envían `listing.published`, `listing.enquiry`, `listing.booking_requested`,
+`listing.booking_confirmed`, `listing.booking_declined`, `listing.booking_cancelled` y
+`listing.visit_booked` (consulta [Webhooks salientes](/es/developers/webhooks/)).
+
+Los **Snapshots** copian cada lista con su configuración y categorías, pero no sus elementos (consulta
+[Snapshots](/es/admin/snapshots/)). Al mover una subcuenta a otra instalación se copia todo, incluidos
+los elementos y las solicitudes.

@@ -1,0 +1,84 @@
+---
+title: WhatsApp Cloud API
+description: Connectez un numéro WhatsApp Business à BrandLoop CRM avec votre propre application Meta et l’API officielle WhatsApp Cloud API.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+BrandLoop utilise l’API officielle **WhatsApp Cloud API** de Meta. Chaque compte client connecte son
+propre numéro avec sa propre application Meta. Meta vous facture par conversation sur votre compte
+WhatsApp Business.
+
+## Ce qu’il vous faut
+
+- Un compte Meta Business (business.facebook.com).
+- Un numéro de téléphone qui n’est pas utilisé dans l’application WhatsApp ou WhatsApp Business (ou
+  un numéro que vous en retirez).
+- Un accès à developers.facebook.com avec cette entreprise.
+
+## 1. Créer l’application Meta
+
+<Steps>
+
+1. Sur **developers.facebook.com**, créez une application de type **Business** et associez-la à votre
+   compte Meta Business.
+2. Ajoutez le produit **WhatsApp** à l’application.
+3. Sous **WhatsApp → API Setup**, ajoutez et vérifiez votre numéro de téléphone. Notez le **Phone
+   number ID** et le **WhatsApp Business Account ID**.
+4. Copiez l’**App secret** depuis **App settings → Basic**.
+
+</Steps>
+
+## 2. Créer un jeton d’accès permanent
+
+Le jeton temporaire de la page API Setup expire en moins d’un jour. Créez-en un qui n’expire pas :
+
+<Steps>
+
+1. Dans **Meta Business Settings → Users → System users**, ajoutez un utilisateur système (rôle
+   *Admin*).
+2. Attribuez-lui votre application et votre compte WhatsApp Business, avec un contrôle total.
+3. **Generate new token** pour l’application, avec les autorisations `whatsapp_business_messaging` et
+   `whatsapp_business_management`, et sans expiration.
+
+</Steps>
+
+## 3. Connecter dans BrandLoop
+
+<Steps>
+
+1. Dans le compte client : **Paramètres → Canaux → Connecter WhatsApp**.
+2. Saisissez un nom (par exemple *WhatsApp principal*), l’**ID du numéro de téléphone**, l’**ID du
+   compte WhatsApp Business**, le **jeton d’accès permanent** et la **clé secrète de l’application**.
+3. BrandLoop affiche une **URL de rappel** et un **Jeton de vérification**.
+4. Dans votre application Meta : **WhatsApp → Configuration → Webhook → Edit**. Collez les deux
+   valeurs, cliquez sur **Verify and save**, puis abonnez-vous au champ **messages**.
+
+</Steps>
+
+Envoyez un message au numéro depuis votre propre téléphone : il apparaît dans la boîte de réception,
+et les réponses partent de BrandLoop. Les coches de distribution et de lecture reviennent par le même
+webhook.
+
+## 4. Modèles
+
+En dehors de la fenêtre de 24 heures qui suit le dernier message d’un client, WhatsApp n’autorise que
+des **modèles approuvés**. Créez-les dans **WhatsApp Manager** et attendez l’approbation de Meta, puis
+cliquez sur **Synchroniser les modèles** sur le canal dans BrandLoop. Les modèles servent aux
+campagnes, aux étapes de workflow et aux rappels de rendez-vous.
+
+Pour les codes de connexion et les alertes du personnel sur WhatsApp, voir
+[Paramètres de l’agence](/fr/admin/agency/).
+
+<Aside type="caution">
+  Gardez la clé secrète de l’application et le jeton confidentiels. En cas de fuite, créez-en de
+  nouveaux dans Meta, puis utilisez **Remplacer le jeton** sur le canal.
+</Aside>
+
+## Désinscriptions
+
+Un client qui envoie uniquement `STOP` (ainsi que *unsubscribe* et les équivalents en ourdou et en
+arabe) est désinscrit des campagnes WhatsApp ; `START` le réinscrit. Les contacts désinscrits ne
+reçoivent jamais de messages des campagnes ni des workflows.

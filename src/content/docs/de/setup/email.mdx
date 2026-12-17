@@ -1,0 +1,60 @@
+---
+title: "E-Mail: IMAP, SMTP und SPF"
+description: Postfächer mit dem BrandLoop-Posteingang verbinden und dafür sorgen, dass System- und Kampagnen-E-Mails im Posteingang statt im Spam landen.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop nutzt E-Mail an zwei Stellen:
+
+- **System-E-Mail** für Passwort-Zurücksetzungen, Einladungen und Warnungen: ein SMTP-Konto für die
+  gesamte Installation, auf dem Server eingerichtet. Siehe
+  [Nach der Installation](/de/install/first-setup/#system-e-mail-einrichten).
+- **E-Mail-Kanäle**: Postfächer, die jedes Unterkonto in seinem Posteingang verbindet, über IMAP (zum
+  Lesen) und SMTP (zum Senden). E-Mail-Kampagnen werden von diesen aus versendet.
+
+## Ein Postfach verbinden
+
+Im Unterkonto: **Einstellungen → Kanäle → Kanal verbinden → E-Mail**.
+
+1. Wählen Sie den **Anbieter**: Gmail, Outlook (Microsoft 365), Zoho oder *Sonstiges*.
+2. Geben Sie die Adresse, den **IMAP**-Server und Port (eingehend) sowie den **SMTP**-Server und Port
+   (ausgehend) ein. *SSL/TLS von Anfang an nutzen* gilt für die Ports 993 und 465.
+3. Geben Sie das Passwort ein. Haken Sie *SMTP nutzt denselben Benutzernamen und dasselbe Passwort*
+   an, wenn das zutrifft.
+
+BrandLoop prüft das Postfach jede Minute (**Jetzt prüfen** tut es sofort). E-Mails, die bereits im
+Postfach lagen, werden nicht importiert; neue E-Mails erscheinen im Posteingang, und Antworten werden
+aus dem Postfach gesendet.
+
+| Anbieter | Was zuerst zu tun ist |
+| --- | --- |
+| **Gmail / Google Workspace** | Schalten Sie die Bestätigung in zwei Schritten ein und erstellen Sie im Google-Konto ein **App-Passwort**. Das normale Passwort funktioniert nicht. IMAP `imap.gmail.com:993`, SMTP `smtp.gmail.com:465` |
+| **Outlook / Microsoft 365** | Der Microsoft-365-Admin muss **IMAP** und **SMTP AUTH** für das Postfach erlauben. Manche Konten erlauben nur die moderne Anmeldung und lassen sich auf diesem Weg noch nicht verbinden |
+| **Zoho Mail** | Schalten Sie in den Einstellungen von Zoho Mail den IMAP-Zugriff ein. Mit Bestätigung in zwei Schritten verwenden Sie ein anwendungsspezifisches Passwort |
+| **Sonstiges (Ihr Hoster)** | Ihr Hoster listet die Einstellungen unter „IMAP/SMTP“ oder „Mail-Client einrichten“. Oft `mail.your-domain` mit den Ports 993 und 465 |
+
+## SPF, DKIM und DMARC
+
+Empfangende Server prüfen, ob E-Mails wirklich von Ihrer Domain stammen. Ohne diese Einträge landen
+E-Mails im Spam oder werden abgelehnt.
+
+- **SPF:** ein DNS-TXT-Eintrag auf Ihrer Domain, der auflistet, wer für sie senden darf, zum Beispiel
+  `v=spf1 include:_spf.google.com ~all` für Google Workspace. Ihr E-Mail-Anbieter nennt Ihnen den
+  genauen Wert. Eine Domain hat **einen** SPF-Eintrag; fügen Sie neue Absender dort hinzu, statt
+  einen zweiten anzulegen.
+- **DKIM:** ein Signaturschlüssel, den Ihr E-Mail-Anbieter Ihnen als DNS-Eintrag gibt. Schalten Sie
+  ihn beim Anbieter ein.
+- **DMARC:** ein TXT-Eintrag unter `_dmarc.your-domain`, zum Beispiel
+  `v=DMARC1; p=none; rua=mailto:you@your-domain`.
+
+Senden Sie immer von einer Adresse auf der eigenen Domain des Mailservers. Ein Absender auf einer
+anderen Domain besteht die SPF-Prüfung nicht; bei System-E-Mails warnt `brandloop doctor` davor.
+
+<Aside type="tip">
+  Jede Kampagnen-E-Mail enthält einen Abmeldelink und die Header für die Abmeldung mit einem Klick,
+  die Gmail und Outlook als Schaltfläche anzeigen. Abgemeldete Kontakte erhalten nie E-Mails aus
+  Kampagnen.
+</Aside>

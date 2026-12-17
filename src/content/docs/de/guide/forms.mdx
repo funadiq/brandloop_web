@@ -1,0 +1,45 @@
+---
+title: Formulare
+description: Erstellen Sie Lead-Formulare in BrandLoop CRM, teilen Sie sie als Link oder betten Sie sie in eine Website ein, und sehen Sie jede Einsendung.
+sidebar:
+  order: 8
+---
+
+**Formulare** (Seitenleiste) sind Lead-Formulare. Admins erstellen sie; alle im Unterkonto sehen die
+Einsendungen.
+
+## Ein Formular erstellen (Admins)
+
+Felder: kurzer und langer Text, E-Mail, Telefon, Zahl, Datum, Dropdown, Einfach- und Mehrfachauswahl,
+Einwilligungs-Kontrollkästchen, Datei-Upload und versteckte Tracking-Felder.
+
+- **Mehrstufig:** Fügen Sie zwischen Feldern **Neuer Schritt (Seitenumbruch)** ein. Jeder Schritt
+  erscheint auf einer eigenen Seite mit Titel, Fortschrittsbalken und den Buttons **Weiter** /
+  **Zurück**, und Antworten werden Schritt für Schritt geprüft. Bis zu 10 Schritte und 60 Elemente. Ein
+  Formular ohne Schritte ist eine einzelne Seite.
+- **Nur zeigen, wenn:** Jede Frage und jeder Schritt kann nur angezeigt werden, wenn eine frühere
+  Antwort **ist**, **ist nicht**, **enthält**, **ist beantwortet** oder **ist nicht beantwortet**. Eine
+  nicht angezeigte Frage ist nie Pflicht, und ihre Antwort wird nicht gespeichert, sodass Workflows nur
+  sehen, was angezeigt wurde.
+- Felder können **den Kontakt füllen**: Name, E-Mail, Telefon, Firma oder ein benutzerdefiniertes Feld.
+  Mit E-Mail oder Telefon wird der Kontakt gefunden oder erstellt und erhält die **Tags** des Formulars.
+- Wählen Sie Personen, die bei jeder Einsendung **benachrichtigt** werden.
+
+## Teilen
+
+- **Link kopieren:** Jedes Formular hat eine öffentliche Seite unter `/f/<link>`.
+- **Einbettungscode kopieren:** bringt das Formular auf jede Website. Siehe
+  [Chat-Widget und eingebettete Formulare](/de/developers/embeds/).
+
+Spam wird ohne CAPTCHAs gestoppt: ein verstecktes Feld, Ratenlimits und eine kleine Prüfung, die der
+Browser des Besuchers im Hintergrund löst.
+
+## Einsendungen
+
+- Eine Tabelle aller Einsendungen; öffnen Sie eine, um die Antworten, die Dateien und **woher sie kam**
+  zu sehen (Seite, Referrer, Kampagne, Anzeigenklick).
+- Hochgeladene Dateien (Bilder, PDF, Office, Text; bis 25 MB) können nur von angemeldeten Mitarbeitern
+  heruntergeladen werden.
+- **Exportieren** als CSV.
+- Workflows können starten, wenn ein Formular gesendet wird, und jede Antwort als
+  `{{payload.<field name>}}` verwenden.

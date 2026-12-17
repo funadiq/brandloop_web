@@ -1,0 +1,57 @@
+---
+title: SMS
+description: Conecta un canal de SMS a BrandLoop CRM con Twilio, Vonage, un teléfono Android o cualquier pasarela de SMS HTTP.
+sidebar:
+  order: 2.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Cada subcuenta usa su **propio proveedor de SMS** y le paga directamente. BrandLoop funciona con
+cuatro tipos de proveedor: **Twilio**, **Vonage**, un **teléfono Android** (con la app gratuita SMS
+Gateway for Android) o cualquier **pasarela HTTP**.
+
+## Conectar el canal
+
+<Steps>
+
+1. En la subcuenta: **Configuración → Canales → Conectar canal → SMS**.
+2. Elige el proveedor e introduce sus datos (consulta la tabla siguiente).
+3. Guarda y luego abre **Webhook y prueba** en el canal. Muestra la **URL del webhook** del canal y
+   envía un SMS de prueba.
+4. Configura esa URL del webhook en el proveedor, como se indica en la última columna de la tabla,
+   para que los SMS entrantes (y los informes de entrega, cuando el proveedor los envía) lleguen a
+   BrandLoop.
+
+</Steps>
+
+| Proveedor | Qué introducir | SMS entrantes e informes de entrega |
+| --- | --- | --- |
+| Twilio | Account SID, auth token, un número de Twilio o un Messaging Service SID (`MG…`) | Pega la URL del webhook en **A message comes in** del número. Los informes de entrega llegan solos (se comprueba la firma). |
+| Vonage | API key y secret, un número o un nombre de remitente de hasta 11 letras | Pega la URL como webhook **inbound** y como webhook de **delivery receipt**. |
+| Teléfono Android | Usuario y contraseña del servidor en la nube (o privado) de [SMS Gateway for Android](https://sms-gate.app); clave de firma opcional | Se configura automáticamente en la pasarela del teléfono. Con una clave de firma, se comprueba cada webhook. |
+| Pasarela HTTP | Una URL de envío con `{to}`, `{to_digits}`, `{from}`, `{text}`; GET o POST (cuerpo de formulario o JSON); cabeceras secretas; texto de éxito opcional | Cualquier pasarela que pueda reenviar los SMS entrantes a la URL (GET o POST con `from` y `text`). |
+
+Cada canal tiene su propia URL de webhook con un token secreto, con la forma
+`/api/v1/webhooks/sms/<channel>/<token>`. Mantenla en privado.
+
+## Usar SMS
+
+- **Bandeja de entrada:** solo texto, hasta 1600 caracteres. El editor muestra cuántas partes de SMS
+  ocupa un texto (160 caracteres por parte, 70 para urdu, árabe o emojis).
+- **Flujos de trabajo:** el paso **Enviar mensaje** en un canal de SMS.
+- **Campañas:** **Campañas → Nueva campaña → SMS**. El texto admite campos de combinación y, por
+  defecto, una línea *Responde STOP para darte de baja* en el idioma de la subcuenta.
+- **Citas:** los mensajes de un calendario pueden usar un canal de SMS, con una confirmación opcional
+  por SMS después de reservar y recordatorios por SMS.
+
+## Bajas
+
+Un contacto que envía `STOP` queda dado de baja de los SMS; `START` lo vuelve a dar de alta. Esto es
+independiente de WhatsApp. Los contactos dados de baja de los SMS quedan fuera de las campañas de SMS.
+
+<Aside type="caution">
+  BrandLoop rechaza las pasarelas en direcciones de red privada (por ejemplo `192.168.x` o `10.x`,
+  como un servidor privado de SMS Gateway en tu propia red). Para permitirlas, el administrador del
+  servidor pone `WEBHOOK_ALLOW_PRIVATE_HOSTS=true` en el `.env` de BrandLoop.
+</Aside>

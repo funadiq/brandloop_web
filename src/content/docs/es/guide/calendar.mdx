@@ -1,0 +1,74 @@
+---
+title: Calendario y páginas de reserva
+description: Deja que los clientes reserven citas en páginas de reserva públicas, con recordatorios, y gestiona la semana del equipo en BrandLoop CRM.
+sidebar:
+  order: 7
+---
+
+## Calendarios de reservas (administradores)
+
+**Configuración → Calendarios**: un calendario es un servicio que se puede reservar, por ejemplo
+*Consulta, 30 minutos*. Para cada uno configura:
+
+- la duración y el horario semanal, en la zona horaria propia del calendario, y fechas con otro
+  horario;
+- márgenes antes y después, antelación mínima, con cuánta antelación se puede reservar, y un límite
+  diario;
+- un anfitrión opcional (un miembro del equipo);
+- la confirmación y hasta 5 recordatorios (por ejemplo 1 día y 1 hora antes), por correo
+  electrónico, plantilla de WhatsApp o SMS. Con un canal SMS, también puedes enviar una confirmación
+  por SMS después de la reserva. Los textos aceptan campos como `{{appointment.date}}`,
+  `{{appointment.time}}` y `{{appointment.manage_url}}`.
+
+## Pago al reservar
+
+Un calendario puede pedir un anticipo o el precio completo antes de confirmar una reserva: en la
+configuración del calendario, activa **Pagar al reservar** y fija el importe, la moneda y cuánto
+tiempo se reserva la hora (de 10 minutos a 24 horas, 30 minutos por defecto). El pago online para esa
+moneda debe configurarse antes en **Configuración → Pagos** (consulta
+[Pagos online](/es/setup/payments/)).
+
+- La página de reserva indica cuánto se paga ahora, y el botón dice **Continuar al pago**.
+- Al reservar se bloquea la hora y se lleva al cliente a la página de pago. Una vez pagado, la
+  reserva se confirma y la confirmación y los recordatorios salen como de costumbre.
+- Si no se paga a tiempo, la reserva se cancela (*No pagada a tiempo*) y la hora vuelve a quedar
+  libre.
+- Las reservas hechas por el equipo, la API o el asistente de IA no necesitan pago.
+
+## La página de reserva
+
+Cada calendario tiene una página pública en `/book/<link>`. Compártela en tu sitio web, WhatsApp o
+redes sociales.
+
+- Los visitantes eligen una hora libre **en su propia zona horaria** y dejan un nombre y un correo
+  electrónico o teléfono.
+- El contacto se busca o se crea, y recibe la confirmación.
+- Dos personas nunca pueden coger la misma hora, y las reservas de un anfitrión en otros calendarios
+  bloquean esas mismas horas.
+- El enlace de la confirmación permite al contacto **cambiar o cancelar** la cita, hasta que empieza
+  la antelación mínima.
+
+## El calendario del equipo
+
+**Calendario** en la barra lateral muestra las citas de la subcuenta semana a semana.
+
+- **Nueva cita** reserva para un contacto, también fuera del horario del calendario (pero nunca
+  encima de otra reserva).
+- Abre una cita para reprogramarla o cancelarla, o márcala como **completada** o **No se presentó**.
+- Los flujos de trabajo pueden iniciarse cuando se reserva o se cancela una cita.
+
+## Conecta tu calendario de Google u Outlook
+
+Cada miembro del equipo puede conectar su propio calendario en **Configuración → Perfil →
+Calendarios conectados**: **Conectar Google Calendar** o **Conectar Outlook**. La agencia lo
+configura una sola vez (consulta [Sincronización de calendarios](/es/setup/calendar-sync/)).
+
+- Elige a qué calendario van tus reservas (o a ninguno), y qué calendarios se revisan en busca de
+  conflictos.
+- **Horas ocupadas:** cuando eres el anfitrión de un calendario, las horas ocupadas de tus
+  calendarios conectados bloquean esas horas en la página de reserva y para el asistente de IA. Los
+  eventos marcados como libres no bloquean. El personal puede seguir reservando encima.
+- **Reservas:** cada reserva de la que eres anfitrión se añade a tu calendario como evento. Cambiar,
+  cancelar o completar la reserva, o editar sus notas, actualiza o elimina el evento.
+- Si el inicio de sesión deja de funcionar, el calendario muestra **Volver a conectar**. Al
+  desconectar se conservan los eventos ya añadidos.

@@ -1,0 +1,46 @@
+---
+title: Team und Rollen
+description: Laden Sie Personen zu BrandLoop CRM ein und legen Sie fest, was jede Rolle darf.
+sidebar:
+  order: 2
+---
+
+## Rollen
+
+Es gibt fünf Rollen. **Agentur**-Rollen arbeiten über Unterkonten hinweg; **Unterkonto**-Rollen arbeiten
+innerhalb eines Unterkontos.
+
+| Rolle | Arbeitet in | Darf |
+| --- | --- | --- |
+| **Agenturinhaber** | Jedem Unterkonto | Alles, einschließlich Lizenz, Backups, Updates, Branding und Agentur-Einstellungen |
+| **Agentur-Admin** | Jedem Unterkonto | Alles, was ein Konto-Admin darf, in jedem Unterkonto, plus Verwaltung der Unterkonten |
+| **Agentur-Benutzer** | Den zugewiesenen Unterkonten | Tagesgeschäft (siehe unten) |
+| **Konto-Admin** | Einem Unterkonto | Tagesgeschäft, plus Kanäle, Einstellungen, Team, API-Schlüssel, Webhooks, Workflows, Kalender, Formulare, Kampagnen, KI-Assistent, Social-Media-Veröffentlichung und Audit-Log; Kontakte löschen; Pipelines bearbeiten |
+| **Konto-Benutzer** | Einem Unterkonto | Tagesgeschäft |
+
+**Tagesgeschäft** bedeutet: Kontakte (ansehen, hinzufügen, bearbeiten, importieren, exportieren), Deals,
+der Posteingang (lesen, antworten, zuweisen), Termine, Formulareinsendungen, Kurzlinks und Lead-Quellen
+sowie Social-Media-Beiträge schreiben und zur Freigabe senden.
+
+## Jemanden einladen
+
+1. **Einstellungen → Team → Benutzer einladen.**
+2. Geben Sie die E-Mail ein, wählen Sie die Rolle und, bei Unterkonto-Rollen und Agentur-Benutzern, die
+   Unterkonten.
+3. Die Person erhält eine E-Mail mit einem Link, um ein Passwort zu wählen (mindestens 10 Zeichen).
+
+Einladungen benötigen [System-E-Mail](/de/install/first-setup/). In der Teamliste können Sie eine
+Einladung **erneut senden** oder **abbrechen**.
+
+## Zugriff ändern oder entziehen
+
+- Rolle und Unterkonten werden beim Einladen gewählt.
+- **Deaktivieren** verhindert, dass sich jemand anmeldet; **Aktivieren** lässt die Person wieder
+  herein. Ihre Arbeit (Notizen, Nachrichten, Verlauf) bleibt erhalten.
+- Der Agenturinhaber kann nicht deaktiviert werden.
+
+## Eigenes Konto
+
+Jeder Benutzer verwaltet sein eigenes Konto unter **Einstellungen → Profil** und **Einstellungen →
+Sicherheit**: Name, E-Mail (eine neue Adresse muss per Link bestätigt werden), Passwort,
+Zwei-Faktor-Methoden, Backup-Codes und aktive Sitzungen (andere Geräte abmelden).

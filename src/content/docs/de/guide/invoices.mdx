@@ -1,0 +1,141 @@
+---
+title: Rechnungen, Angebote und Zahlungslinks
+description: Stellen Sie Ihren Kunden aus BrandLoop CRM Rechnungen — Rechnungen, online annehmbare Angebote, Zahlungslinks, Erinnerungen und Online-Zahlung auf das eigene Konto des Unternehmens.
+sidebar:
+  order: 9.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Unter **Rechnungen** in der Seitenleiste stellt ein Unternehmen seinen eigenen Kunden Rechnungen. Kunden
+bezahlen online auf das **eigene** Zahlungskonto des Unternehmens (Stripe, Square, Mollie, Tap oder
+PayFast, JazzCash und Easypaisa für PKR) oder bar bzw. per Überweisung, was Sie erfassen. Admins richten
+das einmal unter **Einstellungen → Zahlungen** ein (siehe [Online-Zahlungen](/de/setup/payments/)).
+
+Die Seite hat fünf Tabs: **Rechnungen**, **Wiederkehrend**, **Angebote**, **Zahlungslinks** und
+**Produkte und Leistungen**.
+Oben: offene Beträge, überfällige Beträge und was in den letzten 30 Tagen bezahlt wurde.
+
+## Produkte und Leistungen
+
+Eine Liste dessen, was Sie verkaufen, mit Name, Preis, Währung und Steuer. Wählen Sie beim Schreiben
+einer Rechnung, eines Angebots oder eines Zahlungslinks ein Produkt, und seine Zeile wird ausgefüllt.
+
+## Rechnungen
+
+1. **Neu → Rechnung**, wählen Sie den Kontakt und fügen Sie Zeilen hinzu (oder wählen Sie Produkte).
+2. Legen Sie Währung, einen Rabatt, die Steuer (Name und %), das Fälligkeitsdatum und Notizen fest. Die
+   Summe wird beim Tippen berechnet; die Steuer wird nach dem Rabatt hinzugerechnet.
+3. Die Rechnung ist ein **Entwurf**, bis Sie sie senden: Der Kunde kann sie nicht sehen, und Sie können
+   sie ändern oder löschen.
+4. **Senden** gibt ihr eine Nummer (Ihr eigenes Präfix, zum Beispiel `INV-000001`) und einen Link für
+   den Kunden. Sie geht per **E-Mail** und/oder **WhatsApp** über die eigenen Kanäle des Unternehmens
+   raus. Ohne Kanal können Sie trotzdem den Link erstellen und ihn selbst teilen.
+
+Nach dem Senden können nur noch Fälligkeitsdatum und Notizen geändert werden. Für alles andere
+**stornieren** Sie sie und erstellen eine neue.
+
+Auf einer Rechnung können Sie außerdem **eine Zahlung erfassen** (bar, Überweisung, auch Teilzahlungen),
+eine versehentlich erfasste Zahlung entfernen, den Link kopieren und sie drucken oder als PDF speichern.
+
+**Erinnerungen** gehen automatisch vor, am und nach dem Fälligkeitsdatum raus (standardmäßig 3 Tage
+vorher, am Tag selbst und 3 Tage danach).
+
+## Wiederkehrende Rechnungen und Ratenpläne
+
+**Neu → Wiederkehrende Rechnung** sendet dieselbe Rechnung immer wieder: eine monatliche
+Fitnessstudio-Mitgliedschaft, ein monatliches Schulgeld, ein Pauschalhonorar. **Neu → Ratenplan** teilt
+eine Summe in gleiche Rechnungen auf: eine Kursgebühr in 3 Teilen, eine Immobilie in 12.
+
+Beide werden wie eine Rechnung geschrieben (Kontakt, Zeilen, Rabatt, Steuer), plus:
+
+- ein **Name**, zum Beispiel *Monatliche Mitgliedschaft*;
+- das **erste Rechnungsdatum**: heute oder später, in der Zeitzone des Unternehmens. Heute sendet die
+  erste sofort;
+- **alle** N Wochen, Monate oder Jahre;
+- bei einer wiederkehrenden Rechnung, wann sie **endet**: nie, nach einer Anzahl von Rechnungen oder an
+  einem Datum;
+- bei einem Ratenplan, **wie viele Raten** (2 bis 60). Die Summe nach Rabatt wird gleichmäßig aufgeteilt,
+  und die letzte Rate nimmt Rundungsdifferenzen auf (333,33 $, 333,33 $, 333,34 $). Jede Rate ist eine
+  Zeile, *Kursgebühr — Rate 2 von 3*, mit Steuer auf jede;
+- **fällig nach** wie vielen Tagen (leer: wie in Ihren Rechnungseinstellungen) und ob per **E-Mail**
+  und/oder **WhatsApp** gesendet wird.
+
+An ihrem Tag wird jede Rechnung erstellt, nummeriert und wie jede andere gesendet, mit den üblichen
+Erinnerungen, und der Kunde bezahlt jede einzeln. Eine monatliche Rechnung, die am 31. beginnt, kommt in
+kürzeren Monaten am letzten Tag, dann wieder am 31.
+
+Der Tab **Wiederkehrend** listet sie mit Kunde, Häufigkeit, nächstem Datum und Betrag, wie viele erstellt
+wurden, und dem Status: **Aktiv**, **Pausiert**, **Abgeschlossen** oder **Gestoppt**. Konnte eine nicht
+gesendet werden (zum Beispiel kein E-Mail-Kanal), erscheint der Grund unter ihrem Namen. Über ihr Menü:
+
+- **Rechnungen:** die Rechnungen, die sie erstellt hat. Diese Rechnungen verlinken zurück, und eine
+  Rate zeigt *2 / 6* neben ihrer Nummer.
+- **Bearbeiten:** Änderungen gelten ab der nächsten Rechnung, und Sie können das nächste Datum
+  verschieben. Sobald die erste Rate erstellt ist, stehen die Beträge und die Anzahl der Raten fest.
+- **Pausieren** und **Fortsetzen:** Während der Pause wird nichts gesendet. Ist das nächste Datum noch
+  nicht erreicht, bleibt es bestehen. Ist es vorbei, springt eine wiederkehrende Rechnung auf ihr
+  nächstes Datum in ihrem eigenen Rhythmus, und ein Ratenplan sendet die nächste Rate heute, die übrigen
+  folgen ab dann.
+- **Stoppen** beendet sie endgültig.
+
+Die Seite des Kontakts zeigt seine aktiven und pausierten. Wird der Kontakt gelöscht, stoppt sie
+automatisch.
+
+<Aside>
+  Kunden bezahlen jede Rechnung selbst (Jetzt bezahlen, bar oder per Überweisung). Gespeicherte Karten
+  werden nicht automatisch belastet.
+</Aside>
+
+## Was der Kunde sieht
+
+Der Link öffnet die Rechnung ohne Anmeldung, in jeder der sieben Sprachen. Der Kunde kann sie drucken
+und **Jetzt bezahlen**: auf der Seite oder im Kartenformular des Zahlungsdienstes oder, bei Rechnungen in
+PKR, mit PayFast, JazzCash oder Easypaisa. Danach kommt er zur Rechnung zurück, die nun die Zahlung zeigt.
+
+## Angebote
+
+Ein Angebot (Kostenvoranschlag) wird wie eine Rechnung geschrieben, mit einem Datum **Gültig bis**
+(standardmäßig 30 Tage).
+
+- **Senden** gibt ihm eine eigene Nummer (`QUO-000001`) und einen Link. Der Kunde liest es und **nimmt
+  es an**, indem er seinen Namen eintippt, oder **lehnt es ab**, optional mit Grund.
+- Ein angenommenes Angebot wird sofort zur Rechnung, die der Kunde direkt bezahlen kann.
+- Sie können es auch **als angenommen markieren** (wenn der Kunde am Telefon zugesagt hat) oder
+  **zurückziehen**. Nach seinem Datum kann es nicht mehr angenommen werden.
+- Status: Entwurf, Gesendet, Abgelaufen, Angenommen, Abgelehnt oder Zurückgezogen.
+
+Angebotsnummern, Gültigkeit, Bedingungen und Nachrichten finden Sie unter **Einstellungen → Zahlungen →
+Rechnungen**.
+
+## Zahlungslinks
+
+Ein Zahlungslink ist ein fester Betrag, den jeder beliebig oft bezahlen kann. Teilen Sie ihn auf
+WhatsApp, in sozialen Medien oder auf Ihrer Website.
+
+- Legen Sie Name, Beschreibung, Währung und Betrag (oder ein Produkt) fest und ob eine Telefonnummer
+  nötig ist.
+- Der Kunde gibt einen Namen und eine E-Mail oder Telefonnummer an und bezahlt dann. Er wird als Kontakt
+  gefunden oder hinzugefügt und erhält eine eigene Rechnung, die nach der Zahlung nummeriert wird.
+- Die Liste zeigt, wie viele Zahlungen jeder Link erhalten hat und wie viel. **Archivieren** schließt
+  einen Link.
+- Ist die Online-Zahlung für die Währung des Links nicht eingerichtet, meldet die Seite das und nimmt
+  keine Zahlung an.
+
+## Automatisierung
+
+- Rechnungen, Angebote und Zahlungslinks erscheinen in der **Zeitleiste** des Kontakts: gesendet,
+  bezahlt, überfällig, storniert, angenommen, abgelehnt.
+- **Workflows** können bei *Rechnung bezahlt*, *Rechnung überfällig*, *Angebot angenommen*, *Angebot
+  abgelehnt* oder *Zahlungslink bezahlt* starten, und der Schritt **Rechnung senden** stellt einem
+  Kontakt eine Rechnung (siehe [Workflows](/de/guide/workflows/)).
+- **Buchungskalender** können bei einer Buchung eine Anzahlung oder den vollen Preis verlangen (siehe
+  [Kalender](/de/guide/calendar/#zahlung-bei-der-buchung)).
+- Jede Rechnung, die eine wiederkehrende Rechnung oder ein Ratenplan erstellt, löst dieselben Auslöser
+  aus; `{{invoice.installment}}` liefert *2 / 6* (leer bei anderen Rechnungen).
+- [Ausgehende Webhooks](/de/developers/webhooks/) senden dieselben Ereignisse an andere Systeme.
+
+<Aside>
+  Wer was sieht: Teammitglieder können Rechnungen, Angebote und Zahlungslinks sehen und schreiben. Nur
+  Admins des Unterkontos ändern **Einstellungen → Zahlungen**.
+</Aside>

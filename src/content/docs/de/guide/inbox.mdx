@@ -1,0 +1,73 @@
+---
+title: Posteingang
+description: Beantworten Sie Nachrichten aus WhatsApp, SMS, E-Mail, Webchat, Messenger und Instagram in einem gemeinsamen Posteingang in BrandLoop CRM.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Der **Posteingang** bringt jede Unterhaltung des Unterkontos an einen Ort: WhatsApp, SMS, E-Mail,
+Webchat, Facebook Messenger und Instagram-DMs. Neue Nachrichten und Antworten erscheinen live für das
+ganze Team.
+
+Kanäle werden von Admins unter **Einstellungen → Kanäle** verbunden (siehe die
+[Einrichtungsanleitungen](/de/setup/)).
+
+## Die Liste
+
+- Tabs: **Alle**, **Meine**, **Nicht zugewiesen**; **Offen** und **Geschlossen**.
+- Suche nach Name oder Nummer.
+- Jede Unterhaltung zeigt den Kanal, die letzte Nachricht und ungelesene Nachrichten.
+
+## Antworten
+
+Tippen Sie in das Feld und klicken Sie auf **Senden**. Sie können Dateien anhängen, und ein Bild oder
+eine Datei kann eine Bildunterschrift haben.
+
+- **E-Mail:** ein Betreff (leer lassen, um im selben Thread zu antworten) und die Nachricht;
+  `Ctrl+Enter` sendet. E-Mails können formatiert oder als reiner Text angezeigt werden.
+- **✨ Entwurf mit KI schreiben** füllt das Feld mit einer vorgeschlagenen Antwort aus dem Wissen des
+  KI-Assistenten. Nichts wird gesendet, bis Sie auf Senden drücken.
+- Nachrichtenhaken zeigen **Wird gesendet → Gesendet → Zugestellt → Gelesen** oder **Fehlgeschlagen**
+  mit dem Grund.
+
+## Das 24-Stunden-Fenster von WhatsApp
+
+WhatsApp erlaubt freie Antworten 24 Stunden nach der letzten Nachricht des Kunden; das Feld zeigt, bis
+wann. Danach kann nur eine genehmigte **Vorlage** gesendet werden: Wählen Sie **Vorlage**, füllen Sie
+ihre Werte aus, prüfen Sie die Vorschau und senden Sie.
+
+<Aside>
+  Auf Messenger und Instagram sind Antworten 24 Stunden lang erlaubt, danach bis zu 7 Tage als
+  Teammitglied. Nach 7 Tagen warten Sie, bis die Person wieder schreibt.
+</Aside>
+
+## SMS
+
+SMS-Kanäle werden von einem Admin unter **Einstellungen → Kanäle** verbunden (siehe [SMS](/de/setup/sms/)).
+
+- SMS ist **nur Text**, bis zu 1600 Zeichen.
+- Das Feld zeigt, wie viele SMS-Teile der Text braucht: 160 Zeichen pro Teil oder 70 bei Urdu,
+  Arabisch oder Emojis.
+- Ein Kunde, der **STOP** antwortet, wird von SMS abgemeldet (WhatsApp ist davon getrennt); **START**
+  meldet ihn wieder an.
+
+## Zuweisen und schließen
+
+- **Zuweisen** einer Unterhaltung an ein Teammitglied oder **Mir zuweisen**. Die Person erhält eine
+  Benachrichtigung.
+- **Schließen** Sie eine Unterhaltung, wenn sie erledigt ist, und **Wieder öffnen** Sie sie bei Bedarf.
+- **Kontakt öffnen** zeigt die Angaben und den Verlauf des Kunden.
+
+## KI-Assistent im Posteingang
+
+Wenn der KI-Assistent auf einem Kanal antwortet, sind seine Antworten mit **KI** gekennzeichnet. Übergibt
+er (der Kunde fragt nach einer Person, oder er weiß es nicht), stoppt er, und das Team wird
+benachrichtigt. Auch eine Antwort eines Mitarbeiters pausiert ihn; **KI antworten lassen** schaltet ihn
+für die Unterhaltung wieder ein.
+
+## Webchat-Besucher
+
+Ein Webchat zeigt die Seite, auf der der Besucher begonnen hat, und wann er zuletzt aktiv war. Eine von
+einem Besucher eingegebene E-Mail wird angezeigt, aber nicht bestätigt.

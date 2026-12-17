@@ -1,0 +1,73 @@
+---
+title: Boîte de réception
+description: Répondez aux messages WhatsApp, SMS, e-mail, chat web, Messenger et Instagram depuis une boîte de réception partagée dans BrandLoop CRM.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+La **Boîte de réception** rassemble toutes les conversations du compte client en un seul endroit :
+WhatsApp, SMS, e-mail, chat web, Facebook Messenger et messages privés Instagram. Les nouveaux messages
+et les réponses apparaissent en direct pour toute l'équipe.
+
+Les canaux sont connectés par les admins dans **Paramètres → Canaux** (voir les
+[guides de configuration](/fr/setup/)).
+
+## La liste
+
+- Onglets : **Toutes**, **Les miennes**, **Non attribuées** ; **Ouvertes** et **Fermées**.
+- Recherche par nom ou par numéro.
+- Chaque conversation affiche le canal, le dernier message et les messages non lus.
+
+## Répondre
+
+Tapez dans la zone de saisie et cliquez sur **Envoyer**. Vous pouvez joindre des fichiers, et une
+image ou un fichier peut avoir une légende.
+
+- **E-mail :** un objet (laissez-le vide pour répondre dans le même fil) et le message ;
+  `Ctrl+Enter` envoie. Les e-mails peuvent être affichés mis en forme ou en texte brut.
+- **✨ Rédiger un brouillon avec l'IA** remplit la zone avec une réponse suggérée à partir des
+  connaissances de l'assistant IA. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.
+- Les coches des messages indiquent **Envoi en cours → Envoyé → Distribué → Lu**, ou **Échec** avec la
+  raison.
+
+## La fenêtre de 24 heures de WhatsApp
+
+WhatsApp autorise les réponses libres pendant 24 heures après le dernier message du client ; la zone
+de saisie indique jusqu'à quand. Ensuite, seul un **Modèle** approuvé peut être envoyé : choisissez
+**Modèle**, remplissez ses valeurs, vérifiez l'aperçu et envoyez.
+
+<Aside>
+  Sur Messenger et Instagram, les réponses sont autorisées pendant 24 heures, puis jusqu'à 7 jours en
+  tant que membre de l'équipe. Après 7 jours, attendez que la personne écrive de nouveau.
+</Aside>
+
+## SMS
+
+Les canaux SMS sont connectés par un admin dans **Paramètres → Canaux** (voir [SMS](/fr/setup/sms/)).
+
+- Les SMS sont **uniquement du texte**, jusqu'à 1600 caractères.
+- La zone de saisie indique en combien de parties SMS le texte sera découpé : 160 caractères par
+  partie, ou 70 pour l'ourdou, l'arabe ou les emoji.
+- Un client qui répond **STOP** est désinscrit des SMS (WhatsApp est distinct) ; **START** le
+  réinscrit.
+
+## Attribuer et fermer
+
+- **Attribuer** une conversation à un membre de l'équipe, ou **M'attribuer**. La personne reçoit une
+  notification.
+- **Fermer** une conversation une fois terminée, et la **Rouvrir** si nécessaire.
+- **Ouvrir le contact** affiche les coordonnées et l'historique du client.
+
+## L'assistant IA dans la boîte de réception
+
+Quand l'assistant IA répond sur un canal, ses réponses sont marquées **IA**. S'il passe la main (le
+client demande une personne, ou il ne connaît pas la réponse), il s'arrête et l'équipe est prévenue.
+Une réponse d'un membre de l'équipe le met aussi en pause ; **Laisser l'IA répondre** le réactive pour
+la conversation.
+
+## Visiteurs du chat web
+
+Un chat web affiche la page sur laquelle le visiteur a commencé et sa dernière activité. Un e-mail
+saisi par un visiteur est affiché mais non vérifié.

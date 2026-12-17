@@ -1,0 +1,60 @@
+---
+title: Agentur-Einstellungen und Sicherheit
+description: Agenturname, Standard-Farbschema, Zwei-Faktor-Regeln und WhatsApp-Anmeldecodes in BrandLoop CRM.
+sidebar:
+  order: 4
+---
+
+**Einstellungen → Agentur** (Agenturinhaber).
+
+## Name und Farbschema
+
+- **Name der Agentur.**
+- **Standard-Farbschema** und ob Benutzer **ihr eigenes Farbschema wählen** dürfen. Dürfen sie es
+  nicht, erhalten alle das Farbschema der Agentur.
+
+## Zwei-Faktor-Regeln
+
+**Zwei-Faktor für Rollen verlangen** legt pro Rolle fest:
+
+- **Erforderlich:** Personen in dieser Rolle müssen einen zweiten Schritt einrichten, bevor sie
+  weitermachen können.
+- **Nur starke:** Es zählen nur eine Authenticator-App oder ein Passkey, keine E-Mail- oder
+  WhatsApp-Codes.
+
+Der Agenturinhaber und Agentur-Admins verwenden immer starke Methoden.
+
+Methoden, die jeder Benutzer unter **Einstellungen → Sicherheit** einrichten kann:
+
+| Methode | Hinweise |
+| --- | --- |
+| Authenticator-App | Google Authenticator, Microsoft Authenticator, 1Password o. Ä. Stark |
+| Passkey | Face ID, Touch ID, Windows Hello oder ein Sicherheitsschlüssel. Stark |
+| E-Mail-Code | Ein 6-stelliger Code per E-Mail |
+| WhatsApp-Code | Ein 6-stelliger Code auf WhatsApp, sobald die Agentur WhatsApp-Anmeldecodes einrichtet (unten) |
+| Backup-Codes | Jeder funktioniert einmal; bewahren Sie sie offline auf |
+
+Benutzer sehen außerdem ihre **aktiven Sitzungen** und können andere Geräte abmelden. Neue Anmeldungen
+und Änderungen an der Zwei-Faktor-Authentifizierung senden immer eine Sicherheitswarnung.
+
+## WhatsApp für Anmeldecodes und Benachrichtigungen
+
+Optional. Benutzer können dann ihre WhatsApp-Nummer bestätigen, sich mit WhatsApp-Codes anmelden und
+Benachrichtigungen auf WhatsApp erhalten.
+
+1. Verbinden Sie eine WhatsApp-Nummer in einem Unterkonto (**Einstellungen → Kanäle**) und
+   synchronisieren Sie ihre Vorlagen.
+2. Erstellen Sie im WhatsApp Manager zwei Vorlagen und lassen Sie sie genehmigen:
+   - eine **AUTHENTICATION**-Vorlage mit einer Variablen für den Code und einem Button zum Kopieren
+     des Codes;
+   - eine **UTILITY**-Vorlage mit einer Variablen, die den Benachrichtigungstext enthält.
+3. Wählen Sie unter **Einstellungen → Agentur → WhatsApp für Anmeldecodes und Benachrichtigungen** die
+   Nummer und beide Vorlagen und senden Sie sich selbst eine Testbenachrichtigung.
+
+Meta berechnet pro Nachricht auf Ihrem WhatsApp-Business-Konto, daher sind WhatsApp-Benachrichtigungen
+für jeden Benutzer standardmäßig aus.
+
+## Meta-App
+
+Facebook und Instagram (Social-Planer, Kommentare, DMs) nutzen eine Meta-App für die ganze Agentur, die
+hier vom Inhaber eingetragen wird. Siehe [Facebook und Instagram](/de/setup/facebook-instagram/).

@@ -1,6 +1,6 @@
 // Strings of the site's own components, per language. Page content lives in src/content/docs/<lang>/.
 
-export const LOCALES = ['en', 'ur', 'ar'] as const;
+export const LOCALES = ['en', 'ur', 'ar', 'fr', 'de', 'it', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 const en = {
@@ -137,12 +137,188 @@ const ar: Record<Key, string> = {
   'pricing.contact': 'تواصل معنا',
 };
 
-const dict: Record<Locale, Record<Key, string>> = { en, ur, ar };
+const fr: Record<Key, string> = {
+  'nav.features': 'Fonctionnalités',
+  'nav.pricing': 'Tarifs',
+  'nav.requirements': 'Prérequis',
+  'nav.docs': 'Docs',
+  'nav.contact': 'Contact',
+  'nav.cta': 'Obtenir une licence',
+  'nav.menu': 'Menu',
+  'footer.eula': 'Contrat de licence',
+  'footer.privacy': 'Confidentialité',
+  'footer.refund': 'Remboursements',
+  'footer.contact': 'Contact',
+  'footer.tagline': 'est un logiciel auto-hébergé.',
+  'draft.title': 'Brouillon.',
+  'draft.text': 'Ce document est un brouillon et n’a pas encore été relu par un avocat. Il peut changer avant sa version définitive. Questions :',
+  'draft.contact': 'contactez-nous',
+  'contact.plan': 'Formule :',
+  'contact.email': 'E-mail',
+  'contact.whatsapp': 'WhatsApp',
+  'pricing.typeLabel': 'Type de licence',
+  'pricing.lifetime': 'À vie',
+  'pricing.yearly': 'Annuel',
+  'pricing.monthly': 'Mensuel',
+  'pricing.loading': 'Chargement des prix actuels…',
+  'pricing.period.lifetime': 'paiement unique',
+  'pricing.period.yearly': '/ an',
+  'pricing.period.monthly': '/ mois',
+  'pricing.note.lifetime': 'Payez une fois, utilisez pour toujours. Inclut les mois de mises à jour indiqués sur chaque formule.',
+  'pricing.note.sub': 'Mises à jour pendant l’abonnement. Après la période payée : 7 jours de grâce, puis lecture seule jusqu’au renouvellement.',
+  'pricing.popular': 'Le plus populaire',
+  'pricing.was': 'Avant',
+  'pricing.subs': '{n} comptes clients',
+  'pricing.subsUnlimited': 'Comptes clients illimités',
+  'pricing.domain': '{n} domaine de production',
+  'pricing.domains': '{n} domaines de production',
+  'pricing.updates': '{n} mois de mises à jour',
+  'pricing.updatesSub': 'Mises à jour pendant l’abonnement',
+  'pricing.buy': 'Acheter',
+  'pricing.fallbackTitle': 'Prix sur demande',
+  'pricing.fallbackText': 'Dites-nous combien d’entreprises (comptes clients) vous voulez gérer et si vous préférez une licence unique ou un abonnement. Nous répondons avec un devis et une clé de licence.',
+  'pricing.noscript': 'Les prix se chargent avec JavaScript. Contactez-nous pour un devis.',
+  'pricing.contact': 'Nous contacter',
+};
+
+const de: Record<Key, string> = {
+  'nav.features': 'Funktionen',
+  'nav.pricing': 'Preise',
+  'nav.requirements': 'Voraussetzungen',
+  'nav.docs': 'Doku',
+  'nav.contact': 'Kontakt',
+  'nav.cta': 'Lizenz kaufen',
+  'nav.menu': 'Menü',
+  'footer.eula': 'Lizenzvertrag',
+  'footer.privacy': 'Datenschutz',
+  'footer.refund': 'Rückerstattung',
+  'footer.contact': 'Kontakt',
+  'footer.tagline': 'ist selbst gehostete Software.',
+  'draft.title': 'Entwurf.',
+  'draft.text': 'Dieses Dokument ist ein Entwurf und wurde noch nicht von einem Anwalt geprüft. Es kann sich bis zur endgültigen Fassung ändern. Fragen:',
+  'draft.contact': 'Kontakt',
+  'contact.plan': 'Tarif:',
+  'contact.email': 'E-Mail',
+  'contact.whatsapp': 'WhatsApp',
+  'pricing.typeLabel': 'Lizenzart',
+  'pricing.lifetime': 'Lebenslang',
+  'pricing.yearly': 'Jährlich',
+  'pricing.monthly': 'Monatlich',
+  'pricing.loading': 'Aktuelle Preise werden geladen…',
+  'pricing.period.lifetime': 'einmalig',
+  'pricing.period.yearly': '/ Jahr',
+  'pricing.period.monthly': '/ Monat',
+  'pricing.note.lifetime': 'Einmal zahlen, für immer nutzen. Enthält die bei jedem Tarif angegebenen Monate an Updates.',
+  'pricing.note.sub': 'Updates während des Abonnements. Nach dem bezahlten Zeitraum: 7 Tage Kulanz, dann nur Lesezugriff bis zur Verlängerung.',
+  'pricing.popular': 'Am beliebtesten',
+  'pricing.was': 'Vorher',
+  'pricing.subs': '{n} Unterkonten',
+  'pricing.subsUnlimited': 'Unbegrenzte Unterkonten',
+  'pricing.domain': '{n} Produktionsdomain',
+  'pricing.domains': '{n} Produktionsdomains',
+  'pricing.updates': '{n} Monate Updates',
+  'pricing.updatesSub': 'Updates während des Abonnements',
+  'pricing.buy': 'Kaufen',
+  'pricing.fallbackTitle': 'Preise auf Anfrage',
+  'pricing.fallbackText': 'Sagen Sie uns, wie viele Unternehmen (Unterkonten) Sie betreiben möchten und ob Sie eine einmalige Lizenz oder ein Abonnement bevorzugen. Wir antworten mit einem Angebot und einem Lizenzschlüssel.',
+  'pricing.noscript': 'Preise werden mit JavaScript geladen. Kontaktieren Sie uns für ein Angebot.',
+  'pricing.contact': 'Kontakt aufnehmen',
+};
+
+const it: Record<Key, string> = {
+  'nav.features': 'Funzionalità',
+  'nav.pricing': 'Prezzi',
+  'nav.requirements': 'Requisiti',
+  'nav.docs': 'Docs',
+  'nav.contact': 'Contatti',
+  'nav.cta': 'Acquista una licenza',
+  'nav.menu': 'Menu',
+  'footer.eula': 'Contratto di licenza',
+  'footer.privacy': 'Privacy',
+  'footer.refund': 'Rimborsi',
+  'footer.contact': 'Contatti',
+  'footer.tagline': 'è un software self-hosted.',
+  'draft.title': 'Bozza.',
+  'draft.text': 'Questo documento è una bozza e non è ancora stato revisionato da un avvocato. Potrebbe cambiare prima della versione definitiva. Domande:',
+  'draft.contact': 'contattaci',
+  'contact.plan': 'Piano:',
+  'contact.email': 'Email',
+  'contact.whatsapp': 'WhatsApp',
+  'pricing.typeLabel': 'Tipo di licenza',
+  'pricing.lifetime': 'A vita',
+  'pricing.yearly': 'Annuale',
+  'pricing.monthly': 'Mensile',
+  'pricing.loading': 'Caricamento dei prezzi aggiornati…',
+  'pricing.period.lifetime': 'una tantum',
+  'pricing.period.yearly': '/ anno',
+  'pricing.period.monthly': '/ mese',
+  'pricing.note.lifetime': 'Paghi una volta, usi per sempre. Include i mesi di aggiornamenti indicati su ogni piano.',
+  'pricing.note.sub': 'Aggiornamenti per tutta la durata dell’abbonamento. Dopo il periodo pagato: 7 giorni di tolleranza, poi sola lettura fino al rinnovo.',
+  'pricing.popular': 'Il più scelto',
+  'pricing.was': 'Prima',
+  'pricing.subs': '{n} sottoaccount',
+  'pricing.subsUnlimited': 'Sottoaccount illimitati',
+  'pricing.domain': '{n} dominio di produzione',
+  'pricing.domains': '{n} domini di produzione',
+  'pricing.updates': '{n} mesi di aggiornamenti',
+  'pricing.updatesSub': 'Aggiornamenti per tutta la durata dell’abbonamento',
+  'pricing.buy': 'Acquista',
+  'pricing.fallbackTitle': 'Prezzi su richiesta',
+  'pricing.fallbackText': 'Indicaci quante attività (sottoaccount) vuoi gestire e se preferisci una licenza una tantum o un abbonamento. Ti risponderemo con un preventivo e una chiave di licenza.',
+  'pricing.noscript': 'I prezzi si caricano con JavaScript. Contattaci per un preventivo.',
+  'pricing.contact': 'Contattaci',
+};
+
+const es: Record<Key, string> = {
+  'nav.features': 'Funciones',
+  'nav.pricing': 'Precios',
+  'nav.requirements': 'Requisitos',
+  'nav.docs': 'Docs',
+  'nav.contact': 'Contacto',
+  'nav.cta': 'Obtener una licencia',
+  'nav.menu': 'Menú',
+  'footer.eula': 'Contrato de licencia',
+  'footer.privacy': 'Privacidad',
+  'footer.refund': 'Reembolsos',
+  'footer.contact': 'Contacto',
+  'footer.tagline': 'es software autoalojado.',
+  'draft.title': 'Borrador.',
+  'draft.text': 'Este documento es un borrador y aún no lo ha revisado un abogado. Puede cambiar antes de su versión final. Preguntas:',
+  'draft.contact': 'contáctanos',
+  'contact.plan': 'Plan:',
+  'contact.email': 'Correo electrónico',
+  'contact.whatsapp': 'WhatsApp',
+  'pricing.typeLabel': 'Tipo de licencia',
+  'pricing.lifetime': 'De por vida',
+  'pricing.yearly': 'Anual',
+  'pricing.monthly': 'Mensual',
+  'pricing.loading': 'Cargando precios actuales…',
+  'pricing.period.lifetime': 'pago único',
+  'pricing.period.yearly': '/ año',
+  'pricing.period.monthly': '/ mes',
+  'pricing.note.lifetime': 'Paga una vez y úsalo para siempre. Incluye los meses de actualizaciones indicados en cada plan.',
+  'pricing.note.sub': 'Actualizaciones mientras dure la suscripción. Tras el periodo pagado: 7 días de gracia y después solo lectura hasta renovar.',
+  'pricing.popular': 'El más popular',
+  'pricing.was': 'Antes',
+  'pricing.subs': '{n} subcuentas',
+  'pricing.subsUnlimited': 'Subcuentas ilimitadas',
+  'pricing.domain': '{n} dominio de producción',
+  'pricing.domains': '{n} dominios de producción',
+  'pricing.updates': '{n} meses de actualizaciones',
+  'pricing.updatesSub': 'Actualizaciones mientras dure la suscripción',
+  'pricing.buy': 'Comprar',
+  'pricing.fallbackTitle': 'Precios a consultar',
+  'pricing.fallbackText': 'Dinos cuántos negocios (subcuentas) quieres gestionar y si prefieres una licencia de pago único o una suscripción. Te responderemos con un presupuesto y una clave de licencia.',
+  'pricing.noscript': 'Los precios se cargan con JavaScript. Contáctanos para pedir un presupuesto.',
+  'pricing.contact': 'Contáctanos',
+};
+
+const dict: Record<Locale, Record<Key, string>> = { en, ur, ar, fr, de, it, es };
 
 /** The page's language: Starlight's locale is undefined for the English root. */
 export function localeOf(astro: { locals: { starlightRoute?: { locale?: string } } }): Locale {
   const l = astro.locals.starlightRoute?.locale;
-  return l === 'ur' || l === 'ar' ? l : 'en';
+  return (LOCALES as readonly string[]).includes(l ?? '') ? (l as Locale) : 'en';
 }
 
 export function t(locale: Locale, key: Key, vars: Record<string, string | number> = {}): string {
@@ -156,7 +332,7 @@ export function pick(locale: Locale, prefix: string): Record<string, string> {
   return Object.fromEntries(Object.entries(dict[locale]).filter(([k]) => k.startsWith(prefix)));
 }
 
-/** An internal path in the page's language: /pricing/ → /ur/pricing/. */
+/** An internal path in the page's language: /pricing/ → /fr/pricing/. */
 export function href(locale: Locale, path: string): string {
   return locale === 'en' ? path : `/${locale}${path}`;
 }

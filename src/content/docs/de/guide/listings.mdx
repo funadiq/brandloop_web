@@ -1,0 +1,194 @@
+---
+title: Einträge
+description: Zeigen Sie Immobilien, Projekte, Reisepakete, Kurse und Leistungen auf Ihren BrandLoop CRM Websites und machen Sie aus Anfragen, Buchungsanfragen und Besichtigungen Kontakte und Deals.
+sidebar:
+  order: 11.7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Unter **Einträge** in der Seitenleiste verwaltet ein Unternehmen, was es verkauft oder vermietet:
+Immobilien, Wohnbauprojekte, Reisepakete, Kurse, Leistungen oder alles andere. Jede Liste erscheint
+auf jeder Website des Unternehmens, mit einer eigenen Seite für jeden Eintrag. Besucher fragen zu
+einem Eintrag an, senden eine Buchungsanfrage oder buchen eine Besichtigung, und daraus wird jeweils
+ein Kontakt und ein Deal im CRM.
+
+Einträge erscheinen, wenn Websites für das Unternehmen aktiviert sind. Alle Teammitglieder können
+Einträge hinzufügen und bearbeiten; Admins legen die Listen an und ändern deren Einstellungen.
+
+<Aside>
+BrandLoop zeigt und verkauft. Es führt keinen Lagerbestand, nimmt keine Bestellungen in einen
+Warenkorb auf und organisiert keine Hotels oder Visa: Das übernimmt Ihr Team, und es bestätigt jede
+Buchung selbst.
+</Aside>
+
+## Eine Liste anlegen
+
+1. **Neue Liste**, dann wählen Sie, was Sie auflisten:
+
+   | Art | Für | Eigene Felder |
+   | --- | --- | --- |
+   | **Immobilien** | Häuser, Wohnungen, Grundstücke und Läden | Kauf oder Miete, Typ, Größe (Quadratfuß, m², Marla, Kanal, Quadratyard), Schlafzimmer, Badezimmer, Parkplätze, Etage, möbliert, Ausstattung, Grundrisse, Teil eines Projekts |
+   | **Projekte** | Wohnanlagen und Gebäude | Bauträger, Status (geplant, im Bau, bezugsfertig), Übergabe, Einheitstypen, Zahlungsplan, Annehmlichkeiten |
+   | **Reisepakete** | Umrah, Hadsch, Touren und Reisen | Reiseziele, Tage und Nächte, Abreise ab, Tag-für-Tag-Programm, Hotels, inklusive und nicht inklusive, Transport, Visum |
+   | **Kurse** | Unterricht und Kurse | Vor Ort oder online, Dauer, Niveau, Sprache, Zertifikat, Lehrplan, Gruppen |
+   | **Leistungen** | Behandlungen und Leistungen | Dauer in Minuten und ein Buchungskalender |
+   | **Sonstiges** | Alles andere | Eigene Angaben (Bezeichnung und Wert) |
+
+2. Geben Sie einen **Namen** und eine **Website-Adresse** an (zum Beispiel `properties`). Die Liste
+   öffnet sich unter `/properties` auf Ihren Websites und jeder Eintrag unter `/properties/<item>`.
+   Die Adresse darf nicht mit einer Seite einer Website oder dem Blog übereinstimmen.
+
+Die Arten, die zum Unternehmen passen, stehen oben (für einen Salon Leistungen, für eine Schule
+Kurse), der Rest steht unter **Weitere Arten**. Ein Unternehmen ohne Art sieht alle. Siehe
+[Unternehmensarten](/de/admin/business-types/).
+
+Ein Unternehmen kann bis zu 20 Listen mit jeweils bis zu 2.000 Einträgen haben.
+
+Innerhalb einer Liste gibt es die Tabs **Einträge**, **Anfragen**, **Kategorien** und
+**Einstellungen**.
+
+- **Kategorien** gruppieren Einträge (zum Beispiel *Umrah* und *International* oder *Wohnen* und
+  *Gewerbe*). Besucher können danach filtern.
+- **Einstellungen** (Admins): die Währung für neue Einträge, die **Pipeline und Phase**, in der jede
+  Anfrage zum Deal wird (oder *Kein Deal, nur Kontakt*), und wer bei jeder Anfrage benachrichtigt
+  wird.
+
+## Einträge
+
+**Neuer Eintrag**, dann füllen Sie aus:
+
+- **Titel** und **Kurzbeschreibung** (auf Karten und in Suchergebnissen angezeigt).
+- **Fotos:** bis zu 40 aus der Medienbibliothek, jeweils mit einer Beschreibung. Das erste ist das
+  Titelbild.
+- **Details:** die Felder der Art der Liste.
+- **Beschreibung:** Text, Überschriften, Listen, Links, Fotos und Videos.
+- **Preis:** ein Betrag oder leer für *Preis auf Anfrage*. Wählen Sie, ob er für den Gesamtbetrag,
+  pro Person, pro Monat oder pro Quadratfuß gilt und ob er als *Ab …* angezeigt wird.
+  **Preisoptionen** fügen Auswahlmöglichkeiten hinzu, etwa Doppel-, Dreier- und Viererzimmer oder
+  Erwachsener und Kind.
+- **Abreisetermine** (Pakete) oder **Gruppen** (Kurse): ein Startdatum, bei Gruppen zusätzlich Tage
+  und Uhrzeiten (zum Beispiel *Mo–Mi 18–20 Uhr*). Oder Sie haken *Termine auf Anfrage* an, wenn jeder
+  Kunde selbst wählt.
+- **Lage:** Stadt, Gebiet, Land und Adresse.
+- **Auf der Website:** Verfügbarkeit (Verfügbar, Nur noch wenige, Ausgebucht, Verkauft,
+  Geschlossen), hervorgehoben, Kategorie und die Adresse des Eintrags.
+- **Suchmaschinen:** Titel, Beschreibung und Vorschaubild, die Google und soziale Medien verwenden.
+
+Änderungen bleiben ein **Entwurf**, bis Sie **Veröffentlichen** wählen. Danach erscheinen neue
+Änderungen als *Live, bearbeitet*, bis Sie **Änderungen veröffentlichen** wählen. Unter **Mehr**:
+**Zurückziehen**, **Archivieren**, **Kopie erstellen** oder **Löschen**.
+
+### Mit KI schreiben
+
+**Mit KI schreiben** (unter der Kurzbeschreibung) schreibt die Kurzbeschreibung, die Beschreibung und
+die Suchmaschinentexte aus den Details, Preisen, Terminen und der Lage des Eintrags, in der Sprache
+der Website. Geben Sie auf Wunsch an, was betont werden soll (zum Beispiel *nahe am Park, Familien*).
+Die Texte landen im Editor: Prüfen Sie sie und speichern Sie dann. Bereits geschriebene Suchtexte
+bleiben erhalten.
+
+Dafür wird der eigene KI-Dienst des Unternehmens verwendet, eingestellt auf der Seite
+**KI-Assistent** (siehe [KI-Assistent](/de/guide/ai-assistant/)).
+
+## Auf Ihren Websites
+
+- **Listenseite** (`/<list>`): Karten mit Foto, Preis und den wichtigsten Angaben, Filter
+  (Kategorie, Stadt, Preis, Kauf oder Miete, Abreisemonat, Verfügbarkeit), Sortierung (neueste,
+  Preis aufsteigend, absteigend) und Seiten. Sie funktioniert auch ohne JavaScript.
+- **Eintragsseite** (`/<list>/<item>`): Fotos mit Vollbildansicht, Angaben, Preise und Optionen,
+  Termine, das Tag-für-Tag-Programm oder der Lehrplan, die Leistungen, die Lage, die Beschreibung,
+  ähnliche Einträge und das Anfrage- oder Buchungsformular.
+- Der Website-Abschnitt **Einträge** zeigt Einträge einer Liste auf jeder beliebigen Seite: Wählen
+  Sie die Liste, eine Kategorie, nur hervorgehobene, die Anzahl und das Layout, mit einer
+  *Alle ansehen*-Schaltfläche. Siehe [Websites](/de/guide/websites/).
+- Einträge stehen in der `sitemap.xml` und `llms.txt` der Website, mit schema.org-Daten für
+  Suchmaschinen.
+
+Nur veröffentlichte Einträge werden angezeigt. Werden Websites für das Unternehmen ausgeschaltet,
+verschwinden auch die Listenseiten.
+
+## Anfragen
+
+Jede Eintragsseite hat **Hierzu anfragen**: Name, E-Mail oder Telefon, eine Nachricht und bei
+Paketen und Kursen die Option, das Datum und die Personenzahl. Sie ist wie Ihre Formulare vor Spam
+geschützt.
+
+Eine Anfrage findet den **Kontakt** oder legt ihn an (Quelle *Anfrage zu Eintrag*, mit der Anzeige
+oder dem Link, über die sie kam), eröffnet einen **Deal** in der Pipeline der Liste zum Preis des
+Eintrags, fügt sie der Zeitleiste des Kontakts hinzu und benachrichtigt die in den Einstellungen
+gewählten Personen. Antworten Sie in der Unterhaltung des Kontakts.
+
+## Buchungsanfragen (Reisepakete)
+
+Aktivieren Sie **Einstellungen → Buchungsanfragen**. Paketseiten erhalten dann einen Tab
+**Jetzt buchen**: Der Besucher wählt das Reisedatum und die Anzahl der Reisenden je Preisoption und
+sieht eine Schätzung. **Es wird kein Geld eingezogen.**
+
+1. Die Anfrage erscheint unter **Anfragen** als *Angefragt*, mit einem Kontakt und einem Deal zum
+   geschätzten Betrag.
+2. Ihr Team organisiert die Reise (Hotels, Transport, Visa).
+3. **Bestätigen:** Legen Sie den endgültigen Gesamtbetrag und die Anzahlung fest (vorausgefüllt aus
+   den Einstellungen: ein Anteil am Gesamtbetrag oder ein Betrag pro Reisendem) sowie ein
+   Zahlungsziel. Der Kunde erhält per E-Mail oder WhatsApp eine echte **Rechnung** über die
+   Anzahlung, mit Erinnerungen. Die Anfrage steht nun auf *Wartet auf Anzahlung*.
+4. Sobald die Anzahlung bezahlt ist, online oder als bezahlt markiert, ist die Anfrage **Bestätigt**
+   und der Deal wechselt in die in den Einstellungen gewählte Phase. **Restbetrag abrechnen**
+   fordert den Rest an.
+
+**Ablehnen** (die Reise lässt sich nicht organisieren) oder **Buchung stornieren** storniert
+unbezahlte Rechnungen und markiert den Deal als verloren. Bereits gezahltes Geld wird von Hand
+erstattet.
+
+Online-Zahlungen richten Sie unter **Einstellungen → Zahlungen** ein (siehe
+[Online-Zahlungen](/de/setup/payments/)). Ohne sie zeigt die Rechnung Ihre Bank- oder
+Barzahlungsangaben, und Sie markieren sie als bezahlt.
+
+## Anmeldeanfragen (Kurse)
+
+Die gleichen Schritte wie bei Buchungsanfragen: **Einstellungen → Anmeldeanfragen** gibt Kursseiten
+einen Tab **Anmelden**, in dem der Besucher eine Gruppe oder ein Startdatum und die Zahl der
+Teilnehmer wählt. Sie bestätigen mit der Gebühr (oder einer Anzahlung pro Teilnehmer), und die
+bezahlte Rechnung bestätigt den Platz.
+
+## Besichtigungen (Immobilien und Projekte)
+
+Wählen Sie unter **Einstellungen → Besichtigungen** einen **Kalender für Besichtigungen**. Jede
+Eintragsseite erhält dann **Besichtigung buchen**, was die Buchungsseite dieses Kalenders mit dem
+Namen des Eintrags öffnet.
+
+Eine gebuchte Besichtigung legt den Kontakt und einen Deal an und erscheint unter **Anfragen** als
+*Besichtigung*. Sie folgt ihrem Termin: Wird der Termin abgesagt, gilt das auch für die Anfrage;
+wird er verschoben, ändert sich auch das Datum der Anfrage. Verlangt der Kalender bei der Buchung
+eine Zahlung, ist die Besichtigung bestätigt, sobald sie bezahlt ist.
+
+## Leistungen
+
+Eine Leistung kann einen **Buchungskalender** angeben. Ihre Seite hat dann **Termin buchen**, was die
+Buchungsseite dieses Kalenders öffnet. Ohne Kalender senden Besucher eine Anfrage.
+
+## Website-Vorlagen
+
+Die Vorlage **Immobilien oder Bauträger** fügt eine Liste **Immobilien** mit 3 Beispielobjekten hinzu,
+die Vorlage **Reisen und Touren** eine Liste **Touren** mit 2 Beispielpaketen (Buchungsanfragen
+aktiv). Die Vorlage **Salon oder Spa** fügt **Behandlungen** (3 Leistungen) hinzu, **Fitnessstudio**
+**Kurse** (3 Leistungen) und **Schule, Akademie oder Nachhilfe** **Kurse** (2 Kurse,
+Anmeldeanfragen aktiv). Die Beispiele sind **Entwürfe** ohne Preise: Passen Sie sie an, fügen Sie
+Ihre Fotos und Preise hinzu und veröffentlichen Sie sie. Die Startseite zeigt die Liste. Hat das
+Unternehmen bereits eine Liste dieser Art, verwendet die Vorlage diese.
+
+## Automatisierung
+
+**Workflows** können bei *Anfrage zu Eintrag*, *Buchung angefragt*, *Buchung bestätigt*,
+*Buchungsanfrage abgelehnt*, *Buchung storniert* und *Besichtigung gebucht* starten, für eine Liste
+oder alle. Nachrichten können `{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}`,
+`{{request.date}}`, `{{request.return_date}}`, `{{request.people}}`, `{{request.total}}`,
+`{{request.advance}}`, `{{request.pay_link}}` und `{{request.reason}}` verwenden. Siehe
+[Workflows](/de/guide/workflows/).
+
+Ausgehende Webhooks senden `listing.published`, `listing.enquiry`, `listing.booking_requested`,
+`listing.booking_confirmed`, `listing.booking_declined`, `listing.booking_cancelled` und
+`listing.visit_booked` (siehe [Ausgehende Webhooks](/de/developers/webhooks/)).
+
+**Snapshots** kopieren jede Liste mit ihren Einstellungen und Kategorien, aber nicht ihre Einträge
+(siehe [Snapshots](/de/admin/snapshots/)). Beim Umzug eines Unterkontos in eine andere Installation
+wird alles kopiert, einschließlich Einträgen und Anfragen.

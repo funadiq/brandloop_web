@@ -1,0 +1,46 @@
+---
+title: Formulaires
+description: Créez des formulaires de prospects dans BrandLoop CRM, partagez-les sous forme de lien ou intégrez-les à un site web, et consultez chaque réponse.
+sidebar:
+  order: 8
+---
+
+Les **Formulaires** (barre latérale) sont des formulaires de prospects. Les admins les créent ; tout le
+monde dans le compte client voit les réponses.
+
+## Créer un formulaire (admins)
+
+Champs : texte court et long, e-mail, téléphone, nombre, date, liste déroulante, choix unique et
+multiple, case de consentement, envoi de fichier et champs de suivi cachés.
+
+- **Plusieurs étapes :** ajoutez **Nouvelle étape (saut de page)** entre les champs. Chaque étape
+  s'affiche sur sa propre page avec un titre, une barre de progression et des boutons **Suivant** /
+  **Retour**, et les réponses sont vérifiées étape par étape. Jusqu'à 10 étapes et 60 éléments. Un
+  formulaire sans étapes tient sur une seule page.
+- **Afficher si :** toute question ou étape peut n'être affichée que si une réponse précédente
+  **est**, **n'est pas**, **contient**, **a une réponse** ou **n'a pas de réponse**. Une question non
+  affichée n'est jamais obligatoire, et sa réponse n'est pas enregistrée : les workflows ne voient donc
+  que ce qui a été affiché.
+- Les champs peuvent **remplir le contact** : nom, e-mail, téléphone, société ou un champ
+  personnalisé. Avec un e-mail ou un téléphone, le contact est retrouvé ou créé et reçoit les **Tags**
+  du formulaire.
+- Choisissez les personnes à **notifier** pour chaque réponse.
+
+## Le partager
+
+- **Copier le lien :** chaque formulaire a une page publique à l'adresse `/f/<link>`.
+- **Copier le code d'intégration :** place le formulaire sur n'importe quel site web. Voir
+  [Widget de chat et formulaires intégrés](/fr/developers/embeds/).
+
+Le spam est bloqué sans CAPTCHA : un champ caché, des limites de fréquence et une petite vérification
+que le navigateur du visiteur résout en arrière-plan.
+
+## Réponses
+
+- Un tableau de toutes les réponses ; ouvrez-en une pour voir les réponses, les fichiers et la
+  **Provenance** (page, référent, campagne, clic publicitaire).
+- Les fichiers envoyés (images, PDF, Office, texte ; jusqu'à 25 Mo) ne peuvent être téléchargés que
+  par les membres de l'équipe connectés.
+- **Exporter** en CSV.
+- Des workflows peuvent démarrer quand un formulaire est envoyé, et utiliser chaque réponse sous la
+  forme `{{payload.<field name>}}`.

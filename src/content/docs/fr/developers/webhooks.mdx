@@ -1,0 +1,155 @@
+---
+title: Webhooks sortants
+description: Envoyez les événements de BrandLoop CRM à n8n, Zapier, Make ou votre propre application, et vérifiez leur signature Standard Webhooks.
+sidebar:
+  order: 4
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+Un webhook envoie un `POST` HTTP à votre URL chaque fois que quelque chose se produit dans un compte
+client : un nouveau contact, une opportunité gagnée, un message reçu, etc.
+
+Pour n8n, le plus simple est le [nœud BrandLoop Trigger](/fr/developers/n8n/#brandloop-trigger) : il
+crée le webhook et vérifie la signature pour vous.
+
+## Créer un webhook
+
+**Paramètres → Webhooks → Nouveau webhook** (admins du compte) : saisissez l'**URL du point de
+terminaison** et choisissez les **Événements**, ou *Tous les événements*. Les webhooks peuvent aussi
+être gérés via l'API avec les portées `webhooks:read` et `webhooks:write` (REST hooks).
+
+**Envoyer un événement de test** envoie immédiatement un test.
+
+## La requête
+
+```http
+POST /your/endpoint HTTP/1.1
+Content-Type: application/json
+webhook-id: 2f6c…
+webhook-timestamp: 1765584000
+webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNQhnkZ2pj9o9NDN/H/pI4=
+
+{
+  "id": "2f6c…",
+  "type": "contact.created",
+  "created_at": "2026-12-13T10:00:00Z",
+  "sub_account_id": "6f1c…",
+  "data": { … }
+}
+```
+
+Répondez avec n'importe quel statut `2xx` en quelques secondes. Faites le travail lent après avoir
+répondu.
+
+## Événements
+
+| Domaine | Événements |
+| --- | --- |
+| Contacts | `contact.created`, `contact.updated`, `contact.deleted`, `tag.added` |
+| Opportunités | `opportunity.created`, `opportunity.updated`, `opportunity.stage_changed`, `opportunity.won`, `opportunity.lost` |
+| Boîte de réception | `message.received`, `message.sent`, `message.status`, `conversation.assigned`, `conversation.closed`, `conversation.handoff` |
+| Workflows | `workflow.completed` |
+| Calendrier | `appointment.booked`, `appointment.rescheduled`, `appointment.cancelled`, `appointment.updated` |
+| Formulaires | `form.submitted` |
+| Campagnes | `campaign.completed` |
+| Réseaux sociaux | `social.post.published`, `social.post.failed`, `social.post.approval`, `social.comment.received` |
+| Factures | `invoice.sent`, `invoice.paid`, `invoice.overdue`, `invoice.voided`, `quote.sent`, `quote.accepted`, `quote.declined`, `payment_link.paid` |
+| Listes | `listing.published`, `listing.enquiry`, `listing.booking_requested`, `listing.booking_confirmed`, `listing.booking_declined`, `listing.booking_cancelled`, `listing.visit_booked` |
+
+## Valider la signature
+
+Les requêtes suivent le format [Standard Webhooks](https://www.standardwebhooks.com) : n'importe quelle
+bibliothèque Standard Webhooks peut donc les vérifier. Le **Secret de signature** du webhook
+(`whsec_…`) se trouve sous **Afficher le secret de signature**.
+
+La signature est `v1,` suivi du **HMAC-SHA256** en base64 de
+`"{webhook-id}.{webhook-timestamp}.{raw body}"`, avec pour clé la partie du secret après `whsec_`,
+**décodée en base64**. Comparez-la en temps constant, et rejetez les horodatages vieux de plus de
+5 minutes.
+
+<Tabs>
+<TabItem label="Node.js">
+
+```js
+import crypto from 'node:crypto';
+
+export function verify(rawBody, headers, secret) {
+  const id = headers['webhook-id'];
+  const ts = headers['webhook-timestamp'];
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false;
+
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
+  const expected = crypto.createHmac('sha256', key).update(`${id}.${ts}.${rawBody}`).digest('base64');
+
+  return headers['webhook-signature'].split(' ').some((sig) => {
+    const [version, value] = sig.split(',');
+    return (
+      version === 'v1' &&
+      value.length === expected.length &&
+      crypto.timingSafeEqual(Buffer.from(value), Buffer.from(expected))
+    );
+  });
+}
+```
+
+</TabItem>
+<TabItem label="PHP">
+
+```php
+function verify(string $rawBody, array $headers, string $secret): bool {
+    $id = $headers['webhook-id'];
+    $ts = $headers['webhook-timestamp'];
+    if (abs(time() - (int) $ts) > 300) return false;
+
+    $key = base64_decode(preg_replace('/^whsec_/', '', $secret));
+    $expected = base64_encode(hash_hmac('sha256', "$id.$ts.$rawBody", $key, true));
+
+    foreach (explode(' ', $headers['webhook-signature']) as $sig) {
+        [$version, $value] = array_pad(explode(',', $sig, 2), 2, '');
+        if ($version === 'v1' && hash_equals($expected, $value)) return true;
+    }
+    return false;
+}
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import base64, hashlib, hmac, time
+
+def verify(raw_body: bytes, headers: dict, secret: str) -> bool:
+    wid, ts = headers["webhook-id"], headers["webhook-timestamp"]
+    if abs(time.time() - int(ts)) > 300:
+        return False
+    key = base64.b64decode(secret.removeprefix("whsec_"))
+    signed = f"{wid}.{ts}.".encode() + raw_body
+    expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
+    for sig in headers["webhook-signature"].split(" "):
+        version, _, value = sig.partition(",")
+        if version == "v1" and hmac.compare_digest(value, expected):
+            return True
+    return False
+```
+
+</TabItem>
+</Tabs>
+
+<Aside type="caution">
+  Vérifiez le corps **brut** de la requête, exactement tel que reçu. Analyser le JSON puis le
+  resérialiser modifie les octets et casse la signature.
+</Aside>
+
+**Nouveau secret de signature** remplace le secret immédiatement ; mettez aussi à jour le récepteur.
+
+## Nouvelles tentatives et désactivation
+
+- Les livraisons échouées (pas de `2xx`, ou pas de réponse) sont retentées pendant environ
+  **22 heures** (8 tentatives).
+- Après **10 livraisons échouées d'affilée**, ou une réponse `410 Gone`, le webhook est désactivé et les
+  admins reçoivent une notification.
+- Le journal **Livraisons** affiche chaque requête et chaque réponse pendant 30 jours ; les livraisons
+  échouées peuvent être renvoyées.
+- Les adresses privées et locales sont bloquées comme points de terminaison en production.
+- Utilisez le `webhook-id` pour ignorer une livraison que vous avez déjà traitée.

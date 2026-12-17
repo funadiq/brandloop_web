@@ -1,0 +1,64 @@
+---
+title: Widget de chat y formularios incrustados
+description: Pon el widget de chat web y los formularios de leads de BrandLoop CRM en cualquier sitio web con unas pocas líneas de HTML.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Ambos elementos incrustados son HTML y JavaScript sencillos servidos por tu propia instalación.
+Funcionan en cualquier sitio web: WordPress, Wix, Shopify, HTML sencillo y otros que permitan añadir
+HTML.
+
+## Widget de chat web
+
+1. En la subcuenta: **Configuración → Canales → Conectar canal → Chat web**.
+2. En **sitios web permitidos**, añade los sitios que pueden mostrar el widget (por ejemplo
+   `https://www.example.com`). Deja la lista vacía para permitir cualquier sitio.
+3. Copia el código de inserción y pégalo antes de `</body>` en cada página:
+
+```html
+<script src="https://your-crm.example.com/api/v1/widget/loader.js" data-key="wc_…" async></script>
+```
+
+Los visitantes chatean desde la burbuja; las conversaciones aparecen en la bandeja de entrada y las
+respuestas llegan en vivo. El widget funciona en su propio marco, así que los estilos y scripts de tu
+sitio no pueden romperlo, y él no puede leer tu página.
+
+## Formularios
+
+Cada formulario tiene su propia página pública en `https://your-crm/f/<link>`, para compartirla como
+enlace. Para mostrarlo dentro de tu sitio web, usa **Copiar código de inserción** en el formulario:
+
+```html
+<div data-brandloop-form="contact-us"></div>
+<script src="https://your-crm.example.com/embed/form.js" async></script>
+```
+
+- `data-brandloop-form` es el nombre del enlace del formulario.
+- El formulario se ajusta a su propia altura, así que no hay barra de desplazamiento interior.
+- Es claro por defecto; añade `data-theme="dark"` al `div` para un formulario oscuro.
+- Varios formularios en una página necesitan el script una sola vez.
+
+Cuando un visitante envía el formulario, el `div` dispara un evento `brandloop:submitted`, por ejemplo
+para mostrar un mensaje de agradecimiento o contar una conversión:
+
+```js
+document.querySelector('[data-brandloop-form="contact-us"]')
+  .addEventListener('brandloop:submitted', (e) => {
+    console.log('Form sent:', e.detail.form);
+  });
+```
+
+## Fuentes de leads
+
+Ambos elementos incrustados recuerdan durante 30 días los valores UTM de la visita (`utm_source`,
+`utm_campaign`…), `gclid` y `fbclid` en tu sitio web, para que los leads de formularios y del chat
+muestren de dónde vinieron en el informe de fuentes de leads de BrandLoop.
+
+<Aside>
+  Los formularios están protegidos contra el spam sin terceros: un campo trampa oculto, límites de
+  frecuencia y una pequeña prueba de trabajo que el navegador resuelve en segundo plano. Sin CAPTCHA
+  para tus visitantes.
+</Aside>

@@ -1,0 +1,58 @@
+---
+title: Der Befehl brandloop
+description: Referenz für den Befehl brandloop auf einem BrandLoop CRM Server — Status, Logs, Neustart, Diagnose, Backups, Lizenz und Updates.
+sidebar:
+  order: 5
+---
+
+Das Installationsprogramm fügt dem Server den Befehl `brandloop` hinzu. Die meisten Befehle brauchen
+`sudo`, weil sie `/opt/brandloop/.env` lesen.
+
+## Alltag
+
+| Befehl | Was er tut |
+| --- | --- |
+| `brandloop status` | Dienste und ihr Zustand, Version, Festplatte, Alter des letzten Backups |
+| `brandloop logs [service] [-f]` | Aktuelle Logs aller Dienste oder eines einzelnen: `api`, `worker`, `web`, `caddy`, `postgres`, `valkey`, `migrate`. `-f` verfolgt sie fortlaufend |
+| `brandloop start` | Alles starten |
+| `brandloop stop` | Alles stoppen (die Daten bleiben erhalten) |
+| `brandloop restart [service]` | Alles oder einen Dienst neu starten, z. B. nach dem Bearbeiten von `.env` |
+| `brandloop doctor` | Server und App prüfen und sagen, was zu beheben ist |
+| `brandloop version` | Installierte Version |
+| `brandloop help` | Die Liste der Befehle |
+
+## Schlüssel und Datenbank
+
+| Befehl | Was er tut |
+| --- | --- |
+| `brandloop show-keys` | Die Geheimnisse ausgeben, die sicher außerhalb des Servers aufbewahrt werden sollen (nur root) |
+| `brandloop psql` | Eine Datenbank-Shell öffnen |
+
+## Backups
+
+| Befehl | Was er tut |
+| --- | --- |
+| `brandloop backup` | Jetzt sichern (Datenbank und hochgeladene Dateien) und warten |
+| `brandloop backups [--file f]` | Die Backups auf diesem Server auflisten, oder in einer heruntergeladenen `.tar`-Datei oder einem kopierten Repository-Ordner |
+| `brandloop restore <id\|latest> [--file f] [--yes]` | Die App stoppen, die aktuellen Daten sichern, Datenbank und Dateien durch das Backup ersetzen und wieder starten |
+
+Zu Zeitplänen, externen Kopien und Serverumzug siehe [Backups](/de/admin/backups/).
+
+## Lizenz
+
+| Befehl | Was er tut |
+| --- | --- |
+| `brandloop license` | Status: Tarif, Domain, Unterkonten, Updates bis, letzte Prüfung |
+| `brandloop license activate <key>` | Einen Schlüssel auf dieser Domain aktivieren |
+| `brandloop license check` | Jetzt beim Lizenzserver nachfragen |
+| `brandloop license deactivate` | Diese Domain freigeben, um die Lizenz umzuziehen |
+
+## Updates
+
+| Befehl | Was er tut |
+| --- | --- |
+| `brandloop update --check` | Neuere Versionen und welche davon Ihre Lizenz enthält |
+| `brandloop update` | Die neueste enthaltene Version installieren (fragt vorher; `--yes` überspringt das) |
+| `brandloop update --to 1.4.2` | Eine bestimmte Version installieren |
+
+Was ein Update tut und wie das Rollback funktioniert, steht unter [Updates](/de/admin/updates/).

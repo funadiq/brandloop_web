@@ -1,0 +1,36 @@
+---
+title: Einrichtungsanleitungen
+description: Verbinden Sie Ihre eigenen Konten und Schlüssel (BYOK) mit BrandLoop CRM — WhatsApp, SMS, Facebook und Instagram, LinkedIn und Google Unternehmensprofil, E-Mail, Kalender-Synchronisierung, Google Analytics, KI, Online-Zahlungen und Backups.
+sidebar:
+  label: Überblick
+  order: 1
+---
+
+import { LinkCard, CardGrid, Aside } from '@astrojs/starlight/components';
+
+BrandLoop verkauft keine kostenpflichtigen Dienste weiter. Jeder Dienst wird mit **Ihrem eigenen
+Konto und Schlüssel** verbunden, und der Anbieter stellt Ihnen direkt in Rechnung. Schlüssel werden
+verschlüsselt auf Ihrem Server gespeichert (mit `ENCRYPTION_KEY`) und nach dem Speichern nie wieder
+angezeigt.
+
+Nichts davon ist am ersten Tag nötig. Verbinden Sie die Dienste, wenn Sie sie brauchen.
+
+<CardGrid>
+  <LinkCard title="WhatsApp Cloud API" href="/de/setup/whatsapp/" description="Meta-App, Telefonnummer, dauerhaftes Token und Webhook." />
+  <LinkCard title="SMS" href="/de/setup/sms/" description="Twilio, Vonage, ein Android-Telefon oder ein beliebiges HTTP-Gateway." />
+  <LinkCard title="Facebook und Instagram" href="/de/setup/facebook-instagram/" description="Die Meta-App der Agency für Posts, Kommentare und Direktnachrichten." />
+  <LinkCard title="LinkedIn und Google Unternehmensprofil" href="/de/setup/linkedin-google-business/" description="Die LinkedIn-App der Agency und der Zugang zum Google Unternehmensprofil." />
+  <LinkCard title="E-Mail: IMAP, SMTP und SPF" href="/de/setup/email/" description="Postfächer im Posteingang und zuverlässig zugestellte System-E-Mails." />
+  <LinkCard title="Kalender-Synchronisierung" href="/de/setup/calendar-sync/" description="Google Kalender und Outlook, in beide Richtungen mit Buchungen." />
+  <LinkCard title="Google Analytics 4" href="/de/setup/ga4/" description="Ein kostenloses, schreibgeschütztes Dienstkonto." />
+  <LinkCard title="KI-Schlüssel" href="/de/setup/ai/" description="Claude oder ein beliebiger OpenAI-kompatibler Dienst." />
+  <LinkCard title="Online-Zahlungen" href="/de/setup/payments/" description="Stripe, Square, Mollie, Tap, PayFast, JazzCash oder Easypaisa." />
+  <LinkCard title="Externe Backups" href="/de/setup/backups/" description="Google Drive, SFTP oder S3-kompatibler Speicher." />
+</CardGrid>
+
+<Aside>
+  Wer was tut: Kanäle (WhatsApp, SMS, E-Mail, Webchat), der KI-Assistent und Google Analytics werden
+  pro Unterkonto von dessen Admins eingerichtet. Die Meta-, LinkedIn- und
+  Kalender-Synchronisierungs-Apps, geteilte KI-Dienste und Backups richtet der Agency-Inhaber einmal
+  ein. Jedes Teammitglied verbindet seinen eigenen Kalender.
+</Aside>

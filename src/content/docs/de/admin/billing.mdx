@@ -1,0 +1,154 @@
+---
+title: Abrechnung Ihrer Unterkonten
+description: Rechnen Sie die Unternehmen ab, die Sie in BrandLoop CRM betreiben — Tarife, automatische Rechnungen, Erinnerungen, Online-Zahlung, gespeicherte Karten und eine Sperre für unbezahlte Konten.
+sidebar:
+  order: 6.8
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Eine Agentur kann ihre Unternehmen (Unterkonten) direkt in BrandLoop abrechnen: Tarife, eine Rechnung
+pro Zeitraum, Erinnerungen, Zahlung online oder manuell und eine Sperre, wenn eine Rechnung unbezahlt
+bleibt. Eingerichtet wird das unter **Einstellungen → Abrechnung** vom Agenturinhaber und den
+Agentur-Admins.
+
+## Einstellungen
+
+- **Unternehmen abrechnen:** schaltet die Abrechnung ein oder aus. Aus hebt jede Sperre auf.
+- Ihre Angaben auf Rechnungen (Name, Adresse, E-Mail, Telefon, Steuernummer), das Präfix der
+  Rechnungsnummer (`INV-000001`) und **Zahlungshinweise** (Bankkonto usw.), die auf jede unbezahlte
+  Rechnung gedruckt werden.
+- **Zahlungsziel (Tage)** (standardmäßig 7), **Kulanztage** vor einer Sperre (7) und **Erinnerungen**
+  (3 Tage vorher, am Tag selbst, 3 Tage danach).
+- **Steuersätze:** Ihre eigenen, zum Beispiel *GST 16%*. Die Steuer wird zum Preis hinzugerechnet.
+- **Online-Zahlungen:** Ihr eigenes Konto bei Stripe, Square, Mollie oder Tap sowie PayFast, JazzCash
+  oder Easypaisa für PKR (siehe [Online-Zahlungen](/de/setup/payments/)).
+
+## Tarife
+
+Ein Tarif hat einen Monats- oder Jahrespreis, eine optionale Einrichtungsgebühr, Testtage, einen
+Steuersatz und einen Leistungsumfang:
+
+- **Websites** an oder aus;
+- **eigenes Branding** an oder aus (der eigene Name und das Logo des Unternehmens auf seiner Domain);
+- ein monatliches Limit an **KI-Tokens**.
+
+**Auf Website zeigen** stellt den Tarif mit seinem aktuellen Preis auf die Websites des eigenen
+Unternehmens der Agentur. Siehe [Die Website Ihrer Agentur](/de/admin/agency-website/). Ist die
+[Selbstregistrierung](#selbstregistrierung) eingeschaltet, öffnet sein Button dort Ihre
+Registrierungsseite.
+
+Das gilt, sobald ein Unternehmen den Tarif erhält, und ändert sich, wenn sich sein Tarif ändert. Ein
+Tarif, der je verwendet wurde, kann nicht gelöscht, nur archiviert werden. Ein neuer Preis gilt ab der
+nächsten Rechnung.
+
+## Unternehmen
+
+Der Tab **Unternehmen** listet jedes Unternehmen mit Tarif, nächstem Rechnungsdatum und offenem Betrag
+und oben: monatlicher Umsatz, offene Beträge, überfällige Beträge und wie viele gesperrt sind.
+
+- **Tarif festlegen:** Wählen Sie den Tarif, die Rechnungs-E-Mail und das erste Rechnungsdatum und ob
+  die Einrichtungsgebühr entfällt.
+- **Neue Rechnung** für eine einmalige Belastung.
+- **Zum Ende des Zeitraums kündigen** oder **sofort kündigen** und **fortsetzen**.
+- Ein Unternehmen mit gespeicherter Karte zeigt *Hinterlegte Karte*.
+
+## Rechnungen
+
+- Eine Rechnung wird zu **Beginn** jedes Zeitraums erstellt (Zahlung im Voraus). Zeiträume zählen ab
+  dem Tag, an dem der Tarif festgelegt wurde, zum Beispiel vom 15. bis zum 15. Die
+  Einrichtungsgebühr steht nur auf der ersten Rechnung.
+- Neue Rechnungen, Erinnerungen und Quittungen gehen an die Rechnungs-E-Mail des Unternehmens;
+  Unternehmens-Admins erhalten außerdem eine Benachrichtigung.
+- Auf einer Rechnung: ansehen und drucken (PDF), **Zahlung erfassen** (auch Teilzahlungen), **Mehr Zeit
+  geben** (ein neues Fälligkeitsdatum; Erinnerungen beginnen von vorn und eine Sperre wird
+  aufgehoben), erneut senden, **Gespeicherte Karte belasten** und **Stornieren** (nur vor einer
+  Zahlung).
+
+## Online-Zahlung und gespeicherte Karten
+
+Ist ein Zahlungsdienst verbunden, hat jede offene Rechnung **Jetzt bezahlen** für das Unternehmen. Beim
+Bezahlen oder mit **Karte speichern** auf seiner Abrechnungsseite kann ein Unternehmen eine Karte
+hinterlegen (bei Mollie auch ein Bankkonto). Seine nächsten Rechnungen werden dann am Fälligkeitstag
+automatisch belastet, bis zu 3 Versuche im Abstand von 3 Tagen. Schlägt eine Belastung fehl, erhält das
+Unternehmen eine E-Mail mit dem Grund und die Agentur eine Benachrichtigung.
+
+PayFast, JazzCash und Easypaisa unterstützen nur **Jetzt bezahlen**, für Rechnungen in PKR.
+
+## Selbstregistrierung
+
+Unternehmen können sich über Ihre Website selbst registrieren und bezahlen, bevor ihr Konto
+freigeschaltet wird. Unter **Einstellungen → Abrechnung → Einstellungen**, bei eingeschalteter
+Abrechnung:
+
+- **Unternehmen können sich über Ihre Website selbst registrieren** (standardmäßig aus). Aus: Die
+  Registrierungsseite meldet, dass die Registrierung geschlossen ist.
+- **Kostenlose Testphasen starten ohne Zahlung** (standardmäßig aus). Aus: Die Registrierung gibt keine
+  Testphase; der erste Zeitraum wird sofort bezahlt, und Ihre Website sowie die Registrierungsseite
+  zeigen keine Testphase. An: Die Testphase eines Tarifs beginnt, sobald die E-Mail bestätigt ist, und
+  das Unternehmen wird sofort freigeschaltet.
+
+Die Registrierungsseite ist `/signup` unter Ihrer eigenen Adresse, zum Beispiel
+`https://app.youragency.com/signup`. Sie bietet die mit **Auf Website zeigen** markierten Tarife an. Auf
+[Ihrer Website](/de/admin/agency-website/) öffnet der Button jedes Tarifs sie mit diesem Tarif.
+
+1. Der Besucher wählt einen Tarif und die Tätigkeit seines Unternehmens und gibt Unternehmensnamen,
+   seinen Namen, E-Mail und Passwort an. Eine Spam-Prüfung, ein verstecktes Feld und Ratenlimits halten
+   Bots fern.
+2. Er erhält eine E-Mail mit einem Link, 48 Stunden gültig. Hat die Adresse bereits ein Konto, erhält
+   er stattdessen eine E-Mail zum Anmelden, sodass niemand herausfinden kann, welche Adressen Konten
+   haben.
+3. Der Link erstellt das Unternehmen mit der [fertigen Einrichtung](/de/admin/business-types/) seiner
+   Art (Workflows als Entwürfe, KI aus), macht die Person zu seinem Admin, setzt den Tarif und erstellt
+   die erste Rechnung (Einrichtungsgebühr und erster Zeitraum). Die Person ist angemeldet und landet
+   auf **Abrechnung**.
+4. Bis diese Rechnung bezahlt ist, hat das Unternehmen den Status **Zahlung ausstehend**: Seine
+   Personen sehen nur die Abrechnung und ihre eigenen Einstellungen, die API antwortet mit
+   `signup_pending`, und kein Workflow, keine Massennachricht und keine KI-Antwort läuft dafür.
+5. Sobald sie vollständig bezahlt ist, über **Jetzt bezahlen** oder von Ihnen erfasst, wird das
+   Unternehmen sofort freigeschaltet.
+
+Ist sie nach 48 Stunden unbezahlt, wird das Unternehmen entfernt, mit seiner Person, falls diese
+keinen anderen Zugang hat, und sein Platz in Ihrer Lizenz wird wieder frei. Registrierungen, deren
+E-Mail nie bestätigt wurde, werden nach 48 Stunden verworfen.
+
+Was Sie sehen:
+
+- eine Benachrichtigung für jede Registrierung und erneut bei Zahlung;
+- **Zahlung ausstehend** oder **Registriert** neben dem Unternehmen unter **Einstellungen →
+  Unterkonten**. **Aktivieren** schaltet ein wartendes Unternehmen ohne Zahlung frei;
+- in Ihrem eigenen Unternehmen (siehe [Die Website Ihrer Agentur](/de/admin/agency-website/)) die
+  Person als Kontakt mit dem Tag `signup` und einen Deal in Ihrer Pipeline Kunden (oder Ihrer ersten
+  Pipeline), der bei Zahlung auf gewonnen gesetzt wird.
+
+<Aside type="caution">
+  Jedes registrierte Unternehmen belegt ein Unterkonto Ihrer Lizenz, auch während es auf die Zahlung
+  wartet. Ist die Lizenz voll, stoppt die Registrierung, bevor jemand bezahlt, und Sie erhalten eine
+  Benachrichtigung.
+</Aside>
+
+## Sperre
+
+Ist eine Rechnung nach ihrem Fälligkeitsdatum plus den Kulanztagen noch unbezahlt, wird das
+Unternehmen **gesperrt**:
+
+- seine Personen können nur **Abrechnung** und ihr eigenes Profil, Sicherheit und Benachrichtigungen
+  öffnen; die API antwortet mit `billing_hold` (auch für API-Schlüssel);
+- Workflows, Massennachrichten und KI-Antworten stoppen;
+- seine Websites, Formulare, Buchungsseiten und eingehenden Nachrichten funktionieren weiter;
+- Agenturmitarbeiter werden nie gesperrt.
+
+Das Unternehmen sieht vor der Sperre eine Warnung und während der Sperre einen deutlichen Hinweis. Die
+Sperre wird in dem Moment aufgehoben, in dem die Rechnung bezahlt ist, und eine Quittung wird per
+E-Mail gesendet.
+
+## Was das Unternehmen sieht
+
+Unternehmens-Admins erhalten **Abrechnung** in der Seitenleiste: ihren Tarif, die nächste Rechnung,
+offene Beträge, Zahlungshinweise, ihre Rechnungen zum Ansehen und Drucken, **Jetzt bezahlen** und ihre
+gespeicherte Karte (ändern oder entfernen).
+
+<Aside>
+  Wird ein Unterkonto auf einen anderen Server verschoben, wird seine Abrechnung nicht mitgenommen.
+  Tariflimits betreffen Websites, Branding und KI-Tokens; Benutzer oder Kontakte begrenzen sie nicht.
+</Aside>

@@ -1,0 +1,218 @@
+---
+title: Funktionen
+description: Alles in BrandLoop CRM, Modul für Modul.
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+BrandLoop CRM ist eine selbst gehostete App für eine Agentur und die Unternehmen, die sie betreibt.
+Jedes Unternehmen ist ein **Unterkonto** mit eigenem Team, eigenen Kanälen und Daten. Alle Module unten
+sind in jeder Lizenz enthalten; die Lizenzstufe bestimmt, wie viele Unterkonten Sie betreiben können
+und ob White-Label möglich ist.
+
+## Kontakte, Pipelines und Dashboard
+
+- Kontakte mit Tags, Verantwortlichen, benutzerdefinierten Feldern, Notizen, Aufgaben und einer
+  Zeitleiste von allem, was passiert ist.
+- Deal-Pipelines mit Stufen; Deals können von Hand oder durch Workflows erstellt und verschoben werden.
+- Dashboard: vier Kennzahlen, heutige Aufgaben, Termine und ungelesene Unterhaltungen, die letzten
+  30 Tage an neuen Kontakten und gewonnenen Deals, letzte Aktivitäten und Deals nach Stufe.
+- Eine Checkliste **Erste Schritte** für neue Unterkonten und Beispieldaten per Klick zum Ausprobieren.
+
+## Posteingang
+
+- **WhatsApp** über die offizielle WhatsApp Cloud API, mit Ihrer eigenen Meta-App und Nummer.
+  Genehmigte Vorlagen für Nachrichten außerhalb des 24-Stunden-Fensters.
+- **E-Mail**-Kanäle über IMAP und SMTP (jeder Anbieter), jede Minute abgerufen.
+- **Webchat**-Widget für jede Website: ein Einbettungscode, Antworten live.
+- **SMS** über Twilio, Vonage, ein Android-Telefon (SMS Gateway for Android) oder jedes HTTP-SMS-Gateway,
+  wobei Antworten mit `STOP` und `START` verarbeitet werden.
+- **Facebook Messenger und Instagram-DMs** sowie Kommentare zu Ihren Beiträgen.
+- Echtzeit-Updates für das Team und Browser-Push-Benachrichtigungen (auch auf dem iPhone als
+  Homescreen-App), mit Ruhezeiten.
+
+## Workflows
+
+- Auslöser: Kontakt erstellt, Tag hinzugefügt, Deal erstellt, verschoben, gewonnen oder verloren,
+  Nachricht empfangen, Formular gesendet, Termin gebucht oder abgesagt, Social-Media-Kommentar
+  empfangen, Rechnung bezahlt oder überfällig, Angebot angenommen oder abgelehnt, Zahlungslink bezahlt,
+  ein eingehender Webhook oder manuell.
+- Schritte: eine Nachricht oder WhatsApp-Vorlage senden, einen Tag hinzufügen oder entfernen, einen
+  Verantwortlichen zuweisen, einen Deal erstellen oder verschieben, eine Notiz oder Aufgabe hinzufügen,
+  einen Benutzer benachrichtigen, eine Rechnung senden, warten und einen Webhook senden.
+- **Bedingungen (wenn / sonst)** zu Tags, Kontaktfeldern, benutzerdefinierten Feldern,
+  Formularantworten, dem Deal, der Nachricht, Antworten oder der Tageszeit, bis zu 3 Ebenen
+  verschachtelt; **auf Antwort warten** und **stoppen**.
+- Platzhalter wie `{{contact.first_name}}`, ein Schritt-für-Schritt-Protokoll für jeden Durchlauf und
+  sicheres Bearbeiten: Laufende Durchläufe behalten die Schritte, mit denen sie begonnen haben. Das
+  Protokoll zeigt, welchen Zweig jeder Durchlauf genommen hat.
+
+## Kalender und Buchungsseiten
+
+- Buchbare Leistungen, mit Wochenzeiten in der eigenen Zeitzone, Pufferzeiten, Mindestvorlauf und
+  Tageslimits.
+- Eine öffentliche Buchungsseite für jeden Kalender; Besucher wählen eine Zeit in ihrer eigenen
+  Zeitzone.
+- Bestätigungen und bis zu fünf Erinnerungen per E-Mail, WhatsApp oder SMS sowie ein Link zum
+  Verschieben oder Absagen.
+- **Synchronisierung mit Google Kalender und Outlook:** Belegte Zeiten jedes Teammitglieds blockieren
+  Zeitfenster, und ihre Buchungen werden in ihren eigenen Kalender eingetragen.
+- **Zahlung bei der Buchung:** eine Anzahlung oder der volle Preis, online bezahlt; die Zeit wird
+  reserviert, während der Kunde bezahlt, und freigegeben, wenn er es nicht tut.
+- Ein Teamkalender, um Termine zu buchen, zu verschieben und als erledigt oder nicht erschienen zu
+  markieren.
+
+## Formulare
+
+- Lead-Formulare mit Text, E-Mail, Telefon, Zahl, Datum, Auswahl, Einwilligung, Datei-Upload und
+  versteckten Tracking-Feldern.
+- **Mehrstufige Formulare** mit Fortschrittsbalken und Fragen oder Schritten, die nur erscheinen, wenn
+  eine frühere Antwort passt.
+- Eine öffentliche Seite für jedes Formular und ein Einbettungscode für jede Website.
+- Herkunftsdaten (Seite, Referrer, UTM-Werte, Anzeigen-Klick-IDs) werden mit jeder Einsendung
+  gespeichert.
+- Spamschutz ohne Drittanbieter: ein Honeypot, Ratenlimits und ein selbst gehosteter Proof-of-Work.
+- Tabelle der Einsendungen, Details und CSV-Export.
+
+## Rechnungen, Angebote und Zahlungslinks
+
+- Rechnungen an die eigenen Kunden des Unternehmens, mit Produkten, Rabatten und Steuern, per E-Mail
+  oder WhatsApp gesendet, mit Erinnerungen vor und nach dem Fälligkeitsdatum.
+- Angebote, die der Kunde online annimmt, indem er seinen Namen eintippt; ein angenommenes Angebot wird
+  zur Rechnung.
+- Zahlungslinks: ein Betrag, den jeder beliebig oft bezahlen kann, wobei jeder Zahler als Kontakt
+  gespeichert wird.
+- Wiederkehrende Rechnungen (alle N Wochen, Monate oder Jahre) und Ratenpläne, die an ihrem Tag
+  automatisch erstellt und gesendet werden.
+- Online-Zahlung auf das **eigene** Konto des Unternehmens bei Stripe, Square, Mollie oder Tap, oder
+  PayFast, JazzCash und Easypaisa in Pakistan. Bar- und Bankzahlungen werden von Hand erfasst.
+- Ereignisse in der Zeitleiste des Kontakts, in Workflows und in Webhooks.
+
+## Massennachrichten-Kampagnen
+
+- Eine genehmigte WhatsApp-Vorlage, eine E-Mail oder eine SMS an viele Kontakte, ausgewählt nach Tags
+  und Filtern.
+- Abmeldungen werden immer respektiert, einschließlich `STOP`-Antworten auf WhatsApp und SMS und
+  Abmeldung per Klick in E-Mails.
+- Sofort senden oder planen, das Tempo steuern, pausieren und fortsetzen und vorher einen Test senden.
+- Ein Bericht mit gesendeten, zugestellten, gelesenen, fehlgeschlagenen und übersprungenen Empfängern.
+
+## KI-Assistent
+
+- Beantwortet Kundenanfragen im Posteingang anhand der Wissensdatenbank jedes Unterkontos (Text, Fragen
+  und Antworten sowie Dateien).
+- Funktioniert mit Claude oder jeder OpenAI-kompatiblen API (OpenAI, Gemini, Groq, OpenRouter,
+  DeepSeek, Ollama), mit Ihrem eigenen Schlüssel.
+- Übergibt die Unterhaltung an das Team, wenn der Kunde nach einer Person fragt oder die Antwort nicht
+  bekannt ist.
+- Optionale Aktionen: Termine buchen, Tags hinzufügen und Deals verschieben.
+- Antwortentwürfe für Mitarbeiter, Nutzung und Kosten pro Unterkonto und ein von der Agentur
+  festgelegtes monatliches Token-Limit.
+
+## Social-Media-Planer
+
+- Beiträge, Reels und Stories für Facebook-Seiten und Instagram-Business-Konten planen, terminieren und
+  veröffentlichen, wobei die Plattformregeln geprüft werden, bevor etwas rausgeht.
+- Beiträge auf **LinkedIn** (persönliche Profile und Unternehmensseiten) und im **Google Business
+  Profile**, mit den Zahlen, die jede Plattform teilt.
+- Mediathek, KI-Bildunterschriften und ein Monatskalender der Beiträge.
+- Freigabe durch das Team und Freigabelinks für Kunden (der Kunde braucht kein Login).
+- Zahlen zu Beiträgen und Konten, Kommentare mit öffentlichen und privaten Antworten und DMs im
+  Posteingang.
+- Kommentare auf LinkedIn-Unternehmensseiten und Google-Bewertungen, beantwortet an derselben Stelle.
+
+## Websites und Landingpages
+
+- Websites und Landingpages aus 18 fertigen Abschnitten, mit Live-Vorschau auf Desktop, Tablet und
+  Telefon, automatischem Speichern, Veröffentlichung und Versionen.
+- Sieben Vorlagen (Klinik, Immobilien, Reisen, Agentur, Salon, Fitnessstudio, Bildung) und KI-Texte
+  für jeden Abschnitt.
+- Formulare und Buchungskalender innerhalb der Seiten, ein WhatsApp-Button, GA4 und Meta Pixel.
+- Ein **Blog** mit Kategorien, geplanten Beiträgen, KI-Entwürfen, RSS und einem Abschnitt *Neueste
+  Beiträge*.
+- Bereit für Suchmaschinen: ein SEO-Score pro Seite, schema.org-Daten, `sitemap.xml`, `robots.txt` und
+  `llms.txt` für KI-Suche.
+- Jede Website auf der eigenen Domain des Unternehmens, mit automatisch eingerichtetem HTTPS. Besuche
+  werden ohne Cookies gezählt.
+
+## Listen
+
+- Immobilien, Wohnbauprojekte, Reisepakete (Umrah, Hadsch, Touren), Kurse, Leistungen oder jede andere
+  Liste, jede Art mit eigenen Feldern, bis zu 40 Fotos, Preisoptionen und Terminen.
+- Eine Listenseite mit Filtern und eine Detailseite auf jeder Website, ein Abschnitt *Listen* für jede
+  Seite und schema.org-Daten für Suchmaschinen.
+- Anfragen werden zu Kontakten und Deals. Reisepakete nehmen **Buchungsanfragen** entgegen und Kurse
+  **Anmeldeanfragen**: Ihr Team bestätigt jede einzelne, und die Anzahlungsrechnung bestätigt die
+  Buchung.
+- **Besichtigungen** für Immobilien und Projekte über einen Buchungskalender; Leistungen öffnen ihren
+  Kalender.
+- *Mit KI schreiben* für die Texte eines Elements.
+- Workflow-Auslöser, Webhooks und Snapshots auch für Listen.
+
+## Links, Lead-Quellen und Google Analytics
+
+- Kurzlinks, die Klicks zählen, ohne IP-Adressen zu speichern.
+- Lead-Zuordnung für Formulare, Buchungsseiten, Chat, WhatsApp und Social Media: Jeder Kontakt behält
+  seine erste und seine letzte Quelle.
+- Ein Bericht zu Lead-Quellen: Leads, Kunden und gewonnener Wert nach Quelle, Kampagne, Kanal, Link
+  oder Beitrag.
+- GA4-Website-Besuche neben Ihren Leads, über ein kostenloses Google-Dienstkonto mit Lesezugriff.
+
+## Berichte
+
+- Vertrieb, Leads, Team, Unterhaltungen, Termine und Workflows für jeden Zeitraum, verglichen mit dem
+  vorherigen Zeitraum, in der Zeitzone und Währung jedes Unterkontos.
+- Eine Ansicht über alle Unterkonten für die Agentur, CSV-Download und ein sauberer Ausdruck.
+- Jeden Montag eine Zusammenfassung per E-Mail für Admins und Agenturinhaber.
+
+## Integrationen und API
+
+- REST API mit API-Schlüsseln mit Berechtigungen und OpenAPI-Dokumentation.
+- Ausgehende Webhooks für n8n, Zapier und Make, signiert im Format Standard Webhooks, etwa 22 Stunden
+  lang wiederholt, mit Zustellprotokoll.
+- Eingehende Webhooks, die einen Workflow aus jedem System starten, das einen `POST` senden kann.
+- Der offizielle **n8n-Node** (`n8n-nodes-brandloop`): Kontakte, Deals, Nachrichten, Workflows und
+  Termine sowie ein Trigger für BrandLoop-Ereignisse.
+
+## Agentur, Sicherheit und White-Label
+
+- Unterkonten, Teams und Rollen; die Agentur kann jedes Unterkonto sehen und verwalten.
+- **Unternehmensarten:** Ein neues Unternehmen der Art Klinik, Zahnarzt, Immobilien, Reisen, Agentur,
+  Salon, Fitnessstudio oder Schule startet mit einer fertigen Einrichtung (Pipeline, Felder, Formular,
+  Kalender, Workflows als Entwürfe, KI-Anweisungen, eine Liste und eine Website), in jeder der sieben
+  Sprachen.
+- **Ihr CRM verkaufen:** die eigene Website Ihrer Agentur mit einer Seite für jede Unternehmensart,
+  Ihren Tarifen mit aktuellen Preisen, einer Demo-Website pro Art und einer Seite zum Buchen einer Demo;
+  Leads kommen in Ihr eigenes Unternehmen.
+- **Snapshots:** die Einrichtung eines Unterkontos (Pipelines, Workflows, Formulare, Kalender, Felder,
+  Tags, KI-Anweisungen) als Vorlage für neue Kunden aufbewahren, auch als Datei für eine andere
+  Installation.
+- **Ein Unterkonto verschieben** auf einen anderen BrandLoop-Server, mit allen Daten und Dateien, die
+  Schlüssel durch ein Passwort geschützt.
+- Zwei-Faktor-Anmeldung mit Authenticator-App, E-Mail-Codes, Passkeys oder WhatsApp-Codes,
+  Backup-Codes und eine Liste aktiver Sitzungen.
+- **White-Label** (Agency und Unlimited): Ihr eigener Name, Logos, Symbol, Farbe und Support-Kontakt in
+  der App, in E-Mails und auf öffentlichen Seiten. Unlimited kann außerdem „Powered by BrandLoop“
+  ausblenden.
+- **Eigene Domains** für jedes Unternehmen, mit automatischem HTTPS: seine öffentlichen Seiten, seine
+  Website und ein Dashboard unter der eigenen Marke des Unternehmens.
+- **Abrechnung Ihrer Unterkonten:** Tarife, automatische Rechnungen, Erinnerungen, Online-Zahlung mit
+  gespeicherten Karten und eine Sperre für unbezahlte Konten. Unternehmen können sich außerdem über Ihre
+  Website **selbst registrieren** und bezahlen, bevor ihr Konto freigeschaltet wird.
+- Sieben Sprachen: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Urdu und Arabisch (Urdu und
+  Arabisch von rechts nach links). Jedes Unternehmen hat außerdem ein Land, sodass lokale
+  Telefonnummern die richtige Vorwahl erhalten.
+
+## Backups und Updates
+
+- Tägliche verschlüsselte Backups auf dem Server, aufbewahrt: 7 tägliche, 4 wöchentliche und
+  6 monatliche.
+- Externe Kopien zu Google Drive, SFTP oder jedem S3-kompatiblen Speicher (Backblaze B2, Wasabi,
+  Cloudflare R2, AWS S3).
+- Ein monatlicher Wiederherstellungstest, Warnungen bei Fehlern und ein Befehl zum Wiederherstellen oder
+  für den Serverumzug.
+- Updates über das Dashboard oder die Kommandozeile, mit vorherigem Backup und automatischem Rollback
+  bei einem Fehler.
+
+Siehe [Voraussetzungen](/de/requirements/) für das, was Sie zum Betrieb brauchen, und
+[Preise](/de/pricing/) für die Lizenzen.

@@ -1,0 +1,103 @@
+---
+title: Die Website Ihrer Agentur
+description: Verkaufen Sie Ihr CRM mit BrandLoop CRM selbst — eine Website mit einer Seite für jede Unternehmensart, Ihren Tarifen mit aktuellen Preisen, Demo-Websites und einer Seite zum Buchen einer Demo, wobei die Leads in Ihr eigenes Unternehmen kommen.
+sidebar:
+  order: 3.2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Sie können Ihr CRM mit BrandLoop selbst verkaufen. Ihre eigene Website läuft in einem Ihrer
+Unterkonten, dem **eigenen Unternehmen der Agentur**, sodass Leads, Demo-Gespräche und Pipeline dort
+sind, wo Sie ohnehin arbeiten. Sie kann Ihre [Abrechnungstarife](/de/admin/billing/) mit aktuellen
+Preisen zeigen, eine Seite für jede [Unternehmensart](/de/admin/business-types/) und eine
+Demo-Website für jede Art.
+
+## 1. Das eigene Unternehmen der Agentur wählen
+
+Nur der **Agenturinhaber** kann das tun.
+
+1. Fügen Sie ein Unterkonto für Ihre Agentur hinzu, falls Sie noch keines haben (**Etwas anderes**
+   ist als Art in Ordnung), siehe [Unterkonten](/de/admin/sub-accounts/).
+2. **Einstellungen → Unterkonten**, dann **Eigenes Unternehmen der Agentur** in seiner Zeile.
+3. Lassen Sie **Auch die fertige Einrichtung der Agentur hinzufügen** angehakt, um Folgendes
+   hinzuzufügen:
+   - eine Pipeline **Kunden**: Neuer Lead → Demo gebucht → Angebot gesendet → Gewonnen / Verloren;
+   - Felder für Unternehmensart, Firma und Teamgröße;
+   - ein Formular **Demo buchen**, das nach der Unternehmensart fragt (eine Auswahlliste);
+   - einen Buchungskalender **Demo-Gespräch** (30 Minuten);
+   - Workflows als **Entwürfe** und einen KI-Agenten „Vertriebs-Assistent“, **aus**, mit der
+     Anweisung, nie Funktionen, Preise oder Rabatte zu versprechen, die nicht schriftlich festgehalten
+     sind.
+
+Elemente mit gleichem Namen werden übersprungen. Die Zeile zeigt dann **Agentureigen**.
+
+Nur ein Unternehmen kann das eigene der Agentur sein: Wählen Sie ein anderes, geht die Markierung
+dorthin über. **Nicht das eigene der Agentur** hebt sie auf, und seine Websites zeigen Ihre Tarife
+nicht mehr. Auch das Löschen des Unternehmens hebt sie auf.
+
+## 2. Ihre Tarife auf der Website zeigen
+
+1. **Einstellungen → Abrechnung → Tarife**, öffnen Sie einen Tarif und schalten Sie **Auf Website
+   zeigen** ein. Die Liste kennzeichnet ihn mit „(auf Website)“.
+2. Fügen Sie in einer Website des eigenen Unternehmens der Agentur einen Abschnitt **Preise** hinzu
+   (oder öffnen Sie einen) und setzen Sie **Preise aus** auf **Agentur-Tarife**.
+3. Wählen Sie optional einen Tarif zum **Hervorheben** und einen **Button** für alle Tarife, zum
+   Beispiel „Demo buchen“ mit Ziel `/contact`.
+
+Die Karten zeigen Name, Preis, Monat oder Jahr, Testtage und Einrichtungsgebühr jedes Tarifs, den
+günstigsten zuerst, bis zu sechs. Archivierte Tarife erscheinen nie. Wenn Sie unter Abrechnung einen
+Preis ändern, ändert sich die Website mit.
+
+Wenn sich Unternehmen [selbst registrieren](/de/admin/billing/) können, öffnet der Button jedes
+Tarifs Ihre Registrierungsseite mit diesem Tarif (**Erste Schritte**, wenn der Abschnitt keinen
+Button hat), und Testtage erscheinen nur, wenn kostenlose Testphasen ohne Zahlung beginnen.
+
+<Aside type="caution">
+  Ihre Tarife erscheinen nur auf Websites des eigenen Unternehmens der Agentur. In jedem anderen
+  Unternehmen wird die Auswahl **Agentur-Tarife** nicht angeboten, und ein darauf eingestellter
+  Abschnitt bleibt verborgen.
+</Aside>
+
+**Hier eingegeben** behält die alte Methode bei: Tarife, die Sie selbst in den Abschnitt eintippen.
+
+## 3. Die Demo-Websites erstellen
+
+Mit Demos sieht ein Kunde, was seine Unternehmensart bekommt.
+
+1. Wechseln Sie zum eigenen Unternehmen der Agentur und öffnen Sie **Websites → Demo-Websites**.
+2. Haken Sie die gewünschten Arten an (alle acht sind angehakt) und klicken Sie auf **Erstellen**.
+
+Jede Demo ist eine **veröffentlichte** Website aus der Vorlage dieser Art, unter `/p/demo-<kind>` auf
+Ihrer Domain, zum Beispiel `/p/demo-clinic` oder `/p/demo-real-estate`. Ihre Fußzeile sagt, dass
+Namen, Preise und Bilder Beispiele sind. Ändern Sie jede Demo im Editor wie jede andere Website.
+
+- Demos haben **keine Listen** (Immobilien, Touren, Kurse): Eine Liste gehört dem ganzen Unternehmen
+  und würde auch auf Ihrer echten Website erscheinen.
+- Demos haben **keine Buchung**: Besucher schreiben über ein Formular **Demo-Anfrage**, und jeder
+  Kontakt daraus erhält den Tag `demo`, sodass sich Demo-Leads nie mit echten vermischen.
+- Eine Art, die ihre Demo schon hat, wird übersprungen, ebenso eine, deren Adresse ein anderes
+  Unternehmen nutzt. Ein Unternehmen kann 10 Websites haben; darüber hinaus wird der Rest übersprungen,
+  und der Dialog weist darauf hin.
+
+## 4. Die Website „Ihr CRM verkaufen“ erstellen
+
+**Websites → Neue Website**, dann die Vorlage **Ihr CRM verkaufen** (nur im eigenen Unternehmen der
+Agentur angeboten). Sie fügt hinzu:
+
+- **Startseite:** was das CRM kann, eine Karte für jede Unternehmensart, Ihre Tarife, Kundenstimmen,
+  Fragen und die Buchung eines Demo-Gesprächs;
+- **eine Seite für jede Art**, zum Beispiel `/for/clinics`, `/for/real-estate`, `/for/gyms`: ihre
+  Vorteile, die Pipeline aus ihrer fertigen Einrichtung, was fertig mitkommt (Felder, Formular,
+  Kalender, KI-Assistent), Ihre Tarife, **Demo buchen** und **Demo-Website ansehen**;
+- **Preise** mit Ihren Tarifen, **Kontakt** und eine Landingpage **Demo buchen**.
+
+<Aside type="tip">
+  Erstellen Sie zuerst die Demos. Die Seiten der Arten verlinken auf die Demos, die beim Erstellen der
+  Website existieren; für eine später erstellte Demo fügen Sie ihren Link im Editor zu den Buttons
+  dieser Seite hinzu.
+</Aside>
+
+Jede Seite beginnt als Entwurf: Ersetzen Sie die Texte durch Ihre eigenen (oder nutzen Sie **Mit KI
+schreiben**), fügen Sie Bilder hinzu und veröffentlichen Sie. Legen Sie die Website unter
+[Domains](/de/admin/domains/) auf Ihre eigene Domain.

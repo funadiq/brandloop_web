@@ -1,0 +1,146 @@
+---
+title: Factures, devis et liens de paiement
+description: Facturez vos clients depuis BrandLoop CRM — factures, devis acceptés en ligne, liens de paiement, rappels et paiement en ligne sur le compte propre de l'entreprise.
+sidebar:
+  order: 9.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Factures**, dans la barre latérale, est l'endroit où une entreprise facture ses propres clients. Les
+clients paient en ligne sur le compte de paiement **propre à l'entreprise** (Stripe, Square, Mollie,
+Tap, ou PayFast, JazzCash et Easypaisa pour le PKR), ou en espèces ou par virement bancaire que vous
+enregistrez. Les admins le configurent une fois dans **Paramètres → Paiements** (voir
+[Paiements en ligne](/fr/setup/payments/)).
+
+La page comporte cinq onglets : **Factures**, **Récurrentes**, **Devis**, **Liens de paiement** et
+**Produits et services**.
+En haut : le montant dû, le montant en retard et le montant payé ces 30 derniers jours.
+
+## Produits et services
+
+La liste de ce que vous vendez, avec nom, prix, devise et taxe. Choisissez un produit en rédigeant une
+facture, un devis ou un lien de paiement, et sa ligne est remplie.
+
+## Factures
+
+1. **Nouveau → Facture**, choisissez le contact et ajoutez des lignes (ou choisissez des produits).
+2. Définissez la devise, une remise, la taxe (nom et %), l'échéance et des notes. Le total est calculé
+   pendant la saisie ; la taxe s'ajoute après la remise.
+3. La facture est un **Brouillon** tant que vous ne l'envoyez pas : le client ne peut pas la voir, et
+   vous pouvez la modifier ou la supprimer.
+4. **Envoyer** lui attribue un numéro (votre propre préfixe, par exemple `INV-000001`) et un lien pour
+   le client. Elle part par **e-mail** et/ou par **WhatsApp** via les propres canaux de l'entreprise.
+   Sans canal, vous pouvez quand même créer le lien et le partager vous-même.
+
+Après l'envoi, seuls l'échéance et les notes peuvent changer. Pour tout le reste, **Annulez**-la et
+créez-en une nouvelle.
+
+Sur une facture, vous pouvez aussi **Enregistrer un paiement** (espèces, virement, paiements partiels
+compris), supprimer un paiement enregistré par erreur, copier le lien, et l'imprimer ou l'enregistrer
+en PDF.
+
+Les **Rappels** partent automatiquement avant, le jour et après l'échéance (par défaut 3 jours avant,
+le jour même et 3 jours après).
+
+## Factures récurrentes et échéanciers
+
+**Nouveau → Facture récurrente** renvoie la même facture encore et encore : un abonnement mensuel à une
+salle de sport, des frais de scolarité mensuels, un forfait. **Nouveau → Échéancier** répartit un total
+en factures égales : des frais de formation en 3 fois, un bien immobilier en 12.
+
+Les deux se rédigent comme une facture (contact, lignes, remise, taxe), avec en plus :
+
+- un **Nom**, par exemple *Abonnement mensuel* ;
+- la **Date de première facture** : aujourd'hui ou plus tard, dans le fuseau horaire de l'entreprise.
+  Aujourd'hui envoie la première immédiatement ;
+- **Tous les** N semaines, mois ou années ;
+- pour une facture récurrente, quand elle **prend fin** : jamais, après un certain nombre de factures,
+  ou à une date ;
+- pour un échéancier, **combien d'échéances** (de 2 à 60). Le total après remise est réparti de façon
+  égale et la dernière échéance absorbe l'arrondi (333,33 $, 333,33 $, 333,34 $). Chaque échéance est
+  une ligne, *Frais de formation — Échéance 2 sur 3*, avec la taxe ajoutée sur chacune ;
+- **payable sous** combien de jours (vide : comme dans vos paramètres de facturation), et l'envoi par
+  **e-mail** et/ou **WhatsApp**.
+
+Le jour venu, chaque facture est créée, numérotée et envoyée comme n'importe quelle autre, avec les
+rappels habituels, et le client paie chacune séparément. Une facture mensuelle qui commence le 31 arrive
+le dernier jour des mois plus courts, puis de nouveau le 31.
+
+L'onglet **Récurrentes** les liste avec le client, la fréquence, la prochaine date et le prochain
+montant, le nombre de factures créées et le statut : **Actif**, **En pause**, **Terminée** ou
+**Arrêtée**. Si l'une n'a pas pu être envoyée (par exemple faute de canal e-mail), la raison apparaît
+sous son nom. Depuis son menu :
+
+- **Factures :** les factures qu'elle a créées. Ces factures renvoient vers elle, et une échéance
+  affiche *2 / 6* à côté de son numéro.
+- **Modifier :** les changements s'appliquent à partir de la facture suivante, et vous pouvez déplacer
+  la prochaine date. Une fois la première échéance créée, les montants et le nombre d'échéances sont
+  figés.
+- **Mettre en pause** et **Reprendre :** rien n'est envoyé pendant la pause. Si la prochaine date n'est
+  pas encore arrivée, elle est conservée. Si elle est passée, une facture récurrente passe à sa date
+  suivante selon son propre calendrier, et un échéancier envoie l'échéance suivante aujourd'hui, les
+  autres suivant à partir de là.
+- **Arrêter** y met fin définitivement.
+
+La page du contact affiche ceux qui sont actifs et en pause. Si le contact est supprimé, ils
+s'arrêtent automatiquement.
+
+<Aside>
+  Les clients paient chaque facture eux-mêmes (Payer maintenant, espèces ou virement). Les cartes
+  enregistrées ne sont pas débitées automatiquement.
+</Aside>
+
+## Ce que voit le client
+
+Le lien ouvre la facture sans connexion, dans l’une des sept langues. Le client peut l'imprimer
+et cliquer sur **Payer maintenant** : sur la page ou le formulaire de carte du service de paiement, ou,
+pour les factures en PKR, avec PayFast, JazzCash ou Easypaisa. Il revient ensuite à la facture, qui
+affiche désormais le paiement.
+
+## Devis
+
+Un devis (estimation) se rédige comme une facture, avec une date **Valable jusqu'au** (30 jours par
+défaut).
+
+- **Envoyer** lui attribue son propre numéro (`QUO-000001`) et un lien. Le client le lit et
+  l'**accepte** en tapant son nom, ou le **refuse** avec une raison facultative.
+- Un devis accepté devient immédiatement une facture, que le client peut payer sur-le-champ.
+- Vous pouvez aussi le **marquer comme accepté** (quand le client a dit oui au téléphone) ou le
+  **Retirer**. Après sa date, il ne peut plus être accepté.
+- Statut : Brouillon, Envoyé, Expiré, Accepté, Refusé ou Retiré.
+
+Les numéros de devis, la validité, les conditions et les messages se trouvent dans **Paramètres →
+Paiements → Factures**.
+
+## Liens de paiement
+
+Un lien de paiement est un montant fixe que n'importe qui peut payer, aussi souvent que nécessaire.
+Partagez-le sur WhatsApp, sur les réseaux sociaux ou sur votre site web.
+
+- Définissez un nom, une description, une devise et un montant (ou un produit), et indiquez si un
+  numéro de téléphone est requis.
+- Le client indique un nom et un e-mail ou un téléphone, puis paie. Il est retrouvé ou ajouté comme
+  contact, et reçoit sa propre facture, numérotée une fois payée.
+- La liste indique combien de paiements chaque lien a reçus et pour quel montant. **Archiver** ferme
+  un lien.
+- Si le paiement en ligne n'est pas configuré pour la devise du lien, la page l'indique et n'accepte
+  aucun paiement.
+
+## Automatisation
+
+- Les factures, devis et liens de paiement apparaissent dans l'**historique** du contact : envoyé,
+  payé, en retard, annulé, accepté, refusé.
+- Les **Workflows** peuvent démarrer sur *Facture payée*, *Facture en retard*, *Devis accepté*, *Devis
+  refusé* ou *Lien de paiement payé*, et l'étape **Envoyer une facture** facture un contact (voir
+  [Workflows](/fr/guide/workflows/)).
+- Les **calendriers de réservation** peuvent encaisser un acompte ou le prix total au moment de la
+  réservation (voir [Calendrier](/fr/guide/calendar/#paiement-à-la-réservation)).
+- Chaque facture créée par une facture récurrente ou un échéancier déclenche les mêmes déclencheurs ;
+  `{{invoice.installment}}` donne *2 / 6* (vide pour les autres factures).
+- Les [webhooks sortants](/fr/developers/webhooks/) envoient les mêmes événements à d'autres systèmes.
+
+<Aside>
+  Qui voit quoi : les membres de l'équipe peuvent voir et rédiger des factures, des devis et des liens
+  de paiement. Seuls les admins du compte client modifient **Paramètres → Paiements**.
+</Aside>

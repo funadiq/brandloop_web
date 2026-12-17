@@ -1,0 +1,55 @@
+---
+title: Snapshot
+description: Conserva la configurazione di un sottoaccount come modello in BrandLoop CRM, e usala per configurare un nuovo cliente in pochi minuti.
+sidebar:
+  order: 3.3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Uno **snapshot** è la configurazione di un sottoaccount conservata come modello, per configurare un
+nuovo cliente in pochi minuti. Gli snapshot si trovano in **Impostazioni → Snapshot**
+(amministratori dell'agenzia).
+
+## Cosa viene copiato
+
+| Copiato | Mai copiato |
+| --- | --- |
+| Pipeline e fasi, workflow, moduli, calendari, campi personalizzati, tag, siti web, elenchi (le impostazioni e le categorie di ogni elenco, non i suoi elementi), le istruzioni e le regole dell'agente IA, e (se selezionata) la base di conoscenza IA | Contatti, conversazioni, opportunità, appuntamenti, canali, chiavi e persone |
+
+## Crea uno snapshot
+
+**Nuovo snapshot**, poi scegli il sottoaccount da copiare. Di solito è un sottoaccount "modello"
+vuoto creato a questo scopo.
+
+## Usa uno snapshot
+
+- **Quando aggiungi un sottoaccount:** scegli lo snapshot in **Parti da**. Il nuovo sottoaccount non
+  avrà allora la pipeline predefinita "Vendite". Uno snapshot ricorda il tipo di attività da cui è
+  stato preso, e gli snapshot del tipo della nuova attività sono elencati per primi (vedi
+  [Tipi di attività](/it/admin/business-types/)). **Rinomina** può cambiare il tipo di uno snapshot.
+- **Su un sottoaccount esistente:** **Applica a un sottoaccount**. Gli elementi con lo stesso nome
+  vengono saltati e nulla di ciò che c'è già viene modificato, quindi applicare uno snapshot due
+  volte non aggiunge nulla.
+
+I collegamenti seguono le copie: il modulo, il calendario, la pipeline e la fase di un workflow
+puntano alle nuove copie, e moduli e calendari ricevono nuovi link pubblici.
+
+## Completa a mano
+
+Canali, persone, account social e il provider IA vengono svuotati ed elencati in **Da completare a
+mano**. I workflow arrivano come **bozze** e l'agente IA arriva **disattivato**, quindi nulla parte
+finché non l'hai controllato.
+
+## Sposta uno snapshot su un'altra installazione
+
+**Scarica file** fornisce un file `*.brandloop-snapshot.json`, che **Importa file** legge su un'altra
+installazione di BrandLoop.
+
+<Aside>
+  Un file di snapshot è al massimo di 5 MB. Un file proveniente da una versione più recente di
+  BrandLoop viene rifiutato: aggiorna prima l'installazione di destinazione.
+</Aside>
+
+Per spostare un intero sottoaccount con i suoi dati, vedi
+[Spostare un sottoaccount](/it/admin/moving-sub-accounts/).

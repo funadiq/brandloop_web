@@ -1,0 +1,125 @@
+---
+title: "Fortgeschritten: hinter einem anderen Webserver"
+description: Optional. BrandLoop CRM auf einem Server installieren, auf dem Apache, Nginx oder ein Hosting-Panel bereits die Ports 80 und 443 belegt.
+sidebar:
+  label: "Fortgeschritten: anderer Webserver"
+  order: 9
+  badge:
+    text: Optional
+    variant: note
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Die meisten Installationen brauchen diese Seite nicht.** Die empfohlene Einrichtung ist ein VPS,
+auf dem nur BrandLoop läuft: siehe [Auf einem Server installieren](/de/install/server/).
+
+Diese Seite ist nur für einen Server gedacht, der zusätzlich einen anderen Webserver (Apache, Nginx
+oder ein Hosting-Panel wie cPanel/WHM oder Plesk) auf den Ports 80 und 443 behalten muss. BrandLoop
+läuft dann dahinter. BrandLoop lauscht dann auf einem lokalen Port (`127.0.0.1:<port>`, reines HTTP),
+und der vorgeschaltete Webserver leitet Ihre Domain dorthin weiter und verwaltet das
+HTTPS-Zertifikat (AutoSSL, Let's Encrypt).
+
+<Aside>
+  Auch dafür ist Root-Zugriff auf den Server nötig. Shared-Hosting-Konten können BrandLoop nicht
+  ausführen.
+</Aside>
+
+## 1. Mit einem lokalen Port installieren
+
+Wählen Sie einen freien Port (`ss -ltn` listet die belegten Ports auf), zum Beispiel `18080`:
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --behind-proxy 18080 --memory 8 --cpus 4
+```
+
+- `--behind-proxy <port>`: BrandLoop antwortet nur auf `127.0.0.1:<port>`. Es wird keine
+  Zertifikats-E-Mail abgefragt: Der vorgeschaltete Webserver hat das Zertifikat. Datenbank und Cache
+  veröffentlichen weiterhin überhaupt keinen Port.
+- `--memory <GB>` (mindestens 3): begrenzt auf einem mit anderen Websites geteilten Server den
+  Arbeitsspeicher von BrandLoop. Er wird auf die Container aufgeteilt: Datenbank 35 %, Worker 30 %,
+  API 15 %, Dashboard 10 %, Cache 10 %.
+- `--cpus <n>`: Jeder Container nutzt höchstens so viele CPUs.
+
+Diese Einstellungen werden in `.env` gespeichert (`BRANDLOOP_PROXY_PORT`, `BRANDLOOP_MEMORY_GB`,
+`BRANDLOOP_CPUS`), sodass erneute Ausführungen und Updates sie beibehalten.
+
+## 2a. Nginx
+
+Im HTTPS-`server`-Block der Domain:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:18080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 300s;
+    client_max_body_size 100m;
+}
+```
+
+Laden Sie Nginx dann neu (`nginx -t && systemctl reload nginx`). In Plesk oder einem anderen Panel
+tragen Sie die Weiterleitung an der Stelle des Panels für die eigenen Apache- oder
+Nginx-Einstellungen der Domain ein.
+
+## 2b. Apache (cPanel/WHM)
+
+<Steps>
+
+1. Legen Sie in cPanel die Domain oder Subdomain an, damit AutoSSL ihr ein Zertifikat ausstellt.
+
+2. Stellen Sie sicher, dass Apache `mod_proxy`, `mod_proxy_http`, `mod_proxy_wstunnel` und
+   `mod_headers` hat (WHM → EasyApache 4).
+
+3. Erstellen Sie eine Include-Datei für den HTTPS-Virtual-Host der Domain unter
+   `/etc/apache2/conf.d/userdata/ssl/2_4/<cpanel user>/<domain>/brandloop.conf`:
+
+   ```apache
+   ProxyPreserveHost On
+   RequestHeader set X-Forwarded-Proto "https"
+   ProxyPass        /.well-known/ !
+   ProxyPass        / http://127.0.0.1:18080/ upgrade=websocket timeout=300
+   ProxyPassReverse / http://127.0.0.1:18080/
+   ```
+
+4. Bauen Sie die Apache-Konfiguration neu und laden Sie Apache neu:
+
+   ```bash
+   /scripts/rebuildhttpdconf && /scripts/restartsrv_httpd --graceful
+   ```
+
+</Steps>
+
+- `/.well-known/` bleibt bei Apache, damit AutoSSL das Zertifikat erneuern kann.
+- `upgrade=websocket` trägt den Live-Posteingang; das lange Timeout lässt große Backup-Downloads
+  vollständig durchlaufen.
+- Um reines HTTP auf HTTPS umzuleiten, fügen Sie `Redirect permanent / https://<domain>/` im gleichen
+  Ordner unter `std/` statt `ssl/` hinzu.
+
+### Große Uploads
+
+Der Import eines großen Unterkontos (**Einstellungen → Unterkonten → Importieren**, siehe
+[Ein Unterkonto umziehen](/de/admin/moving-sub-accounts/)) sendet die gesamte Exportdatei in einem
+Upload. Erhöhen Sie `client_max_body_size` im obigen Nginx-Block (zum Beispiel `2g`) oder setzen Sie
+in Apache in derselben Include-Datei `LimitRequestBody 0` (ohne Limit) oder eine Größe in Bytes.
+
+### CSF-Firewall (cPanel)
+
+CSF lehnt Verbindungen des Servers zu sich selbst auf Ports ab, die in `TCP_OUT` fehlen, und Docker
+erreicht BrandLoop genau auf diesem Weg. Fügen Sie den Port in `/etc/csf/csf.conf` zu `TCP_OUT` hinzu
+und führen Sie `csf -r` aus. Damit wird nichts zum Internet hin geöffnet. Das Installationsprogramm
+warnt, wenn es feststellt, dass der Port fehlt.
+
+## 3. Prüfen
+
+```bash
+brandloop doctor
+```
+
+Es prüft sowohl den lokalen Port als auch HTTPS über den vorgeschalteten Webserver. Wenn beides in
+Ordnung ist, öffnen Sie `https://crm.example.com/setup` und fahren Sie mit
+[Nach der Installation](/de/install/first-setup/) fort.

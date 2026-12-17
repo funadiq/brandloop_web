@@ -1,0 +1,108 @@
+---
+title: API REST
+description: Cómo funciona la API REST de BrandLoop CRM — solicitudes, subcuentas, listas y paginación, errores y ejemplos.
+sidebar:
+  order: 3
+---
+
+La API habla JSON sobre HTTPS en `https://your-crm/api/v1/`. Cada endpoint, con sus campos, está en
+la referencia que sirve tu propia instalación en **`/api/docs`**.
+
+## Una primera solicitud
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts?limit=20 \
+  -H "Authorization: Bearer blp_…"
+```
+
+Con una **clave de agencia**, añade la subcuenta en la que trabajar:
+
+```bash
+curl https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "X-Sub-Account-Id: 6f1c…"
+```
+
+Una clave de subcuenta siempre trabaja en su propia subcuenta; otro `X-Sub-Account-Id` se rechaza.
+
+## Crear un contacto
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts \
+  -H "Authorization: Bearer blp_…" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Sana",
+    "lastName": "Malik",
+    "email": "sana@example.com",
+    "phone": "+923001234567",
+    "tags": ["website", "vip"],
+    "source": "api"
+  }'
+```
+
+Campos: `firstName`, `lastName`, `email`, `phone`, `companyName`, `source`, `ownerUserId`, `tags`,
+`customFields`, `emailOptOut`, `whatsappOptOut`. `PATCH /contacts/{id}` acepta los mismos campos,
+todos opcionales.
+
+## Listas y paginación
+
+Las listas devuelven una página de elementos y un cursor para la página siguiente:
+
+```json
+{ "items": [ … ], "nextCursor": "eyJ…" }
+```
+
+Pasa `?cursor=<nextCursor>` para obtener la página siguiente; `nextCursor` es `null` en la última
+página. `limit` fija el tamaño de página (contactos: hasta 200, por defecto 50). Las listas de
+contactos también aceptan `q` (búsqueda), `tag` y `ownerUserId`.
+
+## Recursos principales
+
+| Área | Rutas (bajo `/api/v1`) | Permisos |
+| --- | --- | --- |
+| Contactos | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| Oportunidades | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
+| Bandeja de entrada | `conversations`, mensajes | `conversations:*`, `messages:send` |
+| Flujos de trabajo | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
+| Calendario | `calendars`, `appointments` | `calendars:*`, `appointments:*` |
+| Formularios | `forms`, envíos y archivos | `forms:*` |
+| Campañas | `campaigns` (`preview`, `launch`, `pause`, `resume`, `cancel`, `test`, `recipients`) | `campaigns:*` |
+| IA | `ai/*` | `ai:*` |
+| Redes sociales | `social/*` | `social:*` |
+| Enlaces | `links`, `links/report` | `links:*` |
+| Webhooks | `webhooks` | `webhooks:*` |
+| Sitios web | `sites`, `sites/{id}/pages`, `sites/pages/{pageId}` (`publish`, `unpublish`, `versions`), `sites/{id}/posts`, `sites/{id}/categories` | `sites:*` |
+| Facturas | `invoices` (`send`, `void`, `payments`), `quotes` (`send`, `void`, `accept`), `payment-links`, `products` | `invoices:*` |
+| Listados | `listings/collections` (y sus `items` y `categories`), `listings/items/{id}` (`publish`, `unpublish`, `archive`, `copy`), `listings/requests` (`confirm`, `decline`, `cancel`, `balance`) | `listings:*` |
+| Informes | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`; `agency/reports/overview` para claves de agencia | `reports:read`; `sub_accounts:read` para el resumen |
+| Snapshots (claves de agencia) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
+| Traslados de subcuentas | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | Propietario de la agencia |
+| La propia clave | `api-keys/current`: el nombre, los permisos y la subcuenta de la propia clave | Cualquier clave |
+
+Consulta la referencia en tu instalación para ver las rutas y los campos exactos.
+
+## Errores
+
+Los errores usan los detalles de problema de [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), con
+el tipo de contenido `application/problem+json`. Usa `code` en tu programa; `detail` es para las
+personas:
+
+```json
+{
+  "type": "https://brandloop.dev/problems/license_read_only",
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "…",
+  "code": "license_read_only"
+}
+```
+
+| Estado | Significado |
+| --- | --- |
+| `400` | El cuerpo o los parámetros de la solicitud no son válidos |
+| `401` | Sin clave, o una clave no válida, caducada o revocada (`invalid_api_key`) |
+| `403` | A la clave le falta el permiso, o la acción no está permitida; `license_limit` (límite de subcuentas), `license_read_only` (suscripción terminada) |
+| `404` | No encontrado en esta subcuenta |
+| `409` | Conflicto, por ejemplo un duplicado |
+| `429` | Límite de frecuencia: 100 solicitudes por minuto por clave |

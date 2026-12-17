@@ -1,0 +1,109 @@
+---
+title: Paiements en ligne
+description: Connectez votre propre compte Stripe, Square, Mollie, Tap, PayFast, JazzCash ou Easypaisa à BrandLoop CRM, pour la facturation de l’agence et pour les propres factures d’une entreprise.
+sidebar:
+  order: 6.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop encaisse les paiements en ligne via **votre propre** compte marchand. L’argent vous parvient
+directement ; BrandLoop ne le détient jamais et n’ajoute aucuns frais. Les mêmes services sont utilisés
+à deux endroits :
+
+| Où | Qui le configure | Payé par |
+| --- | --- | --- |
+| **Paramètres → Facturation → Paramètres** | Propriétaire ou administrateur de l’agence | Les comptes clients de l’agence, pour leur formule BrandLoop ([Facturation](/fr/admin/billing/)) |
+| **Paramètres → Paiements → Services de paiement** | Les administrateurs de chaque compte client | Les propres clients de cette entreprise ([Factures](/fr/guide/invoices/)) |
+
+Chaque endroit a ses propres clés. Une entreprise ne voit jamais les clés de l’agence, et inversement.
+
+## Quel service
+
+- **Un seul service de carte à la fois :** Stripe, Square, Mollie ou Tap. En activer un désactive les
+  autres, afin que les clients ne voient jamais deux boutons **Payer maintenant**.
+- **Pakistan (PKR uniquement) :** PayFast, JazzCash et Easypaisa fonctionnent **à côté** du service de
+  carte, et plusieurs peuvent être activés. Les factures en PKR les proposent dans un menu **Payer
+  maintenant**.
+
+| Service | Idéal pour | Cartes enregistrées et prélèvements automatiques |
+| --- | --- | --- |
+| Stripe | La plupart des pays ; cartes, Apple Pay et Google Pay | Oui |
+| Square | États-Unis, Canada, Royaume-Uni, Australie, Japon et d’autres ; uniquement la devise de son établissement | Oui |
+| Mollie | Europe : cartes, iDEAL, Bancontact, SEPA | Oui (carte ou compte bancaire) |
+| Tap | Golfe et Moyen-Orient : cartes, mada, KNET, Benefit, Apple Pay | Oui, une fois que Tap l’active pour vous |
+| PayFast, JazzCash, Easypaisa | Pakistan, PKR | Non : **Payer maintenant** uniquement |
+
+Les cartes enregistrées et les prélèvements automatiques sont utilisés par la facturation de
+l’agence : un compte client peut enregistrer une carte, et chaque nouvelle facture est prélevée à sa
+date (jusqu’à 3 tentatives, à 3 jours d’intervalle).
+
+Les clés sont vérifiées auprès du service lors de leur enregistrement, stockées chiffrées et ne sont
+plus jamais affichées : seuls les 4 derniers caractères le sont. Une clé de test affiche un badge
+**Mode test**. **Déconnecter** supprime les clés.
+
+## Stripe
+
+1. Dans le Stripe Dashboard : **Developers → API keys**. Copiez la **clé secrète** (`sk_live_…`), ou
+   créez une clé restreinte (`rk_…`).
+2. **Developers → Webhooks → Add endpoint.** Utilisez l’**adresse du webhook** que BrandLoop affiche à
+   côté de la clé, et choisissez les trois événements qu’il liste : `checkout.session.completed`,
+   `payment_intent.succeeded` et `payment_intent.payment_failed`.
+3. Copiez le **secret de signature** de l’endpoint (`whsec_…`) dans BrandLoop et enregistrez.
+
+L’adresse du webhook est différente pour l’agence (`/api/v1/webhooks/billing/stripe`) et pour chaque
+entreprise (`/api/v1/webhooks/payments/stripe/<sub-account id>`). Copiez-la depuis la page.
+
+## Square
+
+1. Dans le Square Developer Dashboard, ouvrez votre application.
+2. Copiez le **jeton d’accès** et l’**ID de l’application** (`sq0idp-…`, ou `sandbox-sq0idb-…` pour
+   la sandbox).
+3. L’**ID de l’établissement** est facultatif : sans lui, le premier établissement actif est utilisé.
+   Square n’encaisse les paiements que dans la devise de son établissement.
+
+Aucun webhook n’est nécessaire. Le formulaire de carte de Square s’ouvre sur la page de la facture
+elle-même ; les données de carte vont directement à Square.
+
+## Mollie
+
+Copiez la **clé API** (`live_…` ou `test_…`) depuis le Mollie Dashboard → **Developers → API keys**.
+Rien d’autre : l’adresse du webhook est envoyée avec chaque paiement. Votre serveur doit être
+accessible depuis Internet.
+
+## Tap
+
+1. Copiez la **clé secrète** (`sk_live_…` ou `sk_test_…`) depuis le tableau de bord Tap.
+2. Pour enregistrer des cartes et les prélever plus tard, demandez à Tap d’activer **Save card** et les
+   **merchant-initiated charges** sur votre compte. Sans cela, **Payer maintenant** fonctionne, mais
+   les cartes ne sont pas conservées.
+
+L’adresse du webhook est envoyée avec chaque paiement.
+
+## PayFast, JazzCash et Easypaisa
+
+| Service | Ce qu’il vous faut du fournisseur |
+| --- | --- |
+| PayFast (APPS) | Merchant ID, nom du marchand et secured key |
+| JazzCash | Merchant ID, mot de passe et integrity salt |
+| Easypaisa (Easypay) | Store ID, hash key, et le compte partenaire : numéro de compte, nom d’utilisateur et mot de passe |
+
+Choisissez **Sandbox** ou **Production**. Chaque carte de la page affiche une adresse de **callback
+serveur** : saisissez-la dans le portail marchand là où il demande l’URL d’IPN ou de callback.
+
+Chaque réponse est vérifiée avant qu’une facture soit marquée comme payée : les réponses de PayFast
+et JazzCash par leur signature et leur montant, celles d’Easypaisa en interrogeant directement Easypay
+sur la commande.
+
+<Aside type="caution">
+  Testez avec le compte **sandbox** de chaque fournisseur avant de passer en production. Les
+  fournisseurs pakistanais changent souvent d’hôtes et de formats de champs ; si l’un d’eux change,
+  l’administrateur de votre serveur peut faire pointer BrandLoop vers la nouvelle adresse avec
+  `PAYFAST_URL`, `JAZZCASH_URL` ou `EASYPAISA_URL` dans le fichier `.env`.
+</Aside>
+
+## Chaque paiement n’est compté qu’une fois
+
+La page de paiement et le webhook du service peuvent tous deux signaler le même paiement ; BrandLoop ne
+l’enregistre qu’une seule fois. Les remboursements se font dans le tableau de bord du service et ne
+sont pas enregistrés dans BrandLoop.

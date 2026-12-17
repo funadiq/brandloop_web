@@ -1,0 +1,50 @@
+---
+title: Admin-Handbuch
+description: So betreiben Sie eine BrandLoop-CRM-Installation — Agentur, Unterkonten, Team, Sicherheit, Lizenz, Branding, Backups und Updates.
+sidebar:
+  label: Übersicht
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Eine BrandLoop-Installation ist eine **Agentur**. Die Agentur betreibt beliebig viele **Unterkonten**
+(im Rahmen ihrer Lizenz): eines für jeden Kunden oder jedes Unternehmen, jedes mit eigenen Kontakten,
+eigenem Posteingang, eigenen Kanälen, Workflows und eigenem Team.
+
+Dieses Handbuch richtet sich an die Personen, die die Installation betreiben: den Agenturinhaber und
+die Agentur-Admins. Wie man die Module im Alltag nutzt (Posteingang, Workflows, Formulare …), steht im
+Benutzerhandbuch.
+
+## Wo Sie was finden
+
+Alles befindet sich unter **Einstellungen** in der Seitenleiste. Was Sie dort sehen, hängt von Ihrer
+Rolle ab.
+
+| Seite | Wer | Was |
+| --- | --- | --- |
+| Agentur | Inhaber | Agenturname, Standard-Farbschema, Zwei-Faktor-Regeln, WhatsApp für Anmeldecodes, Meta-App |
+| Unterkonten | Inhaber, Agentur-Admin | Hinzufügen, umbenennen, sperren; KI-Nutzungslimits; Export und Import (Inhaber) |
+| Snapshots | Agentur-Admins | Vorlagen für Unterkonten |
+| Team | Inhaber, Admins | Personen einladen, Rollen festlegen, Konten deaktivieren |
+| Lizenz | Inhaber | Schlüssel, Tarif, Domain, Updates bis |
+| Branding | Inhaber | Ihr eigener Name, Logo, Symbol und Farbe (Agency und Unlimited) |
+| Abrechnung | Inhaber, Agentur-Admin | Tarife, Rechnungen und Online-Zahlung für Ihre Unterkonten |
+| Domains, Unternehmens-Branding | Admins des Unterkontos | Eigene Domains und Marke eines Unternehmens |
+| Backups | Inhaber | Zeitplan, Verlauf, Downloads, externe Kopien, Wiederherstellungstest |
+| Updates | Inhaber | Neue Versionen, Update-Verlauf, nächtliche Korrekturen |
+| Sicherheit, Profil, Benachrichtigungen | Alle | Eigenes Passwort, Zwei-Faktor, Sitzungen, Benachrichtigungen |
+
+<CardGrid>
+  <LinkCard title="Team und Rollen" href="/de/admin/team/" />
+  <LinkCard title="Unterkonten" href="/de/admin/sub-accounts/" />
+  <LinkCard title="Snapshots" href="/de/admin/snapshots/" />
+  <LinkCard title="Ein Unterkonto verschieben" href="/de/admin/moving-sub-accounts/" />
+  <LinkCard title="Agentur-Einstellungen und Sicherheit" href="/de/admin/agency/" />
+  <LinkCard title="Lizenz" href="/de/admin/license/" />
+  <LinkCard title="White-Label-Branding" href="/de/admin/branding/" />
+  <LinkCard title="Eigene Domains" href="/de/admin/domains/" />
+  <LinkCard title="Abrechnung Ihrer Unterkonten" href="/de/admin/billing/" />
+  <LinkCard title="Backups" href="/de/admin/backups/" />
+  <LinkCard title="Updates" href="/de/admin/updates/" />
+</CardGrid>

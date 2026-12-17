@@ -1,0 +1,35 @@
+---
+title: Panel
+description: La página de inicio de BrandLoop CRM — cifras principales, el trabajo de hoy, los últimos 30 días y los pasos de configuración.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+El panel es la primera página después de iniciar sesión. Muestra la subcuenta actual.
+
+- **Cuatro cifras principales** en la parte superior.
+- **Hoy:** tus tareas abiertas que vencen o están vencidas, las citas de hoy y las conversaciones sin
+  leer.
+- **Últimos 30 días:** los nuevos contactos y el valor de las oportunidades ganadas, una barra por
+  día.
+- **Actividad reciente** y **Oportunidades por etapa**.
+
+## Primeros pasos (administradores)
+
+Una subcuenta nueva muestra seis pasos de configuración que se marcan solos: añadir contactos, una
+oportunidad, un canal, un calendario de reservas, un formulario y un flujo de trabajo. Oculta la
+tarjeta cuando ya no la necesites.
+
+## Datos de ejemplo (administradores)
+
+En una subcuenta sin contactos, **Añadir datos de ejemplo** inserta registros de ejemplo para
+probarlo todo: 14 contactos (con direcciones `@example.com` y números de teléfono ficticios), 10
+oportunidades a lo largo de 30 días, 4 tareas y 3 notas. Ningún flujo de trabajo, webhook ni
+notificación se ejecuta para ellos. **Eliminar datos de ejemplo** borra los contactos de ejemplo y
+todo lo vinculado a ellos.
+
+<Aside type="tip">
+  Los datos de ejemplo son una forma segura de aprender la app antes de tener tus contactos reales.
+</Aside>

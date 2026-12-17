@@ -1,0 +1,53 @@
+---
+title: Risoluzione dei problemi
+description: Soluzioni ai problemi di installazione più comuni di BrandLoop CRM — porte, DNS, certificati, email e disco.
+sidebar:
+  order: 6
+---
+
+Inizia con:
+
+```bash
+sudo brandloop doctor
+sudo brandloop status
+sudo brandloop logs api
+```
+
+`doctor` elenca ogni problema che trova con la relativa soluzione. I casi qui sotto sono i più
+comuni.
+
+## Il programma di installazione si ferma
+
+| Messaggio | Soluzione |
+| --- | --- |
+| *Docker is not installed* / *not running* | Installa Docker Engine, oppure avvialo: `systemctl start docker` |
+| *Docker Compose v2 is missing* | Installa il pacchetto `docker-compose-plugin` |
+| *At least 2 CPUs / 4 GB of memory / 20 GB of free disk is needed* | Usa un server più grande. `--skip-checks` installa comunque, ma l'app potrebbe essere lenta o fermarsi |
+| *Port 80 (or 443) is in use* | Un altro programma (spesso un web server come Apache o Nginx) usa la porta. Usa un VPS nuovo, oppure ferma quel programma. Se devi mantenerlo, vedi [Avanzato: dietro un altro web server](/it/install/behind-proxy/) |
+| *Run it as root* | Usa `sudo` |
+
+## Il dominio mostra un errore o nessun certificato
+
+- Il **record A** DNS del dominio deve puntare al server. Verifica con
+  `getent hosts crm.example.com` sul server. I nuovi record possono impiegare un po' a propagarsi.
+- Le porte 80 e 443 devono essere aperte nel firewall del server e del provider: il certificato
+  viene emesso attraverso di esse.
+- `brandloop logs caddy` mostra gli errori del certificato.
+
+## Nessuna email di reimpostazione password o di invito
+
+- `SMTP_*` in `/opt/brandloop/.env` deve essere compilato, poi `brandloop restart`.
+- Il mittente deve essere sul dominio del server di posta stesso (SPF). `doctor` avvisa quando non
+  lo è.
+
+## L'app è lenta o si ferma
+
+- `brandloop status` mostra il disco. Sotto il 15 % di spazio libero, fai pulizia, ad esempio con
+  `docker image prune`.
+- Controlla la memoria: 4 GB è il minimo. Su un server condiviso, assegna a BrandLoop una quota fissa
+  con `--memory`.
+
+## Ancora bloccato?
+
+Invia l'output di `sudo brandloop doctor` e `sudo brandloop logs api` al [supporto](/it/contact/).
+Non inviare `.env` né l'output di `show-keys`.

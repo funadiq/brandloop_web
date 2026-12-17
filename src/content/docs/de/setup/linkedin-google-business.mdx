@@ -1,0 +1,62 @@
+---
+title: LinkedIn und Google Unternehmensprofil
+description: Die LinkedIn-App der Agency und den Zugang zum Google Unternehmensprofil für den Social-Planer von BrandLoop einrichten.
+sidebar:
+  order: 3.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Neben Facebook und Instagram postet der Social-Planer auf **LinkedIn** (persönliche Profile und
+Unternehmensseiten) und im **Google Unternehmensprofil** (Unternehmensstandorte) und holt deren
+Kommentare und Bewertungen herein. Der Agency-Inhaber richtet die Apps einmal ein; danach verbindet
+jedes Unterkonto seine eigenen Konten.
+
+## LinkedIn-App (Agency-Inhaber)
+
+<Steps>
+
+1. Erstellen Sie auf **linkedin.com/developers** eine App für die Agency.
+2. Fügen Sie die Produkte **Sign In with LinkedIn using OpenID Connect** und **Share on LinkedIn**
+   hinzu. Für persönliche Profile reichen diese aus.
+3. Öffnen Sie in BrandLoop **Einstellungen → Agentur**. Die Karte **LinkedIn** zeigt die
+   **Redirect-URL** und die angefragten Berechtigungen. Fügen Sie die Redirect-URL der LinkedIn-App
+   hinzu.
+4. Fügen Sie **Client ID** und **Client Secret** der App in die Karte ein und speichern Sie.
+5. Für Unternehmensseiten beantragen Sie bei LinkedIn die **Community Management API**. Sobald
+   LinkedIn die App genehmigt hat, schalten Sie in der Karte **Unternehmensseiten** ein.
+
+</Steps>
+
+## Google Unternehmensprofil (Agency-Inhaber)
+
+Das Google Unternehmensprofil meldet sich mit der Google-App der Agency aus der
+[Kalender-Synchronisierung](/de/setup/calendar-sync/) an. Richten Sie zuerst diese App ein.
+
+<Steps>
+
+1. Aktivieren Sie in Google Cloud die **Business Profile APIs** für diese App. Google muss den Zugang
+   zuerst genehmigen.
+2. Fügen Sie die Google-Redirect-URL, die auf der LinkedIn-Karte unter **Einstellungen → Agentur**
+   angezeigt wird (`/api/v1/social/oauth/google/callback`), den Redirect-URIs der App hinzu.
+
+</Steps>
+
+## Konten verbinden (Admins von Unterkonten)
+
+Unter **Social Media → Konten** gibt es für jede eingerichtete App eine Verbinden-Schaltfläche.
+
+- **LinkedIn** listet Ihr Profil und die Unternehmensseiten auf, die Sie verwalten.
+- **Google** listet die Unternehmensstandorte auf.
+
+Wählen Sie die aus, die dieses Unterkonto nutzt.
+
+## Tokens und erneutes Verbinden
+
+Tokens werden verschlüsselt gespeichert und vor ihrem Ablauf erneuert. LinkedIn-Tokens ohne
+Refresh-Token gelten **60 Tage**; danach fordert das Konto zu **Neu verbinden** auf.
+
+<Aside>
+  LinkedIn und Google Unternehmensprofil nehmen nur Feed-Posts an (keine Reels oder Storys).
+  Persönliche LinkedIn-Profile liefern keine Post-Zahlen oder Kommentare; Unternehmensseiten schon.
+</Aside>

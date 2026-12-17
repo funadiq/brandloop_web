@@ -1,0 +1,97 @@
+---
+title: Sauvegardes
+description: Sauvegardes quotidiennes chiffrées, copies externes, restauration et déplacement de BrandLoop CRM vers un nouveau serveur.
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+BrandLoop sauvegarde chaque jour la base de données et les fichiers envoyés de tous les comptes
+clients, chiffrés avec la clé `ENCRYPTION_KEY` du serveur. Les sauvegardes utilisent
+[restic](https://restic.net) : chaque sauvegarde ne stocke que ce qui a changé, si bien que les
+sauvegardes quotidiennes restent petites.
+
+## Paramètres → Sauvegardes
+
+Réservé au propriétaire de l'agence. La page affiche :
+
+- la dernière sauvegarde réussie, la prochaine et la taille du dépôt ;
+- **Sauvegarder maintenant** ;
+- **Planification :** une sauvegarde par jour à l'heure de votre choix, et combien en conserver (par
+  défaut : 7 quotidiennes, 4 hebdomadaires, 6 mensuelles) ; inclure ou non les fichiers envoyés ;
+- **Historique :** les 30 dernières sauvegardes. **Préparer le téléchargement** transforme n'importe
+  quelle sauvegarde en fichier `.tar` à télécharger (conservé 24 heures) ;
+- **Copies externes** et le **Test de restauration** (ci-dessous).
+
+Les sauvegardes de sécurité faites avant une restauration ou une mise à jour sont conservées 30 jours.
+Si une sauvegarde, une copie externe ou le test de restauration échoue, le propriétaire est averti
+dans l'application, par e-mail et par notification push.
+
+<Aside type="caution" title="Des sauvegardes uniquement sur le serveur ne suffisent pas">
+  Si le serveur est perdu, ses sauvegardes sont perdues avec lui. Ajoutez une copie externe, ou
+  téléchargez une sauvegarde de temps en temps. Et conservez `ENCRYPTION_KEY`
+  (`sudo brandloop show-keys`) en lieu sûr : sans elle, aucune sauvegarde ne peut être lue.
+</Aside>
+
+## Copies externes
+
+**Paramètres → Sauvegardes → Copies externes** : ajoutez une ou plusieurs destinations. Après chaque
+sauvegarde, les nouvelles sauvegardes y sont copiées, toujours chiffrées, et les mêmes règles de
+conservation s'appliquent.
+
+- **Google Drive** (gratuit jusqu'à 15 Go) : créez un client OAuth de type *Web application* dans
+  Google Cloud Console, activez l'API Google Drive, ajoutez l'URI de redirection indiquée par la boîte
+  de dialogue, puis collez l'ID client et le secret et autorisez l'accès. BrandLoop ne voit que les
+  fichiers qu'il crée.
+- **SFTP :** un autre serveur, un NAS ou un PC de bureau, avec un mot de passe ou une clé privée.
+- **Compatible S3 :** Backblaze B2, Wasabi, Cloudflare R2, AWS S3 et d'autres (endpoint, bucket, clé
+  d'accès).
+
+## Test de restauration
+
+Une fois par mois, BrandLoop vérifie une partie des données stockées, restaure la sauvegarde de base
+de données la plus récente dans une base temporaire, compte ses tables puis la supprime. Le résultat
+s'affiche sur la page ; **Tester maintenant** le lance immédiatement.
+
+## Restauration
+
+Une restauration remplace **toutes** les données par une sauvegarde. Elle s'exécute sur le serveur ;
+les données actuelles sont d'abord sauvegardées :
+
+```bash
+sudo brandloop backups                 # list them
+sudo brandloop restore latest          # or a backup id
+```
+
+Depuis un fichier téléchargé ou un dossier copié depuis une destination externe :
+
+```bash
+sudo brandloop restore latest --file /path/to/brandloop-backup-….tar
+sudo brandloop restore latest --file /path/to/folder
+```
+
+L'application s'arrête, les données sont remplacées et l'application redémarre. Si la sauvegarde
+provient d'une version plus ancienne, les modifications plus récentes de la base de données
+s'exécutent au démarrage.
+
+## Passer à un nouveau serveur
+
+<Steps>
+
+1. [Installez BrandLoop](/fr/install/server/) sur le nouveau serveur.
+2. Placez la clé `ENCRYPTION_KEY` de l'ancien serveur dans le fichier `/opt/brandloop/.env` du nouveau
+   serveur, puis exécutez `sudo brandloop restart`.
+3. Copiez une sauvegarde téléchargée (ou un dossier externe) sur le nouveau serveur et exécutez
+   `sudo brandloop restore latest --file …`.
+4. Faites pointer le DNS du domaine vers le nouveau serveur. Sur le même domaine, la licence suit
+   d'elle-même ; pour un nouveau domaine, désactivez-la d'abord sur l'ancien serveur
+   ([Licence](/fr/admin/license/)).
+
+</Steps>
+
+## Sur le serveur
+
+`brandloop status` indique l'âge de la dernière sauvegarde réussie. `brandloop doctor` avertit
+lorsqu'aucune sauvegarde n'a réussi depuis 48 heures. `brandloop backup` sauvegarde immédiatement et
+attend la fin.

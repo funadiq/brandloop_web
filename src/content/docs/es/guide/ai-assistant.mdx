@@ -1,0 +1,63 @@
+---
+title: Asistente de IA
+description: Deja que el asistente de IA de BrandLoop CRM responda a los clientes a partir de tu base de conocimiento, reserve citas y pase la conversación al equipo.
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+El **Asistente de IA** (barra lateral, administradores) responde a los clientes en la bandeja de
+entrada a partir del conocimiento propio de la subcuenta, y pasa la conversación al equipo cuando
+corresponde. Usa tu propia clave de IA; consulta [Claves de IA](/es/setup/ai/).
+
+## Configurarlo
+
+1. **Servicios de IA:** añade un servicio de Claude o compatible con OpenAI, o usa uno que comparta
+   la agencia.
+2. **Conocimiento:** añade aquello a partir de lo cual puede responder el asistente: texto, preguntas
+   y respuestas, y archivos (PDF con texto, TXT, Markdown, hasta 10 MB).
+3. **Respuestas automáticas:** elige los canales en los que responde. Espera un momento para que una
+   ráfaga de mensajes reciba una sola respuesta, y un límite diario por conversación evita los
+   bucles.
+4. **Mensaje de traspaso:** lo que dice cuando pasa la conversación a una persona.
+5. **Probar** chatea con el asistente sin un cliente real.
+
+## Traspaso
+
+El asistente se detiene, envía tu mensaje de traspaso y avisa al equipo cuando:
+
+- el cliente pide una persona;
+- la respuesta no está en la base de conocimiento;
+- se alcanza el límite diario o el límite mensual de tokens;
+- el servicio de IA falla.
+
+Una respuesta del personal también lo pausa en esa conversación. **Dejar responder a la IA** en la
+bandeja de entrada lo vuelve a activar.
+
+## Acciones
+
+En la pestaña **Acciones**, cada una se activa por separado, con una regla de "cuándo":
+
+- **Reservar citas** en los calendarios que elijas (como máximo dos reservas de la IA por cliente y
+  día);
+- **Añadir etiquetas** de tu propia lista;
+- **Mover oportunidades** a etapas de tu propia lista.
+
+Cada acción aparece en **Actividad** y en la cronología del contacto como "Asistente de IA". En
+**Probar**, las acciones solo se simulan.
+
+## Borradores para el equipo
+
+El botón **✨** de la bandeja de entrada rellena el cuadro de respuesta con una respuesta sugerida.
+No se envía nada hasta que una persona pulsa Enviar.
+
+## Uso
+
+La pestaña **Uso** muestra los tokens, el coste estimado, las ejecuciones por día, el tipo y el
+modelo. **Actividad** muestra cada ejecución con el modelo, los tokens y la hora.
+
+<Aside>
+  La agencia puede fijar un límite mensual de tokens por subcuenta. Al llegar al límite el asistente
+  pasa las conversaciones al equipo, y se avisa a los administradores al 80 % y al 100 %.
+</Aside>

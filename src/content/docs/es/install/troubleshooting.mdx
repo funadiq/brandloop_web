@@ -1,0 +1,53 @@
+---
+title: Solución de problemas
+description: Soluciones a los problemas de instalación más comunes de BrandLoop CRM — puertos, DNS, certificados, correo y disco.
+sidebar:
+  order: 6
+---
+
+Empieza con:
+
+```bash
+sudo brandloop doctor
+sudo brandloop status
+sudo brandloop logs api
+```
+
+`doctor` lista cada problema que encuentra con su solución. Los casos siguientes son los más comunes.
+
+## El instalador se detiene
+
+| Mensaje | Solución |
+| --- | --- |
+| *Docker is not installed* / *not running* | Instala Docker Engine o inícialo: `systemctl start docker` |
+| *Docker Compose v2 is missing* | Instala el paquete `docker-compose-plugin` |
+| *At least 2 CPUs / 4 GB of memory / 20 GB of free disk is needed* | Usa un servidor más grande. `--skip-checks` instala de todos modos, pero la app puede ir lenta o detenerse |
+| *Port 80 (or 443) is in use* | Otro programa (a menudo un servidor web como Apache o Nginx) usa el puerto. Usa un VPS nuevo o detén ese programa. Si tienes que conservarlo, consulta [Avanzado: detrás de otro servidor web](/es/install/behind-proxy/) |
+| *Run it as root* | Usa `sudo` |
+
+## El dominio muestra un error o no tiene certificado
+
+- El **registro A** de DNS del dominio debe apuntar al servidor. Compruébalo con
+  `getent hosts crm.example.com` en el servidor. Los registros nuevos pueden tardar un tiempo en
+  propagarse.
+- Los puertos 80 y 443 deben estar abiertos en el cortafuegos del servidor y en el del proveedor: el
+  certificado se emite a través de ellos.
+- `brandloop logs caddy` muestra los errores del certificado.
+
+## No llegan los correos de restablecimiento de contraseña ni de invitación
+
+- `SMTP_*` en `/opt/brandloop/.env` debe estar rellenado; después, `brandloop restart`.
+- El remitente debe pertenecer al propio dominio del servidor de correo (SPF). `doctor` avisa cuando
+  no es así.
+
+## La app va lenta o se detiene
+
+- `brandloop status` muestra el disco. Por debajo del 15 % libre, haz limpieza, por ejemplo con
+  `docker image prune`.
+- Comprueba la memoria: 4 GB es el mínimo. En un servidor compartido, asigna a BrandLoop una parte
+  fija con `--memory`.
+
+## Sigues sin solucionarlo
+
+Envía la salida de `sudo brandloop doctor` y `sudo brandloop logs api` al [soporte](/es/contact/).
+No envíes `.env` ni la salida de `show-keys`.

@@ -1,0 +1,78 @@
+---
+title: Facebook und Instagram
+description: Die Meta-App der Agency für den Social-Planer von BrandLoop, Kommentare, Messenger und Instagram-Direktnachrichten erstellen.
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Der Social-Planer veröffentlicht auf **Facebook-Seiten** und **Instagram-Business-Konten** und holt
+Kommentare und Direktnachrichten herein. Die Agency erstellt **eine Meta-App**; jedes Unterkonto
+verbindet dann seine eigenen Seiten damit.
+
+## Was Sie brauchen
+
+- Ein Meta-Business-Konto und Zugang zu developers.facebook.com.
+- Facebook-Seiten und Instagram-**Business**- (oder Creator-)Konten, die mit diesen Seiten verknüpft
+  sind.
+- BrandLoop muss über HTTPS aus dem Internet erreichbar sein: Meta lädt Fotos und Videos von Ihrem
+  Server herunter.
+
+## 1. Die App erstellen
+
+<Steps>
+
+1. Erstellen Sie auf **developers.facebook.com** eine App vom Typ **Business** und fügen Sie das
+   Produkt **Facebook Login for Business** hinzu.
+2. Öffnen Sie in BrandLoop als Agency-Inhaber **Einstellungen → Agentur → Meta-App**. Kopieren Sie
+   die dort angezeigte **Gültige OAuth-Redirect-URI**.
+3. Fügen Sie diese Adresse in den **Facebook Login settings** der App als gültige OAuth-Redirect-URI
+   hinzu.
+4. Kopieren Sie **App-ID** und **App-Geheimnis** aus **App settings → Basic**, fügen Sie sie in
+   BrandLoop ein und speichern Sie.
+
+</Steps>
+
+## 2. Berechtigungen und App Review
+
+Fordern Sie diese Berechtigungen im **App Review** an. Bis sie genehmigt sind, können nur die Admins
+und Tester der App Konten verbinden.
+
+| Für | Berechtigungen |
+| --- | --- |
+| Veröffentlichen | `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`, `instagram_basic`, `instagram_content_publish` |
+| Zahlen (Tab Statistiken) | `read_insights`, `instagram_manage_insights` |
+| Kommentare und Direktnachrichten | `pages_manage_metadata`, `pages_read_user_content`, `pages_manage_engagement`, `pages_messaging`, `instagram_manage_comments`, `instagram_manage_messages` |
+
+Für Kommentare und Direktnachrichten mit echten Kunden beantragen Sie **Advanced Access** für
+`pages_messaging`, `pages_manage_engagement`, `instagram_manage_comments` und
+`instagram_manage_messages` sowie die Funktion **Human Agent**, um nach 24 Stunden antworten zu
+können.
+
+## 3. Webhooks für Kommentare und Direktnachrichten
+
+<Steps>
+
+1. Fügen Sie der App die Produkte **Messenger** und **Instagram** hinzu.
+2. Die Karte der Meta-App in BrandLoop zeigt eine **Callback-URL** (`/api/v1/webhooks/meta`) und
+   ein **Verify-Token**.
+3. Fügen Sie sie unter **Webhooks** der App für das Objekt **Page** (Felder `feed`, `messages`,
+   `message_echoes`, `messaging_postbacks`, `message_reads`) und das Objekt **Instagram**
+   (`comments`, `messages`) hinzu.
+
+</Steps>
+
+Ohne Webhooks werden Kommentare zu neueren Posts alle 15 Minuten abgerufen, und Direktnachrichten
+kommen nicht an.
+
+## 4. Konten verbinden
+
+In jedem Unterkonto öffnet ein Admin **Social Media → Konten → Facebook & Instagram verbinden**,
+meldet sich bei Facebook an und wählt die zu nutzenden Seiten und Instagram-Konten aus.
+
+<Aside>
+  Konten, die verbunden wurden, bevor eine Berechtigung hinzukam, zeigen **Neu verbinden**. Wenn ein
+  Token nicht mehr funktioniert (Passwortänderung, entzogener Zugriff), zeigt das Konto
+  **Neu verbinden**, und Admins erhalten eine Warnung.
+</Aside>

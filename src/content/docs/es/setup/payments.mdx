@@ -1,0 +1,107 @@
+---
+title: Pagos en línea
+description: Conecta tu propia cuenta de Stripe, Square, Mollie, Tap, PayFast, JazzCash o Easypaisa a BrandLoop CRM, para la facturación de la agencia y para las facturas propias de un negocio.
+sidebar:
+  order: 6.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop recibe pagos en línea a través de **tu propia** cuenta de comerciante. El dinero va
+directamente a ti; BrandLoop nunca lo retiene y no añade ninguna comisión. Los mismos servicios se
+usan en dos sitios:
+
+| Dónde | Quién lo configura | Quién paga |
+| --- | --- | --- |
+| **Configuración → Facturación → Configuración** | Propietario o administrador de la agencia | Las subcuentas de la agencia, por su plan de BrandLoop ([Facturación](/es/admin/billing/)) |
+| **Configuración → Pagos → Servicios de pago** | Los administradores de cada subcuenta | Los propios clientes de ese negocio ([Facturas](/es/guide/invoices/)) |
+
+Cada sitio tiene sus propias claves. Un negocio nunca ve las claves de la agencia, ni al revés.
+
+## Qué servicio
+
+- **Un servicio de tarjetas a la vez:** Stripe, Square, Mollie o Tap. Al activar uno se desactivan
+  los demás, para que los clientes nunca vean dos botones **Pagar ahora**.
+- **Pakistán (solo PKR):** PayFast, JazzCash y Easypaisa funcionan **junto al** servicio de tarjetas,
+  y puede haber más de uno activado. Las facturas en PKR los muestran en un menú **Pagar ahora**.
+
+| Servicio | Adecuado para | Tarjetas guardadas y cargos automáticos |
+| --- | --- | --- |
+| Stripe | La mayoría de los países; tarjetas, Apple Pay y Google Pay | Sí |
+| Square | EE. UU., Canadá, Reino Unido, Australia, Japón y más; solo la moneda de su ubicación | Sí |
+| Mollie | Europa: tarjetas, iDEAL, Bancontact, SEPA | Sí (tarjeta o cuenta bancaria) |
+| Tap | Golfo y Oriente Medio: tarjetas, mada, KNET, Benefit, Apple Pay | Sí, cuando Tap te lo habilite |
+| PayFast, JazzCash, Easypaisa | Pakistán, PKR | No: solo **Pagar ahora** |
+
+Las tarjetas guardadas y los cargos automáticos los usa la facturación de la agencia: una subcuenta
+puede guardar una tarjeta, y cada factura nueva se cobra en su fecha (hasta 3 intentos, con 3 días de
+separación).
+
+Las claves se comprueban con el servicio al guardarlas, se almacenan cifradas y no se vuelven a
+mostrar: solo los 4 últimos caracteres. Una clave de prueba muestra una etiqueta **Modo de prueba**.
+**Desconectar** elimina las claves.
+
+## Stripe
+
+1. En el Stripe Dashboard: **Developers → API keys**. Copia la **clave secreta** (`sk_live_…`) o crea
+   una clave restringida (`rk_…`).
+2. **Developers → Webhooks → Add endpoint.** Usa la **dirección del webhook** que BrandLoop muestra
+   junto a la clave y elige los tres eventos que indica: `checkout.session.completed`,
+   `payment_intent.succeeded` y `payment_intent.payment_failed`.
+3. Copia el **secreto de firma** del endpoint (`whsec_…`) en BrandLoop y guarda.
+
+La dirección del webhook es distinta para la agencia (`/api/v1/webhooks/billing/stripe`) y para cada
+negocio (`/api/v1/webhooks/payments/stripe/<sub-account id>`). Cópiala de la página.
+
+## Square
+
+1. En el Square Developer Dashboard, abre tu aplicación.
+2. Copia el **access token** y el **application ID** (`sq0idp-…`, o `sandbox-sq0idb-…` para el
+   sandbox).
+3. El **location ID** es opcional: sin él, se usa la primera ubicación activa. Square solo cobra en
+   la moneda de su ubicación.
+
+No hace falta ningún webhook. El formulario de tarjeta de Square se abre en la propia página de la
+factura; los datos de la tarjeta van directamente a Square.
+
+## Mollie
+
+Copia la **API key** (`live_…` o `test_…`) del Mollie Dashboard → **Developers → API keys**. Nada
+más: la dirección del webhook se envía con cada pago. Tu servidor debe ser accesible desde internet.
+
+## Tap
+
+1. Copia la **clave secreta** (`sk_live_…` o `sk_test_…`) del panel de Tap.
+2. Para guardar tarjetas y cobrarlas más tarde, pide a Tap que active **Save card** y los
+   **merchant-initiated charges** en tu cuenta. Sin ellos, **Pagar ahora** funciona, pero las
+   tarjetas no se guardan.
+
+La dirección del webhook se envía con cada pago.
+
+## PayFast, JazzCash y Easypaisa
+
+| Servicio | Qué necesitas del proveedor |
+| --- | --- |
+| PayFast (APPS) | Merchant ID, nombre del comerciante y secured key |
+| JazzCash | Merchant ID, contraseña e integrity salt |
+| Easypaisa (Easypay) | Store ID, hash key y la cuenta de partner: número de cuenta, usuario y contraseña |
+
+Elige **Sandbox** o **Real**. Cada tarjeta de la página muestra una dirección de **Callback del
+servidor**: introdúcela en el portal de comerciante donde pida la URL de IPN o de callback.
+
+Cada respuesta se comprueba antes de marcar una factura como pagada: las respuestas de PayFast y
+JazzCash por su firma y su importe, y las de Easypaisa consultando directamente a Easypay sobre el
+pedido.
+
+<Aside type="caution">
+  Haz pruebas con la cuenta **sandbox** de cada proveedor antes de pasar a real. Los proveedores
+  pakistaníes cambian a menudo de hosts y de formato de campos; si alguno cambia, el administrador de
+  tu servidor puede apuntar BrandLoop a la nueva dirección con `PAYFAST_URL`, `JAZZCASH_URL` o
+  `EASYPAISA_URL` en el archivo `.env`.
+</Aside>
+
+## Cada pago cuenta una sola vez
+
+La página de pago y el webhook del servicio pueden informar ambos del mismo pago; BrandLoop lo
+registra una sola vez. Los reembolsos se hacen en el propio panel del servicio y no se registran en
+BrandLoop.

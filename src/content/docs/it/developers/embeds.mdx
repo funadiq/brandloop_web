@@ -1,0 +1,64 @@
+---
+title: Widget di chat e moduli incorporati
+description: Inserisci il widget di chat web e i moduli per contatti di BrandLoop CRM in qualsiasi sito web con poche righe di HTML.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Entrambi gli elementi incorporabili sono semplice HTML e JavaScript serviti dalla tua installazione.
+Funzionano su qualsiasi sito web: WordPress, Wix, Shopify, HTML semplice e altri che permettono di
+aggiungere HTML.
+
+## Widget di chat web
+
+1. Nel sottoaccount: **Impostazioni → Canali → Collega canale → Chat web**.
+2. In **siti web consentiti**, aggiungi i siti che possono mostrare il widget (ad esempio
+   `https://www.example.com`). Lascia l'elenco vuoto per consentire qualsiasi sito.
+3. Copia il codice di incorporamento e incollalo prima di `</body>` in ogni pagina:
+
+```html
+<script src="https://your-crm.example.com/api/v1/widget/loader.js" data-key="wc_…" async></script>
+```
+
+I visitatori chattano dalla bolla; le conversazioni compaiono nella posta in arrivo e le risposte
+arrivano in tempo reale. Il widget funziona in un proprio frame, quindi gli stili e gli script del
+tuo sito non possono romperlo, e lui non può leggere la tua pagina.
+
+## Moduli
+
+Ogni modulo ha la propria pagina pubblica su `https://your-crm/f/<link>`, da condividere come link.
+Per mostrarlo dentro il tuo sito web, usa **Copia codice di incorporamento** sul modulo:
+
+```html
+<div data-brandloop-form="contact-us"></div>
+<script src="https://your-crm.example.com/embed/form.js" async></script>
+```
+
+- `data-brandloop-form` è il nome del link del modulo.
+- Il modulo segue la propria altezza, quindi non c'è una barra di scorrimento interna.
+- È chiaro per impostazione predefinita; aggiungi `data-theme="dark"` al `div` per un modulo scuro.
+- Più moduli in una pagina richiedono lo script una sola volta.
+
+Quando un visitatore invia il modulo, il `div` emette un evento `brandloop:submitted`, ad esempio per
+mostrare un messaggio di ringraziamento o contare una conversione:
+
+```js
+document.querySelector('[data-brandloop-form="contact-us"]')
+  .addEventListener('brandloop:submitted', (e) => {
+    console.log('Form sent:', e.detail.form);
+  });
+```
+
+## Fonti dei contatti
+
+Entrambi gli elementi incorporati ricordano per 30 giorni i valori UTM della visita (`utm_source`,
+`utm_campaign`…), `gclid` e `fbclid` sul tuo sito web, così i contatti da moduli e chat mostrano da
+dove sono arrivati nel report delle fonti dei contatti di BrandLoop.
+
+<Aside>
+  I moduli sono protetti dallo spam senza servizi terzi: un campo honeypot nascosto, limiti di
+  frequenza e una piccola prova di lavoro che il browser risolve in background. Nessun CAPTCHA per i
+  tuoi visitatori.
+</Aside>

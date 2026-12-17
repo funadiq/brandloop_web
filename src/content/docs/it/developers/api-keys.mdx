@@ -1,0 +1,68 @@
+---
+title: Chiavi API
+description: Crea chiavi API di BrandLoop CRM con ambiti limitati per un sottoaccount o per l'agenzia.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Una chiave API permette a un programma di agire in BrandLoop senza la password di un utente. Le chiavi
+hanno la forma `blp_…` e vengono inviate nell'intestazione `Authorization`:
+
+```http
+Authorization: Bearer blp_…
+```
+
+## Due tipi di chiavi
+
+| Tipo | Creata in | Funziona su |
+| --- | --- | --- |
+| **Chiave del sottoaccount** | Il sottoaccount: **Impostazioni → Chiavi API** (amministratori account) | Solo quel sottoaccount |
+| **Chiave dell'agenzia** | **Impostazioni → Chiavi API** a livello di agenzia (titolare dell'agenzia) | Qualsiasi sottoaccount, scelto per ogni richiesta con l'intestazione `X-Sub-Account-Id`; può anche gestire i sottoaccount |
+
+## Crea una chiave
+
+1. **Impostazioni → Chiavi API → Nuova chiave API.**
+2. Dalle un nome (cosa la usa), scegli gli **ambiti** e, se vuoi, una scadenza in giorni.
+3. **Copia subito la chiave.** Viene mostrata una sola volta; BrandLoop ne conserva solo un hash.
+
+L'elenco mostra gli ambiti di ogni chiave e quando è stata usata l'ultima volta. **Revoca** blocca
+subito una chiave.
+
+## Ambiti
+
+Dai a ogni chiave solo ciò di cui ha bisogno. Gli ambiti `read` possono solo leggere; gli ambiti
+`write` possono anche creare, modificare ed eliminare.
+
+| Ambito | Copre |
+| --- | --- |
+| `contacts:read`, `contacts:write` | Contatti, tag, campi personalizzati, note, attività |
+| `pipelines:read`, `pipelines:write` | Pipeline e fasi |
+| `opportunities:read`, `opportunities:write` | Opportunità |
+| `conversations:read`, `conversations:write` | Conversazioni della posta in arrivo |
+| `messages:send` | Invio di messaggi |
+| `webhooks:read`, `webhooks:write` | Webhook in uscita (per i REST hook) |
+| `workflows:read`, `workflows:write` | Workflow, esecuzioni, aggiunta di un contatto a un workflow |
+| `calendars:read`, `calendars:write` | Calendari di prenotazione |
+| `appointments:read`, `appointments:write` | Appuntamenti |
+| `forms:read`, `forms:write` | Moduli, invii e file |
+| `campaigns:read`, `campaigns:write` | Campagne di invio di massa |
+| `ai:read`, `ai:write` | Impostazioni, conoscenze, esecuzioni e utilizzo dell'assistente IA |
+| `social:read`, `social:write` | Account social, media e post |
+| `links:read`, `links:write` | Link brevi e il report delle fonti dei contatti |
+| `reports:read` | Report (vendite, contatti, team, conversazioni, appuntamenti, workflow) |
+| `sites:read`, `sites:write` | Siti web, pagine e articoli del blog |
+| `invoices:read`, `invoices:write` | Fatture, preventivi, link di pagamento e prodotti |
+| `sub_accounts:read`, `sub_accounts:write` | Sottoaccount (solo chiavi dell'agenzia) |
+
+## Limiti
+
+Ogni chiave può effettuare **100 richieste al minuto**. Le risposte contengono le intestazioni
+`RateLimit-Limit` e `RateLimit-Remaining`; oltre il limite l'API risponde `429`.
+
+<Aside type="caution">
+  Tratta una chiave come una password: tienila lato server, mai in una pagina web o in un'app mobile.
+  Quando la licenza è in sola lettura, le chiavi possono ancora leggere ed esportare ma non modificare
+  nulla.
+</Aside>

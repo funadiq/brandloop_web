@@ -1,0 +1,60 @@
+---
+title: La commande brandloop
+description: Référence de la commande brandloop sur un serveur BrandLoop CRM — état, journaux, redémarrage, diagnostic, sauvegardes, licence et mises à jour.
+sidebar:
+  order: 5
+---
+
+Le programme d’installation ajoute la commande `brandloop` au serveur. La plupart des commandes
+nécessitent `sudo` car elles lisent `/opt/brandloop/.env`.
+
+## Au quotidien
+
+| Commande | Rôle |
+| --- | --- |
+| `brandloop status` | Services et leur santé, version, disque, âge de la dernière sauvegarde |
+| `brandloop logs [service] [-f]` | Journaux récents de tous les services, ou d’un seul : `api`, `worker`, `web`, `caddy`, `postgres`, `valkey`, `migrate`. `-f` les suit en continu |
+| `brandloop start` | Tout démarrer |
+| `brandloop stop` | Tout arrêter (les données sont conservées) |
+| `brandloop restart [service]` | Redémarrer tout ou un seul service, par ex. après avoir modifié `.env` |
+| `brandloop doctor` | Vérifier le serveur et l’application, et indiquer ce qu’il faut corriger |
+| `brandloop version` | Version installée |
+| `brandloop help` | La liste des commandes |
+
+## Clés et base de données
+
+| Commande | Rôle |
+| --- | --- |
+| `brandloop show-keys` | Afficher les secrets à conserver en lieu sûr hors du serveur (root uniquement) |
+| `brandloop psql` | Ouvrir un shell de base de données |
+
+## Sauvegardes
+
+| Commande | Rôle |
+| --- | --- |
+| `brandloop backup` | Sauvegarder maintenant (base de données et fichiers importés) et attendre |
+| `brandloop backups [--file f]` | Lister les sauvegardes de ce serveur, ou celles d’un `.tar` téléchargé ou d’un dossier de dépôt copié |
+| `brandloop restore <id\|latest> [--file f] [--yes]` | Arrêter l’application, sauvegarder les données actuelles, remplacer la base de données et les fichiers par la sauvegarde, puis redémarrer |
+
+Voir [Sauvegardes](/fr/admin/backups/) pour les planifications, les copies externes et le changement
+de serveur.
+
+## Licence
+
+| Commande | Rôle |
+| --- | --- |
+| `brandloop license` | État : formule, domaine, comptes clients, mises à jour jusqu’au, dernière vérification |
+| `brandloop license activate <key>` | Activer une clé sur ce domaine |
+| `brandloop license check` | Interroger le serveur de licences maintenant |
+| `brandloop license deactivate` | Libérer ce domaine pour déplacer la licence |
+
+## Mises à jour
+
+| Commande | Rôle |
+| --- | --- |
+| `brandloop update --check` | Versions plus récentes, et celles incluses dans votre licence |
+| `brandloop update` | Installer la version incluse la plus récente (demande confirmation ; `--yes` pour l’éviter) |
+| `brandloop update --to 1.4.2` | Installer une version donnée |
+
+Voir [Mises à jour](/fr/admin/updates/) pour ce que fait une mise à jour et le fonctionnement du
+retour arrière.

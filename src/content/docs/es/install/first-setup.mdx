@@ -1,0 +1,101 @@
+---
+title: Después de instalar
+description: Crea el propietario de la agencia, configura el correo del sistema, activa la licencia, guarda tus claves y protege el servidor.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. ### Crear el propietario de la agencia
+
+   Abre `https://your-domain/setup`. Introduce el nombre de la agencia, la primera subcuenta (un
+   cliente o negocio; puedes añadir más después), tu nombre, correo y una contraseña de al menos 10
+   caracteres. Esta página solo funciona una vez: después queda cerrada para siempre.
+
+   El propietario tiene todos los permisos, incluidos licencia, copias de seguridad, actualizaciones y
+   marca. Invita al resto del equipo más tarde desde **Configuración → Equipo** (consulta
+   [Equipo y roles](/es/admin/team/)).
+
+2. ### Activar el inicio de sesión en dos pasos
+
+   En **Configuración → Seguridad**, añade una app de autenticación o una llave de acceso y guarda los
+   códigos de respaldo en un lugar seguro. El propietario y los administradores de la agencia solo
+   pueden usar estos métodos seguros.
+
+3. ### Configurar el correo del sistema
+
+   Los restablecimientos de contraseña, las invitaciones y los avisos necesitan un buzón SMTP. Edita
+   `/opt/brandloop/.env`:
+
+   ```ini
+   SMTP_HOST=mail.your-domain.com
+   SMTP_PORT=587
+   SMTP_USER=noreply@your-domain.com
+   SMTP_PASSWORD=…
+   MAIL_FROM=
+   ```
+
+   Después ejecuta `sudo brandloop restart`.
+
+   - Deja `MAIL_FROM` vacío para enviar desde la dirección de `SMTP_USER`.
+   - Envía desde una dirección del propio dominio del servidor de correo. Un remitente de otro dominio
+     no pasa SPF y Gmail archiva el correo como spam; `brandloop doctor` avisa de ello.
+   - Sirve una cuenta de correo como `noreply@your-domain` en tu proveedor de correo o de hosting.
+
+   Hasta que esto esté configurado, no se envía ningún correo de restablecimiento de contraseña ni de
+   aviso. Los buzones para hablar con los clientes son aparte: cada subcuenta conecta los suyos en
+   **Configuración → Canales**.
+
+4. ### Activar tu licencia
+
+   Una instalación nueva funciona con una prueba de 14 días con los límites de Starter (3
+   subcuentas). Introduce tu clave en **Configuración → Licencia**, o en el servidor:
+
+   ```bash
+   sudo brandloop license activate BL-XXXX-XXXX-XXXX-XXXX
+   ```
+
+   La clave queda vinculada al dominio de la instalación. Consulta [Licencia](/es/admin/license/).
+
+5. ### Guardar tus claves fuera del servidor
+
+   ```bash
+   sudo brandloop show-keys
+   ```
+
+   Guarda la salida en un gestor de contraseñas. Sobre todo `ENCRYPTION_KEY`: sin ella, las claves de
+   integración guardadas y las copias de seguridad no se pueden leer en un servidor nuevo.
+
+6. ### Cerrar el cortafuegos
+
+   Permite solo SSH, HTTP y HTTPS, por ejemplo con `ufw`:
+
+   ```bash
+   ufw allow OpenSSH && ufw allow 80,443/tcp && ufw enable
+   ```
+
+7. ### Comprobar las copias de seguridad
+
+   La primera copia de seguridad diaria se ejecuta sola. Elige la hora y añade una copia externa
+   (Google Drive, SFTP o S3) en **Configuración → Copias de seguridad**. Consulta
+   [Copias de seguridad](/es/admin/backups/).
+
+8. ### Comprobarlo todo
+
+   ```bash
+   brandloop doctor
+   ```
+
+   Comprueba Docker, `.env`, el disco, cada servicio, la API, HTTPS, el correo del sistema y las
+   copias de seguridad, e indica qué corregir.
+
+</Steps>
+
+<Aside type="tip">
+  ¿Quieres echar un vistazo primero? En una subcuenta sin contactos, el panel ofrece **Añadir datos
+  de ejemplo**: 14 contactos de ejemplo, 10 oportunidades, tareas y notas. **Eliminar datos de
+  ejemplo** los vuelve a borrar.
+</Aside>

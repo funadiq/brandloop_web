@@ -1,0 +1,112 @@
+---
+title: Workflow
+description: Automatizza i follow-up in BrandLoop CRM — un trigger, un elenco di passaggi, pubblicati e monitorati per ogni contatto.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un **workflow** esegue dei passaggi da solo quando succede qualcosa a un contatto. Ad esempio: *quando
+viene creato un contatto, invia un messaggio di benvenuto, attendi 2 giorni, poi aggiungi un'attività
+per chiamarlo*. I workflow vengono creati dagli amministratori; tutti ne vedono l'effetto sui contatti.
+
+## Creare un workflow
+
+1. **Workflow → Nuovo workflow**, e dagli un nome, ad esempio *Benvenuto ai nuovi lead*.
+2. In **Quando succede questo**, scegli il trigger.
+3. **Aggiungi passaggio** per ogni cosa da fare, in ordine. Sposta i passaggi in su e in giù secondo
+   necessità.
+4. **Pubblica.** Il workflow ora è **Attivo**. **Metti in pausa** blocca le nuove esecuzioni.
+
+Un workflow non pronto mostra in rosso i passaggi da correggere.
+
+### Trigger
+
+| Trigger | Opzioni |
+| --- | --- |
+| Contatto creato | |
+| Tag aggiunto | Un tag, o qualsiasi tag |
+| Opportunità creata, Fase dell'opportunità cambiata, Opportunità vinta, Opportunità persa | Pipeline e fase |
+| Messaggio ricevuto | Canale |
+| Modulo inviato | Un modulo, o qualsiasi |
+| Appuntamento prenotato, Appuntamento annullato | Un calendario, o qualsiasi |
+| Commento social ricevuto | Account, e parole contenute nel commento |
+| Fattura pagata, Fattura scaduta | Scaduta parte una volta per fattura, il giorno dopo la scadenza |
+| Preventivo accettato, Preventivo rifiutato | |
+| Link di pagamento pagato | Un link di pagamento, o qualsiasi |
+| Richiesta su un annuncio, Prenotazione richiesta, Prenotazione confermata, Richiesta di prenotazione rifiutata, Prenotazione annullata, Sopralluogo prenotato | Un elenco, o qualsiasi ([dettagli](/it/guide/listings/#automazione)) |
+| Webhook ricevuto | Un URL segreto a cui qualsiasi sistema può inviare dati ([dettagli](/it/developers/inbound-webhooks/)) |
+| Aggiunto a mano o tramite API | Dalla scheda **Esecuzioni** (**Aggiungi contatto**) o tramite l'API |
+
+### Passaggi
+
+| Gruppo | Passaggi |
+| --- | --- |
+| Comunicazione | Invia messaggio, Invia modello WhatsApp, Avvisa un utente |
+| Contatto | Aggiungi tag, Rimuovi tag, Assegna responsabile, Aggiungi nota, Aggiungi attività |
+| Opportunità | Crea opportunità, Sposta opportunità |
+| Pagamenti | Invia una fattura |
+| Flusso | Condizione (se / altrimenti), Attendi (minuti, ore o giorni), Attendi risposta, Termina workflow, Invia webhook |
+
+I campi di testo accettano **campi dinamici**: scegli **Inserisci campo**, oppure scrivi ad esempio
+`{{contact.first_name}}`. Moduli e webhook aggiungono i propri campi, come `{{payload.message}}`.
+I trigger di fatture, preventivi e link di pagamento aggiungono `{{invoice.number}}`, `{{invoice.total}}`,
+`{{invoice.due_amount}}`, `{{invoice.due_date}}`, `{{invoice.link}}`, `{{invoice.installment}}`,
+`{{quote.number}}`,
+`{{quote.total}}`, `{{quote.link}}` e `{{payment_link.title}}`. I trigger degli annunci aggiungono
+`{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` e `{{request.date}}`,
+`{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` e altri.
+
+**Invia una fattura** fattura il contatto: un prodotto (o una tua descrizione), l'importo e la valuta,
+inviata via email e/o WhatsApp con i messaggi impostati in **Impostazioni → Pagamenti**. I passaggi
+successivi possono usare `{{invoice.link}}`. Vedi [Fatture](/it/guide/invoices/).
+
+**Invia messaggio** invia anche SMS: scegli un canale SMS. Una risposta **STOP** disiscrive il
+contatto dagli SMS, e **START** lo iscrive di nuovo.
+
+<Aside type="caution">
+  WhatsApp consegna testo libero solo entro 24 ore dall'ultimo messaggio del contatto. Per raggiungere
+  i contatti dopo, usa un passaggio **Invia modello WhatsApp**.
+</Aside>
+
+## Condizioni, attesa della risposta e interruzione
+
+- **Condizione (se / altrimenti)** verifica fino a 10 condizioni, con **tutte** o **almeno una** vere.
+  Poi esegue i suoi passaggi **Sì** o **No**, e prosegue con i passaggi sottostanti. Una condizione
+  può stare dentro un'altra, fino a 3 livelli di profondità. Un workflow ha al massimo 100 passaggi
+  in tutto.
+- **Attendi risposta** attende fino al tempo impostato, e prosegue non appena il contatto scrive su
+  qualsiasi canale. Aggiungi dopo una condizione **Il contatto ha risposto è Sì / No** per decidere
+  cosa succede dopo.
+- **Termina workflow** chiude l'esecuzione in quel punto.
+
+Una condizione può verificare:
+
+- un tag;
+- email, telefono, nome, azienda o origine;
+- un campo personalizzato;
+- una risposta di un modulo o un campo di un webhook, come `payload.budget`;
+- il responsabile;
+- pipeline, fase, stato o valore dell'opportunità (l'opportunità del trigger, altrimenti l'ultima
+  opportunità del contatto);
+- il canale e il testo del messaggio;
+- se il contatto ha risposto;
+- l'ora o il giorno della settimana, nel fuso orario del sottoaccount.
+
+Regole: **è**, **non è**, **contiene**, **è vuoto**, **è maggiore di** e **è minore di** (per numeri
+e date). Un valore come `price, qeemat` significa uno qualsiasi di essi.
+
+## Esecuzioni
+
+La scheda **Esecuzioni** elenca ogni contatto passato per il workflow: in corso, in attesa (con l'ora
+del passaggio successivo), completato o fallito, con un registro passo per passo. Il registro mostra
+quale ramo ha seguito un'esecuzione e quali condizioni erano vere. Puoi usare **Interrompi
+esecuzione** per un singolo contatto.
+
+- Un contatto attraversa un workflow **una sola volta**, a meno che **Consenti rientro** sia attivo
+  nelle impostazioni del workflow (in quel caso al massimo 10 volte all'ora).
+- Un passaggio fallito interrompe quell'esecuzione.
+- I contatti che si sono disiscritti non ricevono messaggi.
+- Modificare un workflow attivo non cambia le esecuzioni in corso: ogni esecuzione mantiene i
+  passaggi con cui è partita.

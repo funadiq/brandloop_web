@@ -1,0 +1,104 @@
+---
+title: Nach der Installation
+description: Den Agency-Inhaber anlegen, System-E-Mail einrichten, die Lizenz aktivieren, Ihre Schlüssel aufbewahren und den Server absichern.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. ### Den Agency-Inhaber anlegen
+
+   Öffnen Sie `https://your-domain/setup`. Geben Sie den Namen der Agency, das erste Unterkonto (ein
+   Kunde oder Unternehmen; weitere können Sie später hinzufügen), Ihren Namen, Ihre E-Mail-Adresse
+   und ein Passwort mit mindestens 10 Zeichen ein. Diese Seite funktioniert nur einmal: Danach ist
+   sie dauerhaft geschlossen.
+
+   Der Inhaber hat alle Rechte, einschließlich Lizenz, Backups, Updates und Branding. Laden Sie den
+   Rest des Teams später unter **Einstellungen → Team** ein (siehe
+   [Team und Rollen](/de/admin/team/)).
+
+2. ### Zwei-Faktor-Anmeldung einschalten
+
+   Fügen Sie unter **Einstellungen → Sicherheit** eine Authenticator-App oder einen Passkey hinzu und
+   bewahren Sie die Backup-Codes an einem sicheren Ort auf. Der Inhaber und die Agency-Admins dürfen
+   nur diese starken Methoden verwenden.
+
+3. ### System-E-Mail einrichten
+
+   Passwort-Zurücksetzungen, Einladungen und Warnungen brauchen ein SMTP-Postfach. Bearbeiten Sie
+   `/opt/brandloop/.env`:
+
+   ```ini
+   SMTP_HOST=mail.your-domain.com
+   SMTP_PORT=587
+   SMTP_USER=noreply@your-domain.com
+   SMTP_PASSWORD=…
+   MAIL_FROM=
+   ```
+
+   Führen Sie dann `sudo brandloop restart` aus.
+
+   - Lassen Sie `MAIL_FROM` leer, um von der Adresse `SMTP_USER` zu senden.
+   - Senden Sie von einer Adresse auf der eigenen Domain des Mailservers. Ein Absender auf einer
+     anderen Domain besteht die SPF-Prüfung nicht, und Gmail sortiert die Mail als Spam ein;
+     `brandloop doctor` warnt davor.
+   - Ein E-Mail-Konto wie `noreply@your-domain` bei Ihrem E-Mail- oder Hosting-Anbieter
+     funktioniert.
+
+   Solange dies nicht eingerichtet ist, werden keine E-Mails zum Zurücksetzen von Passwörtern oder
+   Warnungen gesendet. Postfächer für die Kommunikation mit Kunden sind davon getrennt: Jedes
+   Unterkonto verbindet seine eigenen unter **Einstellungen → Kanäle**.
+
+4. ### Ihre Lizenz aktivieren
+
+   Eine neue Installation läuft 14 Tage als Testphase mit den Grenzen von Starter (3 Unterkonten).
+   Geben Sie Ihren Schlüssel unter **Einstellungen → Lizenz** ein oder auf dem Server:
+
+   ```bash
+   sudo brandloop license activate BL-XXXX-XXXX-XXXX-XXXX
+   ```
+
+   Der Schlüssel ist an die Domain der Installation gebunden. Siehe [Lizenz](/de/admin/license/).
+
+5. ### Ihre Schlüssel außerhalb des Servers aufbewahren
+
+   ```bash
+   sudo brandloop show-keys
+   ```
+
+   Bewahren Sie die Ausgabe in einem Passwort-Manager auf. Vor allem `ENCRYPTION_KEY`: Ohne ihn
+   lassen sich gespeicherte Integrationsschlüssel und Backups auf einem neuen Server nicht lesen.
+
+6. ### Die Firewall schließen
+
+   Erlauben Sie nur SSH, HTTP und HTTPS, zum Beispiel mit `ufw`:
+
+   ```bash
+   ufw allow OpenSSH && ufw allow 80,443/tcp && ufw enable
+   ```
+
+7. ### Backups prüfen
+
+   Das erste tägliche Backup läuft von selbst. Wählen Sie die Uhrzeit und fügen Sie unter
+   **Einstellungen → Backups** eine externe Kopie hinzu (Google Drive, SFTP oder S3). Siehe
+   [Backups](/de/admin/backups/).
+
+8. ### Alles prüfen
+
+   ```bash
+   brandloop doctor
+   ```
+
+   Es prüft Docker, `.env`, Festplatte, jeden Dienst, die API, HTTPS, System-E-Mail und Backups und
+   sagt, was zu beheben ist.
+
+</Steps>
+
+<Aside type="tip">
+  Möchten Sie sich zuerst umsehen? In einem Unterkonto ohne Kontakte bietet das Dashboard
+  **Beispieldaten hinzufügen** an: 14 Beispielkontakte, 10 Deals, Aufgaben und Notizen.
+  **Beispieldaten entfernen** löscht sie wieder.
+</Aside>

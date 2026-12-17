@@ -1,0 +1,116 @@
+---
+title: Workflows
+description: Automatisez les relances dans BrandLoop CRM — un déclencheur, une liste d’étapes, publiés et suivis contact par contact.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un **workflow** exécute des étapes automatiquement lorsqu’il se passe quelque chose pour un contact.
+Par exemple : *quand un contact est créé, envoyer un message de bienvenue, attendre 2 jours, puis
+ajouter une tâche pour l’appeler*. Les workflows sont créés par les administrateurs ; tout le monde
+voit leur effet sur les contacts.
+
+## Créer un workflow
+
+1. **Workflows → Nouveau workflow**, et donnez-lui un nom, par exemple *Accueil des nouveaux
+   prospects*.
+2. Sous **Quand ceci se produit**, choisissez le déclencheur.
+3. **Ajouter une étape** pour chaque action à effectuer, dans l’ordre. Montez ou descendez les étapes
+   si nécessaire.
+4. **Publier.** Le workflow est désormais **Actif**. **Mettre en pause** arrête les nouvelles
+   exécutions.
+
+Un workflow qui n’est pas prêt affiche en rouge les étapes à corriger.
+
+### Déclencheurs
+
+| Déclencheur | Options |
+| --- | --- |
+| Contact créé | |
+| Tag ajouté | Un tag, ou n’importe quel tag |
+| Opportunité créée, Étape de l’opportunité modifiée, Opportunité gagnée, Opportunité perdue | Pipeline et étape |
+| Message reçu | Canal |
+| Formulaire envoyé | Un formulaire, ou n’importe lequel |
+| Rendez-vous réservé, Rendez-vous annulé | Un calendrier, ou n’importe lequel |
+| Commentaire social reçu | Compte, et mots contenus dans le commentaire |
+| Facture payée, Facture en retard | « En retard » démarre une seule fois par facture, le lendemain de sa date d’échéance |
+| Devis accepté, Devis refusé | |
+| Lien de paiement payé | Un lien de paiement, ou n’importe lequel |
+| Demande sur une annonce, Réservation demandée, Réservation confirmée, Demande de réservation refusée, Réservation annulée, Visite sur place réservée | Une liste, ou n’importe laquelle ([détails](/fr/guide/listings/#automatisation)) |
+| Webhook reçu | Une URL secrète à laquelle n’importe quel système peut envoyer des données ([détails](/fr/developers/inbound-webhooks/)) |
+| Ajout manuel ou par API | Depuis l’onglet **Exécutions** (**Ajouter un contact**) ou l’API |
+
+### Étapes
+
+| Groupe | Étapes |
+| --- | --- |
+| Communiquer | Envoyer un message, Envoyer un modèle WhatsApp, Notifier un utilisateur |
+| Contact | Ajouter un tag, Retirer un tag, Attribuer un responsable, Ajouter une note, Ajouter une tâche |
+| Opportunités | Créer une opportunité, Déplacer l’opportunité |
+| Paiements | Envoyer une facture |
+| Déroulement | Condition (si / sinon), Attendre (minutes, heures ou jours), Attendre une réponse, Arrêter le workflow, Envoyer un webhook |
+
+Les champs de texte acceptent des **champs de fusion** : choisissez **Insérer un champ**, ou tapez par
+exemple `{{contact.first_name}}`. Les formulaires et les webhooks ajoutent leurs propres champs, comme
+`{{payload.message}}`. Les déclencheurs de facture, de devis et de lien de paiement ajoutent
+`{{invoice.number}}`, `{{invoice.total}}`, `{{invoice.due_amount}}`, `{{invoice.due_date}}`,
+`{{invoice.link}}`, `{{invoice.installment}}`, `{{quote.number}}`, `{{quote.total}}`,
+`{{quote.link}}` et `{{payment_link.title}}`. Les déclencheurs d’annonces ajoutent
+`{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` ainsi que `{{request.date}}`,
+`{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` et d’autres.
+
+**Envoyer une facture** facture le contact : un produit (ou votre propre description), le montant et
+la devise, envoyée par e-mail et/ou WhatsApp avec les messages définis dans **Paramètres →
+Paiements**. Les étapes suivantes peuvent utiliser `{{invoice.link}}`. Voir
+[Factures](/fr/guide/invoices/).
+
+**Envoyer un message** envoie aussi des SMS : choisissez un canal SMS. Une réponse **STOP** désinscrit
+le contact des SMS, et **START** le réinscrit.
+
+<Aside type="caution">
+  WhatsApp ne délivre du texte libre que dans les 24 heures qui suivent le dernier message du contact.
+  Pour joindre les contacts après ce délai, utilisez une étape **Envoyer un modèle WhatsApp**.
+</Aside>
+
+## Conditions, attente de réponse et arrêt
+
+- **Condition (si / sinon)** vérifie jusqu’à 10 conditions, avec **toutes** ou **une seule** d’entre
+  elles vraies. Elle exécute ensuite ses étapes **Oui** ou **Non**, puis continue avec les étapes
+  situées en dessous. Une condition peut être placée dans une autre, jusqu’à 3 niveaux de profondeur.
+  Un workflow compte au maximum 100 étapes au total.
+- **Attendre une réponse** attend jusqu’à la durée que vous définissez, et continue dès que le contact
+  écrit sur n’importe quel canal. Placez ensuite une condition **Le contact a répondu est Oui / Non**
+  pour décider de la suite.
+- **Arrêter le workflow** termine l’exécution à cet endroit.
+
+Une condition peut vérifier :
+
+- un tag ;
+- l’e-mail, le téléphone, le nom, la société ou la source ;
+- un champ personnalisé ;
+- une réponse de formulaire ou un champ de webhook, comme `payload.budget` ;
+- le responsable ;
+- le pipeline, l’étape, le statut ou la valeur de l’opportunité (l’opportunité du déclencheur, sinon
+  la dernière opportunité du contact) ;
+- le canal et le texte du message ;
+- si le contact a répondu ;
+- l’heure ou le jour de la semaine, dans le fuseau horaire du compte client.
+
+Règles : **est**, **n’est pas**, **contient**, **est vide**, **est supérieur à** et **est inférieur
+à** (pour les nombres et les dates). Une valeur comme `price, qeemat` signifie l’une ou l’autre.
+
+## Exécutions
+
+L’onglet **Exécutions** liste chaque contact passé par le workflow : en cours, en attente (avec l’heure
+de la prochaine étape), terminé ou échoué, avec un journal étape par étape. Le journal montre quelle
+branche une exécution a suivie et quelles conditions étaient remplies. Vous pouvez **Arrêter
+l’exécution** pour un contact.
+
+- Un contact passe **une seule fois** par un workflow, sauf si **Autoriser la réinscription** est
+  activé dans les paramètres du workflow (dans ce cas 10 fois par heure au maximum).
+- Une étape en échec arrête cette exécution.
+- Les contacts désinscrits ne reçoivent pas de messages.
+- Modifier un workflow actif ne change pas les exécutions en cours : chaque exécution conserve les
+  étapes avec lesquelles elle a démarré.

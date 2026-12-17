@@ -1,0 +1,104 @@
+---
+title: Le site web de votre agence
+description: Vendez votre CRM avec BrandLoop CRM lui-même — un site web avec une page pour chaque type d'entreprise, vos formules avec leurs prix à jour, des sites de démo et une page pour réserver une démo, et les prospects arrivent dans votre propre entreprise.
+sidebar:
+  order: 3.2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Vous pouvez vendre votre CRM avec BrandLoop lui-même. Votre propre site web fonctionne dans l'un de vos
+comptes clients, l'**Entreprise propre de l'agence** : ses prospects, ses appels de démo et son pipeline
+se trouvent là où vous travaillez déjà. Il peut afficher vos [formules de facturation](/fr/admin/billing/)
+avec leurs prix à jour, une page pour chaque [type d'entreprise](/fr/admin/business-types/) et un site
+de démo pour chaque type.
+
+## 1. Choisir l'entreprise propre de l'agence
+
+Seul le **Propriétaire de l'agence** peut le faire.
+
+1. Ajoutez un compte client pour votre agence si vous n'en avez pas encore (**Autre chose** convient
+   comme type), voir [Comptes clients](/fr/admin/sub-accounts/).
+2. **Paramètres → Comptes clients**, puis **Entreprise propre de l'agence** sur sa ligne.
+3. Laissez **Ajouter aussi la configuration prête de l'agence** coché pour ajouter :
+   - un pipeline **Clients** : Nouveau prospect → Démo réservée → Proposition envoyée → Gagné / Perdu ;
+   - des champs pour le type d'entreprise, la société et la taille de l'équipe ;
+   - un formulaire **Réserver une démo** qui demande le type d'entreprise (une liste de choix) ;
+   - un calendrier de réservation **Appel de démo** (30 minutes) ;
+   - des workflows en **Brouillon** et un agent IA « Assistant commercial », **Désactivé**, à qui l'on
+     demande de ne jamais promettre des fonctionnalités, des prix ou des remises qui ne sont pas écrits.
+
+Les éléments portant le même nom sont ignorés. La ligne affiche ensuite **Propre à l'agence**.
+
+Une seule entreprise peut être celle de l'agence : en choisir une autre la déplace. **Pas l'entreprise
+de l'agence** la retire, et ses sites web cessent d'afficher vos formules. Supprimer l'entreprise la
+retire aussi.
+
+## 2. Afficher vos formules sur le site web
+
+1. **Paramètres → Facturation → Formules**, ouvrez une formule et activez **Afficher sur le site web**.
+   La liste la marque « (sur le site web) ».
+2. Dans un site web de l'entreprise propre de l'agence, ajoutez une section **Tarifs** (ou ouvrez-en
+   une), et réglez **Prix issus de** sur **Formules de l'agence**.
+3. Vous pouvez choisir une formule à **mettre en avant** et un **Bouton** pour toutes les formules, par
+   exemple « Réserver une démo » qui mène à `/contact`.
+
+Les cartes affichent pour chaque formule son nom, son prix, le mois ou l'année, les jours d'essai et
+les frais de mise en service, de la moins chère à la plus chère, jusqu'à six. Les formules archivées
+ne s'affichent jamais. Quand vous changez un prix dans la Facturation, le site web change avec lui.
+
+Quand les entreprises peuvent [s'inscrire elles-mêmes](/fr/admin/billing/#inscription-autonome), le
+bouton de chaque formule ouvre votre page d'inscription avec cette formule choisie (**Premiers pas** si
+la section n'a pas de bouton), et les jours d'essai ne s'affichent que si les essais gratuits démarrent
+sans paiement.
+
+<Aside type="caution">
+  Vos formules ne s'affichent que sur les sites web de l'entreprise propre de l'agence. Dans toute
+  autre entreprise, le choix **Formules de l'agence** n'est pas proposé, et une section réglée dessus
+  reste masquée.
+</Aside>
+
+**Saisis ici** garde l'ancienne méthode : des formules que vous tapez vous-même dans la section.
+
+## 3. Créer les sites de démo
+
+Les démos permettent à un client de voir ce que reçoit son type d'entreprise.
+
+1. Passez dans l'entreprise propre de l'agence et ouvrez **Sites web → Sites de démo**.
+2. Cochez les types voulus (les huit sont cochés) et cliquez sur **Créer**.
+
+Chaque démo est un site web **Publié** issu du modèle de ce type, à l'adresse `/p/demo-<kind>` sur
+votre domaine, par exemple `/p/demo-clinic` ou `/p/demo-real-estate`. Son pied de page indique que les
+noms, les prix et les images sont des exemples. Modifiez n'importe quelle démo dans l'éditeur comme
+tout autre site web.
+
+- Les démos n'ont **pas de listes** (biens, circuits, cours) : une liste appartient à toute
+  l'entreprise et s'afficherait aussi sur votre vrai site web.
+- Les démos n'ont **pas de réservation** : les visiteurs écrivent via un formulaire **Demande de
+  démo**, et chaque contact qui en vient reçoit le tag `demo`, afin que les prospects de démo ne se
+  mélangent jamais aux vrais.
+- Un type qui a déjà sa démo est ignoré, de même qu'un type dont l'adresse est utilisée par une autre
+  entreprise. Une entreprise peut avoir 10 sites web ; au-delà, les autres sont ignorés et la boîte de
+  dialogue l'indique.
+
+## 4. Construire le site web « Vendre votre CRM »
+
+**Sites web → Nouveau site web**, puis le modèle **Vendre votre CRM** (proposé uniquement dans
+l'entreprise propre de l'agence). Il ajoute :
+
+- **Accueil :** ce que fait le CRM, une carte pour chaque type d'entreprise, vos formules, des
+  témoignages, des questions et la réservation d'un appel de démo ;
+- **une page pour chaque type**, par exemple `/for/clinics`, `/for/real-estate`, `/for/gyms` : ses
+  avantages, le pipeline qu'apporte sa configuration prête, ce qui est fourni prêt à l'emploi (champs,
+  formulaire, calendrier, assistant IA), vos formules, **Réserver une démo** et **Voir le site de démo** ;
+- **Tarifs** avec vos formules, **Contact**, et une page d'atterrissage **Réserver une démo**.
+
+<Aside type="tip">
+  Créez d'abord les démos. Les pages de type renvoient vers les démos qui existent au moment où le
+  site web est créé ; pour une démo créée plus tard, ajoutez son lien aux boutons de cette page dans
+  l'éditeur.
+</Aside>
+
+Chaque page commence en brouillon : remplacez les textes par les vôtres (ou utilisez **Rédiger avec
+l'IA**), ajoutez des images, puis publiez. Mettez le site web sur votre propre domaine dans
+[Domaines](/fr/admin/domains/).

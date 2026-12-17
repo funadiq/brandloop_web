@@ -1,0 +1,71 @@
+---
+title: Iniciar un flujo de trabajo con un webhook
+description: Da a un flujo de trabajo de BrandLoop CRM su propia URL secreta, e inícialo desde un formulario web, n8n, Zapier o Make.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un flujo de trabajo con el disparador **Webhook recibido** obtiene su propia URL secreta. Cualquier
+sistema que pueda enviar un `POST` (un formulario web, n8n, Zapier, Make, tu propio código) puede
+iniciarlo. No hace falta clave de API: la propia URL es el secreto.
+
+## Configurarlo
+
+1. **Flujos de trabajo → Nuevo flujo de trabajo**, disparador **Webhook recibido**.
+2. Copia la URL de la configuración del disparador. Tiene el formato
+   `https://your-crm/api/v1/hooks/whk_…`.
+3. Añade los pasos y luego pulsa **Publicar**.
+
+## Enviar una solicitud
+
+```bash
+curl -X POST "https://your-crm.example.com/api/v1/hooks/whk_…" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sana@example.com","name":"Sana Malik","message":"Need a checkup"}'
+```
+
+Funcionan tanto los cuerpos JSON como los de formulario url-encoded, así que un formulario HTML
+sencillo puede enviar directamente a ella.
+
+## El contacto
+
+- El contacto se busca por **correo electrónico o teléfono**, o se crea (fuente `webhook`). Se
+  rellenan los nombres vacíos de un contacto conocido.
+- Las claves como `email`, `phone`, `mobile`, `name` y `first_name` se reconocen solas, también
+  cuando están anidadas. Para otras claves, elige el campo en la configuración del disparador: allí se
+  muestra la última solicitud recibida, incluso antes de publicar el flujo de trabajo.
+- Un cuerpo sin correo ni teléfono se rechaza.
+
+## Usar los datos en los pasos
+
+Cada campo del cuerpo es un campo de combinación en los pasos:
+
+```text
+{{payload.message}}
+{{payload.data.city}}
+```
+
+## Respuestas
+
+| Estado | Cuerpo | Significado |
+| --- | --- | --- |
+| `202` | `{"status":"started","contactId":"…","runId":"…"}` | El flujo de trabajo se inició |
+| `202` | `{"status":"skipped",…}` | No se inició, por ejemplo porque el contacto ya pasó por él y la reentrada está desactivada |
+| `409` | problem+json | El flujo de trabajo no está publicado |
+| `422` | problem+json | El cuerpo no tiene correo ni teléfono |
+| `429` | problem+json | Más de 120 solicitudes por minuto a esta URL |
+
+<Aside type="caution">
+  Mantén la URL en secreto. **Nueva URL** en la configuración del disparador la sustituye al momento;
+  la URL anterior deja de funcionar.
+</Aside>
+
+## Otras formas de iniciar un flujo de trabajo
+
+- Disparador **Manual**: añade un contacto desde la pestaña **Ejecuciones** del flujo de trabajo, o
+  con la API: `POST /api/v1/workflows/{id}/enroll` con `{"contactId": "…"}` y el permiso
+  `workflows:write`.
+- Disparadores integrados: contacto creado, etiqueta añadida, eventos de oportunidades, mensaje
+  recibido, formulario enviado, cita reservada o cancelada, comentario social recibido.

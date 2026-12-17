@@ -3,7 +3,7 @@
 import { navLinks } from './nav';
 import { localeOf, t, href as to } from '../i18n/ui';
 const locale = localeOf(Astro);
-const path = Astro.url.pathname.replace(/^\/(ur|ar)(?=\/)/, '');
+const path = Astro.url.pathname.replace(/^\/(ur|ar|fr|de|it|es)(?=\/)/, '');
 ---
 
 <nav class="header-links" aria-label={t(locale, 'nav.menu')}>
@@ -49,6 +49,27 @@ const path = Astro.url.pathname.replace(/^\/(ur|ar)(?=\/)/, '');
   }
   @media (max-width: 72rem) {
     .header-links .header-cta {
+      display: none;
+    }
+  }
+  /* French, German, Italian and Spanish labels are longer: drop the button sooner. */
+  @media (max-width: 82rem) {
+    :global(html:is([lang='fr'], [lang='de'], [lang='it'], [lang='es'])) .header-links .header-cta {
+      display: none;
+    }
+  }
+  /* Narrow screens: keep the logo whole; the sidebar and footer still have these links. */
+  @media (max-width: 64rem) {
+    .header-links {
+      gap: 0.85rem;
+    }
+    .header-links a[href$='/requirements/'],
+    .header-links a[href$='/contact/'] {
+      display: none;
+    }
+  }
+  @media (max-width: 56rem) {
+    .header-links a[href$='/features/'] {
       display: none;
     }
   }

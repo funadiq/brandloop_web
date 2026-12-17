@@ -1,0 +1,116 @@
+---
+title: Workflows
+description: Nachfassen in BrandLoop CRM automatisieren — ein Auslöser, eine Liste von Schritten, veröffentlicht und pro Kontakt nachverfolgt.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Ein **Workflow** führt Schritte selbstständig aus, wenn bei einem Kontakt etwas passiert. Zum
+Beispiel: *Wenn ein Kontakt erstellt wird, eine Willkommensnachricht senden, 2 Tage warten und dann
+eine Aufgabe hinzufügen, ihn anzurufen*. Workflows werden von Admins erstellt; alle sehen ihre
+Wirkung auf die Kontakte.
+
+## Einen Workflow erstellen
+
+1. **Workflows → Neuer Workflow** und geben Sie ihm einen Namen, zum Beispiel
+   *Neue Leads begrüßen*.
+2. Wählen Sie unter **Wenn dies passiert** den Auslöser.
+3. **Schritt hinzufügen** für jede Aktion, in der richtigen Reihenfolge. Verschieben Sie Schritte
+   nach Bedarf nach oben oder unten.
+4. **Veröffentlichen.** Der Workflow ist jetzt **Live**. **Pausieren** stoppt neue Durchläufe.
+
+Ein Workflow, der noch nicht bereit ist, zeigt die zu korrigierenden Schritte in Rot.
+
+### Auslöser
+
+| Auslöser | Optionen |
+| --- | --- |
+| Kontakt erstellt | |
+| Tag hinzugefügt | Ein Tag oder beliebiges Tag |
+| Deal erstellt, Deal-Phase geändert, Deal gewonnen, Deal verloren | Pipeline und Phase |
+| Nachricht empfangen | Kanal |
+| Formular gesendet | Ein Formular oder beliebig |
+| Termin gebucht, Termin abgesagt | Ein Kalender oder beliebig |
+| Social-Kommentar empfangen | Konto und Wörter, die der Kommentar enthält |
+| Rechnung bezahlt, Rechnung überfällig | Überfällig startet einmal pro Rechnung, am Tag nach dem Fälligkeitsdatum |
+| Angebot angenommen, Angebot abgelehnt | |
+| Zahlungslink bezahlt | Ein Zahlungslink oder beliebig |
+| Anfrage zu Eintrag, Buchung angefragt, Buchung bestätigt, Buchungsanfrage abgelehnt, Buchung storniert, Besichtigung gebucht | Eine Liste oder beliebig ([Details](/de/guide/listings/#automatisierung)) |
+| Webhook empfangen | Eine geheime URL, an die jedes System senden kann ([Details](/de/developers/inbound-webhooks/)) |
+| Manuell oder per API hinzugefügt | Über den Tab **Durchläufe** (**Kontakt hinzufügen**) oder die API |
+
+### Schritte
+
+| Gruppe | Schritte |
+| --- | --- |
+| Kommunikation | Nachricht senden, WhatsApp-Vorlage senden, Benutzer benachrichtigen |
+| Kontakt | Tag hinzufügen, Tag entfernen, Inhaber zuweisen, Notiz hinzufügen, Aufgabe hinzufügen |
+| Deals | Deal erstellen, Deal verschieben |
+| Zahlungen | Rechnung senden |
+| Ablauf | Bedingung (wenn / sonst), Warten (Minuten, Stunden oder Tage), Auf Antwort warten, Workflow stoppen, Webhook senden |
+
+Textfelder akzeptieren **Platzhalter**: Wählen Sie **Feld einfügen** oder tippen Sie zum Beispiel
+`{{contact.first_name}}`. Formulare und Webhooks bringen eigene Felder mit, etwa
+`{{payload.message}}`. Auslöser für Rechnungen, Angebote und Zahlungslinks fügen
+`{{invoice.number}}`, `{{invoice.total}}`, `{{invoice.due_amount}}`, `{{invoice.due_date}}`,
+`{{invoice.link}}`, `{{invoice.installment}}`, `{{quote.number}}`,
+`{{quote.total}}`, `{{quote.link}}` und `{{payment_link.title}}` hinzu. Auslöser für Einträge fügen
+`{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` sowie `{{request.date}}`,
+`{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` und weitere
+hinzu.
+
+**Rechnung senden** stellt dem Kontakt eine Rechnung: ein Produkt (oder Ihre eigene Beschreibung),
+Betrag und Währung, versendet per E-Mail und/oder WhatsApp mit den unter
+**Einstellungen → Zahlungen** festgelegten Nachrichten. Spätere Schritte können `{{invoice.link}}`
+verwenden. Siehe [Rechnungen](/de/guide/invoices/).
+
+**Nachricht senden** verschickt auch SMS: Wählen Sie einen SMS-Kanal. Eine Antwort mit **STOP** meldet
+den Kontakt von SMS ab, **START** meldet ihn wieder an.
+
+<Aside type="caution">
+  WhatsApp stellt freien Text nur innerhalb von 24 Stunden nach der letzten Nachricht des Kontakts
+  zu. Um Kontakte danach zu erreichen, verwenden Sie einen Schritt **WhatsApp-Vorlage senden**.
+</Aside>
+
+## Bedingungen, auf Antwort warten und stoppen
+
+- **Bedingung (wenn / sonst)** prüft bis zu 10 Bedingungen, von denen **alle** oder **eine beliebige**
+  zutreffen müssen. Danach führt sie ihre **Ja**- oder **Nein**-Schritte aus und fährt mit den
+  Schritten darunter fort. Eine Bedingung kann in einer anderen stehen, bis zu 3 Ebenen tief. Ein
+  Workflow hat insgesamt höchstens 100 Schritte.
+- **Auf Antwort warten** wartet bis zur eingestellten Zeit und fährt fort, sobald der Kontakt auf
+  einem beliebigen Kanal schreibt. Setzen Sie danach eine Bedingung
+  **Kontakt hat geantwortet ist Ja / Nein**, um zu entscheiden, was als Nächstes kommt.
+- **Workflow stoppen** beendet den Durchlauf an dieser Stelle.
+
+Eine Bedingung kann prüfen:
+
+- ein Tag;
+- E-Mail, Telefon, Name, Firma oder Quelle;
+- ein eigenes Feld;
+- eine Formularantwort oder ein Webhook-Feld, etwa `payload.budget`;
+- den Inhaber;
+- Pipeline, Phase, Status oder Wert des Deals (der Deal des Auslösers, sonst der neueste Deal des
+  Kontakts);
+- Kanal und Text der Nachricht;
+- ob der Kontakt geantwortet hat;
+- die Stunde oder den Wochentag, in der Zeitzone des Unterkontos.
+
+Regeln: **ist**, **ist nicht**, **enthält**, **ist leer**, **ist größer als** und **ist kleiner als**
+(für Zahlen und Daten). Ein Wert wie `price, qeemat` bedeutet einen beliebigen davon.
+
+## Durchläufe
+
+Der Tab **Durchläufe** listet jeden Kontakt auf, der den Workflow durchlaufen hat: in Bearbeitung,
+wartend (mit dem Zeitpunkt des nächsten Schritts), abgeschlossen oder fehlgeschlagen, mit einem
+Protokoll Schritt für Schritt. Das Protokoll zeigt, welchen Zweig ein Durchlauf genommen hat und
+welche Bedingungen zutrafen. Mit **Durchlauf stoppen** beenden Sie ihn für einen Kontakt.
+
+- Ein Kontakt durchläuft einen Workflow **einmal**, es sei denn, **Erneuten Eintritt erlauben** ist
+  in den Einstellungen des Workflows aktiviert (dann höchstens 10-mal pro Stunde).
+- Ein fehlgeschlagener Schritt stoppt diesen Durchlauf.
+- Kontakte, die sich abgemeldet haben, erhalten keine Nachrichten.
+- Das Bearbeiten eines Live-Workflows ändert laufende Durchläufe nicht: Jeder Durchlauf behält die
+  Schritte, mit denen er gestartet ist.

@@ -1,0 +1,46 @@
+---
+title: Moduli
+description: Crea moduli per contatti in BrandLoop CRM, condividili come link o incorporali in un sito web, e vedi ogni invio.
+sidebar:
+  order: 8
+---
+
+I **Moduli** (barra laterale) sono moduli per raccogliere contatti. Gli amministratori li creano;
+tutti nel sottoaccount vedono gli invii.
+
+## Crea un modulo (amministratori)
+
+Campi: testo breve e lungo, email, telefono, numero, data, menu a discesa, scelta singola e multipla,
+casella di consenso, caricamento file e campi nascosti di tracciamento.
+
+- **Più passaggi:** aggiungi **Nuovo passaggio (interruzione di pagina)** tra i campi. Ogni passaggio
+  compare in una pagina a sé con un titolo, una barra di avanzamento e i pulsanti **Avanti** /
+  **Indietro**, e le risposte vengono verificate passaggio per passaggio. Fino a 10 passaggi e 60
+  elementi. Un modulo senza passaggi è una sola pagina.
+- **Mostra solo se:** qualsiasi domanda o passaggio può essere mostrato solo se una risposta
+  precedente **è**, **non è**, **contiene**, **ha una risposta** o **non ha risposta**. Una domanda
+  non mostrata non è mai obbligatoria, e la sua risposta non viene salvata, quindi i workflow vedono
+  solo ciò che è stato mostrato.
+- I campi possono **compilare il contatto**: nome, email, telefono, azienda o un campo
+  personalizzato. Con un'email o un telefono, il contatto viene trovato o creato e riceve i **tag**
+  del modulo.
+- Scegli le persone da **avvisare** per ogni invio.
+
+## Condividilo
+
+- **Copia link:** ogni modulo ha una pagina pubblica su `/f/<link>`.
+- **Copia codice di incorporamento:** inserisce il modulo in qualsiasi sito web. Vedi
+  [Widget di chat e moduli incorporati](/it/developers/embeds/).
+
+Lo spam viene fermato senza CAPTCHA: un campo nascosto, limiti di frequenza e un piccolo controllo che
+il browser del visitatore risolve in background.
+
+## Invii
+
+- Una tabella di tutti gli invii; aprine uno per vedere le risposte, i file e la **Provenienza**
+  (pagina, referrer, campagna, clic su un annuncio).
+- I file caricati (immagini, PDF, Office, testo; fino a 25 MB) possono essere scaricati solo dallo
+  staff che ha effettuato l'accesso.
+- **Esporta** come CSV.
+- I workflow possono partire quando viene inviato un modulo, e usare ogni risposta come
+  `{{payload.<field name>}}`.

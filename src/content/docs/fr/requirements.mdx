@@ -1,0 +1,64 @@
+---
+title: Prérequis
+description: Ce qu’il faut pour faire fonctionner BrandLoop CRM — un VPS Linux avec Docker, un domaine, et vos propres clés pour les services que vous connectez.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop est auto-hébergé : il fonctionne sur un serveur que vous contrôlez. Le programme
+d’installation vérifie le serveur et met tout en place en une seule commande.
+
+## Serveur
+
+| | Minimum |
+| --- | --- |
+| Serveur | Un VPS Linux ou un serveur dédié avec accès root (Ubuntu ou Debian recommandés) |
+| Logiciel | Docker Engine avec le plugin Compose v2 |
+| CPU | 2 vCPU |
+| Mémoire | 4 Go |
+| Disque | 20 Go libres |
+| Réseau | Ports 80 et 443 libres (BrandLoop obtient et renouvelle lui-même le certificat HTTPS) |
+| Domaine | Un domaine ou sous-domaine dont l’enregistrement A DNS pointe vers le serveur |
+
+<Aside type="caution" title="Un VPS, pas un hébergement mutualisé">
+  BrandLoop a besoin de son propre VPS (ou serveur dédié) avec accès root. Un hébergement web
+  mutualisé, comme un compte d’hébergement cPanel, ne peut pas l’exécuter. Un VPS neuf avec seulement
+  Docker installé est la configuration la plus simple et celle que nous recommandons.
+</Aside>
+
+Les certificats HTTPS sont créés et renouvelés automatiquement. La base de données, le cache et le
+processus d’arrière-plan fonctionnent tous dans Docker sur le même serveur.
+
+## E-mail pour le système
+
+Les réinitialisations de mot de passe, les invitations et les alertes nécessitent une boîte SMTP, par
+exemple `noreply@your-domain` chez votre hébergeur de messagerie. Envoyez depuis une adresse du même
+domaine que le serveur de messagerie, sinon les serveurs destinataires risquent de classer l’e-mail en
+spam.
+
+## Vos propres clés (BYOK)
+
+BrandLoop ne revend aucun service payant. Chaque service que vous souhaitez utiliser est connecté avec
+votre propre compte, et vous payez directement le fournisseur. Les clés sont stockées chiffrées sur
+votre serveur.
+
+| Pour utiliser | Il vous faut |
+| --- | --- |
+| Boîte de réception, modèles et campagnes WhatsApp | Une application Meta avec WhatsApp Cloud API et un numéro de téléphone |
+| Facebook et Instagram (posts, commentaires, messages privés) | Une application Meta avec Facebook Login for Business, validée par App Review pour de vrais clients |
+| Canaux e-mail | Une boîte IMAP et SMTP pour chaque adresse |
+| Assistant IA | Une clé pour Claude ou toute API compatible OpenAI (ou votre propre serveur Ollama) |
+| Rapport Google Analytics 4 | Un compte de service Google Cloud gratuit avec un accès Lecteur à la propriété |
+| Sauvegardes externes (facultatif) | Google Drive, un serveur SFTP ou un stockage compatible S3 |
+
+Rien n’est obligatoire dès le premier jour : commencez par les contacts, les pipelines, le chat web,
+les formulaires et les réservations, et connectez les canaux quand vous êtes prêt. Consultez les
+[guides de configuration](/fr/setup/) de chaque service.
+
+Prêt ? Voir [Installation](/fr/install/).
+
+## Navigateurs
+
+Le tableau de bord fonctionne avec les versions actuelles de Chrome, Edge, Firefox et Safari, sur
+ordinateur et sur mobile. Il peut être installé comme une application, et les notifications push
+fonctionnent sur iPhone et iPad à partir d’iOS 16.4 une fois ajouté à l’écran d’accueil.

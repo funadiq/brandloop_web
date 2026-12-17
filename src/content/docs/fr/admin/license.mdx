@@ -1,0 +1,84 @@
+---
+title: Licence
+description: Activer, vérifier et déplacer une licence BrandLoop CRM ; ce qui se passe à la fin d'un essai ou d'un abonnement.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Chaque installation a besoin d'une clé de licence, de la forme `BL-XXXX-XXXX-XXXX-XXXX`. Vous la
+recevez par e-mail après l'achat. Une nouvelle installation fonctionne en **essai de 14 jours** avec
+les limites Starter (3 comptes clients) jusqu'à l'activation d'une clé.
+
+## Activer une clé
+
+- Dans **Paramètres → Licence** (propriétaire de l'agence) : saisissez la clé et appuyez sur
+  **Activer**, ou
+- sur le serveur : `sudo brandloop license activate BL-…`, ou
+- à l'installation : `install.sh --license BL-…`.
+
+Le serveur de licences lie la clé au domaine de l'installation. Une clé fonctionne sur un domaine de
+production (plus si votre formule le prévoit). Les domaines de préproduction et locaux (`localhost`,
+`*.test`, `*.local`, adresses IP, sous-domaines `staging.`, `dev.` ou `test.`) sont des extras
+gratuits, jusqu'à 3.
+
+La page Licence affiche la formule et le type, le titulaire de la licence, le domaine, les comptes
+clients utilisés, la date de fin des mises à jour (« updates until ») (et pour les abonnements la date
+« payé jusqu'au »), ainsi que la dernière vérification.
+
+## Vérification quotidienne
+
+L'installation contacte le serveur de licences environ une fois par jour. Chaque réponse est signée et
+valable 30 jours : BrandLoop continue donc de fonctionner quand le serveur de licences est
+injoignable. Après une semaine sans réponse, le propriétaire est averti ; vérifiez que le serveur peut
+accéder à Internet. **Vérifier maintenant** sur la page Licence (ou `brandloop license check`) lance
+la vérification immédiatement.
+
+## Quand la licence n'est pas active
+
+Si l'essai se termine, si la clé est révoquée ou déplacée, ou s'il n'y a eu aucune vérification depuis
+30 jours :
+
+- **tout continue de fonctionner :** contacts, boîte de réception, workflows et envois ;
+- **la création de comptes clients et les mises à jour s'arrêtent ;**
+- le propriétaire voit une bannière et reçoit une notification.
+
+## Abonnements (annuels et mensuels)
+
+La page Licence affiche la date « payé jusqu'au ».
+
+- **Période de grâce :** pendant 7 jours après cette date, tout continue de fonctionner ; les
+  propriétaires reçoivent une notification et voient une bannière jaune.
+- **Lecture seule :** après les jours de grâce, l'équipe et les clés API peuvent se connecter,
+  consulter et exporter, mais sans rien modifier, et tout le monde voit une bannière rouge. Les messages
+  entrants, les réponses aux formulaires et les réservations sont toujours enregistrés. Rien ne sort :
+  les messages et les publications sociales attendent et partent après le renouvellement ; les
+  workflows, campagnes et rappels sont en pause ; l'assistant IA ne répond pas.
+- **Fonctionne toujours en lecture seule :** le profil et la sécurité de chaque utilisateur, la
+  licence, les sauvegardes et les mises à jour.
+- **Renouvellement :** une fois votre abonnement renouvelé de notre côté, appuyez sur **Vérifier
+  maintenant** ; la lecture seule est levée immédiatement.
+
+La date de fin fait partie de la licence signée : elle s'applique donc aussi hors ligne.
+
+## Licences à vie et mises à jour
+
+Une licence à vie n'expire jamais. Elle inclut toutes les versions publiées jusqu'à sa date de fin des
+mises à jour (6 mois après l'achat sauf mention contraire dans votre formule). Après cette date, vous
+conservez ce que vous avez et recevez encore les correctifs de sécurité de votre branche de version
+pendant 18 mois après la première publication de cette branche. Les nouvelles fonctionnalités
+nécessitent un renouvellement. Voir [Mises à jour](/fr/admin/updates/).
+
+## Passer à un autre serveur ou domaine
+
+1. Sur l'ancien serveur : **Désactiver** sur la page Licence, ou `sudo brandloop license deactivate`.
+2. Sur le nouveau serveur : activez la même clé.
+
+Un serveur restauré à partir d'une sauvegarde **sur le même domaine** reprend la licence
+automatiquement.
+
+<Aside>
+  Le passage de Starter à Agency ou Unlimited, ou l'ajout de domaines, se fait de notre côté :
+  [contactez-nous](/fr/contact/), puis appuyez sur **Vérifier maintenant**.
+</Aside>

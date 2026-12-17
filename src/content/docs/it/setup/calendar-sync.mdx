@@ -1,0 +1,79 @@
+---
+title: Sincronizzazione calendario (Google e Outlook)
+description: Sincronizzazione bidirezionale tra le prenotazioni di BrandLoop CRM e i calendari Google o Outlook dei membri del team.
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+I membri del team possono collegare il proprio calendario **Google Calendar** o **Outlook**:
+
+- **Orari occupati:** quando un calendario di prenotazione ha un host, gli orari occupati dell'host nei
+  suoi calendari collegati bloccano gli slot nella pagina di prenotazione e per l'agente IA. Gli
+  eventi segnati come liberi non bloccano. Lo staff può comunque prenotare sopra di essi.
+- **Prenotazioni:** ogni prenotazione di cui un membro è host viene aggiunta come evento al calendario
+  scelto (titolo, dati del contatto, note, luogo). Spostare, annullare, segnare come completata o
+  modificare le note aggiorna o rimuove l'evento.
+
+Il proprietario dell'agenzia configura le app una volta; poi ogni membro collega il proprio calendario.
+
+## 1. Creare le app (proprietario dell'agenzia)
+
+L'agenzia usa la **propria** app Google e/o Microsoft. Configurane una o entrambe.
+
+In BrandLoop, apri **Impostazioni → Agenzia → App di sincronizzazione calendario**. Ogni app mostra il
+suo **URI di reindirizzamento**:
+
+| App | URI di reindirizzamento |
+| --- | --- |
+| Google | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/google/callback` |
+| Microsoft | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/microsoft/callback` |
+
+### Google
+
+<Steps>
+
+1. In Google Cloud, crea un client OAuth per un'applicazione web.
+2. Aggiungi l'URI di reindirizzamento Google mostrato in BrandLoop.
+3. Richiedi gli scope `calendar.readonly` e `calendar.events`.
+4. Incolla il **client ID** e il **client secret** in **App di sincronizzazione calendario** e salva.
+
+</Steps>
+
+### Microsoft (Outlook)
+
+<Steps>
+
+1. In Microsoft Entra (Azure), registra un'app e aggiungi l'URI di reindirizzamento Microsoft mostrato
+   in BrandLoop.
+2. Aggiungi le autorizzazioni delegate `Calendars.ReadWrite`, `User.Read`, `offline_access`, `openid`
+   ed `email`.
+3. Incolla il **client ID**, il **client secret** e la **directory** in **App di sincronizzazione
+   calendario** e salva.
+
+</Steps>
+
+<Aside>
+  L'app Google viene usata anche per collegare
+  [Google Business Profile](/it/setup/linkedin-google-business/) nel planner social.
+</Aside>
+
+## 2. Collegare un calendario (ogni membro)
+
+<Steps>
+
+1. Apri **Impostazioni → Profilo → Calendari collegati**.
+2. Fai clic su **Collega Google Calendar** o **Collega Outlook** e accedi.
+3. Scegli in quale calendario vanno le prenotazioni (o nessuno), e quali calendari vengono controllati
+   per i conflitti.
+
+</Steps>
+
+Un collegamento appartiene all'utente, quindi vale in ogni sottoaccount in cui è host di un
+calendario. I token sono conservati crittografati.
+
+- Un accesso che smette di funzionare viene segnato con **Ricollega**.
+- Scollegare lascia gli eventi già aggiunti.
+- Un calendario che non può essere letto viene saltato, così la pagina di prenotazione continua a
+  funzionare.

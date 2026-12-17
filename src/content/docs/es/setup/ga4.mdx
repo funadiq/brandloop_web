@@ -1,0 +1,47 @@
+---
+title: Google Analytics 4
+description: Muestra las visitas al sitio web de GA4 junto a tus leads en BrandLoop CRM, con una cuenta de servicio de Google gratuita de solo lectura.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+La pestaña **Sitio web** de la página **Enlaces** muestra las visitas de GA4 junto a los leads que
+BrandLoop recibe de formularios, páginas de reserva y chat. Cada subcuenta usa su propia **cuenta de
+servicio** de Google: gratuita, de solo lectura, sin inicio de sesión en Google ni verificación de
+app.
+
+<Steps>
+
+1. En **Google Cloud Console**, elige o crea un proyecto y activa en él la **Google Analytics Data
+   API**.
+
+2. En **IAM & Admin → Service accounts**, crea una cuenta de servicio. Ábrela, ve a **Keys → Add key
+   → Create new key**, elige **JSON** y descarga el archivo.
+
+3. En **GA4 → Admin → Property access management**, añade la dirección de correo de la cuenta de
+   servicio (termina en `iam.gserviceaccount.com`) como **Viewer**.
+
+4. Anota el **Property ID** (un número) de **GA4 → Admin → Property details**.
+
+5. En BrandLoop, como administrador de la subcuenta: **Enlaces → Sitio web**. Introduce el ID de
+   propiedad y sube el archivo de clave.
+
+</Steps>
+
+BrandLoop comprueba la clave y la propiedad con un pequeño informe, guarda la clave cifrada y lee los
+últimos 90 días. Después vuelve a leer los últimos 3 días cada 6 horas, porque GA4 todavía los
+modifica.
+
+## Cómo se asocian los leads
+
+Los leads se asocian a las filas de GA4 por los valores UTM de su primera visita (fuente, medio,
+campaña). Un clic de Google Ads sin valores UTM cuenta como `google / cpc`. Usa valores UTM en tus
+enlaces (los enlaces cortos de BrandLoop pueden añadirlos) para obtener la mejor asociación.
+
+## Si deja de funcionar
+
+Si la lectura se detiene (clave eliminada, acceso retirado), la pestaña muestra el motivo y los
+administradores reciben el aviso *Google Analytics dejó de leer datos*. Corrige el acceso en Google o
+sube una clave nueva.

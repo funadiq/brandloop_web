@@ -1,0 +1,48 @@
+---
+title: Google Analytics 4
+description: Affichez les visites GA4 de votre site web à côté de vos prospects dans BrandLoop CRM, avec un compte de service Google gratuit en lecture seule.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+L’onglet **Site web** de la page **Liens** affiche les visites GA4 à côté des prospects que BrandLoop
+reçoit des formulaires, des pages de réservation et du chat. Chaque compte client utilise son propre
+**compte de service** Google : gratuit, en lecture seule, sans connexion Google ni validation
+d’application.
+
+<Steps>
+
+1. Dans **Google Cloud Console**, choisissez ou créez un projet et activez la **Google Analytics Data
+   API** pour celui-ci.
+
+2. Sous **IAM & Admin → Service accounts**, créez un compte de service. Ouvrez-le, allez dans
+   **Keys → Add key → Create new key**, choisissez **JSON** et téléchargez le fichier.
+
+3. Dans **GA4 → Admin → Property access management**, ajoutez l’adresse e-mail du compte de service
+   (elle se termine par `iam.gserviceaccount.com`) avec le rôle **Viewer**.
+
+4. Notez le **Property ID** (un nombre) indiqué dans **GA4 → Admin → Property details**.
+
+5. Dans BrandLoop, en tant qu’administrateur du compte client : **Liens → Site web**. Saisissez le
+   Property ID et importez le fichier de clé.
+
+</Steps>
+
+BrandLoop vérifie la clé et la propriété avec un petit rapport, stocke la clé chiffrée et lit les
+90 derniers jours. Ensuite, il relit les 3 derniers jours toutes les 6 heures, car GA4 les modifie
+encore.
+
+## Comment les prospects sont rapprochés
+
+Les prospects sont rapprochés des lignes GA4 grâce aux valeurs UTM de leur première visite (source,
+support, campagne). Un clic Google Ads sans valeurs UTM compte comme `google / cpc`. Utilisez des
+valeurs UTM sur vos liens (les liens courts de BrandLoop peuvent les ajouter) pour un meilleur
+rapprochement.
+
+## En cas d’arrêt
+
+Si la lecture s’arrête (clé supprimée, accès retiré), l’onglet en indique la raison et les
+administrateurs reçoivent une alerte *Google Analytics ne se lit plus*. Corrigez l’accès dans Google,
+ou importez une nouvelle clé.

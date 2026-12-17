@@ -1,0 +1,63 @@
+---
+title: LinkedIn y Perfil de Empresa de Google
+description: Configura la app de LinkedIn de la agencia y el acceso al Perfil de Empresa de Google para el planificador social de BrandLoop.
+sidebar:
+  order: 3.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Además de Facebook e Instagram, el planificador social publica en **LinkedIn** (perfiles personales y
+páginas de empresa) y en el **Perfil de Empresa de Google** (ubicaciones del negocio), y recoge sus
+comentarios y reseñas. El propietario de la agencia configura las apps una vez; después, cada
+subcuenta conecta sus propias cuentas.
+
+## App de LinkedIn (propietario de la agencia)
+
+<Steps>
+
+1. En **linkedin.com/developers**, crea una app para la agencia.
+2. Añade los productos **Sign In with LinkedIn using OpenID Connect** y **Share on LinkedIn**. Con
+   ellos basta para los perfiles personales.
+3. En BrandLoop, abre **Configuración → Agencia**. La tarjeta **App de LinkedIn** muestra la **URL de
+   redirección** y los permisos solicitados. Añade la URL de redirección a la app de LinkedIn.
+4. Pega el **Client ID** y el **Client secret** de la app en la tarjeta y guarda.
+5. Para las páginas de empresa, solicita la **Community Management API** en LinkedIn. Cuando LinkedIn
+   haya aprobado la app, activa **Páginas de empresa** en la tarjeta.
+
+</Steps>
+
+## Perfil de Empresa de Google (propietario de la agencia)
+
+El Perfil de Empresa de Google inicia sesión con la app de Google de la agencia de la
+[sincronización de calendarios](/es/setup/calendar-sync/). Configura primero esa app.
+
+<Steps>
+
+1. En Google Cloud, activa las **Business Profile APIs** para esa app. Google debe aprobar antes el
+   acceso.
+2. Añade la **URL de redirección de Google** que se muestra en la tarjeta de LinkedIn en
+   **Configuración → Agencia** (`/api/v1/social/oauth/google/callback`) a los URI de redirección de la
+   app.
+
+</Steps>
+
+## Conectar cuentas (administradores de la subcuenta)
+
+En **Redes sociales → Cuentas** hay un botón de conexión por cada app configurada.
+
+- **LinkedIn** lista tu perfil y las páginas de empresa que administras.
+- **Google** lista las ubicaciones del negocio.
+
+Elige las que usa esta subcuenta.
+
+## Tokens y reconexión
+
+Los tokens se guardan cifrados y se renuevan antes de caducar. Los tokens de LinkedIn sin token de
+actualización duran **60 días**; después, la cuenta pide **Reconectar**.
+
+<Aside>
+  LinkedIn y el Perfil de Empresa de Google solo admiten publicaciones en el feed (sin reels ni
+  historias). Los perfiles personales de LinkedIn no dan cifras de las publicaciones ni comentarios;
+  las páginas de empresa, sí.
+</Aside>

@@ -1,0 +1,123 @@
+---
+title: "Avanzado: detrás de otro servidor web"
+description: Opcional. Instala BrandLoop CRM en un servidor donde Apache, Nginx o un panel de hosting ya usan los puertos 80 y 443.
+sidebar:
+  label: "Avanzado: otro servidor web"
+  order: 9
+  badge:
+    text: Opcional
+    variant: note
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**La mayoría de las instalaciones no necesitan esta página.** La configuración recomendada es un VPS
+que ejecute solo BrandLoop: consulta [Instalar en un servidor](/es/install/server/).
+
+Esta página es solo para un servidor que además debe mantener otro servidor web (Apache, Nginx o un
+panel de hosting como cPanel/WHM o Plesk) en los puertos 80 y 443. BrandLoop se ejecuta entonces
+detrás de él. BrandLoop escucha en un puerto local (`127.0.0.1:<port>`, HTTP simple) y el servidor
+web de delante reenvía tu dominio a ese puerto y conserva el certificado HTTPS (AutoSSL, Let's
+Encrypt).
+
+<Aside>
+  Esto sigue requiriendo acceso root al servidor. Las cuentas de hosting compartido no pueden ejecutar
+  BrandLoop.
+</Aside>
+
+## 1. Instalar con un puerto local
+
+Elige un puerto libre (`ss -ltn` lista los puertos en uso), por ejemplo `18080`:
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --behind-proxy 18080 --memory 8 --cpus 4
+```
+
+- `--behind-proxy <port>`: BrandLoop responde solo en `127.0.0.1:<port>`. No se pide ningún correo
+  para el certificado: el servidor web de delante tiene el certificado. La base de datos y la caché
+  siguen sin publicar ningún puerto.
+- `--memory <GB>` (al menos 3): en un servidor compartido con otros sitios, limita la memoria de
+  BrandLoop. Se reparte entre los contenedores: base de datos 35 %, worker 30 %, API 15 %, panel 10 %,
+  caché 10 %.
+- `--cpus <n>`: cada contenedor usa como máximo este número de CPU.
+
+Estas opciones se guardan en `.env` (`BRANDLOOP_PROXY_PORT`, `BRANDLOOP_MEMORY_GB`, `BRANDLOOP_CPUS`),
+así que las nuevas ejecuciones y las actualizaciones las conservan.
+
+## 2a. Nginx
+
+En el bloque `server` HTTPS del dominio:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:18080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 300s;
+    client_max_body_size 100m;
+}
+```
+
+Después recarga Nginx (`nginx -t && systemctl reload nginx`). En Plesk u otro panel, pon el reenvío
+en el lugar que el panel reserva para la configuración propia de Apache o Nginx del dominio.
+
+## 2b. Apache (cPanel/WHM)
+
+<Steps>
+
+1. En cPanel, crea el dominio o subdominio para que AutoSSL le dé un certificado.
+
+2. Asegúrate de que Apache tiene `mod_proxy`, `mod_proxy_http`, `mod_proxy_wstunnel` y `mod_headers`
+   (WHM → EasyApache 4).
+
+3. Crea un archivo include para el host virtual HTTPS del dominio, en
+   `/etc/apache2/conf.d/userdata/ssl/2_4/<cpanel user>/<domain>/brandloop.conf`:
+
+   ```apache
+   ProxyPreserveHost On
+   RequestHeader set X-Forwarded-Proto "https"
+   ProxyPass        /.well-known/ !
+   ProxyPass        / http://127.0.0.1:18080/ upgrade=websocket timeout=300
+   ProxyPassReverse / http://127.0.0.1:18080/
+   ```
+
+4. Reconstruye y recarga Apache:
+
+   ```bash
+   /scripts/rebuildhttpdconf && /scripts/restartsrv_httpd --graceful
+   ```
+
+</Steps>
+
+- `/.well-known/` se queda en Apache para que AutoSSL pueda renovar el certificado.
+- `upgrade=websocket` transporta la bandeja de entrada en vivo; el tiempo de espera largo permite que
+  terminen las descargas de copias de seguridad grandes.
+- Para redirigir HTTP simple a HTTPS, añade `Redirect permanent / https://<domain>/` en la misma
+  carpeta bajo `std/` en lugar de `ssl/`.
+
+### Subidas grandes
+
+Importar una subcuenta grande (**Configuración → Subcuentas → Importar**, consulta
+[Mover una subcuenta](/es/admin/moving-sub-accounts/)) envía todo el archivo de exportación en una
+sola subida. Aumenta `client_max_body_size` en el bloque de Nginx anterior (por ejemplo `2g`), o en
+Apache pon `LimitRequestBody 0` (sin límite) o un tamaño en bytes en el mismo archivo include.
+
+### Cortafuegos CSF (cPanel)
+
+CSF rechaza las conexiones del servidor hacia sí mismo en puertos que no están en `TCP_OUT`, y Docker
+llega a BrandLoop de esa forma. Añade el puerto a `TCP_OUT` en `/etc/csf/csf.conf` y ejecuta
+`csf -r`. Esto no abre nada a internet. El instalador avisa cuando detecta que falta el puerto.
+
+## 3. Comprobar
+
+```bash
+brandloop doctor
+```
+
+Comprueba tanto el puerto local como el HTTPS a través del servidor web de delante. Cuando ambos
+están bien, abre `https://crm.example.com/setup` y continúa con
+[Después de instalar](/es/install/first-setup/).

@@ -1,0 +1,71 @@
+---
+title: Démarrer un workflow par webhook
+description: Donnez à un workflow BrandLoop CRM sa propre URL secrète, et démarrez-le depuis un formulaire de site web, n8n, Zapier ou Make.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un workflow avec le déclencheur **Webhook reçu** obtient sa propre URL secrète. Tout système capable
+d'envoyer un `POST` (un formulaire de site web, n8n, Zapier, Make, votre propre code) peut le démarrer.
+Aucune clé API n'est nécessaire : l'URL elle-même est le secret.
+
+## Le configurer
+
+1. **Workflows → Nouveau workflow**, déclencheur **Webhook reçu**.
+2. Copiez l'URL depuis les paramètres du déclencheur. Elle ressemble à
+   `https://your-crm/api/v1/hooks/whk_…`.
+3. Ajoutez les étapes, puis **Publier**.
+
+## Envoyer une requête
+
+```bash
+curl -X POST "https://your-crm.example.com/api/v1/hooks/whk_…" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sana@example.com","name":"Sana Malik","message":"Need a checkup"}'
+```
+
+Les corps JSON et url-encoded fonctionnent tous les deux : un simple formulaire HTML peut donc y
+poster directement.
+
+## Le contact
+
+- Le contact est retrouvé par **e-mail ou téléphone**, ou créé (source `webhook`). Les noms vides d'un
+  contact connu sont complétés.
+- Les clés comme `email`, `phone`, `mobile`, `name` et `first_name` sont reconnues automatiquement,
+  même imbriquées. Pour les autres clés, choisissez le champ dans les paramètres du déclencheur : la
+  dernière requête reçue y est affichée, même avant la publication du workflow.
+- Un corps sans e-mail ni téléphone est refusé.
+
+## Utiliser les données dans les étapes
+
+Chaque champ du corps est un champ de fusion dans les étapes :
+
+```text
+{{payload.message}}
+{{payload.data.city}}
+```
+
+## Réponses
+
+| Statut | Corps | Signification |
+| --- | --- | --- |
+| `202` | `{"status":"started","contactId":"…","runId":"…"}` | Le workflow a démarré |
+| `202` | `{"status":"skipped",…}` | Non démarré, par exemple parce que le contact l'a déjà parcouru et que la réentrée est désactivée |
+| `409` | problem+json | Le workflow n'est pas publié |
+| `422` | problem+json | Le corps n'a ni e-mail ni téléphone |
+| `429` | problem+json | Plus de 120 requêtes par minute vers cette URL |
+
+<Aside type="caution">
+  Gardez l'URL secrète. **Nouvelle URL** dans les paramètres du déclencheur la remplace immédiatement ;
+  l'ancienne URL cesse de fonctionner.
+</Aside>
+
+## Autres façons de démarrer un workflow
+
+- Déclencheur **Manuelle** : ajoutez un contact depuis l'onglet **Exécutions** du workflow, ou avec
+  l'API : `POST /api/v1/workflows/{id}/enroll` avec `{"contactId": "…"}` et la portée
+  `workflows:write`.
+- Déclencheurs intégrés : contact créé, tag ajouté, événements d'opportunité, message reçu, formulaire
+  envoyé, rendez-vous réservé ou annulé, commentaire social reçu.

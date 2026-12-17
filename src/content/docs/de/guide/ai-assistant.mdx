@@ -1,0 +1,62 @@
+---
+title: KI-Assistent
+description: Lassen Sie den KI-Assistenten von BrandLoop CRM Kunden aus Ihrer Wissensdatenbank antworten, Termine buchen und an das Team übergeben.
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Der **KI-Assistent** (Seitenleiste, Admins) beantwortet Kundenanfragen im Posteingang anhand des eigenen
+Wissens des Unterkontos und übergibt die Unterhaltung an das Team, wenn es angebracht ist. Er verwendet
+Ihren eigenen KI-Schlüssel; siehe [KI-Schlüssel](/de/setup/ai/).
+
+## Einrichten
+
+1. **KI-Dienste:** Fügen Sie einen Claude- oder OpenAI-kompatiblen Dienst hinzu oder verwenden Sie
+   einen, den die Agentur teilt.
+2. **Wissen:** Fügen Sie hinzu, woraus der Assistent antworten darf: Text, Fragen und Antworten sowie
+   Dateien (PDF mit Text, TXT, Markdown, bis 10 MB).
+3. **Automatische Antworten:** Wählen Sie die Kanäle, auf denen er antwortet. Er wartet einen Moment,
+   damit eine Reihe von Nachrichten eine einzige Antwort erhält, und ein Tageslimit pro Unterhaltung
+   verhindert Schleifen.
+4. **Übergabenachricht:** was er sagt, wenn er die Unterhaltung an eine Person übergibt.
+5. **Testen** chattet mit dem Assistenten ohne echten Kunden.
+
+## Übergabe
+
+Der Assistent stoppt, sendet Ihre Übergabenachricht und benachrichtigt das Team, wenn:
+
+- der Kunde nach einer Person fragt;
+- die Antwort nicht in der Wissensdatenbank steht;
+- das Tageslimit oder das monatliche Token-Limit erreicht ist;
+- der KI-Dienst ausfällt.
+
+Auch eine Antwort eines Mitarbeiters pausiert ihn für diese Unterhaltung. **KI antworten lassen** im
+Posteingang schaltet ihn wieder ein.
+
+## Aktionen
+
+Im Tab **Aktionen**, jede einzeln eingeschaltet, mit einer „Wann“-Regel:
+
+- **Termine buchen** in den Kalendern, die Sie wählen (höchstens zwei KI-Buchungen pro Kunde und Tag);
+- **Tags hinzufügen** aus Ihrer eigenen Liste;
+- **Deals verschieben** in Stufen aus Ihrer eigenen Liste.
+
+Jede Aktion erscheint unter **Aktivität** und in der Zeitleiste des Kontakts als „KI-Assistent“. Unter
+**Testen** werden Aktionen nur simuliert.
+
+## Entwürfe für das Team
+
+Der Button **✨** im Posteingang füllt das Antwortfeld mit einer vorgeschlagenen Antwort. Nichts wird
+gesendet, bis eine Person auf Senden drückt.
+
+## Nutzung
+
+Der Tab **Nutzung** zeigt Tokens, geschätzte Kosten, Durchläufe pro Tag, Art und Modell. **Aktivität**
+zeigt jeden Durchlauf mit Modell, Tokens und Zeit.
+
+<Aside>
+  Die Agentur kann pro Unterkonto ein monatliches Token-Limit festlegen. Am Limit übergibt der
+  Assistent Unterhaltungen an das Team, und Admins werden bei 80 % und 100 % informiert.
+</Aside>

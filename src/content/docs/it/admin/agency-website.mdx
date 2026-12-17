@@ -1,0 +1,100 @@
+---
+title: Il sito web della tua agenzia
+description: Vendi il tuo CRM con BrandLoop CRM stesso — un sito web con una pagina per ogni tipo di attività, i tuoi piani con i prezzi aggiornati, siti demo e una pagina per prenotare una demo, con i contatti che arrivano nella tua attività.
+sidebar:
+  order: 3.2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Puoi vendere il tuo CRM con BrandLoop stesso. Il tuo sito web funziona in uno dei tuoi sottoaccount,
+l'**attività propria dell'agenzia**, quindi i suoi contatti, le chiamate demo e la pipeline sono dove
+lavori già. Può mostrare i tuoi [piani di fatturazione](/it/admin/billing/) con i prezzi aggiornati,
+una pagina per ogni [tipo di attività](/it/admin/business-types/) e un sito demo per ogni tipo.
+
+## 1. Scegli l'attività propria dell'agenzia
+
+Solo il **Titolare dell'agenzia** può farlo.
+
+1. Aggiungi un sottoaccount per la tua agenzia se non ne hai ancora uno (come tipo va bene
+   **Altro**), vedi [Sottoaccount](/it/admin/sub-accounts/).
+2. **Impostazioni → Sottoaccount**, poi **Attività propria dell'agenzia** sulla sua riga.
+3. Lascia selezionato **Aggiungi anche la configurazione pronta dell'agenzia** per aggiungere:
+   - una pipeline **Clienti**: Nuovo contatto → Demo prenotata → Proposta inviata → Vinta / Persa;
+   - campi per il tipo di attività, l'azienda e la dimensione del team;
+   - un modulo **Prenota una demo** che chiede il tipo di attività (un elenco da cui scegliere);
+   - un calendario di prenotazione **Chiamata demo** (30 minuti);
+   - workflow come **bozze** e un agente IA "Assistente vendite", **disattivato**, istruito a non
+     promettere mai funzioni, prezzi o sconti che non siano scritti.
+
+Gli elementi con lo stesso nome vengono saltati. La riga mostra poi **Dell'agenzia**.
+
+Solo un'attività può essere quella propria dell'agenzia: sceglierne un'altra la sposta lì. **Non è l'attività propria
+dell'agenzia** la rimuove, e i suoi siti web smettono di mostrare i tuoi piani. Anche eliminare
+l'attività la rimuove.
+
+## 2. Mostra i tuoi piani sul sito web
+
+1. **Impostazioni → Fatturazione → Piani**, apri un piano e attiva **Mostra sul sito web**. L'elenco
+   lo segna con "(sul sito web)".
+2. In un sito web dell'attività propria dell'agenzia, aggiungi una sezione **Prezzi** (o aprine una)
+   e imposta **Prezzi da** su **Piani dell'agenzia**.
+3. Facoltativamente scegli un piano da **evidenziare** e un **pulsante** per ogni piano, ad esempio
+   "Prenota una demo" che porta a `/contact`.
+
+Le schede mostrano per ogni piano nome, prezzo, mese o anno, giorni di prova e costo di attivazione,
+dal più economico, fino a sei. I piani archiviati non compaiono mai. Quando cambi un prezzo in
+Fatturazione, il sito web cambia con esso.
+
+Quando le attività possono [registrarsi da sole](/it/admin/billing/#registrazione-autonoma), il
+pulsante di ogni piano apre la tua pagina di registrazione con quel piano già scelto (**Per
+iniziare** se la sezione non ha un pulsante), e i giorni di prova compaiono solo quando le prove
+gratuite iniziano senza pagamento.
+
+<Aside type="caution">
+  I tuoi piani compaiono solo nei siti web dell'attività propria dell'agenzia. In qualsiasi altra
+  attività la scelta **Piani dell'agenzia** non è disponibile, e una sezione impostata così resta
+  nascosta.
+</Aside>
+
+**Scritti qui** mantiene il vecchio metodo: piani che scrivi tu stesso nella sezione.
+
+## 3. Crea i siti demo
+
+Le demo permettono a un cliente di vedere cosa ottiene il suo tipo di attività.
+
+1. Passa all'attività propria dell'agenzia e apri **Siti web → Siti demo**.
+2. Seleziona i tipi che vuoi (tutti e otto sono selezionati) e **Crea**.
+
+Ogni demo è un sito web **pubblicato** dal modello di quel tipo, su `/p/demo-<kind>` nel tuo dominio,
+ad esempio `/p/demo-clinic` o `/p/demo-real-estate`. Il piè di pagina dice che nomi, prezzi e
+immagini sono esempi. Modifica qualsiasi demo nell'editor come ogni altro sito web.
+
+- Le demo **non hanno elenchi** (immobili, tour, corsi): un elenco appartiene a tutta l'attività e
+  comparirebbe anche sul tuo sito web reale.
+- Le demo **non hanno prenotazioni**: i visitatori scrivono tramite un modulo **Richiesta demo**, e
+  ogni contatto che ne arriva riceve il tag `demo`, così i contatti demo non si mescolano mai con
+  quelli reali.
+- Un tipo che ha già la sua demo viene saltato, così come uno il cui indirizzo è usato da un'altra
+  attività. Un'attività può avere 10 siti web; oltre questo numero il resto viene saltato e la
+  finestra lo indica.
+
+## 4. Costruisci il sito "Vendi il tuo CRM"
+
+**Siti web → Nuovo sito web**, poi il modello **Vendi il tuo CRM** (disponibile solo nell'attività
+propria dell'agenzia). Aggiunge:
+
+- **Home:** cosa fa il CRM, una scheda per ogni tipo di attività, i tuoi piani, testimonianze,
+  domande e la prenotazione di una chiamata demo;
+- **una pagina per ogni tipo**, ad esempio `/for/clinics`, `/for/real-estate`, `/for/gyms`: i suoi
+  vantaggi, la pipeline portata dalla sua configurazione pronta, cosa è già pronto (campi, modulo,
+  calendario, assistente IA), i tuoi piani, **Prenota una demo** e **Vedi il sito demo**;
+- **Prezzi** con i tuoi piani, **Contatti** e una landing page **Prenota una demo**.
+
+<Aside type="tip">
+  Crea prima le demo. Le pagine dei tipi collegano le demo che esistono quando il sito web viene
+  creato; per una demo creata dopo, aggiungi il suo link ai pulsanti di quella pagina nell'editor.
+</Aside>
+
+Ogni pagina parte come bozza: cambia i testi con i tuoi (o usa **Scrivi con l'IA**), aggiungi
+immagini, poi pubblica. Metti il sito web sul tuo dominio in [Domini](/it/admin/domains/).

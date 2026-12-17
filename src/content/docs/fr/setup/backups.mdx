@@ -1,0 +1,58 @@
+---
+title: Sauvegardes externes
+description: Copiez les sauvegardes chiffrées de BrandLoop CRM vers Google Drive, un serveur SFTP ou un stockage compatible S3.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Les sauvegardes sont conservées sur le serveur. Une **copie externe** les protège en cas de perte du
+serveur. Après chaque sauvegarde, les nouvelles données sont copiées vers chaque destination,
+toujours chiffrées avec la `ENCRYPTION_KEY` du serveur, et les mêmes règles de conservation
+s’appliquent.
+
+En tant que propriétaire de l’agence : **Paramètres → Sauvegardes → Copies externes → Ajouter une
+destination**. Vous pouvez en ajouter plusieurs.
+
+## Google Drive
+
+Gratuit jusqu’à 15 Go. BrandLoop ne voit que les fichiers qu’il crée (l’autorisation `drive.file`).
+
+<Steps>
+
+1. Dans **Google Cloud Console**, choisissez ou créez un projet et activez la **Google Drive API**.
+2. Sous **APIs & Services → OAuth consent screen**, configurez l’écran de consentement (type
+   *External* ; votre propre e-mail comme utilisateur de test suffit).
+3. Sous **Credentials → Create credentials → OAuth client ID**, choisissez **Web application**.
+4. Ajoutez l’URI de redirection affichée dans la fenêtre de BrandLoop :
+   `https://your-crm/api/v1/backup-destinations/google/callback`.
+5. Collez l’**ID client OAuth** et le **secret client OAuth** dans BrandLoop et autorisez l’accès avec
+   le compte Google dont le Drive doit contenir les sauvegardes.
+
+</Steps>
+
+## SFTP
+
+Un autre serveur, un NAS ou un PC de bureau. Saisissez l’hôte, le port, le nom d’utilisateur, un mot de
+passe ou une clé privée, ainsi que le dossier. L’idéal est un utilisateur dédié qui ne peut écrire que
+dans son propre dossier. Les données sont chiffrées avant de quitter le serveur.
+
+## Stockage compatible S3
+
+Backblaze B2, Wasabi, Cloudflare R2, AWS S3 et d’autres. Créez chez votre fournisseur un **bucket** et
+une **clé d’accès** limitée à ce bucket, puis saisissez le point de terminaison, la région, le bucket,
+un dossier facultatif dans le bucket, l’ID de clé d’accès et la clé d’accès secrète.
+
+| Fournisseur | Exemple de point de terminaison |
+| --- | --- |
+| Backblaze B2 | `s3.us-west-004.backblazeb2.com` |
+| Wasabi | `s3.eu-central-1.wasabisys.com` |
+| Cloudflare R2 | `<account id>.r2.cloudflarestorage.com` |
+| AWS S3 | `s3.<region>.amazonaws.com` |
+
+<Aside type="caution">
+  La copie externe est inutilisable sans `ENCRYPTION_KEY`. Conservez-la (obtenue avec
+  `sudo brandloop show-keys`) dans un gestionnaire de mots de passe. Pour restaurer à partir d’une
+  copie externe, voir [Sauvegardes](/fr/admin/backups/).
+</Aside>

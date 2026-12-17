@@ -1,0 +1,70 @@
+---
+title: API-Schlüssel
+description: Erstellen Sie BrandLoop-CRM-API-Schlüssel mit eingeschränkten Berechtigungen für ein Unterkonto oder für die Agentur.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Mit einem API-Schlüssel kann ein Programm in BrandLoop handeln, ohne das Passwort eines Benutzers.
+Schlüssel sehen aus wie `blp_…` und werden im Header `Authorization` gesendet:
+
+```http
+Authorization: Bearer blp_…
+```
+
+## Zwei Arten von Schlüsseln
+
+| Art | Erstellt in | Wirkt auf |
+| --- | --- | --- |
+| **Unterkonto-Schlüssel** | Dem Unterkonto: **Einstellungen → API-Schlüssel** (Konto-Admins) | Nur dieses Unterkonto |
+| **Agentur-Schlüssel** | **Einstellungen → API-Schlüssel** auf Agenturebene (Agenturinhaber) | Jedes Unterkonto, pro Anfrage mit dem Header `X-Sub-Account-Id` gewählt; kann auch Unterkonten verwalten |
+
+## Einen Schlüssel erstellen
+
+1. **Einstellungen → API-Schlüssel → Neuer API-Schlüssel.**
+2. Geben Sie ihm einen Namen (was ihn verwendet), wählen Sie die **Berechtigungen** und, wenn
+   gewünscht, eine Ablaufzeit in Tagen.
+3. **Kopieren Sie den Schlüssel jetzt.** Er wird einmal angezeigt; BrandLoop speichert nur einen Hash
+   davon.
+
+Die Liste zeigt die Berechtigungen jedes Schlüssels und wann er zuletzt verwendet wurde. **Widerrufen**
+stoppt einen Schlüssel sofort.
+
+## Berechtigungen
+
+Geben Sie jedem Schlüssel nur, was er braucht. `read`-Berechtigungen können nur lesen;
+`write`-Berechtigungen können auch erstellen, ändern und löschen.
+
+| Berechtigung | Umfasst |
+| --- | --- |
+| `contacts:read`, `contacts:write` | Kontakte, Tags, benutzerdefinierte Felder, Notizen, Aufgaben |
+| `pipelines:read`, `pipelines:write` | Pipelines und Stufen |
+| `opportunities:read`, `opportunities:write` | Deals |
+| `conversations:read`, `conversations:write` | Unterhaltungen im Posteingang |
+| `messages:send` | Nachrichten senden |
+| `webhooks:read`, `webhooks:write` | Ausgehende Webhooks (für REST Hooks) |
+| `workflows:read`, `workflows:write` | Workflows, Durchläufe, einen Kontakt zu einem Workflow hinzufügen |
+| `calendars:read`, `calendars:write` | Buchungskalender |
+| `appointments:read`, `appointments:write` | Termine |
+| `forms:read`, `forms:write` | Formulare, Einsendungen und Dateien |
+| `campaigns:read`, `campaigns:write` | Massennachrichten-Kampagnen |
+| `ai:read`, `ai:write` | Einstellungen des KI-Assistenten, Wissen, Durchläufe, Nutzung |
+| `social:read`, `social:write` | Social-Media-Konten, Medien und Beiträge |
+| `links:read`, `links:write` | Kurzlinks und der Bericht zu Lead-Quellen |
+| `reports:read` | Berichte (Vertrieb, Leads, Team, Unterhaltungen, Termine, Workflows) |
+| `sites:read`, `sites:write` | Websites, Seiten und Blogbeiträge |
+| `invoices:read`, `invoices:write` | Rechnungen, Angebote, Zahlungslinks und Produkte |
+| `sub_accounts:read`, `sub_accounts:write` | Unterkonten (nur Agentur-Schlüssel) |
+
+## Limits
+
+Jeder Schlüssel darf **100 Anfragen pro Minute** stellen. Antworten enthalten die Header
+`RateLimit-Limit` und `RateLimit-Remaining`; über dem Limit antwortet die API mit `429`.
+
+<Aside type="caution">
+  Behandeln Sie einen Schlüssel wie ein Passwort: Bewahren Sie ihn auf der Serverseite auf, nie in
+  einer Webseite oder einer mobilen App. Ist die Lizenz im Nur-Lesen-Modus, können Schlüssel weiterhin
+  lesen und exportieren, aber nichts ändern.
+</Aside>

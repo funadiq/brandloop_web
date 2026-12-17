@@ -27,16 +27,17 @@ SITE_URL=https://new-domain.example pnpm build
 
 ## Languages
 
-English is at the root, Urdu under `/ur/` and Arabic under `/ar/` (both right-to-left).
+English is at the root, Urdu under `/ur/` and Arabic under `/ar/` (both right-to-left), and French,
+German, Italian and Spanish under `/fr/`, `/de/`, `/it/` and `/es/`.
 
 - Page text: `src/content/docs/ur/…` and `src/content/docs/ar/…`, same paths as the English pages.
   A page missing in a language shows the English text with a notice.
 - Header, footer, pricing and contact strings: `src/i18n/ui.ts`.
-- Starlight's own UI strings in Urdu: `src/content/i18n/ur.json` (Arabic ships with Starlight).
+- Starlight's own UI strings in Urdu: `src/content/i18n/ur.json` (Arabic, French, German, Italian and Spanish ship with Starlight).
 - Fonts are served by the site itself: Gulzar for Urdu (`public/fonts/`, SIL OFL) and Noto Naskh Arabic
   (`@fontsource/noto-naskh-arabic`).
 
-When an English page changes, update its Urdu and Arabic copies too.
+When an English page changes, update its copies in the other six languages too.
 
 ## Changing the sales email or WhatsApp on the server
 

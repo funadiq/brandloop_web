@@ -1,0 +1,46 @@
+---
+title: Google Analytics 4
+description: Mostra le visite al sito web di GA4 accanto ai tuoi lead in BrandLoop CRM, con un account di servizio Google gratuito in sola lettura.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+La scheda **Sito web** della pagina **Link** mostra le visite di GA4 accanto ai lead che BrandLoop
+riceve da moduli, pagine di prenotazione e chat. Ogni sottoaccount usa il proprio **account di
+servizio** Google: gratuito, in sola lettura, senza accesso Google né verifica dell'app.
+
+<Steps>
+
+1. In **Google Cloud Console**, scegli o crea un progetto e attiva per esso la **Google Analytics Data
+   API**.
+
+2. In **IAM & Admin → Service accounts**, crea un account di servizio. Aprilo, vai su **Keys → Add key
+   → Create new key**, scegli **JSON** e scarica il file.
+
+3. In **GA4 → Admin → Property access management**, aggiungi l'indirizzo email dell'account di
+   servizio (termina con `iam.gserviceaccount.com`) come **Viewer**.
+
+4. Annota il **Property ID** (un numero) da **GA4 → Admin → Property details**.
+
+5. In BrandLoop, come amministratore del sottoaccount: **Link → Sito web**. Inserisci il Property ID e
+   carica il file della chiave.
+
+</Steps>
+
+BrandLoop verifica la chiave e la proprietà con un piccolo report, conserva la chiave crittografata e
+legge gli ultimi 90 giorni. Dopo rilegge gli ultimi 3 giorni ogni 6 ore, perché GA4 li modifica
+ancora.
+
+## Come vengono abbinati i lead
+
+I lead vengono abbinati alle righe di GA4 in base ai valori UTM della loro prima visita (sorgente,
+mezzo, campagna). Un clic da Google Ads senza valori UTM conta come `google / cpc`. Usa i valori UTM
+nei tuoi link (i link brevi di BrandLoop possono aggiungerli) per l'abbinamento migliore.
+
+## Se smette di funzionare
+
+Se la lettura si interrompe (chiave eliminata, accesso rimosso), la scheda ne mostra il motivo e gli
+amministratori ricevono un avviso *Google Analytics ha smesso di leggere i dati*. Correggi l'accesso
+in Google, oppure carica una nuova chiave.

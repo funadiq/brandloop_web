@@ -1,0 +1,61 @@
+---
+title: Configuración y seguridad de la agencia
+description: Nombre de la agencia, tema predeterminado, reglas de verificación en dos pasos y códigos de inicio de sesión por WhatsApp en BrandLoop CRM.
+sidebar:
+  order: 4
+---
+
+**Configuración → Agencia** (propietario de la agencia).
+
+## Nombre y tema
+
+- **Nombre de la agencia.**
+- **Tema de color predeterminado**, y si los usuarios pueden **elegir su propio tema**. Si no
+  pueden, todos reciben el tema de la agencia.
+
+## Reglas de verificación en dos pasos
+
+**Exigir dos pasos para los roles** establece, por rol:
+
+- **Obligatorio:** las personas con ese rol deben configurar un segundo paso antes de continuar.
+- **Solo métodos seguros:** solo cuenta una app de autenticación o una passkey, no los códigos por
+  correo electrónico ni por WhatsApp.
+
+El propietario de la agencia y los administradores de la agencia siempre usan métodos seguros.
+
+Métodos que cada usuario puede configurar en **Configuración → Seguridad**:
+
+| Método | Notas |
+| --- | --- |
+| App de autenticación | Google Authenticator, Microsoft Authenticator, 1Password o similar. Segura |
+| Passkey | Face ID, Touch ID, Windows Hello o una llave de seguridad. Segura |
+| Código por correo | Un código de 6 dígitos por correo electrónico |
+| Código por WhatsApp | Un código de 6 dígitos por WhatsApp, una vez que la agencia configura los códigos de inicio de sesión por WhatsApp (abajo) |
+| Códigos de respaldo | Cada uno funciona una vez; guárdalos sin conexión |
+
+Los usuarios también ven sus **Sesiones activas** y pueden cerrar sesión en otros dispositivos. Los
+nuevos inicios de sesión y los cambios en la verificación en dos pasos siempre envían una alerta de
+seguridad.
+
+## WhatsApp para códigos de inicio de sesión y avisos
+
+Opcional. Los usuarios pueden entonces verificar su número de WhatsApp, iniciar sesión con códigos
+por WhatsApp y recibir avisos en WhatsApp.
+
+1. Conecta un número de WhatsApp en una subcuenta (**Configuración → Canales**) y sincroniza sus
+   plantillas.
+2. En WhatsApp Manager, crea dos plantillas y consigue su aprobación:
+   - una plantilla **AUTHENTICATION** con una variable para el código y un botón para copiar el
+     código;
+   - una plantilla **UTILITY** con una variable que lleva el texto del aviso.
+3. En **Configuración → Agencia → WhatsApp para códigos de inicio de sesión y avisos**, elige el
+   número y las dos plantillas, y envíate un aviso de prueba.
+
+Meta cobra por mensaje en tu cuenta de WhatsApp Business, por eso los avisos por WhatsApp están
+desactivados por defecto para cada usuario.
+
+## App de Meta
+
+Facebook e Instagram (planificador social, comentarios, mensajes directos) usan una sola app de Meta
+para toda la agencia, que el propietario introduce aquí. Consulta
+[Facebook e Instagram](/es/setup/facebook-instagram/).

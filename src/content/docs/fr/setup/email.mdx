@@ -1,0 +1,59 @@
+---
+title: "E-mail : IMAP, SMTP et SPF"
+description: Connectez des boîtes mail à la boîte de réception BrandLoop, et faites en sorte que les e-mails système et de campagne arrivent dans la boîte de réception plutôt que dans les spams.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop utilise l’e-mail à deux endroits :
+
+- **E-mail système** pour les réinitialisations de mot de passe, les invitations et les alertes : un
+  seul compte SMTP pour toute l’installation, défini sur le serveur. Voir
+  [Après l’installation](/fr/install/first-setup/#configurer-le-mail-système).
+- **Canaux e-mail** : des boîtes mail que chaque compte client connecte dans sa boîte de réception,
+  via IMAP (pour lire) et SMTP (pour envoyer). Les campagnes e-mail sont envoyées depuis ces boîtes.
+
+## Connecter une boîte mail
+
+Dans le compte client : **Paramètres → Canaux → Connecter un canal → E-mail**.
+
+1. Choisissez le **fournisseur** : Gmail, Outlook (Microsoft 365), Zoho ou *Autre*.
+2. Saisissez l’adresse, le serveur et le port **IMAP** (entrant) ainsi que le serveur et le port
+   **SMTP** (sortant). *Utiliser SSL/TLS dès le départ* concerne les ports 993 et 465.
+3. Saisissez le mot de passe. Cochez *SMTP utilise le même nom d’utilisateur et mot de passe* si c’est
+   le cas.
+
+BrandLoop relève la boîte mail chaque minute (**Relever maintenant** le fait immédiatement). Les
+e-mails déjà présents dans la boîte ne sont pas importés ; les nouveaux e-mails apparaissent dans la
+boîte de réception, et les réponses sont envoyées depuis la boîte mail.
+
+| Fournisseur | À faire d’abord |
+| --- | --- |
+| **Gmail / Google Workspace** | Activez la validation en deux étapes et créez un **mot de passe d’application** dans le compte Google. Le mot de passe normal ne fonctionne pas. IMAP `imap.gmail.com:993`, SMTP `smtp.gmail.com:465` |
+| **Outlook / Microsoft 365** | L’administrateur Microsoft 365 doit autoriser **IMAP** et **SMTP AUTH** pour la boîte mail. Certains comptes n’autorisent que l’authentification moderne et ne peuvent pas encore être connectés de cette façon |
+| **Zoho Mail** | Activez l’accès IMAP dans les paramètres de Zoho Mail. Avec la validation en deux étapes, utilisez un mot de passe spécifique à l’application |
+| **Autre (votre hébergeur)** | Votre hébergeur indique les réglages sous « IMAP/SMTP » ou « configuration du client de messagerie ». Souvent `mail.your-domain` avec les ports 993 et 465 |
+
+## SPF, DKIM et DMARC
+
+Les serveurs destinataires vérifient que les e-mails proviennent réellement de votre domaine. Sans ces
+enregistrements, les e-mails arrivent en spam ou sont refusés.
+
+- **SPF :** un enregistrement DNS TXT sur votre domaine qui liste qui peut envoyer pour lui, par
+  exemple `v=spf1 include:_spf.google.com ~all` pour Google Workspace. Votre fournisseur de messagerie
+  vous indique la valeur exacte. Un domaine a **un seul** enregistrement SPF ; ajoutez-y les nouveaux
+  expéditeurs au lieu d’en créer un second.
+- **DKIM :** une clé de signature que votre fournisseur de messagerie vous donne sous forme
+  d’enregistrement DNS. Activez-la chez le fournisseur.
+- **DMARC :** un enregistrement TXT sur `_dmarc.your-domain`, par exemple `v=DMARC1; p=none; rua=mailto:you@your-domain`.
+
+Envoyez toujours depuis une adresse du domaine propre au serveur de messagerie. Un expéditeur sur un
+autre domaine échoue au contrôle SPF ; pour l’e-mail système, `brandloop doctor` vous en avertit.
+
+<Aside type="tip">
+  Chaque e-mail de campagne contient un lien de désinscription et les en-têtes de désinscription en un
+  clic que Gmail et Outlook affichent sous forme de bouton. Les contacts désinscrits ne reçoivent
+  jamais d’e-mails de campagne.
+</Aside>

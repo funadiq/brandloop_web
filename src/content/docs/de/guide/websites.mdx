@@ -1,0 +1,144 @@
+---
+title: Websites und Landingpages
+description: Erstellen Sie in BrandLoop CRM eine Unternehmenswebsite, Landingpages und einen Blog aus fertigen Abschnitten und Vorlagen, mit SEO-Checks, Schema-Markup und Ihrer eigenen Domain.
+sidebar:
+  order: 11.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Websites** in der Seitenleiste (Admins von Unterkonten) erstellt eine kleine Website oder eine
+Landingpage aus fertigen Abschnitten. Seiten werden auf dem Server erzeugt, laden daher schnell und
+werden von Suchmaschinen gut gelesen. Die Agency kann Websites für ein Unternehmen in dessen Tarif
+abschalten (siehe [Abrechnung](/de/admin/billing/)).
+
+## Eine Website erstellen
+
+1. **Websites → Neue Website** und geben Sie ihr einen Namen.
+2. Wählen Sie unter **Starten mit** entweder **Leer** oder eine Vorlage: **Klinik oder Zahnarzt**,
+   **Immobilien oder Bauträger**, **Reisen und Touren**, **Agentur oder Dienstleistungen**,
+   **Salon oder Spa**, **Fitnessstudio** oder **Schule, Akademie oder Nachhilfe**.
+3. Eine Vorlage fügt die Seiten Start, Über uns, Leistungen (oder Kurse) und Kontakt hinzu, eine
+   Landingpage sowie ihr Aussehen, Menü und ihre Fußzeile. Salon fügt eine Galerieseite hinzu,
+   Fitnessstudio eine Mitgliedschaftsseite mit Preisen und Bildung eine Seite für Aufnahmen. Der Text
+   ist ein Beispiel zum Ändern; Fotos gibt es keine, fügen Sie Ihre eigenen hinzu. Das erste
+   Formular und der erste Buchungskalender des Unternehmens werden dort verknüpft, wo sie passen.
+   Immobilien, Reisen, Salon, Fitnessstudio und Bildung fügen außerdem eine Liste mit Beispielen
+   (Entwürfe) hinzu, samt einem Abschnitt auf der Startseite, der sie zeigt (siehe
+   [Einträge](/de/guide/listings/)).
+
+Ein neues Unternehmen, das mit einer fertigen Einrichtung startet, erhält automatisch die Website
+seiner Art (siehe [Unternehmensarten](/de/admin/business-types/)). Das eigene Unternehmen der Agency
+hat außerdem die Vorlage **Ihr CRM verkaufen** und **Demo-Websites** (siehe
+[Die Website Ihrer Agency](/de/admin/agency-website/)).
+
+Jede Seite beginnt als **Entwurf**. Nichts ist öffentlich, bis Sie es veröffentlichen.
+
+Ein Unternehmen kann bis zu 10 Websites haben, 50 Seiten pro Website und 40 Abschnitte pro Seite.
+
+## Der Seiteneditor
+
+- **Links:** die Abschnitte der Seite. Verschieben Sie sie nach oben oder unten, kopieren oder
+  löschen Sie sie (mit **Rückgängig**).
+- **Mitte:** eine Live-Vorschau als Desktop, Tablet oder Telefon. Klicken Sie auf einen Abschnitt,
+  um ihn auszuwählen.
+- **Rechts:** die Einstellungen des ausgewählten Abschnitts.
+
+Änderungen werden eine Sekunde, nachdem Sie aufhören zu tippen, automatisch gespeichert, sofern
+alle Felder gültig sind. Felder mit einem Problem werden rot.
+
+### Abschnitte
+
+Hero, Leistungen / Merkmale, Über uns, Zahlen, Kundenstimmen, Preise, FAQ, Galerie, Team, Logos,
+Video, Call-to-Action, Formular, Buchung, Kontakt, Text, Neueste Beiträge und Eigenes HTML. Die
+meisten haben zwei oder drei Layouts. Jeder Abschnitt hat außerdem einen Hintergrund (Standard,
+hell, Marke, dunkel oder ein Bild), Abstände, einen Ankernamen für Menülinks und kann auf Telefonen
+oder Computern ausgeblendet werden.
+
+- **Formular** und **Buchung** zeigen die eigenen Formulare und Buchungskalender des Unternehmens.
+  Buchung kann die Buchungsseite öffnen oder sie **Auf der Seite** anzeigen.
+- **Preise** übernimmt **Hier eingegeben** Preise oder, im eigenen Unternehmen der Agency, die
+  **Agentur-Tarife**, die in der Abrechnung mit „Auf Website zeigen“ markiert sind, mit aktuellen
+  Preisen.
+- **Video** nimmt YouTube-Links (ohne Cookies) oder Vimeo-Links.
+- **Eigenes HTML** läuft in einem abgeschlossenen Frame: Seine Skripte erreichen weder die Seite noch
+  die Cookies des Besuchers.
+- Bilder stammen aus der Medienbibliothek, aus einem Upload oder von einer `https://`-Adresse.
+
+### Mit KI schreiben
+
+Jeder Abschnitt (außer Eigenes HTML) hat **Mit KI schreiben**. Beschreiben Sie das Unternehmen in
+ein oder zwei Zeilen, und die KI schreibt neuen Text für diesen Abschnitt, in der Sprache der
+Website. Layout, Bilder, Symbole und Links bleiben, wie sie sind, und **Rückgängig** holt den alten
+Text zurück. Dafür wird der KI-Dienst des Unterkontos verwendet (siehe
+[KI-Schlüssel](/de/setup/ai/)).
+
+## Veröffentlichen und Versionen
+
+- **Veröffentlichen** schaltet den Entwurf live. Spätere Änderungen bleiben im Entwurf, bis Sie
+  **Änderungen veröffentlichen** wählen.
+- **Zurückziehen** nimmt die Seite von der Website.
+- **Versionen** behält die letzten 20 Veröffentlichungen; jede davon kann in den Entwurf
+  zurückgeholt werden.
+- **Seiteneinstellungen:** Titel, Adresse (`about`, `services/dental`; leer ist die Startseite),
+  Layout (mit Menü und Fußzeile der Website oder **Leer** für eine Landingpage) und
+  Sucheinstellungen.
+
+## Website-Einstellungen
+
+Name, Adresse und Sprache (eine der sieben; Urdu und Arabisch werden von rechts nach links gelesen); das Aussehen
+(Markenfarbe oder eigene Farbe, Schrift, Ecken, Schaltflächen); die Menüleiste (Logo, Titel, Links,
+eine Schaltfläche, fixiert oder nicht); die Fußzeile (Text, Links, Social-Media-Profile);
+Standardwerte für Suche und Teilen sowie Favicon; eine WhatsApp-Schaltfläche; und Ihre Google
+Analytics 4-ID und Ihr Meta-Pixel.
+
+**Unternehmen** füllt die Unternehmensdaten aus, die Suchmaschinen anzeigen: Art (Zahnarzt, Klinik,
+Immobilienmakler, Reisebüro und mehr), Name, Telefon, E-Mail, Adresse, Öffnungszeiten und
+Preisspanne.
+
+## Wo die Website angezeigt wird
+
+- Ohne eigene Domain öffnet sich eine Website unter `/p/<website>/` auf der Domain der Agency oder
+  des Unternehmens.
+- Um Ihre eigene Domain zu nutzen, fügen Sie sie unter **Einstellungen → Domains** hinzu und stellen
+  **Zeigt** auf die Website (siehe [Eigene Domains](/de/admin/domains/)).
+
+## Suchmaschinen und KI-Suche
+
+- **SEO** in der Werkzeugleiste des Editors gibt der Seite eine Punktzahl von 100, eine Vorschau,
+  wie sie in Google aussieht, und was zu beheben ist: Länge von Titel und Beschreibung, eine
+  Hauptüberschrift, genug Wörter, Bildbeschreibungen, ein Vorschaubild, defekte Links, derselbe
+  Titel wie eine andere Seite und Unternehmensdaten auf der Startseite.
+- Jede Live-Seite enthält schema.org-Daten (Website, Unternehmen, Breadcrumbs und FAQ) für
+  Suchmaschinen.
+- Jede Website hat `sitemap.xml`, `robots.txt` und `llms.txt`, einen kurzen Leitfaden zur Website
+  für KI-Assistenten (abschaltbar unter Suche und Teilen).
+- Eine Seite kann vor Suchmaschinen verborgen werden (**noindex**).
+
+## Blog
+
+Der Tab **Blog** einer Website schaltet den Blog ein und listet seine Beiträge auf.
+
+- **Neuer Beitrag** oder **Mit KI schreiben**: Geben Sie ein Thema und einige Punkte an, und die KI
+  schreibt einen vollständigen Entwurf.
+- Der Beitragseditor bietet Überschriften, Fett und Kursiv, Links, Listen, Zitate, Bilder aus der
+  Medienbibliothek (mit Beschreibung) und YouTube-Videos. Das Seitenpanel legt Adresse,
+  Zusammenfassung, Titelbild, Kategorie, Autor und Sucheinstellungen fest.
+- Jetzt **veröffentlichen**, für später **planen** oder **zurückziehen**. Änderungen an einem
+  Live-Beitrag gehen live, wenn Sie erneut veröffentlichen.
+- Kategorien gruppieren Beiträge. Beim Löschen einer Kategorie bleiben ihre Beiträge erhalten.
+- Die Website erhält `/blog`, eine Seite pro Kategorie, eine Seite pro Beitrag mit verwandten
+  Beiträgen und einen RSS-Feed (`/rss.xml`). Dem Menü wird ein Link **Blog** hinzugefügt.
+- Der Abschnitt **Neueste Beiträge** zeigt die neuesten Beiträge (alle oder einer Kategorie) auf
+  jeder beliebigen Seite.
+
+## Besuche
+
+Der Tab **Seiten** zeigt die Besuche der letzten 30 Tage, insgesamt und pro Live-Seite. Besuche
+werden ohne Cookies gezählt und ohne etwas über den Besucher zu speichern.
+
+<Aside>
+  Snapshots enthalten Websites (ihre Seiten kommen als Entwürfe an), und beim Umzug eines
+  Unterkontos auf einen anderen Server werden seine Websites mitgenommen. Blogbeiträge sind Inhalte,
+  daher lassen Snapshots sie aus.
+</Aside>

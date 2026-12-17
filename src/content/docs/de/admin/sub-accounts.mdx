@@ -1,0 +1,65 @@
+---
+title: Unterkonten
+description: Die Unternehmen hinzufügen und verwalten, die eine Agentur in BrandLoop CRM betreibt.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Ein Unterkonto ist ein Unternehmen: ein Kunde Ihrer Agentur oder Ihre eigene Firma. Jedes hat eigene
+Kontakte, Pipelines, einen eigenen Posteingang und eigene Kanäle, Workflows, Kalender, Formulare,
+Kampagnen, einen KI-Assistenten, Social-Media-Konten, Links, API-Schlüssel und Webhooks. Daten
+vermischen sich nie zwischen Unterkonten.
+
+## Ein Unterkonto hinzufügen
+
+**Einstellungen → Unterkonten**, dann fügen Sie eines mit Name, Unternehmensart, Zeitzone, Währung und
+Sprache hinzu. Personen erhalten über [Team](/de/admin/team/) Zugriff darauf. Der Umschalter oben in der
+Seitenleiste wechselt zwischen Unterkonten.
+
+Die Unternehmensart bringt eine **fertige Einrichtung** mit (Pipeline, Felder, Formular,
+Buchungskalender, Workflows als Entwürfe, KI-Anweisungen, eine Liste und eine Website). Sie können auch
+mit einem Ihrer Snapshots oder leer beginnen. Siehe [Unternehmensarten](/de/admin/business-types/) und
+[Snapshots](/de/admin/snapshots/).
+
+Ein Unterkonto kann das **eigene Unternehmen der Agentur** sein (nur Agenturinhaber): Seine Websites
+können Ihre Tarife, Demo-Websites und die Vorlage „Ihr CRM verkaufen“ zeigen. Siehe
+[Die Website Ihrer Agentur](/de/admin/agency-website/).
+
+Wie viele Sie haben können, hängt von der Lizenz ab:
+
+| Lizenz | Unterkonten |
+| --- | --- |
+| Testphase | 3 |
+| Starter | 3 |
+| Agency | 25 |
+| Unlimited | Unbegrenzt |
+
+Am Limit wird das Hinzufügen eines weiteren abgelehnt, bis die Lizenz erweitert wird. Ist die Lizenz
+nicht aktiv, funktionieren bestehende Unterkonten weiter, aber neue können nicht hinzugefügt werden.
+Siehe [Lizenz](/de/admin/license/).
+
+## Ein Unterkonto sperren
+
+**Sperren** schließt ein Unterkonto für sein eigenes Team, zum Beispiel wenn ein Kunde Sie nicht mehr
+bezahlt: Seine Benutzer können es nicht mehr öffnen. Der Agenturinhaber und die Agentur-Admins können
+es weiterhin. **Aktivieren** öffnet es wieder. Seine Daten bleiben erhalten.
+
+## Ein Unterkonto auf einen anderen Server verschieben
+
+Der Agenturinhaber kann ein Unterkonto mit allen Daten und Dateien **exportieren** und auf einem
+anderen BrandLoop-Server **importieren**. Siehe [Ein Unterkonto verschieben](/de/admin/moving-sub-accounts/).
+
+## KI-Nutzungslimits
+
+Wird der KI-Assistent verwendet, kann die Agentur auf derselben Seite für jedes Unterkonto ein
+**monatliches Token-Limit** festlegen und sieht den Verbrauch jedes Unterkontos in diesem Monat. Am
+Limit übergibt der Assistent neue Unterhaltungen an das Team; Admins erhalten Warnungen bei 80 % und
+100 %. Der Agenturinhaber kann außerdem einen KI-Dienst mit allen Unterkonten teilen.
+
+<Aside type="tip">
+  Ein neues Unterkonto zeigt auf seinem Dashboard eine Checkliste **Erste Schritte**: Kontakte, ein
+  Deal, ein Kanal, ein Buchungskalender, ein Formular und ein Workflow. Sie hakt sich selbst ab und kann
+  ausgeblendet werden.
+</Aside>

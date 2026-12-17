@@ -1,0 +1,63 @@
+---
+title: Assistant IA
+description: Laissez l'assistant IA de BrandLoop CRM répondre aux clients à partir de votre base de connaissances, réserver des rendez-vous et passer la main à l'équipe.
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+L'**Assistant IA** (barre latérale, admins) répond aux clients dans la boîte de réception à partir des
+connaissances propres au compte client, et passe la conversation à l'équipe quand il le faut. Il
+utilise votre propre clé d'IA ; voir [Clés d'IA](/fr/setup/ai/).
+
+## Le configurer
+
+1. **Services d'IA :** ajoutez un service Claude ou compatible OpenAI, ou utilisez-en un partagé par
+   l'agence.
+2. **Connaissances :** ajoutez les sources à partir desquelles l'assistant peut répondre : texte,
+   questions-réponses et fichiers (PDF contenant du texte, TXT, Markdown, jusqu'à 10 Mo).
+3. **Réponses automatiques :** choisissez les canaux sur lesquels il répond. Il attend un instant pour
+   qu'une rafale de messages reçoive une seule réponse, et une limite quotidienne par conversation
+   empêche les boucles.
+4. **Message de transfert :** ce qu'il dit quand il passe la conversation à une personne.
+5. **Essayer** permet de discuter avec l'assistant sans vrai client.
+
+## Transfert à l'équipe
+
+L'assistant s'arrête, envoie votre message de transfert et prévient l'équipe quand :
+
+- le client demande à parler à une personne ;
+- la réponse ne figure pas dans la base de connaissances ;
+- la limite quotidienne ou la limite mensuelle de jetons est atteinte ;
+- le service d'IA est en échec.
+
+Une réponse d'un membre de l'équipe le met aussi en pause pour cette conversation. **Laisser l'IA
+répondre** dans la boîte de réception le réactive.
+
+## Actions
+
+Dans l'onglet **Actions**, chacune activée séparément, avec une règle « quand » :
+
+- **Réserver des rendez-vous** sur les calendriers de votre choix (au plus deux réservations par l'IA
+  par client et par jour) ;
+- **Ajouter des tags** issus de votre propre liste ;
+- **Déplacer les opportunités** vers des étapes issues de votre propre liste.
+
+Chaque action apparaît dans **Activité** et dans l'historique du contact sous le nom « Assistant IA ».
+Dans **Essayer**, les actions sont seulement simulées.
+
+## Brouillons pour l'équipe
+
+Le bouton **✨** de la boîte de réception remplit la zone de réponse avec une réponse suggérée. Rien
+n'est envoyé tant qu'une personne n'a pas appuyé sur Envoyer.
+
+## Consommation
+
+L'onglet **Consommation** affiche les jetons, le coût estimé, les exécutions par jour, par type et par
+modèle. **Activité** affiche chaque exécution avec le modèle, les jetons et l'heure.
+
+<Aside>
+  L'agence peut fixer une limite mensuelle de jetons par compte client. À la limite, l'assistant passe
+  les conversations à l'équipe, et les admins sont prévenus à 80 % et 100 %.
+</Aside>

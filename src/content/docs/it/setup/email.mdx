@@ -1,0 +1,58 @@
+---
+title: "Email: IMAP, SMTP e SPF"
+description: Collega le caselle di posta alla posta in arrivo di BrandLoop, e fai in modo che le email di sistema e delle campagne arrivino in posta in arrivo invece che nello spam.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop usa l'email in due punti:
+
+- **Email di sistema** per reimpostazione delle password, inviti e avvisi: un account SMTP per tutta
+  l'installazione, impostato sul server. Vedi
+  [Dopo l'installazione](/it/install/first-setup/#configurare-lemail-di-sistema).
+- **Canali email**: caselle di posta che ogni sottoaccount collega alla propria posta in arrivo, via
+  IMAP (per leggere) e SMTP (per inviare). Le campagne email vengono inviate da queste.
+
+## Collegare una casella di posta
+
+Nel sottoaccount: **Impostazioni → Canali → Collega canale → Email**.
+
+1. Scegli il **provider**: Gmail, Outlook (Microsoft 365), Zoho o *Altro*.
+2. Inserisci l'indirizzo, il server **IMAP** e la porta (in entrata) e il server **SMTP** e la porta
+   (in uscita). *Usa SSL/TLS dall’inizio* è per le porte 993 e 465.
+3. Inserisci la password. Seleziona *SMTP usa lo stesso nome utente e la stessa password* quando è
+   così.
+
+BrandLoop controlla la casella ogni minuto (**Controlla ora** lo fa subito). La posta già presente
+nella casella non viene importata; la nuova posta compare nella posta in arrivo, e le risposte vengono
+inviate dalla casella.
+
+| Provider | Cosa fare prima |
+| --- | --- |
+| **Gmail / Google Workspace** | Attiva la verifica in 2 passaggi e crea una **password per le app** nell'account Google. La password normale non funziona. IMAP `imap.gmail.com:993`, SMTP `smtp.gmail.com:465` |
+| **Outlook / Microsoft 365** | L'amministratore di Microsoft 365 deve consentire **IMAP** e **SMTP AUTH** per la casella. Alcuni account consentono solo l'accesso moderno e non possono ancora essere collegati in questo modo |
+| **Zoho Mail** | Attiva l'accesso IMAP nelle impostazioni di Zoho Mail. Con la verifica in 2 passaggi, usa una password specifica per l'app |
+| **Altro (il tuo hosting)** | Il tuo hosting indica le impostazioni sotto "IMAP/SMTP" o "configurazione del client di posta". Spesso `mail.your-domain` con le porte 993 e 465 |
+
+## SPF, DKIM e DMARC
+
+I server destinatari verificano che la posta provenga davvero dal tuo dominio. Senza questi record,
+la posta finisce nello spam o viene rifiutata.
+
+- **SPF:** un record DNS TXT sul tuo dominio che elenca chi può inviare per suo conto, ad esempio
+  `v=spf1 include:_spf.google.com ~all` per Google Workspace. Il tuo provider email ti indica il valore
+  esatto. Un dominio ha **un solo** record SPF; aggiungi i nuovi mittenti a quello invece di crearne
+  un secondo.
+- **DKIM:** una chiave di firma che il tuo provider email ti fornisce come record DNS. Attivala presso
+  il provider.
+- **DMARC:** un record TXT su `_dmarc.your-domain`, ad esempio `v=DMARC1; p=none; rua=mailto:you@your-domain`.
+
+Invia sempre da un indirizzo del dominio del server di posta stesso. Un mittente su un altro dominio
+non supera SPF; per l'email di sistema `brandloop doctor` lo segnala.
+
+<Aside type="tip">
+  Ogni email di campagna ha un link di disiscrizione e le intestazioni di disiscrizione con un clic che
+  Gmail e Outlook mostrano come pulsante. I contatti disiscritti non ricevono mai email dalle campagne.
+</Aside>

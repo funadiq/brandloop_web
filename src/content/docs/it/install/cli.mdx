@@ -1,0 +1,58 @@
+---
+title: Il comando brandloop
+description: Riferimento del comando brandloop su un server BrandLoop CRM — stato, log, riavvio, doctor, backup, licenza e aggiornamenti.
+sidebar:
+  order: 5
+---
+
+Il programma di installazione aggiunge al server il comando `brandloop`. La maggior parte dei comandi
+richiede `sudo` perché legge `/opt/brandloop/.env`.
+
+## Uso quotidiano
+
+| Comando | Cosa fa |
+| --- | --- |
+| `brandloop status` | Servizi e loro stato di salute, versione, disco, età dell'ultimo backup |
+| `brandloop logs [service] [-f]` | Log recenti di tutti i servizi, o di uno: `api`, `worker`, `web`, `caddy`, `postgres`, `valkey`, `migrate`. `-f` li segue in tempo reale |
+| `brandloop start` | Avvia tutto |
+| `brandloop stop` | Ferma tutto (i dati vengono mantenuti) |
+| `brandloop restart [service]` | Riavvia tutto o un singolo servizio, ad es. dopo aver modificato `.env` |
+| `brandloop doctor` | Controlla il server e l'app, e indica cosa correggere |
+| `brandloop version` | Versione installata |
+| `brandloop help` | L'elenco dei comandi |
+
+## Chiavi e database
+
+| Comando | Cosa fa |
+| --- | --- |
+| `brandloop show-keys` | Stampa i segreti da conservare al sicuro fuori dal server (solo root) |
+| `brandloop psql` | Apre una shell del database |
+
+## Backup
+
+| Comando | Cosa fa |
+| --- | --- |
+| `brandloop backup` | Esegue subito un backup (database e file caricati) e attende |
+| `brandloop backups [--file f]` | Elenca i backup su questo server, oppure in un `.tar` scaricato o in una cartella di repository copiata |
+| `brandloop restore <id\|latest> [--file f] [--yes]` | Ferma l'app, salva i dati attuali, sostituisce database e file con il backup, poi riavvia |
+
+Vedi [Backup](/it/admin/backups/) per pianificazioni, copie esterne e cambio di server.
+
+## Licenza
+
+| Comando | Cosa fa |
+| --- | --- |
+| `brandloop license` | Stato: piano, dominio, sottoaccount, aggiornamenti fino a, ultimo controllo |
+| `brandloop license activate <key>` | Attiva una chiave su questo dominio |
+| `brandloop license check` | Interroga subito il server delle licenze |
+| `brandloop license deactivate` | Libera questo dominio per spostare la licenza |
+
+## Aggiornamenti
+
+| Comando | Cosa fa |
+| --- | --- |
+| `brandloop update --check` | Release più recenti, e quali sono incluse nella tua licenza |
+| `brandloop update` | Installa la release inclusa più recente (chiede prima; `--yes` per saltare la domanda) |
+| `brandloop update --to 1.4.2` | Installa una release specifica |
+
+Vedi [Aggiornamenti](/it/admin/updates/) per cosa fa un aggiornamento e come funziona il rollback.

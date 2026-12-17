@@ -1,0 +1,63 @@
+---
+title: Campagne
+description: Invia un modello WhatsApp, un SMS o un'email a molti contatti in una volta in BrandLoop CRM, rispettando le disiscrizioni.
+sidebar:
+  order: 9
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Le **Campagne** (barra laterale, amministratori) inviano un modello WhatsApp approvato, un SMS o
+un'email a molti contatti.
+
+## Crea una campagna
+
+1. **Canale e messaggio:** un modello WhatsApp, un testo SMS, o un'email con oggetto, testo di
+   anteprima e corpo.
+2. **Destinatari:** i contatti con almeno uno o tutti di alcuni tag, esclusi i contatti con altri
+   tag, più filtri facoltativi (origine, responsabile, aggiunti tra due date, un campo
+   personalizzato). La pagina mostra quanti ne raggiunge e perché gli altri sono esclusi.
+3. **Test:** invialo prima al tuo numero o alla tua email. I test non vengono conteggiati.
+4. **Invia ora** o **pianifica** l'invio per un orario nel fuso orario del sottoaccount.
+
+### Scrivere l'email
+
+Un formato di testo semplice, mostrato in un layout con il marchio che funziona sui telefoni:
+
+| Scrivi | Per ottenere |
+| --- | --- |
+| `**bold**`, `*italic*` | **grassetto**, *corsivo* |
+| `# Heading` | un titolo |
+| `- item` | un elenco |
+| `[link text](https://…)` | un link |
+| `[[Button\|https://…]]` | un pulsante |
+
+Campi di unione: `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`,
+`{{contact.email}}`, `{{contact.phone}}`, `{{contact.company}}`, `{{custom.<key>}}`,
+`{{sub_account.name}}`, `{{campaign.unsubscribe_url}}`.
+
+### Scrivere l'SMS
+
+Scegli **Campagne → Nuova campagna → SMS** e un canale SMS. Il testo accetta gli stessi campi di
+unione. Per impostazione predefinita viene aggiunta una riga *Rispondi STOP per disiscriverti*, nella
+lingua del sottoaccount. I contatti che si sono disiscritti dagli SMS vengono esclusi.
+
+## Durante l'invio
+
+- **Ritmo:** messaggi al minuto (WhatsApp 60, email 30 per impostazione predefinita), modificabile
+  durante l'invio.
+- **Metti in pausa**, **riprendi** o **interrompi** in qualsiasi momento.
+- I destinatari vengono fissati quando inizia l'invio.
+- Se il canale smette di funzionare, la campagna va in pausa e chi l'ha creata viene avvisato.
+
+## Report
+
+Destinatari, inviati, consegnati, letti, non riusciti (con il motivo del provider) e saltati. Ogni
+destinatario porta alla conversazione. Le email non hanno conferme di consegna o di lettura.
+
+<Aside title="Le disiscrizioni sono sempre rispettate">
+  I contatti che si sono disiscritti non vengono mai inclusi, e vengono saltati se si disiscrivono a
+  campagna in corso. Su WhatsApp e SMS, una risposta con solo `STOP` disiscrive e `START` riscrive.
+  Ogni email ha un link di disiscrizione e il pulsante di disiscrizione con un clic in Gmail e
+  Outlook.
+</Aside>

@@ -1,0 +1,80 @@
+---
+title: Trasladar una subcuenta
+description: Exporta una subcuenta de BrandLoop CRM con todos sus datos y archivos, e impórtala en otro servidor.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+El propietario de la agencia puede trasladar una subcuenta a otro servidor de BrandLoop (o copiarla en
+el mismo). **Exportar** guarda una subcuenta, con todos sus datos y archivos, en un único archivo que
+lee **Importar**. Ambas opciones están en **Configuración → Subcuentas**.
+
+## Qué contiene el archivo
+
+| En el archivo | Fuera del archivo |
+| --- | --- |
+| Configuración (pipelines, flujos de trabajo, formularios, calendarios, campos personalizados, etiquetas, agente de IA, base de conocimiento), contactos, notas, tareas, oportunidades, conversaciones y mensajes, citas, respuestas de formularios, campañas, publicaciones y comentarios sociales, enlaces cortos, medios y archivos subidos | El historial que pertenece a este servidor: registro de auditoría, notificaciones, entregas de webhooks, registros de ejecución de flujos de trabajo, contadores de uso y claves de API |
+
+## Exportar
+
+<Steps>
+
+1. **Configuración → Subcuentas → Exportar** en la subcuenta.
+2. Elige una **contraseña** de al menos 10 caracteres. Las claves de canales, redes sociales, IA y
+   otras se cifran con ella en el archivo.
+3. La exportación se ejecuta en segundo plano. Cuando esté lista, descarga el archivo
+   (`*.brandloop-sub-account.tar.gz`). Queda disponible durante **24 horas**.
+
+</Steps>
+
+## Importar
+
+<Steps>
+
+1. En el servidor de destino: **Configuración → Subcuentas → Importar**.
+2. Sube el archivo e introduce la misma contraseña. Las claves funcionan entonces sin volver a
+   conectar.
+3. Cuando termine la importación, lee la lista de lo que se cambió al llegar y a quién invitar.
+
+</Steps>
+
+Una contraseña incorrecta detiene la importación antes de que se escriba nada. El archivo subido se
+conserva 3 días, así que **Intentar de nuevo** no necesita que lo vuelvas a subir.
+
+- **Siempre una subcuenta nueva.** Una importación nunca cambia una existente. Cada registro recibe
+  un id nuevo, y los vínculos entre ellos se mantienen. La licencia debe permitir una subcuenta más.
+- **Las personas** se emparejan por correo electrónico. Un usuario con el mismo correo en el servidor
+  de destino recibe el mismo rol; los demás se listan después de la importación, para invitarlos.
+  Las contraseñas nunca viajan.
+
+## Seguro al llegar
+
+- Las campañas programadas se pausan, y las publicaciones programadas vuelven a borradores.
+- Un canal cuyo número o buzón ya está conectado en este servidor se desactiva.
+- Las direcciones de reservas y formularios, los códigos de enlaces cortos y los enlaces secretos
+  (disparadores de webhook, enlaces de aprobación y de reserva) que ya se usan aquí reciben otros
+  nuevos.
+- En el mismo servidor, la copia omite los recordatorios de citas pendientes (el original los sigue
+  enviando).
+
+Cada uno de estos cambios aparece bajo la importación terminada.
+
+## Después de cambiar de servidor
+
+Configura en Meta, Google y LinkedIn las direcciones de webhook y de inicio de sesión (redirección)
+del servidor nuevo, y revisa los canales y las cuentas sociales.
+
+## Tamaño y espacio en disco
+
+Las exportaciones y los archivos subidos se guardan en la carpeta de copias de seguridad
+(`BACKUP_DIR/transfers`), así que deja libre un espacio en disco de aproximadamente **el doble del
+tamaño de la subcuenta**. Un archivo puede tener como máximo **20 GB**, y uno de una versión más
+reciente de BrandLoop se rechaza.
+
+<Aside type="caution">
+  La importación envía el archivo completo en una sola subida. Si BrandLoop funciona detrás de Apache
+  o Nginx, permite allí subidas grandes: consulta
+  [Detrás de otro servidor web](/es/install/behind-proxy/).
+</Aside>
