@@ -1,0 +1,84 @@
+---
+title: Make
+description: Utilisez BrandLoop CRM dans des scénarios Make — le déclencheur instantané Watch Events, des actions, des recherches et Make an API Call, avec une connexion OAuth 2.0.
+sidebar:
+  order: 4.7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+L'application **BrandLoop CRM** pour Make (make.com) fonctionne avec chaque installation de
+BrandLoop. Vous vous connectez avec votre propre adresse et votre propre compte BrandLoop ; aucune
+clé API à copier.
+
+<Aside>
+Tant que l'application ne figure pas encore dans la liste publique des applications de Make, elle est
+partagée par un lien d'invitation. [Demandez-le-nous](/fr/contact/). Le propriétaire de votre agence
+peut désactiver Make sous **Paramètres → Applications OAuth**.
+</Aside>
+
+## Connexion
+
+<Steps>
+
+1. Ajoutez un module **BrandLoop CRM** à un scénario et cliquez sur **Create a connection**.
+
+2. Saisissez votre **adresse BrandLoop**, par exemple `https://crm.example.com` (sans barre oblique
+   à la fin).
+
+3. Connectez-vous à BrandLoop si on vous le demande, choisissez l'**entreprise** et cliquez sur
+   **Autoriser**.
+
+</Steps>
+
+Sous **Show advanced settings**, vous pouvez saisir l'ID client et le secret d'une application que
+votre agence a enregistrée dans les
+[Applications OAuth](/fr/developers/oauth/#applications-oauth-propriétaire-de-lagence). Laissez-les
+vides en temps normal.
+
+## Watch Events (déclencheur instantané)
+
+Choisissez un **Event** : nouveau contact, contact mis à jour ou supprimé, tag ajouté, formulaire
+envoyé, nouvelle opportunité, opportunité mise à jour, étape changée, gagnée ou perdue, rendez-vous
+réservé, reprogrammé ou annulé, message reçu ou envoyé, conversation attribuée, clôturée ou confiée à
+une personne, workflow ou campagne terminé, facture envoyée, payée ou en retard, échec du débit d'une
+carte enregistrée, devis accepté, lien de paiement payé, demande sur une annonce, réservation demandée
+ou confirmée, publication sociale publiée, commentaire social reçu.
+
+Enregistrer le scénario crée un [webhook](/fr/developers/webhooks/) dans BrandLoop pour cet
+événement ; supprimer le déclencheur le supprime. Chaque bundle contient `id`, `type`, `created_at`,
+`sub_account_id` et `data` (la même enveloppe que les webhooks BrandLoop).
+
+## Actions et recherches
+
+| Module | Ce qu'il fait |
+| --- | --- |
+| Create or Update a Contact | Rapprochement par e-mail ou téléphone ; les tags s'ajoutent à ceux qu'il a déjà. Renvoie `action` : `created` ou `updated` |
+| Get a Contact | Par ID |
+| Add Tags to a Contact / Remove Tags from a Contact | Par nom de tag, sans tenir compte des majuscules |
+| Add a Note to a Contact | Ajoute une note à l'historique |
+| Create a Task | Une tâche avec une échéance |
+| Create a Deal | Pipeline et étape choisis dans des listes ; valeur en centimes (1250.50 donne 125050) |
+| Move a Deal to a Stage | Les étapes gagnée et perdue clôturent l'opportunité |
+| Send a Message | Texte ou modèle WhatsApp, depuis l'un de vos canaux |
+| Add a Contact to a Workflow | Démarre le workflow immédiatement |
+| Search Contacts | Par nom, e-mail ou téléphone, et par tag |
+| List a Contact's Deals | Les opportunités du contact |
+| Make an API Call | N'importe quelle requête de l'[API REST](/fr/developers/rest-api/) avec la même connexion, par exemple `GET /contacts` |
+
+<Aside type="caution">
+WhatsApp n'autorise le texte libre que dans les 24 heures suivant le dernier message du contact. En
+dehors de cette fenêtre, envoyez un modèle approuvé.
+</Aside>
+
+## Autorisations
+
+Make demande les mêmes autorisations que Zapier. Il ne peut jamais faire plus que la personne qui l'a
+connecté. Retirez-le à tout moment sous **Paramètres → Sécurité → Applications connectées**.
+
+## Pour la société qui publie l'application
+
+Les définitions de l'application se trouvent dans le dépôt BrandLoop (`packages/make-brandloop`,
+MIT), un fichier JSON par onglet de l'éditeur d'applications de Make. Le README de ce dossier donne
+les étapes pour construire l'application dans Make.
+Les agences et les entreprises n'installent rien.

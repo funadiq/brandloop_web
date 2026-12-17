@@ -1,0 +1,108 @@
+---
+title: OAuth ایپس اور جڑی ہوئی ایپس
+description: "Zapier، Make یا اپنی ایپ کو اس شخص کے اپنے سائن اِن سے BrandLoop CRM میں کام کرنے دیں: اجازت کی اسکرین، جڑی ہوئی ایپس، ایجنسی کے لیے OAuth ایپس، اور ڈویلپرز کے لیے OAuth 2.0 فلو۔"
+sidebar:
+  order: 2.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+[API کیز](/ur/developers/api-keys/) کے علاوہ، BrandLoop دوسری ایپس کو **OAuth 2.0** سے جڑنے دیتا ہے:
+وہ شخص BrandLoop میں سائن اِن کرتا ہے، ایک کاروبار چنتا ہے اور **اجازت دیں** پر کلک کرتا ہے۔ کسی کو key
+کاپی نہیں کرنی پڑتی۔ [Zapier](/ur/developers/zapier/) اور [Make](/ur/developers/make/) اسی طرح جڑتے ہیں،
+اور آپ کی ایجنسی اپنی یا کسی پارٹنر کی ایپس بھی اسی طرح درج کر سکتی ہے۔
+
+## لوگ کیا دیکھتے ہیں
+
+جب کوئی ایپ کسی کو BrandLoop پر بھیجتی ہے تو اسے، مثال کے طور پر، **"Zapier جڑنا چاہتا ہے"** نظر آتا ہے، اور ساتھ میں:
+
+- **کاروبار:** وہ ایک کاروبار جس میں ایپ کام کرے گی (اگر ان کے ایک سے زیادہ کاروبار ہوں تو وہ خود چنتے ہیں)۔
+- **Zapier یہ کر سکے گا:** ایپ نے جو مانگا، سادہ الفاظ میں ("کانٹیکٹس دیکھنا اور بدلنا"، "WhatsApp، ای میل
+  اور SMS پیغام بھیجنا" وغیرہ)۔
+- **اجازت دیں** یا **منسوخ**۔ اجازت دینے کے بعد وہ ایپ پر واپس چلے جاتے ہیں۔
+
+کوئی ایپ اس شخص سے زیادہ کبھی کچھ نہیں کر سکتی جس نے اسے جوڑا: اگر ان کا رول انوائسز نہیں دیکھ سکتا تو ایپ
+بھی نہیں دیکھ سکتی، چاہے اس نے مانگا ہو۔ اگر بعد میں اس شخص سے کوئی اجازت واپس لے لی جائے یا وہ ٹیم چھوڑ دے،
+تو ایپ سے بھی وہ اجازت چلی جاتی ہے۔
+
+## جڑی ہوئی ایپس
+
+- **آپ کی اپنی:** **ترتیبات ← سیکیورٹی ← جڑی ہوئی ایپس** میں وہ ایپس ہیں جنہیں آپ نے اجازت دی، کاروبار،
+  جوڑنے کی تاریخ اور آخری استعمال کے ساتھ۔ **ہٹائیں** کسی ایپ کو فوراً روک دیتا ہے۔
+- **کسی کاروبار کی:** کاروبار کے ایڈمنز **ترتیبات ← API کیز ← جڑی ہوئی ایپس** میں وہ تمام ایپس دیکھتے ہیں
+  جو ٹیم کے کسی بھی فرد نے جوڑیں، اور ان میں سے کسی کو بھی ہٹا سکتے ہیں۔
+- ایپ جوڑنے پر آپ کو سیکیورٹی کی اطلاع بھیجی جاتی ہے (اسے بند نہیں کیا جا سکتا)۔
+
+## OAuth ایپس (ایجنسی مالک)
+
+**ترتیبات ← OAuth ایپس** ایجنسی مالک کے لیے ہے۔
+
+- **Zapier اور Make** پہلے سے موجود ہیں۔ ہر ایک کا ایک سوئچ ہے؛ کسی کو بند کرنے سے اس کے سارے جوڑ فوراً ختم
+  ہو جاتے ہیں (دوبارہ چالو ہونے پر لوگ پھر جوڑ سکتے ہیں)۔
+- **آپ کی ایپس:** **ایپ شامل کریں** سے اپنی یا کسی پارٹنر کی ایپ درج کریں:
+
+| فیلڈ | |
+| --- | --- |
+| ایپ کا نام، ویب سائٹ، لوگو کا URL | اجازت کی اسکرین پر دکھتے ہیں |
+| Redirect URLs | ہر لائن میں ایک، بالکل ویسا جیسا ایپ بھیجتی ہے۔ صرف `https` (`http` صرف localhost کے لیے)۔ |
+| اس کا سرور ہے | ٹِک ہو: ایپ کو **client secret** ملتا ہے (ایک ہی بار دکھتا ہے؛ **نیا secret** دوسرا بناتا ہے)۔ ٹِک نہ ہو (موبائل یا براؤزر ایپ): کوئی secret نہیں، اور PKCE لازمی ہے۔ |
+| یہ کیا مانگ سکتی ہے | وہ اجازتیں جو ایپ مانگ سکتی ہے۔ ایجنسی بھر کی اجازتیں (سب اکاؤنٹس) کبھی دستیاب نہیں ہوتیں۔ |
+
+ڈویلپر کو **Client ID**، secret اور صفحے پر دکھائے گئے **ڈویلپرز کے لیے پتے** دیں۔ ایپ کو روکنے کے لیے اسے
+**بند** کریں، یا ہر جوڑ ختم کرنے کے لیے اسے حذف کریں۔
+
+## ڈویلپرز کے لیے: OAuth 2.0 فلو
+
+Authorization code flow ([RFC 6749](https://www.rfc-editor.org/rfc/rfc6749))؛ secret کے بغیر ایپس کے لیے
+[PKCE](https://www.rfc-editor.org/rfc/rfc7636) (`S256`) لازمی ہے اور باقی سب کے لیے بھی قبول ہے۔
+
+| | انسٹال پر پتہ |
+| --- | --- |
+| Authorize | `https://your-crm.example.com/oauth/authorize` |
+| Token | `https://your-crm.example.com/api/v1/oauth/token` |
+| Revoke | `https://your-crm.example.com/api/v1/oauth/revoke` |
+
+<Steps>
+
+1. اس شخص کو **Authorize** پر بھیجیں، `response_type=code`، `client_id`، `redirect_uri`،
+   `scope` (اسپیس سے الگ، مثلاً `contacts:read contacts:write`)، `state` کے ساتھ، اور PKCE کے لیے
+   `code_challenge` اور `code_challenge_method=S256` کے ساتھ۔
+
+2. BrandLoop انہیں `redirect_uri?code=…&state=…` پر واپس بھیجتا ہے۔ `state` جانچیں۔ code ایک ہی بار،
+   10 منٹ تک کام کرتا ہے۔
+
+3. code کا تبادلہ کریں (form یا JSON body؛ client secret body میں یا HTTP Basic کے طور پر)۔ token والے پتے
+   پر `Authorization: Bearer` header **نہ** بھیجیں۔
+
+   ```bash
+   curl -X POST https://your-crm.example.com/api/v1/oauth/token \
+     -d grant_type=authorization_code -d code=… -d redirect_uri=… \
+     -d client_id=… -d client_secret=… -d code_verifier=…
+   ```
+
+   ```json
+   { "access_token": "blo_…", "token_type": "Bearer", "expires_in": 3600,
+     "refresh_token": "blr_…", "scope": "contacts:read contacts:write" }
+   ```
+
+4. [REST API](/ur/developers/rest-api/) کو `Authorization: Bearer blo_…` کے ساتھ کال کریں۔ token صرف اسی
+   کاروبار میں کام کرتا ہے جو اس شخص نے چنا؛ `X-Sub-Account-Id` کی ضرورت نہیں۔
+   `GET /api/v1/api-keys/current` اس کاروبار کا `id` اور `name` لوٹاتا ہے۔
+
+5. ایک گھنٹہ پورا ہونے سے پہلے `grant_type=refresh_token`، `refresh_token`، `client_id`
+   (اور secret) کے ساتھ refresh کریں۔ ہر refresh ایک **نیا** refresh token لوٹاتا ہے؛ اسے رکھیں اور پرانا چھوڑ دیں۔
+
+</Steps>
+
+- Refresh tokens اپنے آخری استعمال سے 90 دن تک چلتے ہیں۔
+- پرانا refresh token دوسری بار استعمال کرنے سے پورا جوڑ ختم ہو جاتا ہے (یہ چوری شدہ token جیسا لگتا ہے):
+  اس شخص کو دوبارہ جوڑنا پڑتا ہے۔
+- `POST /api/v1/oauth/revoke`، `token` (اور client کی اسناد) کے ساتھ، جوڑ ختم کر دیتا ہے، مثلاً جب کوئی
+  آپ کی ایپ کو الگ کرے۔
+- token اور revoke والے پتوں کے errors OAuth کے مطابق ہوتے ہیں (`{"error": "invalid_grant",
+  "error_description": "…"}`)؛ API کے errors [problem details](/ur/developers/rest-api/#errors-غلطیاں) ہوتے ہیں۔
+
+<Aside>
+OAuth tokens پر وہی rate limits، اجازتیں اور کاروباری اصول لاگو ہوتے ہیں جو API کیز پر، بشمول معطل
+کاروبار یا بلنگ ہولڈ پر موجود کاروبار۔
+</Aside>

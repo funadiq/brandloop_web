@@ -1,0 +1,114 @@
+---
+title: Apps OAuth y apps conectadas
+description: Permite que Zapier, Make o tu propia app actúen en BrandLoop CRM con el propio inicio de sesión de la persona — pantalla de consentimiento, apps conectadas, apps OAuth para la agencia y el flujo OAuth 2.0 para desarrolladores.
+sidebar:
+  order: 2.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Además de las [claves de API](/es/developers/api-keys/), BrandLoop permite que otras apps se conecten
+con **OAuth 2.0**: la persona inicia sesión en BrandLoop, elige un negocio y hace clic en
+**Permitir**. Nadie copia una clave. Así se conectan [Zapier](/es/developers/zapier/) y
+[Make](/es/developers/make/), y tu agencia puede registrar sus propias apps o las de un socio de la
+misma manera.
+
+## Lo que ven las personas
+
+Cuando una app envía a alguien a BrandLoop, ve, por ejemplo, **«Zapier quiere conectarse»** con:
+
+- **Negocio:** el único negocio en el que trabajará la app (si tiene más de uno, lo elige).
+- **Zapier podrá:** lo que ha pedido, en palabras sencillas («Ver y cambiar los contactos», «Enviar
+  mensajes de WhatsApp, correo y SMS», etc.).
+- **Permitir** o **Cancelar**. Después de Permitir vuelve a la app.
+
+Una app nunca puede hacer más que la persona que la conectó: si su rol no puede ver las facturas, la
+app tampoco, aunque lo haya pedido. Si más adelante la persona pierde un permiso o deja el equipo, la
+app también lo pierde.
+
+## Apps conectadas
+
+- **Las tuyas:** **Configuración → Seguridad → Apps conectadas** muestra las apps que permitiste, con
+  el negocio, cuándo las conectaste y cuándo se usaron por última vez. **Quitar** detiene una app al
+  instante.
+- **Las de un negocio:** los administradores del negocio ven todas las apps que cualquier persona del
+  equipo conectó en **Configuración → Claves de API → Apps conectadas**, y pueden quitar cualquiera.
+- Conectar una app te envía una notificación de seguridad (no se puede desactivar).
+
+## Apps OAuth (propietario de la agencia)
+
+**Configuración → Apps OAuth** es para el propietario de la agencia.
+
+- **Zapier y Make** vienen incluidas. Cada una tiene un interruptor; apagar una termina todas sus
+  conexiones al instante (las personas pueden volver a conectarse cuando se enciende de nuevo).
+- **Tus apps:** **Añadir app** registra tu propia app o la de un socio:
+
+| Campo | |
+| --- | --- |
+| Nombre de la app, Sitio web, URL del logo | Se muestran en la pantalla de consentimiento |
+| URL de redirección | Una por línea, exactamente como las envía la app. Solo `https` (`http` solo para localhost). |
+| Tiene un servidor | Marcado: la app recibe un **secreto de cliente** (se muestra una sola vez; **Nuevo secreto** crea otro). Sin marcar (una app móvil o de navegador): sin secreto, y debe usar PKCE. |
+| Qué puede pedir | Los permisos que la app puede solicitar. Los permisos de toda la agencia (subcuentas) nunca están disponibles. |
+
+Da al desarrollador el **ID de cliente**, el secreto y las **Direcciones para desarrolladores** que
+se muestran en la página. **Apaga** una app para pausarla, o elimínala para terminar todas sus
+conexiones.
+
+## Para desarrolladores: el flujo OAuth 2.0
+
+Flujo de código de autorización ([RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)), con
+[PKCE](https://www.rfc-editor.org/rfc/rfc7636) (`S256`) obligatorio para las apps sin secreto y
+aceptado para todas.
+
+| | Dirección en la instalación |
+| --- | --- |
+| Autorización | `https://your-crm.example.com/oauth/authorize` |
+| Token | `https://your-crm.example.com/api/v1/oauth/token` |
+| Revocación | `https://your-crm.example.com/api/v1/oauth/revoke` |
+
+<Steps>
+
+1. Envía a la persona a **Autorización** con `response_type=code`, `client_id`, `redirect_uri`,
+   `scope` (separados por espacios, por ejemplo `contacts:read contacts:write`), `state` y, para
+   PKCE, `code_challenge` y `code_challenge_method=S256`.
+
+2. BrandLoop la devuelve a `redirect_uri?code=…&state=…`. Comprueba `state`. El código funciona una
+   sola vez, durante 10 minutos.
+
+3. Intercambia el código (cuerpo de formulario o JSON; el secreto de cliente en el cuerpo o como
+   HTTP Basic). **No** envíes una cabecera `Authorization: Bearer` a la dirección del token.
+
+   ```bash
+   curl -X POST https://your-crm.example.com/api/v1/oauth/token \
+     -d grant_type=authorization_code -d code=… -d redirect_uri=… \
+     -d client_id=… -d client_secret=… -d code_verifier=…
+   ```
+
+   ```json
+   { "access_token": "blo_…", "token_type": "Bearer", "expires_in": 3600,
+     "refresh_token": "blr_…", "scope": "contacts:read contacts:write" }
+   ```
+
+4. Llama a la [API REST](/es/developers/rest-api/) con `Authorization: Bearer blo_…`. El token solo
+   funciona en el negocio que eligió la persona; no hace falta `X-Sub-Account-Id`.
+   `GET /api/v1/api-keys/current` devuelve el `id` y el `name` de ese negocio.
+
+5. Antes de que pase la hora, renuévalo con `grant_type=refresh_token`, `refresh_token`,
+   `client_id` (y el secreto). Cada renovación devuelve un token de actualización **nuevo**; guárdalo
+   y descarta el anterior.
+
+</Steps>
+
+- Los tokens de actualización duran 90 días desde su último uso.
+- Usar un token de actualización antiguo por segunda vez termina toda la conexión (parece un token
+  robado): la persona tiene que volver a conectarse.
+- `POST /api/v1/oauth/revoke` con `token` (y las credenciales del cliente) termina la conexión, por
+  ejemplo cuando alguien desconecta tu app.
+- Los errores de las direcciones de token y de revocación siguen OAuth (`{"error": "invalid_grant",
+  "error_description": "…"}`); los errores de la API son
+  [detalles de problema](/es/developers/rest-api/#errores).
+
+<Aside>
+Los tokens OAuth siguen los mismos límites de frecuencia, permisos y reglas del negocio que las
+claves de API, incluido un negocio suspendido o uno con la facturación retenida.
+</Aside>

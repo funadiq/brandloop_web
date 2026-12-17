@@ -1,0 +1,80 @@
+---
+title: Make
+description: Usa BrandLoop CRM negli scenari di Make — il trigger istantaneo Watch Events, azioni, ricerche e Make an API Call, con accesso tramite OAuth 2.0.
+sidebar:
+  order: 4.7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+L'app **BrandLoop CRM** per Make (make.com) funziona con ogni installazione di BrandLoop. Accedi con
+il tuo indirizzo e il tuo account BrandLoop; nessuna chiave API da copiare.
+
+<Aside>
+Finché l'app non è nell'elenco pubblico delle app di Make, viene condivisa con un link di invito.
+[Chiedicelo](/it/contact/). Il titolare della tua agenzia può spegnere Make in
+**Impostazioni → App OAuth**.
+</Aside>
+
+## Collegamento
+
+<Steps>
+
+1. Aggiungi un modulo **BrandLoop CRM** a uno scenario e fai clic su **Create a connection**.
+
+2. Inserisci il tuo **indirizzo BrandLoop**, ad esempio `https://crm.example.com` (senza barra
+   finale).
+
+3. Accedi a BrandLoop se richiesto, scegli l'**attività** e fai clic su **Consenti**.
+
+</Steps>
+
+In **Show advanced settings** puoi inserire il Client ID e il secret di un'app che la tua agenzia ha
+registrato in [App OAuth](/it/developers/oauth/#app-oauth-titolare-dellagenzia). Di norma lasciali
+vuoti.
+
+## Watch Events (trigger istantaneo)
+
+Scegli un **Event**: nuovo contatto, contatto aggiornato o eliminato, tag aggiunto, modulo inviato,
+nuova opportunità, opportunità aggiornata, fase cambiata, vinta o persa, appuntamento prenotato,
+spostato o annullato, messaggio ricevuto o inviato, conversazione assegnata, chiusa o passata a una
+persona, workflow o campagna completati, fattura inviata, pagata o scaduta, addebito sulla carta
+salvata non riuscito, preventivo accettato, link di pagamento pagato, richiesta di informazioni su un
+annuncio, prenotazione richiesta o confermata, post social pubblicato, commento social ricevuto.
+
+Salvare lo scenario crea un [webhook](/it/developers/webhooks/) in BrandLoop per quell'evento;
+eliminare il trigger lo rimuove. Ogni bundle contiene `id`, `type`, `created_at`, `sub_account_id` e
+`data` (la stessa struttura dei webhook di BrandLoop).
+
+## Azioni e ricerche
+
+| Modulo | Cosa fa |
+| --- | --- |
+| Create or Update a Contact | Abbinato per email o telefono; i tag vengono aggiunti a quelli che ha. Restituisce `action`: `created` o `updated` |
+| Get a Contact | Per ID |
+| Add Tags to a Contact / Remove Tags from a Contact | Per nome del tag, senza distinzione tra maiuscole e minuscole |
+| Add a Note to a Contact | Aggiunge una nota alla cronologia |
+| Create a Task | Un'attività da fare con una scadenza |
+| Create a Deal | Pipeline e fase da elenchi; valore in centesimi (1250.50 è 125050) |
+| Move a Deal to a Stage | Le fasi vinta e persa chiudono l'opportunità |
+| Send a Message | Testo o un modello WhatsApp, da uno dei tuoi canali |
+| Add a Contact to a Workflow | Avvia subito il workflow |
+| Search Contacts | Per nome, email o telefono, e tag |
+| List a Contact's Deals | Le opportunità del contatto |
+| Make an API Call | Qualsiasi richiesta alla [REST API](/it/developers/rest-api/) con lo stesso collegamento, ad esempio `GET /contacts` |
+
+<Aside type="caution">
+WhatsApp consente testo libero solo entro 24 ore dall'ultimo messaggio del contatto. Fuori da questa
+finestra, invia un modello approvato.
+</Aside>
+
+## Autorizzazioni
+
+Make chiede le stesse autorizzazioni di Zapier. Non può mai fare più della persona che l'ha
+collegato. Rimuovilo in qualsiasi momento in **Impostazioni → Sicurezza → App collegate**.
+
+## Per l'azienda che pubblica l'app
+
+Le definizioni dell'app sono nel repository di BrandLoop (`packages/make-brandloop`, MIT), un file
+JSON per ogni scheda dell'editor di app di Make. Il README in quella cartella spiega i passaggi per
+costruire l'app in Make. Agenzie e attività non installano nulla.

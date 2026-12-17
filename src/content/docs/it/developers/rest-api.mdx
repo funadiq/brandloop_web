@@ -26,6 +26,9 @@ curl https://your-crm.example.com/api/v1/contacts \
 Una chiave del sottoaccount funziona sempre nel proprio sottoaccount; un altro `X-Sub-Account-Id`
 viene rifiutato.
 
+Le app che si collegano con [OAuth](/it/developers/oauth/) inviano il loro token di accesso (`blo_…`)
+allo stesso modo; funziona solo nell'attività scelta dalla persona.
+
 ## Crea un contatto
 
 ```bash
@@ -46,6 +49,22 @@ Campi: `firstName`, `lastName`, `email`, `phone`, `companyName`, `source`, `owne
 `customFields`, `emailOptOut`, `whatsappOptOut`. `PATCH /contacts/{id}` accetta gli stessi campi,
 tutti facoltativi.
 
+## Crea o aggiorna un contatto
+
+`POST /contacts/upsert` accetta gli stessi campi e richiede un `email` o un `phone`. Se un contatto ha
+quell'email o quel telefono, viene aggiornato (i tag che invii si aggiungono ai suoi tag); altrimenti
+viene aggiunto. La risposta è il contatto con `"action": "created"` o `"action": "updated"`.
+
+Per aggiungere o togliere tag per nome, senza distinzione tra maiuscole e minuscole:
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts/6f1c…/tags \
+  -H "Authorization: Bearer blp_…" -H "Content-Type: application/json" \
+  -d '{ "tags": ["vip", "webinar"] }'
+```
+
+`POST /contacts/{id}/tags/remove` accetta lo stesso corpo. Entrambi rispondono con il contatto.
+
 ## Elenchi e paginazione
 
 Gli elenchi restituiscono una pagina di elementi e un cursore per la pagina successiva:
@@ -62,7 +81,7 @@ elenchi dei contatti accettano anche `q` (ricerca), `tag` e `ownerUserId`.
 
 | Area | Percorsi (sotto `/api/v1`) | Ambiti |
 | --- | --- | --- |
-| Contatti | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| Contatti | `contacts`, `contacts/upsert`, `contacts/{id}`, `…/tags`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
 | Opportunità | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
 | Posta in arrivo | `conversations`, messaggi | `conversations:*`, `messages:send` |
 | Workflow | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
@@ -79,7 +98,7 @@ elenchi dei contatti accettano anche `q` (ricerca), `tag` e `ownerUserId`.
 | Report | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`; `agency/reports/overview` per le chiavi dell'agenzia | `reports:read`; `sub_accounts:read` per la panoramica |
 | Snapshot (chiavi dell'agenzia) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | Trasferimenti di sottoaccount | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | Titolare dell'agenzia |
-| La chiave stessa | `api-keys/current`: nome, ambiti e sottoaccount della chiave | Qualsiasi chiave |
+| La chiave stessa | `api-keys/current`: nome, ambiti e sottoaccount della chiave (o del token OAuth) | Qualsiasi chiave |
 
 Controlla il riferimento sulla tua installazione per i percorsi e i campi esatti.
 

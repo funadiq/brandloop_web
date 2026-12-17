@@ -26,6 +26,9 @@ curl https://your-crm.example.com/api/v1/contacts \
 Une clé de compte client fonctionne toujours dans son propre compte client ; un autre
 `X-Sub-Account-Id` est refusé.
 
+Les applications qui se connectent avec [OAuth](/fr/developers/oauth/) envoient leur jeton d'accès
+(`blo_…`) de la même façon ; il ne fonctionne que dans l'entreprise choisie par la personne.
+
 ## Créer un contact
 
 ```bash
@@ -46,6 +49,22 @@ Champs : `firstName`, `lastName`, `email`, `phone`, `companyName`, `source`, `ow
 `customFields`, `emailOptOut`, `whatsappOptOut`. `PATCH /contacts/{id}` accepte les mêmes champs, tous
 facultatifs.
 
+## Créer ou mettre à jour un contact
+
+`POST /contacts/upsert` accepte les mêmes champs et exige un `email` ou un `phone`. Si un contact a cet
+e-mail ou ce téléphone, il est mis à jour (les tags que vous envoyez s'ajoutent à ses tags) ; sinon, il
+est ajouté. La réponse est le contact avec `"action": "created"` ou `"action": "updated"`.
+
+Pour ajouter ou retirer des tags par leur nom, sans tenir compte des majuscules :
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts/6f1c…/tags \
+  -H "Authorization: Bearer blp_…" -H "Content-Type: application/json" \
+  -d '{ "tags": ["vip", "webinar"] }'
+```
+
+`POST /contacts/{id}/tags/remove` accepte le même corps. Les deux renvoient le contact.
+
 ## Listes et pagination
 
 Les listes renvoient une page d'éléments et un curseur pour la page suivante :
@@ -62,7 +81,7 @@ acceptent aussi `q` (recherche), `tag` et `ownerUserId`.
 
 | Domaine | Chemins (sous `/api/v1`) | Portées |
 | --- | --- | --- |
-| Contacts | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| Contacts | `contacts`, `contacts/upsert`, `contacts/{id}`, `…/tags`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
 | Opportunités | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
 | Boîte de réception | `conversations`, messages | `conversations:*`, `messages:send` |
 | Workflows | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
@@ -79,7 +98,7 @@ acceptent aussi `q` (recherche), `tag` et `ownerUserId`.
 | Rapports | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me` ; `agency/reports/overview` pour les clés d'agence | `reports:read` ; `sub_accounts:read` pour la vue d'ensemble |
 | Snapshots (clés d'agence) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | Transferts de comptes clients | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | Propriétaire de l'agence |
-| La clé elle-même | `api-keys/current` : le nom, les portées et le compte client de la clé | Toute clé |
+| La clé elle-même | `api-keys/current` : le nom, les portées et le compte client de la clé (ou du jeton OAuth) | Toute clé |
 
 Consultez la référence sur votre installation pour les chemins et les champs exacts.
 

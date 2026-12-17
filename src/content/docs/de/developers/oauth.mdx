@@ -1,0 +1,115 @@
+---
+title: OAuth-Apps und verbundene Apps
+description: Lassen Sie Zapier, Make oder Ihre eigene App mit der Anmeldung der jeweiligen Person in BrandLoop CRM handeln — Zustimmungsbildschirm, verbundene Apps, OAuth-Apps für die Agentur und der OAuth-2.0-Ablauf für Entwickler.
+sidebar:
+  order: 2.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Neben [API-Schlüsseln](/de/developers/api-keys/) können sich andere Apps mit BrandLoop auch über
+**OAuth 2.0** verbinden: Die Person meldet sich bei BrandLoop an, wählt ein Unternehmen und klickt auf
+**Erlauben**. Niemand kopiert einen Schlüssel. So verbinden sich [Zapier](/de/developers/zapier/) und
+[Make](/de/developers/make/), und Ihre Agentur kann ihre eigenen Apps oder die eines Partners auf
+dieselbe Weise registrieren.
+
+## Was Nutzer sehen
+
+Wenn eine App jemanden zu BrandLoop schickt, sieht die Person zum Beispiel **„Zapier möchte sich
+verbinden“** mit:
+
+- **Unternehmen:** das eine Unternehmen, in dem die App arbeiten wird (wer mehrere hat, wählt eines).
+- **Zapier kann dann:** was die App angefragt hat, in einfachen Worten („Kontakte ansehen und ändern“,
+  „WhatsApp-, E-Mail- und SMS-Nachrichten senden“ und so weiter).
+- **Erlauben** oder **Abbrechen**. Nach **Erlauben** geht es zurück zur App.
+
+Eine App kann nie mehr tun als die Person, die sie verbunden hat: Wenn deren Rolle keine Rechnungen
+sehen darf, kann die App es auch nicht, selbst wenn sie danach gefragt hat. Verliert die Person später
+eine Berechtigung oder verlässt sie das Team, verliert die App sie ebenfalls.
+
+## Verbundene Apps
+
+- **Ihre eigenen:** **Einstellungen → Sicherheit → Verbundene Apps** listet die Apps, die Sie erlaubt
+  haben, mit dem Unternehmen, dem Zeitpunkt der Verbindung und der letzten Nutzung. **Entfernen**
+  stoppt eine App sofort.
+- **Die eines Unternehmens:** Konto-Admins sehen jede App, die jemand aus dem Team verbunden hat, unter
+  **Einstellungen → API-Schlüssel → Verbundene Apps** und können jede davon entfernen.
+- Wenn Sie eine App verbinden, erhalten Sie eine Sicherheitsbenachrichtigung (sie lässt sich nicht
+  ausschalten).
+
+## OAuth-Apps (Agenturinhaber)
+
+**Einstellungen → OAuth-Apps** ist für den Agenturinhaber.
+
+- **Zapier und Make** sind eingebaut. Jede hat einen Schalter; wird eine ausgeschaltet, enden alle ihre
+  Verbindungen sofort (Nutzer können sich wieder verbinden, sobald sie erneut eingeschaltet ist).
+- **Ihre Apps:** **App hinzufügen** registriert Ihre eigene App oder die eines Partners:
+
+| Feld | |
+| --- | --- |
+| App-Name, Website, Logo-URL | Werden auf dem Zustimmungsbildschirm angezeigt |
+| Weiterleitungs-URLs | Eine pro Zeile, genau wie die App sie sendet. Nur `https` (`http` nur für localhost). |
+| Sie hat einen Server | Angehakt: Die App erhält ein **Client-Secret** (einmal angezeigt; **Neues Secret** erstellt ein weiteres). Nicht angehakt (eine Mobil- oder Browser-App): kein Secret, und sie muss PKCE nutzen. |
+| Was sie anfragen darf | Die Berechtigungen, die die App anfragen darf. Agenturweite Berechtigungen (Unterkonten) sind nie verfügbar. |
+
+Geben Sie dem Entwickler die **Client-ID**, das Secret und die **Adressen für Entwickler**, die auf der
+Seite angezeigt werden. Schalten Sie eine App auf **Aus**, um sie zu pausieren, oder löschen Sie sie,
+um jede Verbindung zu beenden.
+
+## Für Entwickler: der OAuth-2.0-Ablauf
+
+Authorization-Code-Flow ([RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)), mit
+[PKCE](https://www.rfc-editor.org/rfc/rfc7636) (`S256`): Pflicht für Apps ohne Secret und für alle
+anderen erlaubt.
+
+| | Adresse auf der Installation |
+| --- | --- |
+| Autorisierung | `https://your-crm.example.com/oauth/authorize` |
+| Token | `https://your-crm.example.com/api/v1/oauth/token` |
+| Widerruf | `https://your-crm.example.com/api/v1/oauth/revoke` |
+
+<Steps>
+
+1. Schicken Sie die Person zur **Autorisierung** mit `response_type=code`, `client_id`,
+   `redirect_uri`, `scope` (durch Leerzeichen getrennt, zum Beispiel `contacts:read contacts:write`),
+   `state` und für PKCE `code_challenge` und `code_challenge_method=S256`.
+
+2. BrandLoop schickt sie zurück an `redirect_uri?code=…&state=…`. Prüfen Sie `state`. Der Code
+   funktioniert einmal, 10 Minuten lang.
+
+3. Tauschen Sie den Code ein (Formular- oder JSON-Body; Client-Secret im Body oder als HTTP Basic).
+   Senden Sie **keinen** Header `Authorization: Bearer` an die Token-Adresse.
+
+   ```bash
+   curl -X POST https://your-crm.example.com/api/v1/oauth/token \
+     -d grant_type=authorization_code -d code=… -d redirect_uri=… \
+     -d client_id=… -d client_secret=… -d code_verifier=…
+   ```
+
+   ```json
+   { "access_token": "blo_…", "token_type": "Bearer", "expires_in": 3600,
+     "refresh_token": "blr_…", "scope": "contacts:read contacts:write" }
+   ```
+
+4. Rufen Sie die [REST API](/de/developers/rest-api/) mit `Authorization: Bearer blo_…` auf. Das
+   Token funktioniert nur in dem Unternehmen, das die Person gewählt hat; `X-Sub-Account-Id` ist nicht
+   nötig. `GET /api/v1/api-keys/current` liefert `id` und `name` dieses Unternehmens.
+
+5. Erneuern Sie das Token, bevor die Stunde um ist, mit `grant_type=refresh_token`, `refresh_token`,
+   `client_id` (und dem Secret). Jede Erneuerung liefert ein **neues** Refresh-Token; speichern Sie es
+   und verwerfen Sie das alte.
+
+</Steps>
+
+- Refresh-Tokens gelten 90 Tage ab ihrer letzten Nutzung.
+- Wird ein altes Refresh-Token ein zweites Mal verwendet, endet die ganze Verbindung (es sieht aus wie
+  ein gestohlenes Token): Die Person muss sich erneut verbinden.
+- `POST /api/v1/oauth/revoke` mit `token` (und den Client-Zugangsdaten) beendet die Verbindung, zum
+  Beispiel wenn jemand Ihre App trennt.
+- Fehler der Token- und Widerrufsadresse folgen OAuth (`{"error": "invalid_grant",
+  "error_description": "…"}`); Fehler der API sind [Problem Details](/de/developers/rest-api/#fehler).
+
+<Aside>
+OAuth-Tokens unterliegen denselben Ratenlimits, Berechtigungen und Geschäftsregeln wie API-Schlüssel,
+auch bei einem gesperrten Unternehmen oder einem mit Zahlungssperre.
+</Aside>

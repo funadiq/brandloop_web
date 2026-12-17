@@ -1,0 +1,119 @@
+---
+title: Applications OAuth et applications connectées
+description: Laissez Zapier, Make ou votre propre application agir dans BrandLoop CRM avec l'identifiant de la personne elle-même — écran de consentement, applications connectées, applications OAuth pour l'agence et flux OAuth 2.0 pour les développeurs.
+sidebar:
+  order: 2.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+En plus des [clés API](/fr/developers/api-keys/), BrandLoop permet à d'autres applications de se
+connecter avec **OAuth 2.0** : la personne se connecte à BrandLoop, choisit une entreprise et clique
+sur **Autoriser**. Personne ne copie de clé. C'est ainsi que [Zapier](/fr/developers/zapier/) et
+[Make](/fr/developers/make/) se connectent, et votre agence peut enregistrer de la même façon ses
+propres applications ou celles d'un partenaire.
+
+## Ce que voient les utilisateurs
+
+Quand une application envoie quelqu'un vers BrandLoop, il voit par exemple **« Zapier souhaite se
+connecter »** avec :
+
+- **Entreprise :** la seule entreprise dans laquelle l'application travaillera (s'il en a plusieurs,
+  il choisit).
+- **Zapier pourra :** ce que l'application a demandé, en langage clair (« Voir et modifier les
+  contacts », « Envoyer des messages WhatsApp, e-mail et SMS », etc.).
+- **Autoriser** ou **Annuler**. Après Autoriser, il revient à l'application.
+
+Une application ne peut jamais faire plus que la personne qui l'a connectée : si son rôle ne permet
+pas de voir les factures, l'application ne le peut pas non plus, même si elle l'a demandé. Si la
+personne perd ensuite une autorisation ou quitte l'équipe, l'application la perd aussi.
+
+## Applications connectées
+
+- **Les vôtres :** **Paramètres → Sécurité → Applications connectées** liste les applications que
+  vous avez autorisées, avec l'entreprise, la date de connexion et la dernière utilisation.
+  **Retirer** arrête une application aussitôt.
+- **Celles d'une entreprise :** les admins de l'entreprise voient toutes les applications connectées
+  par un membre de l'équipe sous **Paramètres → Clés API → Applications connectées**, et peuvent
+  retirer n'importe laquelle.
+- Connecter une application vous envoie une notification de sécurité (elle ne peut pas être
+  désactivée).
+
+## Applications OAuth (propriétaire de l'agence)
+
+**Paramètres → Applications OAuth** est réservé au propriétaire de l'agence.
+
+- **Zapier et Make** sont intégrés. Chacun a un interrupteur ; en désactiver un met fin à toutes ses
+  connexions d'un coup (les utilisateurs peuvent se reconnecter quand il est réactivé).
+- **Vos applications :** **Ajouter une application** enregistre votre application ou celle d'un
+  partenaire :
+
+| Champ | |
+| --- | --- |
+| Nom de l'application, Site web, URL du logo | Affichés sur l'écran de consentement |
+| URL de redirection | Une par ligne, exactement comme l'application les envoie. `https` uniquement (`http` seulement pour localhost). |
+| Elle a un serveur | Cochée : l'application reçoit un **secret client** (affiché une seule fois ; **Nouveau secret** en crée un autre). Non cochée (application mobile ou navigateur) : pas de secret, et elle doit utiliser PKCE. |
+| Ce qu'elle peut demander | Les autorisations que l'application peut demander. Les autorisations au niveau de l'agence (comptes clients) ne sont jamais disponibles. |
+
+Donnez au développeur l'**ID client**, le secret et les **Adresses pour les développeurs** affichés
+sur la page. Passez une application à **Désactivée** pour la mettre en pause, ou supprimez-la pour
+mettre fin à toutes ses connexions.
+
+## Pour les développeurs : le flux OAuth 2.0
+
+Flux authorization code ([RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)), avec
+[PKCE](https://www.rfc-editor.org/rfc/rfc7636) (`S256`) obligatoire pour les applications sans secret
+et accepté pour toutes.
+
+| | Adresse sur l'installation |
+| --- | --- |
+| Autorisation | `https://your-crm.example.com/oauth/authorize` |
+| Jeton | `https://your-crm.example.com/api/v1/oauth/token` |
+| Révocation | `https://your-crm.example.com/api/v1/oauth/revoke` |
+
+<Steps>
+
+1. Envoyez la personne vers l'adresse **Autorisation** avec `response_type=code`, `client_id`,
+   `redirect_uri`, `scope` (séparées par des espaces, par exemple `contacts:read contacts:write`),
+   `state`, et pour PKCE `code_challenge` et `code_challenge_method=S256`.
+
+2. BrandLoop la renvoie vers `redirect_uri?code=…&state=…`. Vérifiez `state`. Le code ne fonctionne
+   qu'une fois, pendant 10 minutes.
+
+3. Échangez le code (corps en formulaire ou en JSON ; secret client dans le corps ou en HTTP Basic).
+   N'envoyez **pas** d'en-tête `Authorization: Bearer` à l'adresse du jeton.
+
+   ```bash
+   curl -X POST https://your-crm.example.com/api/v1/oauth/token \
+     -d grant_type=authorization_code -d code=… -d redirect_uri=… \
+     -d client_id=… -d client_secret=… -d code_verifier=…
+   ```
+
+   ```json
+   { "access_token": "blo_…", "token_type": "Bearer", "expires_in": 3600,
+     "refresh_token": "blr_…", "scope": "contacts:read contacts:write" }
+   ```
+
+4. Appelez l'[API REST](/fr/developers/rest-api/) avec `Authorization: Bearer blo_…`. Le jeton ne
+   fonctionne que dans l'entreprise choisie par la personne ; aucun `X-Sub-Account-Id` n'est
+   nécessaire. `GET /api/v1/api-keys/current` renvoie l'`id` et le `name` de cette entreprise.
+
+5. Avant la fin de l'heure, actualisez avec `grant_type=refresh_token`, `refresh_token`, `client_id`
+   (et le secret). Chaque actualisation renvoie un **nouveau** jeton d'actualisation ; conservez-le et
+   abandonnez l'ancien.
+
+</Steps>
+
+- Les jetons d'actualisation durent 90 jours à partir de leur dernière utilisation.
+- Utiliser une deuxième fois un ancien jeton d'actualisation met fin à toute la connexion (cela
+  ressemble à un jeton volé) : la personne doit se reconnecter.
+- `POST /api/v1/oauth/revoke` avec `token` (et les identifiants du client) met fin à la connexion,
+  par exemple quand quelqu'un déconnecte votre application.
+- Les erreurs des adresses de jeton et de révocation suivent OAuth (`{"error": "invalid_grant",
+  "error_description": "…"}`) ; les erreurs de l'API sont des
+  [problem details](/fr/developers/rest-api/#erreurs).
+
+<Aside>
+Les jetons OAuth suivent les mêmes limites de fréquence, autorisations et règles d'entreprise que les
+clés API, y compris pour une entreprise suspendue ou bloquée pour facturation.
+</Aside>
