@@ -1,0 +1,71 @@
+---
+title: YouTube y TikTok
+description: Configura YouTube y la app de TikTok de la agencia para el planificador social de BrandLoop.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+El planificador social también publica vídeos en **YouTube** y vídeos o publicaciones de fotos en
+**TikTok**. El propietario de la agencia configura las apps una vez; después, cada subcuenta conecta
+sus propios canales y cuentas.
+
+## YouTube (propietario de la agencia)
+
+YouTube inicia sesión con la app de Google de la agencia de la
+[sincronización de calendarios](/es/setup/calendar-sync/), la misma app que el Perfil de Empresa de
+Google. Configura primero esa app.
+
+<Steps>
+
+1. En Google Cloud, activa la **YouTube Data API v3** para esa app.
+2. Comprueba que la URL de redirección de Google que se muestra en **Configuración → Agencia**
+   (`/api/v1/social/oauth/google/callback`) está en los URI de redirección de la app. YouTube usa la
+   misma que el Perfil de Empresa de Google.
+3. La app solicita los permisos de YouTube para subir, gestionar y leer. Google los considera
+   sensibles, así que envía la app a la verificación de Google.
+
+</Steps>
+
+<Aside type="caution">
+  Hasta que Google audite la app, YouTube mantiene **privada** cada subida. Los propietarios pueden
+  hacer público un vídeo en YouTube ellos mismos. La cuota diaria de YouTube (10.000 unidades) permite
+  unas pocas subidas al día; si necesitas más, solicítalas en Google Cloud.
+</Aside>
+
+## App de TikTok (propietario de la agencia)
+
+<Steps>
+
+1. En **developers.tiktok.com**, crea una app (tipo: web) para la agencia.
+2. Añade los productos **Login Kit** y **Content Posting API**, y activa **Direct Post**.
+3. En BrandLoop, abre **Configuración → Agencia**. La tarjeta **App de TikTok** muestra la **URL de
+   redirección**, la **dirección de medios** y los permisos solicitados. Añade la URL de redirección
+   en Login Kit y los permisos en Scopes.
+4. En **URL properties**, verifica la dirección de medios. TikTok toma de ahí las fotos de las
+   publicaciones de fotos; los vídeos no la necesitan.
+5. Pega el **Client key** y el **Client secret** de la app en la tarjeta y guarda.
+6. Envía la app a la revisión de TikTok (auditoría).
+
+</Steps>
+
+<Aside type="caution">
+  Hasta que TikTok audite la app, cada publicación es privada (**Solo yo**) y solo 5 personas al día
+  pueden publicar con ella. La auditoría de TikTok revisa la pantalla de publicación; BrandLoop ya
+  muestra todo lo que TikTok exige.
+</Aside>
+
+## Conectar cuentas (administradores de la subcuenta)
+
+En **Redes sociales → Cuentas** hay un botón de conexión por cada app configurada.
+
+- **YouTube** inicia sesión con Google y lista los canales de esa cuenta de Google. Una cuenta sin
+  canal muestra un mensaje claro.
+- **TikTok** inicia sesión con TikTok y añade esa cuenta.
+
+## Tokens y reconexión
+
+Los tokens se guardan cifrados y se renuevan antes de caducar (el inicio de sesión de TikTok dura un
+año). Si un inicio de sesión deja de funcionar, la cuenta pide **Reconectar** y se avisa a los
+administradores.

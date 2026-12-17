@@ -1,6 +1,6 @@
 ---
 title: Planner social
-description: Pianifica, approva, programma e pubblica post su Facebook, Instagram, LinkedIn e Google Business Profile, e rispondi a commenti e recensioni, in BrandLoop CRM.
+description: Pianifica, approva, programma e pubblica post su Facebook, Instagram, LinkedIn, Google Business Profile, YouTube e TikTok, e rispondi a commenti e recensioni, in BrandLoop CRM.
 sidebar:
   order: 11
 ---
@@ -14,6 +14,9 @@ Pubblica anche su **LinkedIn** (il tuo profilo e le Pagine aziendali che amminis
 Business Profile** (le sedi della tua attività). Ognuno ha il proprio pulsante di collegamento nella
 scheda **Account** dopo che l'agenzia lo ha configurato (vedi
 [LinkedIn e Google Business Profile](/it/setup/linkedin-google-business/)).
+
+**YouTube** (i tuoi canali) e **TikTok** si collegano allo stesso modo (vedi
+[YouTube e TikTok](/it/setup/youtube-tiktok/)).
 
 ## Scrivere un post
 
@@ -37,6 +40,47 @@ Entrambi accettano solo post nel feed (niente reel né storie).
 | Google Business Profile | Fino a 1.500 caratteri | Al massimo una foto; il link diventa un pulsante **Scopri di più** |
 
 Alcuni collegamenti LinkedIn durano 60 giorni; poi l'account mostra **Ricollega**.
+
+### Post su YouTube
+
+Un post esce come video normale, un reel come **Short** (verticale o quadrato, fino a 3 minuti). Ogni
+post su YouTube contiene esattamente un video e ha i propri campi:
+
+- **Titolo del video** (obbligatorio, fino a 100 caratteri). Il testo del post diventa la descrizione
+  (fino a 5.000 caratteri).
+- **Visibilità:** pubblico, non in elenco o privato.
+- **Destinato ai bambini:** YouTube richiede un sì o un no (legge statunitense COPPA).
+- **Categoria** e una **miniatura** facoltativa dalla libreria media. Solo i canali con un numero di
+  telefono verificato possono impostare una miniatura; se YouTube la rifiuta, il video esce comunque.
+
+I video di grandi dimensioni vengono caricati in parti e riprendono da dove si erano interrotti. Se la
+quota giornaliera di YouTube è esaurita, il post non riesce con un messaggio; la quota si azzera a
+mezzanotte, ora del Pacifico.
+
+### Post su TikTok
+
+Un post su TikTok è **un video** oppure **solo foto** (un post di foto, con un titolo fino a 90
+caratteri). Le storie non sono disponibili. Il testo può arrivare a 2.200 caratteri (4.000 per i post
+di foto). La sezione TikTok dell'editor mostra ciò che TikTok richiede prima della pubblicazione:
+
+- l'account su cui esce il post;
+- **Come inviarlo:** **Pubblica direttamente** oppure **Invia a TikTok come bozza**. Una bozza arriva
+  nella posta dell'app TikTok, dove il titolare dell'account aggiunge suoni o effetti e la pubblica;
+- **Chi può vedere questo post:** solo le opzioni che TikTok offre per quell'account. Non c'è un
+  valore predefinito; scegline una;
+- **Consenti alle persone di** commentare, fare duetti o stitch (tutto disattivato finché non lo
+  attivi; i post di foto hanno solo i commenti). Le opzioni che l'account ha disattivato su TikTok
+  restano disattivate;
+- **Contenuto commerciale:** **Il tuo marchio** etichetta il post come "Promotional content",
+  **Contenuto brandizzato** come "Paid partnership". Il contenuto brandizzato non può essere
+  privato;
+- **Creato con l'IA** etichetta il video come generato dall'IA;
+- una riga con i termini musicali di TikTok (e la policy sui contenuti brandizzati), che accetti
+  pubblicando.
+
+Quando un post programmato esce, BrandLoop chiede di nuovo a TikTok cosa consente l'account. Se la
+visibilità scelta non è più consentita, il post non riesce e ti chiede di sceglierne un'altra; non
+viene mai cambiata al posto tuo. Le bozze e i post privati non hanno un link pubblico.
 
 ## Approvazioni
 
@@ -66,6 +110,9 @@ di un post ha **Aggiorna dati**.
   condivisioni, clic) e follower. I profili personali non forniscono numeri.
 - **Google Business Profile:** visualizzazioni giornaliere, chiamate, clic sul sito web e richieste
   di indicazioni stradali per ogni sede. Google li comunica con qualche giorno di ritardo.
+- **YouTube:** visualizzazioni, mi piace e commenti di ogni video, e iscritti.
+- **TikTok:** visualizzazioni, mi piace, commenti e condivisioni di ogni video, e follower. Le bozze e
+  i post privati non forniscono numeri.
 
 ## Commenti e messaggi
 
@@ -79,7 +126,10 @@ di un post ha **Aggiorna dati**.
   Una recensione ha una sola risposta, quindi una nuova risposta sostituisce la precedente; compaiono
   anche le risposte scritte su Google. Le risposte possono essere eliminate, le recensioni no. Anche
   qui funziona la bozza dell'IA.
-- Nascondere e rispondere in privato vale solo per Facebook e Instagram. I commenti LinkedIn e le
-  recensioni Google vengono letti ogni 15 minuti, oppure subito con **Controlla ora**.
+- **YouTube:** commenti e risposte ai video degli ultimi 14 giorni. Rispondi a nome del canale; i
+  tuoi commenti possono essere eliminati, e quelli degli altri rimossi dal canale. TikTok non condivide
+  i commenti.
+- Nascondere e rispondere in privato vale solo per Facebook e Instagram. I commenti LinkedIn e
+  YouTube e le recensioni Google vengono letti ogni 15 minuti, oppure subito con **Controlla ora**.
 - **I messaggi diretti di Messenger e Instagram** arrivano nella [Posta in arrivo](/it/guide/inbox/).
 - I workflow possono partire con un nuovo commento, ad esempio uno che contiene una parola chiave.

@@ -1,0 +1,72 @@
+---
+title: YouTube et TikTok
+description: Configurez YouTube et l’application TikTok de l’agence pour le planificateur social de BrandLoop.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Le planificateur social publie aussi des vidéos sur **YouTube** et des vidéos ou des posts photo sur
+**TikTok**. Le propriétaire de l’agence configure les applications une seule fois ; chaque compte
+client connecte ensuite ses propres chaînes et comptes.
+
+## YouTube (propriétaire de l’agence)
+
+YouTube utilise pour la connexion l’application Google de l’agence issue de la
+[synchronisation des calendriers](/fr/setup/calendar-sync/), la même que pour Google Business Profile.
+Configurez d’abord cette application.
+
+<Steps>
+
+1. Dans Google Cloud, activez **YouTube Data API v3** pour cette application.
+2. Vérifiez que l’URL de redirection Google affichée dans **Paramètres → Agence**
+   (`/api/v1/social/oauth/google/callback`) figure dans les URI de redirection de l’application.
+   YouTube utilise la même que Google Business Profile.
+3. L’application demande les autorisations YouTube de mise en ligne, de gestion et de lecture. Google
+   les considère comme sensibles : soumettez donc l’application à la vérification de Google.
+
+</Steps>
+
+<Aside type="caution">
+  Tant que Google n’a pas audité l’application, YouTube garde chaque mise en ligne **privée**. Les
+  titulaires peuvent rendre une vidéo publique eux-mêmes sur YouTube. Le quota quotidien de YouTube
+  (10 000 unités) permet quelques mises en ligne par jour ; demandez-en davantage dans Google Cloud si
+  nécessaire.
+</Aside>
+
+## Application TikTok (propriétaire de l’agence)
+
+<Steps>
+
+1. Sur **developers.tiktok.com**, créez une application (type : web) pour l’agence.
+2. Ajoutez les produits **Login Kit** et **Content Posting API**, et activez **Direct Post**.
+3. Dans BrandLoop, ouvrez **Paramètres → Agence**. La carte **Application TikTok** affiche l’**URL de
+   redirection**, l’**adresse des médias** et les autorisations demandées. Ajoutez l’URL de
+   redirection sous Login Kit et les autorisations sous Scopes.
+4. Sous **URL properties**, vérifiez l’adresse des médias. TikTok y récupère les photos des posts
+   photo ; les vidéos n’en ont pas besoin.
+5. Collez le **Client key** et le **Client secret** de l’application dans la carte et enregistrez.
+6. Soumettez l’application à l’examen de TikTok (audit).
+
+</Steps>
+
+<Aside type="caution">
+  Tant que TikTok n’a pas audité l’application, chaque post est privé (**Moi uniquement**) et seules
+  5 personnes par jour peuvent publier avec elle. L’audit de TikTok vérifie l’écran de publication ;
+  BrandLoop affiche déjà tout ce que TikTok exige.
+</Aside>
+
+## Connecter les comptes (administrateurs du compte client)
+
+Dans **Réseaux sociaux → Comptes**, il y a un bouton de connexion par application configurée.
+
+- **YouTube** se connecte avec Google et liste les chaînes de ce compte Google. Un compte sans chaîne
+  affiche un message clair.
+- **TikTok** se connecte avec TikTok et ajoute ce compte.
+
+## Jetons et reconnexion
+
+Les jetons sont stockés chiffrés et actualisés avant leur expiration (la connexion TikTok dure un an).
+Si une connexion ne fonctionne plus, le compte affiche **Reconnecter** et les administrateurs sont
+avertis.
