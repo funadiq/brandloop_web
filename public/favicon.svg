@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M22.5 10.5A8 8 0 1 0 24 16" fill="none" stroke="#fafafa" stroke-width="3.2" stroke-linecap="round"/><circle cx="22.2" cy="10.6" r="2.1" fill="#fafafa"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #4f46e5; }
+    .loop { stroke: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #818cf8; }
+      .loop { stroke: #181920; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="16"/>
+  <path class="loop" d="M 44 21.4 A 16 16 0 1 0 48 32.4" fill="none" stroke-width="7.2" stroke-linecap="round"/>
+</svg>

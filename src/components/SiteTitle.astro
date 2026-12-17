@@ -6,8 +6,7 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
 <a href={siteTitleHref} class="site-title sl-flex" aria-label="BrandLoop CRM, home">
   <svg class="bl-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
     <rect width="32" height="32" rx="8" class="bl-mark-bg"></rect>
-    <path d="M22.5 10.5A8 8 0 1 0 24 16" fill="none" stroke-width="3.2" stroke-linecap="round" class="bl-mark-fg-stroke"></path>
-    <circle cx="22.2" cy="10.6" r="2.1" class="bl-mark-fg"></circle>
+    <path d="M22 10.7A8 8 0 1 0 24 16.2" fill="none" stroke-width="3.6" stroke-linecap="round" class="bl-mark-fg-stroke"></path>
   </svg>
   <span translate="no" dir="ltr">BrandLoop <span class="bl-crm">CRM</span></span>
 </a>
@@ -36,17 +35,11 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
   .bl-mark-bg {
     fill: #818cf8;
   }
-  .bl-mark-fg {
-    fill: #18181b;
-  }
   .bl-mark-fg-stroke {
-    stroke: #18181b;
+    stroke: #181920;
   }
   :global(:root[data-theme='light']) .bl-mark-bg {
     fill: #4f46e5;
-  }
-  :global(:root[data-theme='light']) .bl-mark-fg {
-    fill: #fafafa;
   }
   :global(:root[data-theme='light']) .bl-mark-fg-stroke {
     stroke: #fafafa;
