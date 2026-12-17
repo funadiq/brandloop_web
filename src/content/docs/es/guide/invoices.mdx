@@ -82,9 +82,47 @@ enviar (por ejemplo, sin canal de correo), el motivo aparece bajo su nombre. Des
 
 La página del contacto muestra las activas y en pausa. Si se elimina el contacto, se detienen solas.
 
+Sin pagos automáticos (abajo), los clientes pagan cada factura ellos mismos: Pagar ahora, efectivo
+o transferencia bancaria.
+
+## Pagos automáticos con una tarjeta guardada
+
+Una factura periódica o un plan de pago a plazos puede cobrar la tarjeta del cliente por sí solo,
+para que un miembro no tenga que pagar cada mes. Funciona con **Stripe, Square, Mollie y Tap** (no
+con PayFast, JazzCash ni Easypaisa), y necesita dos síes:
+
+1. **El negocio:** marca **Cobrar la tarjeta guardada del cliente** en el plan.
+2. **El cliente:** al pagar una de las facturas del plan con **Pagar ahora**, marca la casilla que
+   permite al negocio guardar su tarjeta. Indica el importe, la frecuencia y hasta cuándo, y que
+   puede detenerlo en cualquier momento. Sin la marca no se guarda ninguna tarjeta. Se registran la
+   hora, la dirección IP y ese texto.
+
+A partir de entonces cada nueva factura del plan se cobra a la tarjeta en su día, y el cliente recibe
+un recibo en lugar de un mensaje de "por favor, paga". El plan muestra **Se cobra a visa •••• 4242**.
+
+- **La tarjeta se queda en el servicio de pago.** BrandLoop solo guarda los identificadores del
+  servicio, la marca, los 4 últimos dígitos y la fecha de caducidad; nadie, ni siquiera el negocio,
+  ve el número de la tarjeta.
+- **Solo tarjetas.** Con Mollie y Tap el cliente paga con tarjeta cuando la guarda (iDEAL, KNET o
+  Benefit no se pueden volver a cobrar más tarde).
+- **Una tarjeta fallida** se intenta 3 veces, con 3 días de diferencia. Cada vez el cliente recibe el
+  enlace de la factura para pagarla él mismo y el negocio recibe una notificación; el plan muestra el
+  motivo. Después del tercer intento la factura espera al cliente como cualquier otra, con los
+  recordatorios habituales. Si el banco pide al cliente que confirme el pago (3-D Secure), el cobro
+  cuenta como fallido y el enlace le permite confirmarlo y pagar.
+- **Antes de que caduque la tarjeta:** un mes antes, se avisa al cliente una vez por correo. Una
+  tarjeta caducada no se cobra: la factura se envía para pagar como de costumbre, y pagarla con una
+  tarjeta nueva (con la casilla marcada) guarda la nueva tarjeta.
+- **Detener:** el cliente hace clic en **Detener los pagos automáticos** en cualquiera de las
+  facturas del plan; el negocio hace clic en **Quitar tarjeta** en el plan. La tarjeta también se
+  elimina en el servicio de pago. Cambiar el importe, el calendario o el final del plan también quita
+  la tarjeta, y se vuelve a preguntar al cliente en la siguiente factura. Desactivar un servicio de
+  pago olvida sus tarjetas.
+- Una tarjeta guardada para un plan solo se cobra por las facturas de ese plan.
+
 <Aside>
-  Los clientes pagan cada factura ellos mismos (Pagar ahora, efectivo o transferencia bancaria). Las
-  tarjetas guardadas no se cobran automáticamente.
+  Tu servicio de pago debe permitir guardar tarjetas: para Tap, pide a Tap que active las tarjetas
+  guardadas y los acuerdos de pago en tu cuenta.
 </Aside>
 
 ## Lo que ve el cliente
@@ -133,6 +171,9 @@ Compártelo en WhatsApp, redes sociales o tu sitio web.
   reserva (consulta [Calendario](/es/guide/calendar/#pago-al-reservar)).
 - Cada factura que crea una factura periódica o un plan de pago a plazos dispara los mismos
   disparadores; `{{invoice.installment}}` da *2 / 6* (vacío para otras facturas).
+- *Cobro con tarjeta fallido* se inicia cada vez que no se pudo cobrar una tarjeta guardada (hasta 3
+  veces por factura), con `{{invoice.charge_error}}` (el motivo) y `{{invoice.charge_attempt}}`
+  (*1 / 3*). Una tarjeta que se cobra dispara *Factura pagada* como de costumbre.
 - Los [webhooks salientes](/es/developers/webhooks/) envían los mismos eventos a otros sistemas.
 
 <Aside>

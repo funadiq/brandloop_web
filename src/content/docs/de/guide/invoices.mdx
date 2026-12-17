@@ -82,9 +82,48 @@ gesendet werden (zum Beispiel kein E-Mail-Kanal), erscheint der Grund unter ihre
 Die Seite des Kontakts zeigt seine aktiven und pausierten. Wird der Kontakt gelöscht, stoppt sie
 automatisch.
 
+Ohne automatische Zahlungen (siehe unten) bezahlen Kunden jede Rechnung selbst: Jetzt bezahlen, bar
+oder per Überweisung.
+
+## Automatische Zahlungen mit gespeicherter Karte
+
+Eine wiederkehrende Rechnung oder ein Ratenplan kann die Karte des Kunden automatisch belasten, damit
+ein Mitglied nicht jeden Monat bezahlen muss. Das funktioniert mit **Stripe, Square, Mollie und Tap**
+(nicht mit PayFast, JazzCash oder Easypaisa) und braucht zwei Zustimmungen:
+
+1. **Das Unternehmen:** Es setzt beim Plan das Häkchen **Gespeicherte Karte des Kunden belasten**.
+2. **Der Kunde:** Beim Bezahlen einer Rechnung des Plans mit **Jetzt bezahlen** setzt er das Häkchen,
+   mit dem das Unternehmen seine Karte behalten darf. Es nennt den Betrag, wie oft und bis wann sowie
+   dass er jederzeit aufhören kann. Ohne das Häkchen wird keine Karte gespeichert. Zeitpunkt,
+   IP-Adresse und dieser Text werden festgehalten.
+
+Ab dann wird jede neue Rechnung des Plans an ihrem Tag der Karte belastet, und der Kunde erhält eine
+Quittung statt einer Zahlungsaufforderung. Der Plan zeigt **Belastet: visa •••• 4242**.
+
+- **Die Karte bleibt beim Zahlungsdienst.** BrandLoop speichert nur die IDs des Dienstes, die Marke,
+  die letzten 4 Ziffern und das Ablaufdatum; niemand, auch nicht das Unternehmen, sieht die
+  Kartennummer.
+- **Nur Karten.** Bei Mollie und Tap bezahlt der Kunde mit Karte, wenn er sie speichern lässt (iDEAL,
+  KNET oder Benefit können später nicht erneut belastet werden).
+- **Eine fehlgeschlagene Karte** wird 3-mal im Abstand von 3 Tagen versucht. Jedes Mal erhält der
+  Kunde den Link der Rechnung, um sie selbst zu bezahlen, und das Unternehmen eine Benachrichtigung;
+  der Plan zeigt den Grund. Nach dem dritten Versuch wartet die Rechnung wie jede andere auf den
+  Kunden, mit den üblichen Erinnerungen. Verlangt die Bank, dass der Kunde die Zahlung bestätigt
+  (3-D Secure), gilt die Belastung als fehlgeschlagen, und über den Link kann er bestätigen und
+  bezahlen.
+- **Bevor die Karte abläuft:** Einen Monat vorher wird der Kunde einmal per E-Mail informiert. Eine
+  abgelaufene Karte wird nicht belastet: Die Rechnung wird wie üblich zum Bezahlen gesendet, und wer
+  sie mit einer neuen Karte bezahlt (Häkchen gesetzt), speichert die neue Karte.
+- **Beenden:** Der Kunde klickt auf einer beliebigen Rechnung des Plans auf **Automatische Zahlungen
+  beenden**; das Unternehmen klickt beim Plan auf **Karte entfernen**. Die Karte wird auch beim
+  Zahlungsdienst gelöscht. Wird Betrag, Rhythmus oder Ende des Plans geändert, entfällt die Karte
+  ebenfalls, und der Kunde wird bei der nächsten Rechnung erneut gefragt. Wird ein Zahlungsdienst
+  ausgeschaltet, werden seine Karten vergessen.
+- Eine für einen Plan gespeicherte Karte wird nur für die Rechnungen dieses Plans belastet.
+
 <Aside>
-  Kunden bezahlen jede Rechnung selbst (Jetzt bezahlen, bar oder per Überweisung). Gespeicherte Karten
-  werden nicht automatisch belastet.
+  Ihr Zahlungsdienst muss das Speichern von Karten erlauben: Bitten Sie bei Tap darum, gespeicherte
+  Karten und Zahlungsvereinbarungen für Ihr Konto freizuschalten.
 </Aside>
 
 ## Was der Kunde sieht
@@ -133,6 +172,10 @@ WhatsApp, in sozialen Medien oder auf Ihrer Website.
   [Kalender](/de/guide/calendar/#zahlung-bei-der-buchung)).
 - Jede Rechnung, die eine wiederkehrende Rechnung oder ein Ratenplan erstellt, löst dieselben Auslöser
   aus; `{{invoice.installment}}` liefert *2 / 6* (leer bei anderen Rechnungen).
+- *Kartenbelastung fehlgeschlagen* startet jedes Mal, wenn eine gespeicherte Karte nicht belastet
+  werden konnte (bis zu 3-mal pro Rechnung), mit `{{invoice.charge_error}}` (dem Grund) und
+  `{{invoice.charge_attempt}}` (*1 / 3*). Eine erfolgreich belastete Karte löst wie üblich *Rechnung
+  bezahlt* aus.
 - [Ausgehende Webhooks](/de/developers/webhooks/) senden dieselben Ereignisse an andere Systeme.
 
 <Aside>

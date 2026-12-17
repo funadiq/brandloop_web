@@ -79,9 +79,45 @@ sent (for example no email channel), the reason shows under its name. From its m
 
 The contact's page shows its active and paused ones. If the contact is deleted, it stops by itself.
 
+Without automatic payments (below), customers pay each invoice themselves: Pay now, cash or bank
+transfer.
+
+## Automatic payments with a saved card
+
+A repeating invoice or installment plan can charge the customer's card by itself, so a member does
+not have to pay every month. It works with **Stripe, Square, Mollie and Tap** (not PayFast, JazzCash
+or Easypaisa), and needs two yeses:
+
+1. **The business:** tick **Charge the customer's saved card** on the plan.
+2. **The customer:** while paying one of the plan's invoices with **Pay now**, they tick the box that
+   lets the business keep their card. It states the amount, how often and until when, and that they
+   can stop at any time. Without the tick no card is kept. The time, IP address and that text are
+   recorded.
+
+From then on each new invoice of the plan is charged to the card on its day, and the customer gets
+a receipt instead of a "please pay" message. The plan shows **Charged to visa •••• 4242**.
+
+- **The card stays with the payment service.** BrandLoop keeps only the service's ids, the brand,
+  the last 4 digits and the expiry date; nobody, not even the business, sees the card number.
+- **Only cards.** With Mollie and Tap the customer pays by card when they keep it (iDEAL, KNET or
+  Benefit cannot be charged again later).
+- **A failed card** is tried 3 times, 3 days apart. Each time the customer gets the invoice's link to
+  pay it themselves and the business gets a notification; the plan shows the reason. After the third
+  try the invoice waits for the customer like any other, with the usual reminders. If the bank asks
+  the customer to confirm the payment (3-D Secure), the charge counts as failed and the link lets
+  them confirm and pay.
+- **Before the card ends:** a month before, the customer is told once by email. An ended card is not
+  charged: the invoice is sent to pay as usual, and paying it with a new card (box ticked) keeps the
+  new card.
+- **Stopping:** the customer clicks **Stop automatic payments** on any of the plan's invoices; the
+  business clicks **Remove card** on the plan. The card is also deleted at the payment service.
+  Changing the plan's amount, schedule or end drops the card too, and the customer is asked again on
+  the next invoice. Turning a payment service off forgets its cards.
+- A card kept for one plan is charged only for that plan's invoices.
+
 <Aside>
-  Customers pay each invoice themselves (Pay now, cash or bank transfer). Saved cards are not charged
-  by themselves.
+  Your payment service must allow saving cards: for Tap, ask Tap to turn on saved cards and payment
+  agreements for your account.
 </Aside>
 
 ## What the customer sees
@@ -125,6 +161,9 @@ social media or your website.
   [Calendar](/guide/calendar/#payment-when-booking)).
 - Each invoice a repeating invoice or installment plan makes fires the same triggers;
   `{{invoice.installment}}` gives *2 / 6* (empty for other invoices).
+- *Card charge failed* starts each time a saved card could not be charged (up to 3 times per
+  invoice), with `{{invoice.charge_error}}` (the reason) and `{{invoice.charge_attempt}}` (*1 / 3*).
+  A card that is charged fires *Invoice paid* as usual.
 - [Outgoing webhooks](/developers/webhooks/) send the same events to other systems.
 
 <Aside>

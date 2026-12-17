@@ -32,6 +32,7 @@ import { Aside } from '@astrojs/starlight/components';
 | اپوائنٹمنٹ بک ہوئی، اپوائنٹمنٹ منسوخ ہوئی | ایک کیلنڈر، یا کوئی بھی |
 | سوشل کمنٹ آیا | اکاؤنٹ، اور وہ الفاظ جو کمنٹ میں ہوں |
 | انوائس ادا ہو گئی، انوائس کی تاریخ گزر گئی | تاریخ گزرنے والا ٹرگر ہر انوائس کے لیے ایک بار چلتا ہے، آخری تاریخ کے اگلے دن |
+| کارڈ چارج نہیں ہوا | محفوظ کارڈ چارج کرنے کی ہر ناکام کوشش ([تفصیل](/ur/guide/invoices/#محفوظ-کارڈ-سے-خودکار-ادائیگیاں)) |
 | کوٹیشن منظور، کوٹیشن نامنظور | |
 | پیمنٹ لنک سے ادائیگی | ایک پیمنٹ لنک، یا کوئی بھی |
 | لسٹنگ کے بارے میں سوال، بکنگ کی درخواست، بکنگ کنفرم، بکنگ کی درخواست نامنظور، بکنگ منسوخ، سائٹ وزٹ بک ہوا | ایک لسٹ، یا کوئی بھی ([تفصیل](/ur/guide/listings/#آٹومیشن)) |
@@ -52,6 +53,7 @@ import { Aside } from '@astrojs/starlight/components';
 `{{contact.first_name}}`۔ فارمز اور webhooks اپنے فیلڈز بھی دیتے ہیں، جیسے `{{payload.message}}`۔
 انوائس، کوٹیشن اور پیمنٹ لنک والے ٹرگرز `{{invoice.number}}`، `{{invoice.total}}`،
 `{{invoice.due_amount}}`، `{{invoice.due_date}}`، `{{invoice.link}}`، `{{invoice.installment}}`،
+`{{invoice.charge_error}}`، `{{invoice.charge_attempt}}`،
 `{{quote.number}}`،
 `{{quote.total}}`، `{{quote.link}}` اور `{{payment_link.title}}` شامل کرتے ہیں۔ لسٹنگ والے ٹرگرز
 `{{listing.title}}`، `{{listing.link}}`، `{{listing.price}}` اور `{{request.date}}`،

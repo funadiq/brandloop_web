@@ -33,6 +33,7 @@ Un workflow non pronto mostra in rosso i passaggi da correggere.
 | Appuntamento prenotato, Appuntamento annullato | Un calendario, o qualsiasi |
 | Commento social ricevuto | Account, e parole contenute nel commento |
 | Fattura pagata, Fattura scaduta | Scaduta parte una volta per fattura, il giorno dopo la scadenza |
+| Addebito su carta non riuscito | Ogni tentativo non riuscito di addebitare una carta salvata ([dettagli](/it/guide/invoices/#pagamenti-automatici-con-una-carta-salvata)) |
 | Preventivo accettato, Preventivo rifiutato | |
 | Link di pagamento pagato | Un link di pagamento, o qualsiasi |
 | Richiesta su un annuncio, Prenotazione richiesta, Prenotazione confermata, Richiesta di prenotazione rifiutata, Prenotazione annullata, Sopralluogo prenotato | Un elenco, o qualsiasi ([dettagli](/it/guide/listings/#automazione)) |
@@ -53,6 +54,7 @@ I campi di testo accettano **campi dinamici**: scegli **Inserisci campo**, oppur
 `{{contact.first_name}}`. Moduli e webhook aggiungono i propri campi, come `{{payload.message}}`.
 I trigger di fatture, preventivi e link di pagamento aggiungono `{{invoice.number}}`, `{{invoice.total}}`,
 `{{invoice.due_amount}}`, `{{invoice.due_date}}`, `{{invoice.link}}`, `{{invoice.installment}}`,
+`{{invoice.charge_error}}`, `{{invoice.charge_attempt}}`,
 `{{quote.number}}`,
 `{{quote.total}}`, `{{quote.link}}` e `{{payment_link.title}}`. I trigger degli annunci aggiungono
 `{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` e `{{request.date}}`,

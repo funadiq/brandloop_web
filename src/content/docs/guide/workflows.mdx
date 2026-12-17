@@ -32,6 +32,7 @@ A workflow that is not ready shows the steps to fix in red.
 | Appointment booked, Appointment cancelled | One calendar, or any |
 | Social comment received | Account, and words the comment contains |
 | Invoice paid, Invoice overdue | Overdue starts once per invoice, the day after its due date |
+| Card charge failed | Each failed try to charge a saved card ([details](/guide/invoices/#automatic-payments-with-a-saved-card)) |
 | Quote accepted, Quote declined | |
 | Payment link paid | One payment link, or any |
 | Listing enquiry, Booking requested, Booking confirmed, Booking request declined, Booking cancelled, Site visit booked | One list, or any ([details](/guide/listings/#automation)) |
@@ -52,6 +53,7 @@ Text fields take **merge fields**: choose **Insert field**, or type for example
 `{{contact.first_name}}`. Forms and webhooks add their own fields, such as `{{payload.message}}`.
 Invoice, quote and payment link triggers add `{{invoice.number}}`, `{{invoice.total}}`,
 `{{invoice.due_amount}}`, `{{invoice.due_date}}`, `{{invoice.link}}`, `{{invoice.installment}}`,
+`{{invoice.charge_error}}`, `{{invoice.charge_attempt}}`,
 `{{quote.number}}`,
 `{{quote.total}}`, `{{quote.link}}` and `{{payment_link.title}}`. Listing triggers add
 `{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` and `{{request.date}}`,
