@@ -13,8 +13,10 @@ account social, link, chiavi API e webhook. I dati non si mescolano mai tra sott
 
 ## Aggiungi un sottoaccount
 
-**Impostazioni → Sottoaccount**, poi aggiungine uno con nome, tipo di attività, fuso orario, valuta
-e lingua. Le persone vi accedono tramite [Team](/it/admin/team/). Il selettore in cima alla barra
+**Impostazioni → Sottoaccount**, poi aggiungine uno con nome, tipo di attività, paese, fuso orario,
+valuta e lingua. Scegliendo un paese si compilano la sua valuta e il suo fuso orario abituali;
+entrambi restano modificabili. La valuta si sceglie da un elenco, oppure **Altra…** per qualsiasi
+codice di tre lettere. Le persone vi accedono tramite [Team](/it/admin/team/). Il selettore in cima alla barra
 laterale passa da un sottoaccount all'altro.
 
 Il tipo di attività porta una **configurazione pronta** (pipeline, campi, modulo, calendario di
@@ -38,6 +40,24 @@ Quanti puoi averne dipende dalla licenza:
 Al limite, l'aggiunta di un altro viene rifiutata finché la licenza non viene aggiornata. Quando la
 licenza non è attiva, i sottoaccount esistenti continuano a funzionare ma non se ne possono
 aggiungere di nuovi. Vedi [Licenza](/it/admin/license/).
+
+## Modifica i dettagli di un sottoaccount
+
+**Dettagli** su un sottoaccount modifica nome, paese, fuso orario, valuta e lingua. La lingua è quella
+della sua configurazione pronta e dei messaggi ai suoi clienti; ogni sito web ha la propria lingua. Il
+salvataggio cambia solo ciò che hai modificato: sospendere o riattivare un sottoaccount mantiene fuso
+orario, lingua e valuta.
+
+### Il paese e i numeri di telefono
+
+Un numero di telefono scritto senza prefisso internazionale, ad esempio `06 12 34 56 78`, viene letto
+come un numero del paese del sottoaccount: `+33 6 12 34 56 78` per la Francia. Vale per i contatti (a
+mano, dai moduli e dalle importazioni CSV) e per gli SMS. Un numero scritto con `+` e prefisso viene
+sempre letto così com’è.
+
+Un sottoaccount senza paese lo deduce dalla valuta, come prima: PKR è il Pakistan, AED gli Emirati
+Arabi Uniti, GBP il Regno Unito. L’euro è usato in molti paesi e non permette deduzioni: indica quindi
+il paese di ogni attività che usa l’euro, altrimenti i numeri senza prefisso non vengono accettati.
 
 ## Sospendi un sottoaccount
 

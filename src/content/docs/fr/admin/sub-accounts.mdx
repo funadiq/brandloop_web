@@ -14,8 +14,10 @@ mélangent jamais entre comptes clients.
 
 ## Ajouter un compte client
 
-**Paramètres → Comptes clients**, puis ajoutez-en un avec son nom, son type d'entreprise, son fuseau
-horaire, sa devise et sa langue. Les personnes y accèdent via [Équipe](/fr/admin/team/). Le sélecteur
+**Paramètres → Comptes clients**, puis ajoutez-en un avec son nom, son type d'entreprise, son pays, son
+fuseau horaire, sa devise et sa langue. Choisir un pays remplit sa devise et son fuseau horaire
+habituels ; les deux restent modifiables. La devise se choisit dans une liste, ou **Autre…** pour
+n'importe quel code de trois lettres. Les personnes y accèdent via [Équipe](/fr/admin/team/). Le sélecteur
 en haut de la barre latérale permet de passer d'un compte client à l'autre.
 
 Le type d'entreprise apporte une **configuration prête** (pipeline, champs, formulaire, calendrier de
@@ -39,6 +41,26 @@ Le nombre possible dépend de la licence :
 À la limite, l'ajout d'un compte supplémentaire est refusé jusqu'à la mise à niveau de la licence.
 Quand la licence n'est pas active, les comptes clients existants continuent de fonctionner mais aucun
 nouveau ne peut être ajouté. Voir [Licence](/fr/admin/license/).
+
+## Modifier les détails d'un compte client
+
+**Détails** sur un compte client modifie son nom, son pays, son fuseau horaire, sa devise et sa
+langue. La langue est celle de sa configuration prête à l'emploi et des messages envoyés à ses
+clients ; chaque site web a sa propre langue. L'enregistrement ne change que ce que vous avez
+modifié : suspendre ou réactiver un compte client conserve son fuseau horaire, sa langue et sa
+devise.
+
+### Le pays et les numéros de téléphone
+
+Un numéro de téléphone écrit sans indicatif, par exemple `06 12 34 56 78`, est lu comme un numéro du
+pays du compte client : `+33 6 12 34 56 78` pour la France. Cela vaut pour les contacts (saisis à la
+main, venus des formulaires et des imports CSV) et les SMS. Un numéro écrit avec `+` et son indicatif
+est toujours lu tel quel.
+
+Un compte client sans pays devine à partir de sa devise, comme avant : PKR pour le Pakistan, AED pour
+les Émirats arabes unis, GBP pour le Royaume-Uni. L’euro est utilisé dans de nombreux pays et ne
+permet aucune déduction : indiquez donc le pays de chaque entreprise qui utilise l’euro, sinon les
+numéros sans indicatif ne sont pas acceptés.
 
 ## Suspendre un compte client
 
