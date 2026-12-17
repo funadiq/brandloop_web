@@ -13,6 +13,11 @@ export default defineConfig({
       description:
         'Self-hosted, white-label CRM and marketing automation for agencies and small businesses.',
       favicon: '/favicon.svg',
+      // Browsers without SVG favicons (Safari) and the iPhone home screen.
+      head: [
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon-64.png', type: 'image/png', sizes: '64x64' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+      ],
       // English at the root, the other languages under /<lang>/ (src/content/docs/<lang>/).
       // A page missing in a language falls back to English with a notice.
       defaultLocale: 'root',
