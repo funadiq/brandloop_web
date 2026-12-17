@@ -82,9 +82,48 @@ Dal suo menu:
 La pagina del contatto mostra quelli attivi e in pausa. Se il contatto viene eliminato, si interrompe
 da solo.
 
+Senza pagamenti automatici (vedi sotto), i clienti pagano ogni fattura da soli: Paga ora, contanti o
+bonifico.
+
+## Pagamenti automatici con una carta salvata
+
+Una fattura ricorrente o un piano rateale può addebitare da solo la carta del cliente, così un
+iscritto non deve pagare ogni mese. Funziona con **Stripe, Square, Mollie e Tap** (non con PayFast,
+JazzCash o Easypaisa) e richiede due sì:
+
+1. **L'attività:** spunta **Addebita la carta salvata del cliente** nel piano.
+2. **Il cliente:** mentre paga una delle fatture del piano con **Paga ora**, spunta la casella che
+   permette all'attività di conservare la sua carta. Indica l'importo, la frequenza e fino a quando,
+   e che può interrompere in qualsiasi momento. Senza la spunta nessuna carta viene conservata.
+   L'ora, l'indirizzo IP e quel testo vengono registrati.
+
+Da quel momento ogni nuova fattura del piano viene addebitata sulla carta nel suo giorno, e il
+cliente riceve una ricevuta invece di un messaggio "da pagare". Il piano mostra
+**Addebitato su visa •••• 4242**.
+
+- **La carta resta presso il servizio di pagamento.** BrandLoop conserva solo gli id del servizio, il
+  circuito, le ultime 4 cifre e la data di scadenza; nessuno, nemmeno l'attività, vede il numero
+  della carta.
+- **Solo carte.** Con Mollie e Tap il cliente paga con carta quando la conserva (iDEAL, KNET o
+  Benefit non possono essere addebitati di nuovo in seguito).
+- **Una carta rifiutata** viene riprovata 3 volte, a 3 giorni di distanza. Ogni volta il cliente
+  riceve il link della fattura per pagarla da sé e l'attività riceve una notifica; il piano mostra il
+  motivo. Dopo il terzo tentativo la fattura attende il cliente come qualsiasi altra, con i soliti
+  promemoria. Se la banca chiede al cliente di confermare il pagamento (3-D Secure), l'addebito
+  conta come non riuscito e il link gli permette di confermare e pagare.
+- **Prima che la carta scada:** un mese prima, il cliente viene avvisato una volta via email. Una
+  carta scaduta non viene addebitata: la fattura viene inviata da pagare come al solito, e pagarla
+  con una nuova carta (casella spuntata) conserva la nuova carta.
+- **Interrompere:** il cliente clicca **Interrompi i pagamenti automatici** su una qualsiasi delle
+  fatture del piano; l'attività clicca **Rimuovi carta** nel piano. La carta viene eliminata anche
+  presso il servizio di pagamento. Modificare l'importo, il calendario o la fine del piano rimuove
+  anch'esso la carta, e al cliente viene chiesto di nuovo alla fattura successiva. Disattivare un
+  servizio di pagamento ne dimentica le carte.
+- Una carta conservata per un piano viene addebitata solo per le fatture di quel piano.
+
 <Aside>
-  I clienti pagano ogni fattura da soli (Paga ora, contanti o bonifico). Le carte salvate non vengono
-  addebitate automaticamente.
+  Il tuo servizio di pagamento deve consentire il salvataggio delle carte: per Tap, chiedi a Tap di
+  attivare le carte salvate e gli accordi di pagamento per il tuo account.
 </Aside>
 
 ## Cosa vede il cliente
@@ -133,6 +172,9 @@ Condividilo su WhatsApp, sui social o sul tuo sito web.
   prenotazione (vedi [Calendario](/it/guide/calendar/#pagamento-alla-prenotazione)).
 - Ogni fattura creata da una fattura ricorrente o da un piano rateale attiva gli stessi trigger;
   `{{invoice.installment}}` restituisce *2 / 6* (vuoto per le altre fatture).
+- *Addebito su carta non riuscito* parte ogni volta che una carta salvata non ha potuto essere
+  addebitata (fino a 3 volte per fattura), con `{{invoice.charge_error}}` (il motivo) e
+  `{{invoice.charge_attempt}}` (*1 / 3*). Una carta addebitata attiva *Fattura pagata* come al solito.
 - I [webhook in uscita](/it/developers/webhooks/) inviano gli stessi eventi ad altri sistemi.
 
 <Aside>

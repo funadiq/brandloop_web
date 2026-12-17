@@ -35,6 +35,7 @@ Un flujo de trabajo que no está listo muestra en rojo los pasos que hay que cor
 | Cita reservada, Cita cancelada | Un calendario, o cualquiera |
 | Comentario social recibido | Cuenta y palabras que contiene el comentario |
 | Factura pagada, Factura vencida | Vencida se inicia una vez por factura, el día después de su fecha de vencimiento |
+| Cobro con tarjeta fallido | Cada intento fallido de cobrar una tarjeta guardada ([detalles](/es/guide/invoices/#pagos-automáticos-con-una-tarjeta-guardada)) |
 | Presupuesto aceptado, Presupuesto rechazado | |
 | Enlace de pago pagado | Un enlace de pago, o cualquiera |
 | Consulta sobre un anuncio, Reserva solicitada, Reserva confirmada, Solicitud de reserva rechazada, Reserva cancelada, Visita reservada | Una lista, o cualquiera ([detalles](/es/guide/listings/#automatización)) |
@@ -55,7 +56,8 @@ Los campos de texto admiten **campos de combinación**: elige **Insertar campo**
 ejemplo, `{{contact.first_name}}`. Los formularios y los webhooks añaden sus propios campos, como
 `{{payload.message}}`. Los disparadores de facturas, presupuestos y enlaces de pago añaden
 `{{invoice.number}}`, `{{invoice.total}}`, `{{invoice.due_amount}}`, `{{invoice.due_date}}`,
-`{{invoice.link}}`, `{{invoice.installment}}`, `{{quote.number}}`,
+`{{invoice.link}}`, `{{invoice.installment}}`, `{{invoice.charge_error}}`,
+`{{invoice.charge_attempt}}`, `{{quote.number}}`,
 `{{quote.total}}`, `{{quote.link}}` y `{{payment_link.title}}`. Los disparadores de anuncios añaden
 `{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` y `{{request.date}}`,
 `{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` y más.

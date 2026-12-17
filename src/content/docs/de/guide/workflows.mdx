@@ -35,6 +35,7 @@ Ein Workflow, der noch nicht bereit ist, zeigt die zu korrigierenden Schritte in
 | Termin gebucht, Termin abgesagt | Ein Kalender oder beliebig |
 | Social-Kommentar empfangen | Konto und Wörter, die der Kommentar enthält |
 | Rechnung bezahlt, Rechnung überfällig | Überfällig startet einmal pro Rechnung, am Tag nach dem Fälligkeitsdatum |
+| Kartenbelastung fehlgeschlagen | Jeder fehlgeschlagene Versuch, eine gespeicherte Karte zu belasten ([Details](/de/guide/invoices/#automatische-zahlungen-mit-gespeicherter-karte)) |
 | Angebot angenommen, Angebot abgelehnt | |
 | Zahlungslink bezahlt | Ein Zahlungslink oder beliebig |
 | Anfrage zu Eintrag, Buchung angefragt, Buchung bestätigt, Buchungsanfrage abgelehnt, Buchung storniert, Besichtigung gebucht | Eine Liste oder beliebig ([Details](/de/guide/listings/#automatisierung)) |
@@ -55,7 +56,8 @@ Textfelder akzeptieren **Platzhalter**: Wählen Sie **Feld einfügen** oder tipp
 `{{contact.first_name}}`. Formulare und Webhooks bringen eigene Felder mit, etwa
 `{{payload.message}}`. Auslöser für Rechnungen, Angebote und Zahlungslinks fügen
 `{{invoice.number}}`, `{{invoice.total}}`, `{{invoice.due_amount}}`, `{{invoice.due_date}}`,
-`{{invoice.link}}`, `{{invoice.installment}}`, `{{quote.number}}`,
+`{{invoice.link}}`, `{{invoice.installment}}`, `{{invoice.charge_error}}`,
+`{{invoice.charge_attempt}}`, `{{quote.number}}`,
 `{{quote.total}}`, `{{quote.link}}` und `{{payment_link.title}}` hinzu. Auslöser für Einträge fügen
 `{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` sowie `{{request.date}}`,
 `{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` und weitere

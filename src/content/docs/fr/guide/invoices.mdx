@@ -86,9 +86,47 @@ sous son nom. Depuis son menu :
 La page du contact affiche ceux qui sont actifs et en pause. Si le contact est supprimé, ils
 s'arrêtent automatiquement.
 
+Sans paiements automatiques (ci-dessous), les clients paient chaque facture eux-mêmes : Payer
+maintenant, espèces ou virement.
+
+## Paiements automatiques avec une carte enregistrée
+
+Une facture récurrente ou un échéancier peut débiter la carte du client automatiquement, pour qu'un
+membre n'ait pas à payer chaque mois. Cela fonctionne avec **Stripe, Square, Mollie et Tap** (pas
+PayFast, JazzCash ni Easypaisa), et nécessite deux accords :
+
+1. **L'entreprise :** cochez **Débiter la carte enregistrée du client** sur le plan.
+2. **Le client :** en payant l'une des factures du plan avec **Payer maintenant**, il coche la case
+   qui permet à l'entreprise de conserver sa carte. Elle indique le montant, la fréquence et la date
+   de fin, et précise qu'il peut arrêter à tout moment. Sans cette case, aucune carte n'est conservée.
+   L'heure, l'adresse IP et ce texte sont enregistrés.
+
+Dès lors, chaque nouvelle facture du plan est débitée sur la carte le jour venu, et le client reçoit
+un reçu au lieu d'un message « merci de payer ». Le plan affiche **Débité sur visa •••• 4242**.
+
+- **La carte reste chez le service de paiement.** BrandLoop ne conserve que les identifiants du
+  service, la marque, les 4 derniers chiffres et la date d'expiration ; personne, pas même
+  l'entreprise, ne voit le numéro de carte.
+- **Uniquement des cartes.** Avec Mollie et Tap, le client paie par carte quand il la conserve
+  (iDEAL, KNET ou Benefit ne peuvent pas être débités de nouveau plus tard).
+- **Une carte refusée** est retentée 3 fois, à 3 jours d'intervalle. À chaque fois, le client reçoit
+  le lien de la facture pour la payer lui-même et l'entreprise reçoit une notification ; le plan
+  affiche la raison. Après la troisième tentative, la facture attend le client comme n'importe quelle
+  autre, avec les rappels habituels. Si la banque demande au client de confirmer le paiement
+  (3-D Secure), le débit compte comme un échec et le lien lui permet de confirmer et de payer.
+- **Avant l'expiration de la carte :** un mois avant, le client est prévenu une fois par e-mail. Une
+  carte expirée n'est pas débitée : la facture est envoyée pour paiement comme d'habitude, et la payer
+  avec une nouvelle carte (case cochée) conserve la nouvelle carte.
+- **Arrêter :** le client clique sur **Arrêter les paiements automatiques** sur n'importe quelle
+  facture du plan ; l'entreprise clique sur **Retirer la carte** sur le plan. La carte est aussi
+  supprimée chez le service de paiement. Modifier le montant, le calendrier ou la fin du plan retire
+  aussi la carte, et l'accord du client est redemandé sur la facture suivante. Désactiver un service
+  de paiement oublie ses cartes.
+- Une carte conservée pour un plan n'est débitée que pour les factures de ce plan.
+
 <Aside>
-  Les clients paient chaque facture eux-mêmes (Payer maintenant, espèces ou virement). Les cartes
-  enregistrées ne sont pas débitées automatiquement.
+  Votre service de paiement doit autoriser l'enregistrement des cartes : pour Tap, demandez à Tap
+  d'activer les cartes enregistrées et les accords de paiement sur votre compte.
 </Aside>
 
 ## Ce que voit le client
@@ -138,6 +176,9 @@ Partagez-le sur WhatsApp, sur les réseaux sociaux ou sur votre site web.
   réservation (voir [Calendrier](/fr/guide/calendar/#paiement-à-la-réservation)).
 - Chaque facture créée par une facture récurrente ou un échéancier déclenche les mêmes déclencheurs ;
   `{{invoice.installment}}` donne *2 / 6* (vide pour les autres factures).
+- *Échec du débit de la carte* démarre chaque fois qu'une carte enregistrée n'a pas pu être débitée
+  (jusqu'à 3 fois par facture), avec `{{invoice.charge_error}}` (la raison) et
+  `{{invoice.charge_attempt}}` (*1 / 3*). Une carte débitée déclenche *Facture payée* comme d'habitude.
 - Les [webhooks sortants](/fr/developers/webhooks/) envoient les mêmes événements à d'autres systèmes.
 
 <Aside>
