@@ -14,8 +14,9 @@ datos nunca se mezclan entre subcuentas.
 
 ## Añadir una subcuenta
 
-**Configuración → Subcuentas**, y luego añade una con su nombre, tipo de negocio, zona horaria,
-moneda e idioma. Las personas obtienen acceso a ella mediante [Equipo](/es/admin/team/). El selector
+**Configuración → Subcuentas**, y luego añade una con su nombre, tipo de negocio, país, zona horaria,
+moneda e idioma. Al elegir un país se rellenan su moneda y su zona horaria habituales; ambas se
+pueden cambiar. La moneda se elige de una lista, o **Otra…** para cualquier código de tres letras. Las personas obtienen acceso a ella mediante [Equipo](/es/admin/team/). El selector
 de la parte superior de la barra lateral cambia entre subcuentas.
 
 El tipo de negocio trae una **configuración lista** (pipeline, campos, formulario, calendario de
@@ -39,6 +40,24 @@ Cuántas puedes tener depende de la licencia:
 Al llegar al límite, se rechaza añadir otra hasta que se mejore la licencia. Cuando la licencia no
 está activa, las subcuentas existentes siguen funcionando pero no se pueden añadir nuevas. Consulta
 [Licencia](/es/admin/license/).
+
+## Cambiar los detalles de una subcuenta
+
+**Detalles** en una subcuenta cambia su nombre, país, zona horaria, moneda e idioma. El idioma es el
+de su configuración lista para usar y el de los mensajes a sus clientes; cada sitio web tiene su
+propio idioma. Al guardar solo cambia lo que editaste: suspender o activar una subcuenta mantiene su
+zona horaria, idioma y moneda.
+
+### El país y los números de teléfono
+
+Un número de teléfono escrito sin prefijo de país, por ejemplo `06 12 34 56 78`, se lee como un número
+del país de la subcuenta: `+33 6 12 34 56 78` para Francia. Esto vale para los contactos (a mano,
+desde formularios e importaciones CSV) y los SMS. Un número escrito con `+` y su prefijo siempre se
+lee tal cual.
+
+Una subcuenta sin país lo deduce de su moneda, como antes: PKR es Pakistán, AED los Emiratos Árabes
+Unidos, GBP el Reino Unido. El euro se usa en muchos países y no permite deducir nada, así que indica
+el país de cada negocio que use euros; si no, los números sin prefijo no se aceptan.
 
 ## Suspender una subcuenta
 

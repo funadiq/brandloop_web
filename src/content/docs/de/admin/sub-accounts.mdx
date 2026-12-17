@@ -14,8 +14,9 @@ vermischen sich nie zwischen Unterkonten.
 
 ## Ein Unterkonto hinzufügen
 
-**Einstellungen → Unterkonten**, dann fügen Sie eines mit Name, Unternehmensart, Zeitzone, Währung und
-Sprache hinzu. Personen erhalten über [Team](/de/admin/team/) Zugriff darauf. Der Umschalter oben in der
+**Einstellungen → Unterkonten**, dann fügen Sie eines mit Name, Unternehmensart, Land, Zeitzone, Währung
+und Sprache hinzu. Die Wahl eines Landes füllt dessen übliche Währung und Zeitzone aus; beide lassen
+sich ändern. Die Währung kommt aus einer Liste, oder **Andere…** für jeden dreistelligen Code. Personen erhalten über [Team](/de/admin/team/) Zugriff darauf. Der Umschalter oben in der
 Seitenleiste wechselt zwischen Unterkonten.
 
 Die Unternehmensart bringt eine **fertige Einrichtung** mit (Pipeline, Felder, Formular,
@@ -39,6 +40,25 @@ Wie viele Sie haben können, hängt von der Lizenz ab:
 Am Limit wird das Hinzufügen eines weiteren abgelehnt, bis die Lizenz erweitert wird. Ist die Lizenz
 nicht aktiv, funktionieren bestehende Unterkonten weiter, aber neue können nicht hinzugefügt werden.
 Siehe [Lizenz](/de/admin/license/).
+
+## Details eines Unterkontos ändern
+
+**Details** an einem Unterkonto ändert Name, Land, Zeitzone, Währung und Sprache. Die Sprache ist die
+seiner fertigen Einrichtung und der Nachrichten an seine Kunden; jede Website hat ihre eigene Sprache.
+Beim Speichern ändert sich nur, was Sie bearbeitet haben: Ein Unterkonto zu sperren oder zu aktivieren
+behält Zeitzone, Sprache und Währung bei.
+
+### Das Land und Telefonnummern
+
+Eine Telefonnummer ohne Ländervorwahl, zum Beispiel `06 12 34 56 78`, wird als Nummer aus dem Land des
+Unterkontos gelesen: `+33 6 12 34 56 78` für Frankreich. Das gilt für Kontakte (von Hand, aus Formularen
+und CSV-Importen) und SMS. Eine Nummer mit `+` und Vorwahl wird immer so gelesen, wie sie geschrieben
+ist.
+
+Ein Unterkonto ohne Land schließt wie bisher aus seiner Währung: PKR ist Pakistan, AED die Vereinigten
+Arabischen Emirate, GBP das Vereinigte Königreich. Der Euro gilt in vielen Ländern und erlaubt keinen
+Schluss; tragen Sie deshalb bei jedem Unternehmen mit Euro das Land ein, sonst werden Nummern ohne
+Vorwahl nicht angenommen.
 
 ## Ein Unterkonto sperren
 
