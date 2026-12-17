@@ -1,6 +1,6 @@
 ---
 title: Planificateur social
-description: Planifiez, approuvez, programmez et publiez des posts Facebook, Instagram, LinkedIn et Google Business Profile, et répondez aux commentaires et aux avis, dans BrandLoop CRM.
+description: Planifiez, approuvez, programmez et publiez des posts Facebook, Instagram, LinkedIn, Google Business Profile, YouTube et TikTok, et répondez aux commentaires et aux avis, dans BrandLoop CRM.
 sidebar:
   order: 11
 ---
@@ -14,6 +14,9 @@ Il publie aussi sur **LinkedIn** (votre profil et les Pages entreprise que vous 
 **Google Business Profile** (les établissements de votre entreprise). Chacun a son propre bouton de
 connexion dans l’onglet **Comptes** une fois que l’agence l’a configuré (voir
 [LinkedIn et Google Business Profile](/fr/setup/linkedin-google-business/)).
+
+**YouTube** (vos chaînes) et **TikTok** se connectent de la même façon (voir
+[YouTube et TikTok](/fr/setup/youtube-tiktok/)).
 
 ## Rédiger un post
 
@@ -38,6 +41,49 @@ Les deux n’acceptent que les posts de fil (pas de reels ni de stories).
 | Google Business Profile | Jusqu’à 1 500 caractères | Une photo au maximum ; le lien devient un bouton **En savoir plus** |
 
 Certaines connexions LinkedIn durent 60 jours ; le compte affiche ensuite **Reconnecter**.
+
+### Posts YouTube
+
+Un post est publié comme une vidéo normale, un reel comme un **Short** (vertical ou carré, jusqu’à
+3 minutes). Chaque post YouTube contient exactement une vidéo et a ses propres champs :
+
+- **Titre de la vidéo** (obligatoire, jusqu’à 100 caractères). Le texte du post devient la
+  description (jusqu’à 5 000 caractères).
+- **Visibilité :** publique, non répertoriée ou privée.
+- **Conçue pour les enfants :** YouTube exige un oui ou un non (loi américaine COPPA).
+- **Catégorie** et une **miniature** facultative depuis la médiathèque. Seules les chaînes avec un
+  numéro de téléphone vérifié peuvent définir une miniature ; si YouTube la refuse, la vidéo est tout
+  de même publiée.
+
+Les grandes vidéos sont mises en ligne en plusieurs parties et reprennent là où elles se sont
+arrêtées. Si le quota quotidien de YouTube est épuisé, le post échoue avec un message ; le quota est
+réinitialisé à minuit, heure du Pacifique.
+
+### Posts TikTok
+
+Un post TikTok est **une vidéo** ou **uniquement des photos** (un post photo, avec un titre de 90
+caractères au maximum). Les stories ne sont pas disponibles. Le texte peut atteindre 2 200 caractères
+(4 000 pour les posts photo). La partie TikTok de l’éditeur affiche ce que TikTok exige avant la
+publication :
+
+- le compte sur lequel le post est publié ;
+- **Mode d’envoi :** **Publier directement**, ou **Envoyer à TikTok en brouillon**. Un brouillon
+  arrive dans la boîte de réception de l’app TikTok, où le titulaire du compte ajoute des sons ou des
+  effets et le publie ;
+- **Qui peut voir cette publication :** uniquement les options que TikTok propose pour ce compte. Il
+  n’y a pas de valeur par défaut ; choisissez-en une ;
+- **Autoriser les gens à** commenter, faire un duet ou un stitch (tout est désactivé tant que vous ne
+  l’activez pas ; les posts photo n’ont que les commentaires). Les options que le compte a désactivées
+  dans TikTok restent désactivées ;
+- **Contenu commercial :** **Votre marque** ajoute au post la mention « Promotional content »,
+  **Contenu de marque** la mention « Paid partnership ». Un contenu de marque ne peut pas être privé ;
+- **Créé avec l’IA** indique que la vidéo a été générée par l’IA ;
+- une ligne avec les conditions musicales de TikTok (et sa politique sur le contenu de marque), que
+  vous acceptez en publiant.
+
+Quand un post programmé est publié, BrandLoop redemande à TikTok ce que le compte autorise. Si la
+visibilité choisie n’est plus autorisée, le post échoue et vous demande de choisir à nouveau ; elle
+n’est jamais modifiée à votre place. Les brouillons et les posts privés n’ont pas de lien public.
 
 ## Approbations
 
@@ -67,6 +113,9 @@ chaque compte. La page d’un post propose **Actualiser les chiffres**.
   clics) et abonnés. Les profils personnels ne fournissent aucun chiffre.
 - **Google Business Profile :** vues quotidiennes, appels, clics vers le site web et demandes
   d’itinéraire pour chaque établissement. Google les communique avec quelques jours de retard.
+- **YouTube :** vues, mentions J’aime et commentaires de chaque vidéo, et abonnés.
+- **TikTok :** vues, mentions J’aime, commentaires et partages de chaque vidéo, et abonnés. Les
+  brouillons et les posts privés n’ont aucun chiffre.
 
 ## Commentaires et messages
 
@@ -80,8 +129,11 @@ chaque compte. La page d’un post propose **Actualiser les chiffres**.
   l’entreprise. Un avis n’a qu’une seule réponse : une nouvelle réponse remplace donc l’ancienne ; les
   réponses rédigées sur Google apparaissent aussi. Les réponses peuvent être supprimées, les avis non.
   Le brouillon de l’IA fonctionne ici aussi.
+- **YouTube :** commentaires et réponses sur les vidéos des 14 derniers jours. Vous répondez au nom
+  de la chaîne ; vos propres commentaires peuvent être supprimés, et ceux des autres retirés de la
+  chaîne. TikTok ne communique pas les commentaires.
 - Le masquage et les réponses privées ne concernent que Facebook et Instagram. Les commentaires
-  LinkedIn et les avis Google sont relevés toutes les 15 minutes, ou immédiatement avec **Vérifier
+  LinkedIn et YouTube et les avis Google sont relevés toutes les 15 minutes, ou immédiatement avec **Vérifier
   maintenant**.
 - Les **messages privés Messenger et Instagram** arrivent dans la [boîte de réception](/fr/guide/inbox/).
 - Les workflows peuvent démarrer sur un nouveau commentaire, par exemple un commentaire contenant un

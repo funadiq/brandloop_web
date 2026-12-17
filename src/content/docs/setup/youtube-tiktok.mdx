@@ -1,0 +1,68 @@
+---
+title: YouTube and TikTok
+description: Set up YouTube and the agency's TikTok app for the BrandLoop social planner.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The social planner also posts videos to **YouTube** and videos or photo posts to **TikTok**. The
+agency owner sets up the apps once; each sub-account then connects its own channels and accounts.
+
+## YouTube (agency owner)
+
+YouTube signs in with the agency's Google app from [calendar sync](/setup/calendar-sync/), the same
+app as Google Business Profile. Set that app up first.
+
+<Steps>
+
+1. In Google Cloud, turn on the **YouTube Data API v3** for that app.
+2. Make sure the Google redirect URL shown in **Settings → Agency**
+   (`/api/v1/social/oauth/google/callback`) is in the app's redirect URIs. YouTube uses the same one
+   as Google Business Profile.
+3. The app asks for the upload, manage and read YouTube permissions. Google treats these as
+   sensitive, so submit the app for Google's verification.
+
+</Steps>
+
+<Aside type="caution">
+  Until Google audits the app, YouTube keeps every upload **private**. Owners can make a video
+  public on YouTube themselves. The daily YouTube quota (10,000 units) allows a few uploads a day;
+  apply for more in Google Cloud if you need them.
+</Aside>
+
+## TikTok app (agency owner)
+
+<Steps>
+
+1. On **developers.tiktok.com**, create an app (type: web) for the agency.
+2. Add the products **Login Kit** and **Content Posting API**, and turn on **Direct Post**.
+3. In BrandLoop, open **Settings → Agency**. The **TikTok app** card shows the **redirect URL**,
+   the **media address** and the permissions asked for. Add the redirect URL under Login Kit and the
+   permissions under Scopes.
+4. Under **URL properties**, verify the media address. TikTok fetches photos for photo posts from
+   there; videos do not need it.
+5. Paste the app's **Client key** and **Client secret** in the card and save.
+6. Submit the app for TikTok's review (audit).
+
+</Steps>
+
+<Aside type="caution">
+  Until TikTok audits the app, every post is private (**Only me**) and only 5 people a day can post
+  with it. TikTok's audit checks the posting screen; BrandLoop already shows everything TikTok
+  requires.
+</Aside>
+
+## Connect accounts (sub-account admins)
+
+In **Social → Accounts** there is one connect button per app that is set up.
+
+- **YouTube** signs in with Google and lists the channels of that Google account. An account without
+  a channel shows a clear message.
+- **TikTok** signs in with TikTok and adds that account.
+
+## Tokens and reconnecting
+
+Tokens are stored encrypted and refreshed before they expire (TikTok's sign-in lasts a year). If a
+sign-in stops working, the account shows **Reconnect** and admins are notified.
