@@ -1,0 +1,63 @@
+---
+title: LinkedIn et Google Business Profile
+description: Configurez l’application LinkedIn de l’agence et l’accès à Google Business Profile pour le planificateur social de BrandLoop.
+sidebar:
+  order: 3.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+En plus de Facebook et Instagram, le planificateur social publie sur **LinkedIn** (profils personnels
+et Pages entreprise) et sur **Google Business Profile** (établissements), et récupère leurs
+commentaires et leurs avis. Le propriétaire de l’agence configure les applications une seule fois ;
+chaque compte client connecte ensuite ses propres comptes.
+
+## Application LinkedIn (propriétaire de l’agence)
+
+<Steps>
+
+1. Sur **linkedin.com/developers**, créez une application pour l’agence.
+2. Ajoutez les produits **Sign In with LinkedIn using OpenID Connect** et **Share on LinkedIn**. Ils
+   suffisent pour les profils personnels.
+3. Dans BrandLoop, ouvrez **Paramètres → Agence**. La carte **Application LinkedIn** affiche l’**URL de
+   redirection** et les autorisations demandées. Ajoutez l’URL de redirection à l’application
+   LinkedIn.
+4. Collez le **Client ID** et le **Client secret** de l’application dans la carte et enregistrez.
+5. Pour les Pages entreprise, demandez l’accès à la **Community Management API** sur LinkedIn. Une
+   fois l’application approuvée par LinkedIn, activez **Pages entreprise** dans la carte.
+
+</Steps>
+
+## Google Business Profile (propriétaire de l’agence)
+
+Google Business Profile utilise pour la connexion l’application Google de l’agence issue de la
+[synchronisation des calendriers](/fr/setup/calendar-sync/). Configurez d’abord cette application.
+
+<Steps>
+
+1. Dans Google Cloud, activez les **Business Profile APIs** pour cette application. Google doit
+   d’abord approuver l’accès.
+2. Ajoutez l’URL de redirection Google affichée sur la carte LinkedIn dans **Paramètres → Agence**
+   (`/api/v1/social/oauth/google/callback`) aux URI de redirection de l’application.
+
+</Steps>
+
+## Connecter les comptes (administrateurs du compte client)
+
+Dans **Réseaux sociaux → Comptes**, il y a un bouton de connexion par application configurée.
+
+- **LinkedIn** liste votre profil et les Pages entreprise que vous administrez.
+- **Google** liste les établissements.
+
+Choisissez ceux que ce compte client utilise.
+
+## Jetons et reconnexion
+
+Les jetons sont stockés chiffrés et actualisés avant leur expiration. Les jetons LinkedIn sans jeton
+d’actualisation durent **60 jours** ; le compte demande ensuite de **Reconnecter**.
+
+<Aside>
+  LinkedIn et Google Business Profile n’acceptent que les posts de fil (pas de reels ni de stories).
+  Les profils personnels LinkedIn ne fournissent ni chiffres sur les posts ni commentaires ; les Pages
+  entreprise, si.
+</Aside>

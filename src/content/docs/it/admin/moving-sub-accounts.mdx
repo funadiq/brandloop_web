@@ -1,0 +1,80 @@
+---
+title: Spostare un sottoaccount
+description: Esporta un sottoaccount di BrandLoop CRM con tutti i suoi dati e file, e importalo su un altro server.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Il titolare dell'agenzia può spostare un sottoaccount su un altro server BrandLoop (o copiarlo sullo
+stesso). **Esporta** mette un sottoaccount, con tutti i suoi dati e file, in un unico file che
+**Importa** legge. Entrambi si trovano in **Impostazioni → Sottoaccount**.
+
+## Cosa c'è nel file
+
+| Nel file | Escluso |
+| --- | --- |
+| Configurazione (pipeline, workflow, moduli, calendari, campi personalizzati, tag, agente IA, base di conoscenza), contatti, note, attività, opportunità, conversazioni e messaggi, appuntamenti, risposte ai moduli, campagne, post e commenti social, link brevi, media e file caricati | La cronologia che appartiene a questo server: registro di controllo, notifiche, consegne dei webhook, registri delle esecuzioni dei workflow, contatori di utilizzo e chiavi API |
+
+## Esportazione
+
+<Steps>
+
+1. **Impostazioni → Sottoaccount → Esporta** sul sottoaccount.
+2. Scegli una **password** di almeno 10 caratteri. Le chiavi dei canali, dei social, dell'IA e le
+   altre vengono cifrate con essa nel file.
+3. L'esportazione viene eseguita in background. Quando è pronta, scarica il file
+   (`*.brandloop-sub-account.tar.gz`). Resta disponibile per **24 ore**.
+
+</Steps>
+
+## Importazione
+
+<Steps>
+
+1. Sul server di destinazione: **Impostazioni → Sottoaccount → Importa**.
+2. Carica il file e inserisci la stessa password. Le chiavi funzionano poi senza ricollegarle.
+3. Al termine dell'importazione, leggi l'elenco di ciò che è stato modificato all'arrivo e di chi
+   invitare.
+
+</Steps>
+
+Una password errata ferma l'importazione prima che venga scritto qualcosa. Il file caricato viene
+conservato per 3 giorni, quindi **Riprova** non richiede di caricarlo di nuovo.
+
+- **Sempre un nuovo sottoaccount.** Un'importazione non modifica mai un sottoaccount esistente. Ogni
+  record riceve un nuovo id, e i collegamenti tra i record lo seguono. La licenza deve consentire un
+  sottoaccount in più.
+- Le **persone** vengono abbinate tramite email. Un utente con la stessa email sul server di
+  destinazione riceve lo stesso ruolo; gli altri vengono elencati dopo l'importazione, da invitare.
+  Le password non vengono mai trasferite.
+
+## Messo in sicurezza all'arrivo
+
+- Le campagne pianificate vengono messe in pausa, e i post pianificati tornano bozze.
+- Un canale il cui numero o casella di posta è già collegato su questo server viene disattivato.
+- Gli indirizzi di prenotazione e dei moduli, i codici dei link brevi e i link segreti (trigger dei
+  webhook, link di approvazione e di prenotazione) già usati qui ne ricevono di nuovi.
+- Sullo stesso server, la copia salta i promemoria degli appuntamenti in sospeso (li invia ancora
+  l'originale).
+
+Ognuno di questi punti è elencato sotto l'importazione completata.
+
+## Dopo lo spostamento di server
+
+Imposta gli indirizzi dei webhook e di accesso (reindirizzamento) presso Meta, Google e LinkedIn sul
+nuovo server, e controlla i canali e gli account social.
+
+## Dimensione e spazio su disco
+
+Le esportazioni e i file caricati vengono conservati nella cartella dei backup
+(`BACKUP_DIR/transfers`), quindi lascia libero uno spazio su disco di circa **il doppio della
+dimensione del sottoaccount**. Un file può essere al massimo di **20 GB**, e uno proveniente da una
+versione più recente di BrandLoop viene rifiutato.
+
+<Aside type="caution">
+  L'importazione invia l'intero file in un unico caricamento. Se BrandLoop funziona dietro Apache o
+  Nginx, consenti lì i caricamenti di grandi dimensioni: vedi
+  [Dietro un altro server web](/it/install/behind-proxy/).
+</Aside>

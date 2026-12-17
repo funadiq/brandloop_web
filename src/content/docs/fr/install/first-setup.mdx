@@ -1,0 +1,104 @@
+---
+title: Après l’installation
+description: Créez le propriétaire de l’agence, configurez l’e-mail système, activez la licence, conservez vos clés et sécurisez le serveur.
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. ### Créer le propriétaire de l’agence
+
+   Ouvrez `https://your-domain/setup`. Saisissez le nom de l’agence, le premier compte client (un
+   client ou une entreprise ; vous pourrez en ajouter d’autres plus tard), votre nom, votre e-mail et
+   un mot de passe d’au moins 10 caractères. Cette page ne fonctionne qu’une seule fois : elle est
+   ensuite fermée définitivement.
+
+   Le propriétaire dispose de tous les droits, y compris licence, sauvegardes, mises à jour et
+   personnalisation de la marque. Invitez le reste de l’équipe plus tard depuis **Paramètres →
+   Équipe** (voir [Équipe et rôles](/fr/admin/team/)).
+
+2. ### Activer la connexion à deux facteurs
+
+   Dans **Paramètres → Sécurité**, ajoutez une application d’authentification ou une clé d’accès et
+   conservez les codes de secours en lieu sûr. Le propriétaire et les administrateurs de l’agence ne
+   peuvent utiliser que ces méthodes renforcées.
+
+3. ### Configurer l’e-mail système
+
+   Les réinitialisations de mot de passe, les invitations et les alertes nécessitent une boîte SMTP.
+   Modifiez `/opt/brandloop/.env` :
+
+   ```ini
+   SMTP_HOST=mail.your-domain.com
+   SMTP_PORT=587
+   SMTP_USER=noreply@your-domain.com
+   SMTP_PASSWORD=…
+   MAIL_FROM=
+   ```
+
+   Exécutez ensuite `sudo brandloop restart`.
+
+   - Laissez `MAIL_FROM` vide pour envoyer depuis l’adresse `SMTP_USER`.
+   - Envoyez depuis une adresse du domaine propre au serveur de messagerie. Un expéditeur sur un autre
+     domaine échoue au contrôle SPF et Gmail classe l’e-mail en spam ; `brandloop doctor` vous en
+     avertit.
+   - Un compte de messagerie comme `noreply@your-domain` chez votre fournisseur de messagerie ou
+     d’hébergement convient.
+
+   Tant que ce n’est pas configuré, aucun e-mail de réinitialisation de mot de passe ni d’alerte n’est
+   envoyé. Les boîtes de messagerie pour échanger avec les clients sont distinctes : chaque compte
+   client connecte les siennes dans **Paramètres → Canaux**.
+
+4. ### Activer votre licence
+
+   Une nouvelle installation fonctionne en essai de 14 jours avec les limites Starter (3 comptes
+   clients). Saisissez votre clé dans **Paramètres → Licence**, ou sur le serveur :
+
+   ```bash
+   sudo brandloop license activate BL-XXXX-XXXX-XXXX-XXXX
+   ```
+
+   La clé est liée au domaine de l’installation. Voir [Licence](/fr/admin/license/).
+
+5. ### Conserver vos clés hors du serveur
+
+   ```bash
+   sudo brandloop show-keys
+   ```
+
+   Conservez le résultat dans un gestionnaire de mots de passe. Surtout `ENCRYPTION_KEY` : sans elle,
+   les clés d’intégration enregistrées et les sauvegardes sont illisibles sur un nouveau serveur.
+
+6. ### Fermer le pare-feu
+
+   N’autorisez que SSH, HTTP et HTTPS, par exemple avec `ufw` :
+
+   ```bash
+   ufw allow OpenSSH && ufw allow 80,443/tcp && ufw enable
+   ```
+
+7. ### Vérifier les sauvegardes
+
+   La première sauvegarde quotidienne s’exécute automatiquement. Choisissez l’heure et ajoutez une
+   copie externe (Google Drive, SFTP ou S3) dans **Paramètres → Sauvegardes**. Voir
+   [Sauvegardes](/fr/admin/backups/).
+
+8. ### Tout vérifier
+
+   ```bash
+   brandloop doctor
+   ```
+
+   Il vérifie Docker, `.env`, le disque, chaque service, l’API, HTTPS, l’e-mail système et les
+   sauvegardes, et indique ce qu’il faut corriger.
+
+</Steps>
+
+<Aside type="tip">
+  Vous voulez d’abord faire le tour ? Sur un compte client sans contacts, le tableau de bord propose
+  **Ajouter des données d’exemple** : 14 contacts d’exemple, 10 opportunités, des tâches et des notes.
+  **Supprimer les données d’exemple** les supprime à nouveau.
+</Aside>

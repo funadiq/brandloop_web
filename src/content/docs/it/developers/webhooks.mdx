@@ -1,0 +1,153 @@
+---
+title: Webhook in uscita
+description: Invia gli eventi di BrandLoop CRM a n8n, Zapier, Make o alla tua app, e verifica la loro firma Standard Webhooks.
+sidebar:
+  order: 4
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+Un webhook invia un `POST` HTTP al tuo URL ogni volta che succede qualcosa in un sottoaccount: un
+nuovo contatto, un'opportunità vinta, un messaggio ricevuto e altro.
+
+Per n8n, il modo più semplice è il [nodo BrandLoop Trigger](/it/developers/n8n/#brandloop-trigger):
+crea il webhook e verifica la firma per te.
+
+## Crea un webhook
+
+**Impostazioni → Webhook → Nuovo webhook** (amministratori account): inserisci l'**URL dell'endpoint**
+e scegli gli **eventi**, oppure *Tutti gli eventi*. I webhook si possono gestire anche tramite l'API
+con gli ambiti `webhooks:read` e `webhooks:write` (REST hook).
+
+**Invia evento di test** invia subito un test.
+
+## La richiesta
+
+```http
+POST /your/endpoint HTTP/1.1
+Content-Type: application/json
+webhook-id: 2f6c…
+webhook-timestamp: 1765584000
+webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNQhnkZ2pj9o9NDN/H/pI4=
+
+{
+  "id": "2f6c…",
+  "type": "contact.created",
+  "created_at": "2026-12-13T10:00:00Z",
+  "sub_account_id": "6f1c…",
+  "data": { … }
+}
+```
+
+Rispondi con qualsiasi stato `2xx` entro pochi secondi. Esegui il lavoro lento dopo aver risposto.
+
+## Eventi
+
+| Area | Eventi |
+| --- | --- |
+| Contatti | `contact.created`, `contact.updated`, `contact.deleted`, `tag.added` |
+| Opportunità | `opportunity.created`, `opportunity.updated`, `opportunity.stage_changed`, `opportunity.won`, `opportunity.lost` |
+| Posta in arrivo | `message.received`, `message.sent`, `message.status`, `conversation.assigned`, `conversation.closed`, `conversation.handoff` |
+| Workflow | `workflow.completed` |
+| Calendario | `appointment.booked`, `appointment.rescheduled`, `appointment.cancelled`, `appointment.updated` |
+| Moduli | `form.submitted` |
+| Campagne | `campaign.completed` |
+| Social | `social.post.published`, `social.post.failed`, `social.post.approval`, `social.comment.received` |
+| Fatture | `invoice.sent`, `invoice.paid`, `invoice.overdue`, `invoice.voided`, `quote.sent`, `quote.accepted`, `quote.declined`, `payment_link.paid` |
+| Elenchi | `listing.published`, `listing.enquiry`, `listing.booking_requested`, `listing.booking_confirmed`, `listing.booking_declined`, `listing.booking_cancelled`, `listing.visit_booked` |
+
+## Verifica la firma
+
+Le richieste seguono il formato [Standard Webhooks](https://www.standardwebhooks.com), quindi qualsiasi
+libreria Standard Webhooks può verificarle. Il **segreto di firma** del webhook (`whsec_…`) si trova in
+**Mostra segreto di firma**.
+
+La firma è `v1,` seguito dall'**HMAC-SHA256** in base64 di `"{webhook-id}.{webhook-timestamp}.{raw body}"`,
+usando come chiave la parte del segreto dopo `whsec_` **decodificata da base64**. Confrontala in tempo
+costante, e rifiuta i timestamp più vecchi di 5 minuti.
+
+<Tabs>
+<TabItem label="Node.js">
+
+```js
+import crypto from 'node:crypto';
+
+export function verify(rawBody, headers, secret) {
+  const id = headers['webhook-id'];
+  const ts = headers['webhook-timestamp'];
+  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return false;
+
+  const key = Buffer.from(secret.replace(/^whsec_/, ''), 'base64');
+  const expected = crypto.createHmac('sha256', key).update(`${id}.${ts}.${rawBody}`).digest('base64');
+
+  return headers['webhook-signature'].split(' ').some((sig) => {
+    const [version, value] = sig.split(',');
+    return (
+      version === 'v1' &&
+      value.length === expected.length &&
+      crypto.timingSafeEqual(Buffer.from(value), Buffer.from(expected))
+    );
+  });
+}
+```
+
+</TabItem>
+<TabItem label="PHP">
+
+```php
+function verify(string $rawBody, array $headers, string $secret): bool {
+    $id = $headers['webhook-id'];
+    $ts = $headers['webhook-timestamp'];
+    if (abs(time() - (int) $ts) > 300) return false;
+
+    $key = base64_decode(preg_replace('/^whsec_/', '', $secret));
+    $expected = base64_encode(hash_hmac('sha256', "$id.$ts.$rawBody", $key, true));
+
+    foreach (explode(' ', $headers['webhook-signature']) as $sig) {
+        [$version, $value] = array_pad(explode(',', $sig, 2), 2, '');
+        if ($version === 'v1' && hash_equals($expected, $value)) return true;
+    }
+    return false;
+}
+```
+
+</TabItem>
+<TabItem label="Python">
+
+```python
+import base64, hashlib, hmac, time
+
+def verify(raw_body: bytes, headers: dict, secret: str) -> bool:
+    wid, ts = headers["webhook-id"], headers["webhook-timestamp"]
+    if abs(time.time() - int(ts)) > 300:
+        return False
+    key = base64.b64decode(secret.removeprefix("whsec_"))
+    signed = f"{wid}.{ts}.".encode() + raw_body
+    expected = base64.b64encode(hmac.new(key, signed, hashlib.sha256).digest()).decode()
+    for sig in headers["webhook-signature"].split(" "):
+        version, _, value = sig.partition(",")
+        if version == "v1" and hmac.compare_digest(value, expected):
+            return True
+    return False
+```
+
+</TabItem>
+</Tabs>
+
+<Aside type="caution">
+  Verifica il corpo **grezzo** della richiesta, esattamente come ricevuto. Analizzare il JSON e
+  serializzarlo di nuovo cambia i byte e invalida la firma.
+</Aside>
+
+**Nuovo segreto di firma** sostituisce subito il segreto; aggiorna anche il destinatario.
+
+## Nuovi tentativi e disattivazione
+
+- Le consegne non riuscite (nessun `2xx`, o nessuna risposta) vengono ritentate per circa **22 ore**
+  (8 tentativi).
+- Dopo **10 consegne non riuscite di fila**, o una risposta `410 Gone`, il webhook viene disattivato e
+  gli amministratori ricevono una notifica.
+- Il registro **Consegne** mostra ogni richiesta e risposta per 30 giorni; quelle non riuscite possono
+  essere inviate di nuovo.
+- In produzione gli indirizzi privati e locali sono bloccati come endpoint.
+- Usa il `webhook-id` per ignorare una consegna che hai già elaborato.

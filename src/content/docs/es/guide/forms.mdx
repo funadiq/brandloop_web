@@ -1,0 +1,46 @@
+---
+title: Formularios
+description: Crea formularios de leads en BrandLoop CRM, compártelos como enlace o insértalos en un sitio web, y consulta cada envío.
+sidebar:
+  order: 8
+---
+
+**Formularios** (barra lateral) son formularios de leads. Los administradores los crean; todos en la
+subcuenta ven los envíos.
+
+## Crear un formulario (administradores)
+
+Campos: texto corto y largo, correo electrónico, teléfono, número, fecha, desplegable, opción única y
+múltiple, casilla de consentimiento, subida de archivos y campos ocultos de seguimiento.
+
+- **Varios pasos:** añade **Nuevo paso (salto de página)** entre los campos. Cada paso se muestra en
+  su propia página con un título, una barra de progreso y los botones **Siguiente** / **Atrás**, y
+  las respuestas se comprueban paso a paso. Hasta 10 pasos y 60 elementos. Un formulario sin pasos
+  es una sola página.
+- **Mostrar solo si:** cualquier pregunta o paso puede mostrarse solo si una respuesta anterior
+  **es**, **no es**, **Contiene**, **tiene respuesta** o **no tiene respuesta**. Una pregunta que no
+  se muestra nunca es obligatoria, y su respuesta no se guarda, así que los flujos de trabajo solo ven
+  lo que se mostró.
+- Los campos pueden **rellenar el contacto**: nombre, correo electrónico, teléfono, empresa o un
+  campo personalizado. Con un correo o teléfono, el contacto se busca o se crea y recibe las
+  **Etiquetas** del formulario.
+- Elige a quién **avisar** en cada envío.
+
+## Compartirlo
+
+- **Copiar enlace:** cada formulario tiene una página pública en `/f/<link>`.
+- **Copiar código de inserción:** pone el formulario en cualquier sitio web. Consulta
+  [Widget de chat y formularios incrustados](/es/developers/embeds/).
+
+El spam se detiene sin CAPTCHA: un campo oculto, límites de frecuencia y una pequeña comprobación que
+el navegador del visitante resuelve en segundo plano.
+
+## Envíos
+
+- Una tabla con todos los envíos; abre uno para ver las respuestas, los archivos y **De dónde vino**
+  (página, referente, campaña, clic en anuncio).
+- Los archivos subidos (imágenes, PDF, Office, texto; hasta 25 MB) solo puede descargarlos el
+  personal con sesión iniciada.
+- **Exportar** como CSV.
+- Los flujos de trabajo pueden iniciarse cuando se envía un formulario, y usar cada respuesta como
+  `{{payload.<field name>}}`.

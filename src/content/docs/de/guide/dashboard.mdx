@@ -1,0 +1,34 @@
+---
+title: Dashboard
+description: Die Startseite von BrandLoop CRM — Kennzahlen, die Arbeit von heute, die letzten 30 Tage und Einrichtungsschritte.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Das Dashboard ist die erste Seite nach der Anmeldung. Es zeigt das aktuelle Unterkonto.
+
+- **Vier Kennzahlen** oben.
+- **Heute:** Ihre offenen Aufgaben, die fällig oder überfällig sind, die Termine von heute und
+  ungelesene Unterhaltungen.
+- **Letzte 30 Tage:** neue Kontakte und der Wert gewonnener Deals, ein Balken pro Tag.
+- **Letzte Aktivität** und **Deals nach Phase**.
+
+## Erste Schritte (Admins)
+
+Ein neues Unterkonto zeigt sechs Einrichtungsschritte, die sich selbst abhaken: Kontakte, einen Deal,
+einen Kanal, einen Buchungskalender, ein Formular und einen Workflow hinzufügen. Blenden Sie die Karte
+aus, wenn Sie sie nicht mehr brauchen.
+
+## Beispieldaten (Admins)
+
+In einem Unterkonto ohne Kontakte fügt **Beispieldaten hinzufügen** Beispieldatensätze zum Ausprobieren
+ein: 14 Kontakte (mit `@example.com`-Adressen und fiktiven Telefonnummern), 10 Deals über 30 Tage,
+4 Aufgaben und 3 Notizen. Für sie läuft kein Workflow, kein Webhook und keine Benachrichtigung.
+**Beispieldaten entfernen** löscht die Beispielkontakte und alles, was mit ihnen verknüpft ist.
+
+<Aside type="tip">
+  Beispieldaten sind eine sichere Möglichkeit, die App kennenzulernen, bevor Ihre echten Kontakte
+  drin sind.
+</Aside>

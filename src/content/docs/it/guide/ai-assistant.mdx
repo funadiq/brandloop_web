@@ -1,0 +1,62 @@
+---
+title: Assistente IA
+description: Lascia che l'assistente IA di BrandLoop CRM risponda ai clienti dalla tua base di conoscenza, prenoti appuntamenti e passi la conversazione al team.
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+L'**Assistente IA** (barra laterale, amministratori) risponde ai clienti nella posta in arrivo in base
+alle conoscenze del sottoaccount, e passa la conversazione al team quando deve. Usa la tua chiave IA;
+vedi [Chiavi IA](/it/setup/ai/).
+
+## Configurazione
+
+1. **Servizi IA:** aggiungi un servizio Claude o compatibile con OpenAI, oppure usane uno condiviso
+   dall'agenzia.
+2. **Conoscenze:** aggiungi ciò da cui l'assistente può attingere per rispondere: testo, domande e
+   risposte, e file (PDF con testo, TXT, Markdown, fino a 10 MB).
+3. **Risposte automatiche:** scegli i canali su cui risponde. Attende un momento così che una raffica
+   di messaggi riceva una sola risposta, e un limite giornaliero per conversazione impedisce i cicli.
+4. **Messaggio di passaggio:** cosa dice quando passa la conversazione a una persona.
+5. **Prova** permette di chattare con l'assistente senza un cliente reale.
+
+## Passaggio al team
+
+L'assistente si ferma, invia il tuo messaggio di passaggio e avvisa il team quando:
+
+- il cliente chiede una persona;
+- la risposta non è nella base di conoscenza;
+- viene raggiunto il limite giornaliero o il limite mensile di token;
+- il servizio IA non funziona.
+
+Anche una risposta dello staff lo mette in pausa per quella conversazione. **Lascia rispondere l'IA**
+nella posta in arrivo lo riattiva.
+
+## Azioni
+
+Nella scheda **Azioni**, ognuna attivata separatamente, con una regola "quando":
+
+- **prenota appuntamenti** sui calendari che scegli (al massimo due prenotazioni dell'IA per cliente
+  al giorno);
+- **aggiungi tag** dal tuo elenco;
+- **sposta opportunità** nelle fasi del tuo elenco.
+
+Ogni azione compare in **Attività** e nella cronologia del contatto come "Assistente IA". In
+**Prova**, le azioni sono solo simulate.
+
+## Bozze per il team
+
+Il pulsante **✨** nella posta in arrivo riempie la casella di risposta con una risposta suggerita.
+Non viene inviato nulla finché una persona non preme Invia.
+
+## Utilizzo
+
+La scheda **Utilizzo** mostra token, costo stimato, esecuzioni per giorno, tipo e modello.
+**Attività** mostra ogni esecuzione con modello, token e orario.
+
+<Aside>
+  L'agenzia può impostare un limite mensile di token per sottoaccount. Al limite l'assistente passa le
+  conversazioni al team, e gli amministratori vengono avvisati all'80 % e al 100 %.
+</Aside>

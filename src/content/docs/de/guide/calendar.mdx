@@ -1,0 +1,75 @@
+---
+title: Kalender und Buchungsseiten
+description: Lassen Sie Kunden Termine auf öffentlichen Buchungsseiten buchen, mit Erinnerungen, und verwalten Sie die Woche des Teams in BrandLoop CRM.
+sidebar:
+  order: 7
+---
+
+## Buchungskalender (Admins)
+
+**Einstellungen → Kalender**: Ein Kalender ist eine Leistung, die man buchen kann, zum Beispiel
+*Beratung, 30 Minuten*. Für jeden legen Sie fest:
+
+- Dauer und Wochenzeiten, in der eigenen Zeitzone des Kalenders, und Tage mit anderen Zeiten;
+- Pufferzeiten davor und danach, Mindestvorlauf, wie weit im Voraus gebucht werden kann, und ein
+  Tageslimit;
+- optional einen Gastgeber (ein Teammitglied);
+- die Bestätigung und bis zu 5 Erinnerungen (zum Beispiel 1 Tag und 1 Stunde vorher), per E-Mail,
+  WhatsApp-Vorlage oder SMS. Mit einem SMS-Kanal können Sie nach der Buchung auch eine
+  SMS-Bestätigung senden. Texte nehmen Felder wie `{{appointment.date}}`, `{{appointment.time}}` und
+  `{{appointment.manage_url}}`.
+
+## Zahlung bei der Buchung
+
+Ein Kalender kann eine Anzahlung oder den vollen Preis verlangen, bevor eine Buchung bestätigt wird:
+Schalten Sie in den Einstellungen des Kalenders **Bei Buchung bezahlen** ein und legen Sie Betrag,
+Währung und die Reservierungsdauer fest (10 Minuten bis 24 Stunden, standardmäßig 30 Minuten). Die
+Online-Zahlung für diese Währung muss zuerst unter **Einstellungen → Zahlungen** eingerichtet werden
+(siehe [Online-Zahlungen](/de/setup/payments/)).
+
+- Die Buchungsseite zeigt, wie viel jetzt bezahlt wird, und der Button lautet **Weiter zur Zahlung**.
+- Die Buchung reserviert die Zeit und führt den Kunden zur Zahlungsseite. Nach der Zahlung ist die
+  Buchung bestätigt, und Bestätigung und Erinnerungen gehen wie gewohnt raus.
+- Wird nicht rechtzeitig bezahlt, wird die Buchung storniert (*Nicht rechtzeitig bezahlt*) und die Zeit
+  ist wieder frei.
+- Buchungen durch das Team, die API oder den KI-Assistenten erfordern keine Zahlung.
+
+## Die Buchungsseite
+
+Jeder Kalender hat eine öffentliche Seite unter `/book/<link>`. Teilen Sie sie auf Ihrer Website, über
+WhatsApp oder in sozialen Medien.
+
+- Besucher wählen eine freie Zeit **in ihrer eigenen Zeitzone** und hinterlassen einen Namen und eine
+  E-Mail oder Telefonnummer.
+- Der Kontakt wird gefunden oder erstellt und erhält die Bestätigung.
+- Zwei Personen können nie dieselbe Zeit buchen, und Buchungen eines Gastgebers in anderen Kalendern
+  blockieren dieselben Zeiten.
+- Über den Link in der Bestätigung kann der Kontakt den Termin **verschieben oder absagen**, bis der
+  Mindestvorlauf beginnt.
+
+## Der Teamkalender
+
+**Kalender** in der Seitenleiste zeigt die Termine des Unterkontos wochenweise.
+
+- **Neuer Termin** bucht für einen Kontakt, auch außerhalb der Zeiten des Kalenders (aber nie über
+  eine andere Buchung).
+- Öffnen Sie einen Termin, um ihn zu verschieben oder abzusagen oder ihn als **Abgeschlossen** oder
+  **Nicht erschienen** zu markieren.
+- Workflows können starten, wenn ein Termin gebucht oder abgesagt wird.
+
+## Ihren Google- oder Outlook-Kalender verbinden
+
+Jedes Teammitglied kann seinen eigenen Kalender unter **Einstellungen → Profil → Verbundene Kalender**
+verbinden: **Google Kalender verbinden** oder **Outlook verbinden**. Die Agentur richtet das einmal ein
+(siehe [Kalendersynchronisierung](/de/setup/calendar-sync/)).
+
+- Wählen Sie, in welchen Kalender Ihre Buchungen eingetragen werden (oder keinen) und welche Kalender
+  auf Konflikte geprüft werden.
+- **Belegte Zeiten:** Wenn Sie Gastgeber eines Kalenders sind, blockieren belegte Zeiten in Ihren
+  verbundenen Kalendern diese Zeiten auf der Buchungsseite und für den KI-Assistenten. Als frei
+  markierte Termine blockieren nicht. Mitarbeiter können trotzdem darüber buchen.
+- **Buchungen:** Jede Buchung, bei der Sie Gastgeber sind, wird als Termin in Ihren Kalender
+  eingetragen. Verschieben, Absagen oder Abschließen der Buchung oder das Bearbeiten ihrer Notizen
+  aktualisiert oder entfernt den Termin.
+- Funktioniert die Anmeldung nicht mehr, zeigt der Kalender **Neu verbinden**. Beim Trennen bleiben
+  bereits eingetragene Termine erhalten.

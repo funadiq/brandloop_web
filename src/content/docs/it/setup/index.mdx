@@ -1,0 +1,35 @@
+---
+title: Guide di configurazione
+description: Collega i tuoi account e le tue chiavi (BYOK) a BrandLoop CRM — WhatsApp, SMS, Facebook e Instagram, LinkedIn e Google Business Profile, email, sincronizzazione calendario, Google Analytics, IA, pagamenti online e backup.
+sidebar:
+  label: Panoramica
+  order: 1
+---
+
+import { LinkCard, CardGrid, Aside } from '@astrojs/starlight/components';
+
+BrandLoop non rivende alcun servizio a pagamento. Ogni servizio viene collegato con **il tuo account e
+la tua chiave**, e il provider ti fattura direttamente. Le chiavi sono conservate crittografate sul tuo
+server (con `ENCRYPTION_KEY`) e non vengono mai più mostrate dopo il salvataggio.
+
+Nessuno di questi è necessario il primo giorno. Collegali quando ti servono.
+
+<CardGrid>
+  <LinkCard title="WhatsApp Cloud API" href="/it/setup/whatsapp/" description="App Meta, numero di telefono, token permanente e webhook." />
+  <LinkCard title="SMS" href="/it/setup/sms/" description="Twilio, Vonage, un telefono Android o qualsiasi gateway HTTP." />
+  <LinkCard title="Facebook e Instagram" href="/it/setup/facebook-instagram/" description="L'app Meta dell'agenzia per post, commenti e messaggi diretti." />
+  <LinkCard title="LinkedIn e Google Business Profile" href="/it/setup/linkedin-google-business/" description="L'app LinkedIn dell'agenzia e l'accesso a Google Business Profile." />
+  <LinkCard title="Email: IMAP, SMTP e SPF" href="/it/setup/email/" description="Caselle di posta nella posta in arrivo, ed email di sistema che arrivano a destinazione." />
+  <LinkCard title="Sincronizzazione calendario" href="/it/setup/calendar-sync/" description="Google Calendar e Outlook, bidirezionale con le prenotazioni." />
+  <LinkCard title="Google Analytics 4" href="/it/setup/ga4/" description="Un account di servizio gratuito in sola lettura." />
+  <LinkCard title="Chiavi IA" href="/it/setup/ai/" description="Claude o qualsiasi servizio compatibile con OpenAI." />
+  <LinkCard title="Pagamenti online" href="/it/setup/payments/" description="Stripe, Square, Mollie, Tap, PayFast, JazzCash o Easypaisa." />
+  <LinkCard title="Backup esterni" href="/it/setup/backups/" description="Google Drive, SFTP o storage compatibile con S3." />
+</CardGrid>
+
+<Aside>
+  Chi fa cosa: i canali (WhatsApp, SMS, email, chat web), l'assistente IA e Google Analytics vengono
+  configurati per ogni sottoaccount dai suoi amministratori. Le app Meta, LinkedIn e di
+  sincronizzazione calendario, i servizi IA condivisi e i backup vengono configurati una sola volta dal
+  proprietario dell'agenzia. Ogni membro del team collega il proprio calendario.
+</Aside>

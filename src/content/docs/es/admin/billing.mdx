@@ -1,0 +1,151 @@
+---
+title: Facturar a tus subcuentas
+description: Factura a los negocios que gestionas en BrandLoop CRM — planes, facturas automáticas, recordatorios, pago online, tarjetas guardadas y suspensión de las cuentas impagadas.
+sidebar:
+  order: 6.8
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Una agencia puede facturar a sus negocios (subcuentas) dentro de BrandLoop: planes, una factura por
+periodo, recordatorios, pago online o manual, y una suspensión cuando una factura sigue sin pagarse.
+Lo configuran en **Configuración → Facturación** el propietario y los administradores de la agencia.
+
+## Configuración
+
+- **Facturar a los negocios:** activa o desactiva la facturación. Desactivarla levanta todas las
+  suspensiones.
+- Tus datos en las facturas (nombre, dirección, correo electrónico, teléfono, número fiscal), el
+  prefijo del número de factura (`INV-000001`) y **Cómo pagar** (cuenta bancaria, etc.), impreso en
+  cada factura sin pagar.
+- **Días para pagar** (7 por defecto), **Días de gracia** antes de una suspensión (7) y **días de
+  recordatorio** (3 días antes, el mismo día, 3 días después).
+- **Tipos de impuesto:** los tuyos, por ejemplo *GST 16%*. El impuesto se suma al precio.
+- **Pagos online:** tu propia cuenta de Stripe, Square, Mollie o Tap, y PayFast, JazzCash o
+  Easypaisa para PKR (consulta [Pagos online](/es/setup/payments/)).
+
+## Planes
+
+Un plan tiene un precio mensual o anual, una cuota de alta opcional, días de prueba, un tipo de
+impuesto y lo que incluye:
+
+- **Sitios web** activados o desactivados;
+- **Marca propia** activada o desactivada (el nombre y el logotipo del propio negocio en su dominio);
+- un límite mensual de **tokens de IA**.
+
+**Mostrar en el sitio web** pone el plan, con su precio en vivo, en los sitios web del negocio propio
+de la agencia. Consulta [El sitio web de tu agencia](/es/admin/agency-website/). Con el
+[registro autónomo](#registro-autónomo) activado, su botón allí abre tu página de registro.
+
+Esto se aplica en cuanto un negocio recibe el plan, y cambia cuando cambia su plan. Un plan que se
+haya usado alguna vez no se puede eliminar, solo archivar. Un precio nuevo se aplica desde la
+siguiente factura.
+
+## Negocios
+
+La pestaña **Negocios** lista cada negocio con su plan, la fecha de la próxima factura y lo que debe,
+y arriba: los ingresos mensuales, lo que se debe, lo que está vencido y cuántos están suspendidos.
+
+- **Asignar plan:** elige el plan, el correo de facturación y la fecha de la primera factura, y si se
+  omite la cuota de alta.
+- **Nueva factura** para un cargo puntual.
+- **Cancelar al final del periodo** o **cancelar ahora**, y **Reanudar**.
+- Un negocio con una tarjeta guardada muestra *Tarjeta registrada*.
+
+## Facturas
+
+- La factura se emite al **inicio** de cada periodo (pago por adelantado). Los periodos se cuentan
+  desde el día en que se asignó el plan, por ejemplo del 15 al 15. La cuota de alta solo va en la
+  primera factura.
+- Las facturas nuevas, los recordatorios y los recibos van al correo de facturación del negocio; los
+  administradores del negocio también reciben una notificación.
+- En una factura: ver e imprimir (PDF), **Registrar un pago** (también pagos parciales), **Dar más
+  tiempo** (una nueva fecha de vencimiento; los recordatorios empiezan de nuevo y se levanta
+  cualquier suspensión), volver a enviar, **Cobrar en la tarjeta guardada** y **Anular** (solo antes
+  de cualquier pago).
+
+## Pago online y tarjetas guardadas
+
+Con un servicio de pago conectado, cada factura abierta tiene **Pagar ahora** para el negocio. Al
+pagar, o con **Guardar una tarjeta** en su página de Facturación, un negocio puede guardar una
+tarjeta (con Mollie, también una cuenta bancaria). Sus siguientes facturas se cobran entonces solas
+en su fecha, con hasta 3 intentos separados por 3 días. Si un cobro falla, el negocio recibe un
+correo con el motivo y la agencia una notificación.
+
+PayFast, JazzCash y Easypaisa solo admiten **Pagar ahora**, para facturas en PKR.
+
+## Registro autónomo
+
+Los negocios pueden registrarse solos desde tu sitio web y pagar antes de que se abra su cuenta. En
+**Configuración → Facturación → Configuración**, con la facturación activada:
+
+- **Los negocios pueden registrarse solos desde tu sitio web** (desactivado por defecto).
+  Desactivado: la página de registro indica que el registro está cerrado.
+- **Las pruebas gratuitas empiezan sin pagar** (desactivado por defecto). Desactivado: registrarse
+  no da prueba; el primer periodo se paga en el momento, y tu sitio web y la página de registro no
+  muestran prueba. Activado: la prueba del plan empieza en cuanto se confirma el correo, y el negocio
+  se abre al momento.
+
+La página de registro es `/signup` en tu propia dirección, por ejemplo
+`https://app.youragency.com/signup`. Ofrece los planes marcados con **Mostrar en el sitio web**. En
+[tu sitio web](/es/admin/agency-website/) el botón de cada plan la abre con ese plan elegido.
+
+1. El visitante elige un plan y a qué se dedica su negocio, e indica el nombre del negocio, su
+   nombre, correo electrónico y contraseña. Una comprobación antispam, un campo oculto y límites de
+   frecuencia mantienen fuera a los bots.
+2. Recibe un correo con un enlace, válido durante 48 horas. Si la dirección ya tiene una cuenta,
+   recibe en su lugar un correo de "inicia sesión", para que nadie pueda averiguar qué direcciones
+   tienen cuenta.
+3. El enlace crea el negocio con la [configuración lista](/es/admin/business-types/) de su tipo
+   (flujos de trabajo como borradores, IA desactivada), lo hace su administrador, le asigna el plan y
+   emite la primera factura (cuota de alta y primer periodo). Inicia sesión y llega a
+   **Facturación**.
+4. Hasta que se pague esa factura, el negocio está **Pendiente de pago**: sus personas solo ven
+   Facturación y su propia configuración, la API responde `signup_pending`, y no se ejecuta ningún
+   flujo de trabajo, difusión ni respuesta de IA para él.
+5. Una vez pagado por completo, con **Pagar ahora** o registrado por ti, el negocio se abre al
+   momento.
+
+Si sigue sin pagar después de 48 horas, el negocio se elimina, junto con su persona si no tiene otro
+acceso, y su plaza en tu licencia queda libre. Los registros cuyo correo nunca se confirmó se olvidan
+después de 48 horas.
+
+Lo que ves:
+
+- una notificación por cada registro, y otra cuando paga;
+- **Pendiente de pago** o **Registrado** junto al negocio en **Configuración → Subcuentas**.
+  **Activar** abre un negocio en espera sin pago;
+- en tu propio negocio (consulta [El sitio web de tu agencia](/es/admin/agency-website/)), la persona
+  como contacto con la etiqueta `signup` y una oportunidad en tu pipeline Clientes (o en tu primer
+  pipeline), que pasa a ganada cuando paga.
+
+<Aside type="caution">
+  Cada negocio registrado ocupa una subcuenta de tu licencia, también mientras espera el pago. Cuando
+  la licencia está llena, el registro se detiene antes de que nadie pague, y recibes una
+  notificación.
+</Aside>
+
+## Suspensión
+
+Cuando una factura sigue sin pagarse después de su fecha de vencimiento más los días de gracia, el
+negocio queda **suspendido**:
+
+- sus personas solo pueden abrir **Facturación** y su propio perfil, seguridad y notificaciones; la
+  API responde `billing_hold` (también para las claves de API);
+- los flujos de trabajo, las difusiones y las respuestas de IA se detienen;
+- sus sitios web, formularios, páginas de reserva y mensajes entrantes siguen funcionando;
+- el personal de la agencia nunca queda suspendido.
+
+El negocio ve un aviso antes de la suspensión y un mensaje claro durante ella. La suspensión se
+levanta en el momento en que se paga la factura, y se envía un recibo por correo.
+
+## Lo que ve el negocio
+
+Los administradores del negocio tienen **Facturación** en la barra lateral: su plan, la próxima
+factura, lo que deben, cómo pagar, sus facturas para ver e imprimir, **Pagar ahora** y su tarjeta
+guardada (cambiarla o quitarla).
+
+<Aside>
+  Trasladar una subcuenta a otro servidor no se lleva su facturación. Los límites del plan cubren
+  sitios web, marca y tokens de IA; no limitan usuarios ni contactos.
+</Aside>

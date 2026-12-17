@@ -1,0 +1,81 @@
+---
+title: Synchronisation des calendriers (Google et Outlook)
+description: Synchronisation bidirectionnelle entre les réservations de BrandLoop CRM et les calendriers Google ou Outlook des membres de l’équipe.
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Les membres de l’équipe peuvent connecter leur propre calendrier **Google Calendar** ou **Outlook** :
+
+- **Indisponibilités :** lorsqu’un calendrier de réservation a un hôte, les indisponibilités de cet
+  hôte dans ses calendriers connectés bloquent des créneaux sur la page de réservation et pour l’agent
+  IA. Les événements marqués comme disponibles ne bloquent rien. Le personnel peut tout de même
+  réserver par-dessus.
+- **Réservations :** chaque réservation dont un membre est l’hôte est ajoutée à son calendrier choisi
+  sous forme d’événement (titre, coordonnées du contact, notes, lieu). Déplacer, annuler, marquer comme
+  terminée ou modifier les notes met à jour ou supprime l’événement.
+
+Le propriétaire de l’agence configure les applications une seule fois ; chaque membre connecte ensuite
+son propre calendrier.
+
+## 1. Créer les applications (propriétaire de l’agence)
+
+L’agence utilise **sa propre** application Google et/ou Microsoft. Configurez l’une ou les deux.
+
+Dans BrandLoop, ouvrez **Paramètres → Agence → Applications de synchronisation des calendriers**.
+Chaque application affiche son **URI de redirection** :
+
+| Application | URI de redirection |
+| --- | --- |
+| Google | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/google/callback` |
+| Microsoft | `https://YOUR-BRANDLOOP/api/v1/calendar-sync/microsoft/callback` |
+
+### Google
+
+<Steps>
+
+1. Dans Google Cloud, créez un client OAuth pour une application web.
+2. Ajoutez l’URI de redirection Google affichée dans BrandLoop.
+3. Demandez les scopes `calendar.readonly` et `calendar.events`.
+4. Collez l’**ID client** et le **secret client** dans **Applications de synchronisation des
+   calendriers** et enregistrez.
+
+</Steps>
+
+### Microsoft (Outlook)
+
+<Steps>
+
+1. Dans Microsoft Entra (Azure), enregistrez une application et ajoutez l’URI de redirection
+   Microsoft affichée dans BrandLoop.
+2. Ajoutez les autorisations déléguées `Calendars.ReadWrite`, `User.Read`, `offline_access`, `openid`
+   et `email`.
+3. Collez l’**ID d’application (client)**, le **secret client** et l’**annuaire** dans
+   **Applications de synchronisation des calendriers** et enregistrez.
+
+</Steps>
+
+<Aside>
+  L’application Google sert aussi à connecter [Google Business Profile](/fr/setup/linkedin-google-business/)
+  dans le planificateur social.
+</Aside>
+
+## 2. Connecter un calendrier (chaque membre)
+
+<Steps>
+
+1. Ouvrez **Paramètres → Profil → Calendriers connectés**.
+2. Cliquez sur **Connecter Google Calendar** ou **Connecter Outlook** et connectez-vous.
+3. Choisissez le calendrier qui reçoit les réservations (ou aucun), et les calendriers dans lesquels
+   vérifier les conflits.
+
+</Steps>
+
+Une connexion appartient à l’utilisateur : elle compte donc dans chaque compte client où il est l’hôte
+d’un calendrier. Les jetons sont stockés chiffrés.
+
+- Une connexion qui ne fonctionne plus est marquée **À reconnecter**.
+- La déconnexion laisse en place les événements déjà ajoutés.
+- Un calendrier illisible est ignoré, afin que la page de réservation continue de fonctionner.

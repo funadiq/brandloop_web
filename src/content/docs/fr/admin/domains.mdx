@@ -1,0 +1,83 @@
+---
+title: Domaines personnalisés
+description: Donnez à chaque entreprise son propre domaine dans BrandLoop CRM — pour ses pages publiques, son site web et un tableau de bord à sa marque, avec HTTPS automatique.
+sidebar:
+  order: 6.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Chaque compte client peut utiliser ses propres domaines, par exemple `go.clinic.com`. Un domaine peut
+afficher soit le **Tableau de bord** de l'entreprise (avec ses pages publiques : formulaires, pages de
+réservation, liens courts, widget de chat), soit l'un de ses **Sites web**. Un compte client peut
+avoir jusqu'à 10 domaines.
+
+Les domaines des comptes clients ne comptent pas dans les domaines de production de la licence : seul
+le domaine propre de l'agence compte.
+
+## Ajouter un domaine
+
+**Paramètres → Domaines** (admins du compte client) :
+
+1. Saisissez le domaine et choisissez **Ajouter un domaine**.
+2. Ajoutez l'enregistrement DNS indiqué par la page, chez le fournisseur DNS de l'entreprise :
+   - un sous-domaine (`go.clinic.com`) : un **CNAME** vers le domaine de l'agence ;
+   - un domaine racine (`clinic.com`) : un **enregistrement A** vers l'IP du serveur de l'agence.
+3. Choisissez **Vérifier**. BrandLoop contrôle le DNS et affiche **Vérifié**, ou la raison de l'échec
+   (enregistrement introuvable, pointant ailleurs, erreur DNS).
+
+Le certificat HTTPS est créé automatiquement à la première visite, et le domaine affiche ensuite
+**HTTPS actif**. Seuls le domaine de l'agence et les domaines vérifiés reçoivent un certificat : personne
+d'autre ne peut donc faire pointer un domaine vers votre serveur et en obtenir un.
+
+## Ce qu'affiche un domaine
+
+**Affiche** définit l'usage de chaque domaine :
+
+- **Tableau de bord :** le tableau de bord et les pages publiques de l'entreprise. Le domaine
+  **Principal** (le premier, ou celui que vous choisissez avec **Définir comme principal**) est utilisé,
+  une fois vérifié, dans chaque lien que BrandLoop crée pour l'entreprise : liens de formulaire et de
+  réservation, liens de gestion des réservations, liens d'approbation client, liens courts (`/go/…`) et
+  liens de désinscription dans les e-mails de campagne.
+- **Un site web :** ce site web, à la racine du domaine (voir [Sites web](/fr/guide/websites/)). Les
+  formulaires, pages de réservation et liens courts y fonctionnent toujours.
+
+Un domaine n'ouvre que les pages de sa propre entreprise ; la page d'une autre entreprise y est
+*introuvable*.
+
+## Un tableau de bord avec sa propre marque
+
+Sur le domaine propre d'une entreprise, ses membres se connectent et travaillent uniquement dans
+cette entreprise, sous la marque de l'entreprise :
+
+- **Paramètres → Image de marque de l'entreprise :** nom, logos, icône, couleur et contact du support,
+  comme la [marque blanche](/fr/admin/branding/) de l'agence. Tout champ laissé vide reprend celui de
+  l'agence.
+- Il faut une licence **Agency** ou **Unlimited**. Le propriétaire et les admins de l'agence peuvent
+  toujours la modifier ; les admins de l'entreprise seulement si l'agence active **Autoriser les admins
+  de cette entreprise à la modifier**.
+- La marque n'apparaît que sur les domaines propres de l'entreprise : page de connexion, tableau de
+  bord, onglet du navigateur, application installée sur le téléphone et e-mails envoyés depuis ce
+  domaine (réinitialisation du mot de passe, codes de connexion). Sur le domaine de l'agence, tout reste
+  à la marque de l'agence.
+- Seules les personnes ayant accès à cette entreprise peuvent s'y connecter. Les paramètres de
+  l'agence (comptes clients, équipe, licence…) n'y sont pas affichés ; utilisez pour cela le domaine
+  propre de l'agence.
+
+<Aside type="caution">
+  Les **clés d'accès** (passkeys) appartiennent à un seul domaine. Une clé d'accès créée sur le domaine
+  de l'agence ne fonctionne pas sur le domaine d'une entreprise, et inversement. Ajoutez une clé d'accès
+  sur chaque domaine que vous utilisez, ou utilisez une application d'authentification ou des codes par
+  e-mail ou WhatsApp, qui fonctionnent partout.
+</Aside>
+
+## Derrière Apache ou Nginx
+
+Si BrandLoop fonctionne [derrière un proxy](/fr/install/behind-proxy/), les ports 80 et 443
+appartiennent à Apache ou Nginx, et BrandLoop ne peut donc pas obtenir lui-même les certificats.
+Ajoutez-y aussi chaque domaine personnalisé (dans cPanel, comme alias ou domaine supplémentaire du
+domaine BrandLoop, pour qu'AutoSSL lui donne un certificat), et redirigez-le vers le même port avec
+`ProxyPreserveHost On` (Apache) ou `proxy_set_header Host $host` (Nginx).
+
+Déplacer un compte client vers un autre serveur n'emporte pas ses domaines : ajoutez-les de nouveau
+là-bas.

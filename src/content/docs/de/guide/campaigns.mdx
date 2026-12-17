@@ -1,0 +1,65 @@
+---
+title: Kampagnen
+description: Senden Sie in BrandLoop CRM eine WhatsApp-Vorlage, eine SMS oder eine E-Mail auf einmal an viele Kontakte, unter Beachtung von Abmeldungen.
+sidebar:
+  order: 9
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Kampagnen** (Seitenleiste, Admins) senden eine genehmigte WhatsApp-Vorlage, eine SMS oder eine E-Mail
+an viele Kontakte.
+
+## Eine Kampagne erstellen
+
+1. **Kanal und Nachricht:** eine WhatsApp-Vorlage, ein SMS-Text oder eine E-Mail mit Betreff,
+   Vorschautext und Inhalt.
+2. **Zielgruppe:** Kontakte mit einem oder allen von bestimmten Tags, abzüglich Kontakten mit anderen
+   Tags, plus optionale Filter (Quelle, Inhaber, hinzugefügt zwischen zwei Daten, ein
+   benutzerdefiniertes Feld). Die Seite zeigt, wie viele erreicht werden und warum andere
+   ausgeschlossen sind.
+3. **Test:** Senden Sie sie zuerst an Ihre eigene Nummer oder E-Mail. Tests werden nicht gezählt.
+4. **Jetzt senden** oder für eine Zeit in der Zeitzone des Unterkontos **planen**.
+
+### Die E-Mail schreiben
+
+Ein einfaches Textformat, angezeigt in einem gebrandeten Layout, das auf Telefonen funktioniert:
+
+| Eingabe | Ergebnis |
+| --- | --- |
+| `**bold**`, `*italic*` | **fett**, *kursiv* |
+| `# Heading` | eine Überschrift |
+| `- item` | eine Liste |
+| `[link text](https://…)` | ein Link |
+| `[[Button\|https://…]]` | ein Button |
+
+Platzhalter: `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`,
+`{{contact.email}}`, `{{contact.phone}}`, `{{contact.company}}`, `{{custom.<key>}}`,
+`{{sub_account.name}}`, `{{campaign.unsubscribe_url}}`.
+
+### Die SMS schreiben
+
+Wählen Sie **Kampagnen → Neue Kampagne → SMS** und einen SMS-Kanal. Der Text nimmt dieselben
+Platzhalter. Standardmäßig wird eine Zeile *Antworten Sie mit STOP zum Abmelden* in der Sprache des
+Unterkontos hinzugefügt. Kontakte, die sich von SMS abgemeldet haben, werden ausgeschlossen.
+
+## Während des Versands
+
+- **Tempo:** Nachrichten pro Minute (standardmäßig WhatsApp 60, E-Mail 30), während des Versands
+  änderbar.
+- Jederzeit **pausieren**, **fortsetzen** oder **stoppen**.
+- Die Zielgruppe wird festgelegt, wenn der Versand beginnt.
+- Fällt der Kanal aus, pausiert die Kampagne, und ihr Ersteller wird informiert.
+
+## Bericht
+
+Empfänger, gesendet, zugestellt, gelesen, fehlgeschlagen (mit dem Grund des Anbieters) und
+übersprungen. Jeder Empfänger ist mit der Unterhaltung verlinkt. E-Mails haben keine Zustell- oder
+Lesebestätigungen.
+
+<Aside title="Abmeldungen werden immer respektiert">
+  Kontakte, die sich abgemeldet haben, werden nie einbezogen und werden übersprungen, wenn sie sich
+  während einer Kampagne abmelden. Auf WhatsApp und SMS meldet eine Antwort nur mit `STOP` ab und
+  `START` wieder an. Jede E-Mail hat einen Abmeldelink und den Abmelde-Button per Klick in Gmail und
+  Outlook.
+</Aside>

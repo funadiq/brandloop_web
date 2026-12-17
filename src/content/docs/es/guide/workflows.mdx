@@ -1,0 +1,114 @@
+---
+title: Flujos de trabajo
+description: Automatiza los seguimientos en BrandLoop CRM — un disparador, una lista de pasos, publicados y controlados por contacto.
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un **flujo de trabajo** ejecuta pasos automáticamente cuando le ocurre algo a un contacto. Por
+ejemplo: *cuando se crea un contacto, enviar un mensaje de bienvenida, esperar 2 días y luego añadir
+una tarea para llamarlo*. Los flujos de trabajo los crean los administradores; todos ven su efecto en
+los contactos.
+
+## Crear un flujo de trabajo
+
+1. **Flujos de trabajo → Nuevo flujo de trabajo** y dale un nombre, por ejemplo *Bienvenida a nuevos
+   leads*.
+2. En **Cuando ocurra esto**, elige el disparador.
+3. **Añadir paso** por cada cosa que hacer, en orden. Sube o baja los pasos según haga falta.
+4. **Publicar.** El flujo de trabajo pasa a estar **Activo**. **Pausar** detiene las nuevas
+   ejecuciones.
+
+Un flujo de trabajo que no está listo muestra en rojo los pasos que hay que corregir.
+
+### Disparadores
+
+| Disparador | Opciones |
+| --- | --- |
+| Contacto creado | |
+| Etiqueta añadida | Una etiqueta, o cualquiera |
+| Oportunidad creada, Cambio de etapa de la oportunidad, Oportunidad ganada, Oportunidad perdida | Embudo y etapa |
+| Mensaje recibido | Canal |
+| Formulario enviado | Un formulario, o cualquiera |
+| Cita reservada, Cita cancelada | Un calendario, o cualquiera |
+| Comentario social recibido | Cuenta y palabras que contiene el comentario |
+| Factura pagada, Factura vencida | Vencida se inicia una vez por factura, el día después de su fecha de vencimiento |
+| Presupuesto aceptado, Presupuesto rechazado | |
+| Enlace de pago pagado | Un enlace de pago, o cualquiera |
+| Consulta sobre un anuncio, Reserva solicitada, Reserva confirmada, Solicitud de reserva rechazada, Reserva cancelada, Visita reservada | Una lista, o cualquiera ([detalles](/es/guide/listings/#automatización)) |
+| Webhook recibido | Una URL secreta a la que cualquier sistema puede enviar datos ([detalles](/es/developers/inbound-webhooks/)) |
+| Añadido manualmente o por API | Desde la pestaña **Ejecuciones** (**Añadir contacto**) o la API |
+
+### Pasos
+
+| Grupo | Pasos |
+| --- | --- |
+| Comunicación | Enviar mensaje, Enviar plantilla de WhatsApp, Notificar a un usuario |
+| Contacto | Añadir etiqueta, Quitar etiqueta, Asignar responsable, Añadir nota, Añadir tarea |
+| Oportunidades | Crear oportunidad, Mover oportunidad |
+| Pagos | Enviar una factura |
+| Flujo | Condición (si / si no), Esperar (minutos, horas o días), Esperar respuesta, Detener flujo de trabajo, Enviar webhook |
+
+Los campos de texto admiten **campos de combinación**: elige **Insertar campo** o escribe, por
+ejemplo, `{{contact.first_name}}`. Los formularios y los webhooks añaden sus propios campos, como
+`{{payload.message}}`. Los disparadores de facturas, presupuestos y enlaces de pago añaden
+`{{invoice.number}}`, `{{invoice.total}}`, `{{invoice.due_amount}}`, `{{invoice.due_date}}`,
+`{{invoice.link}}`, `{{invoice.installment}}`, `{{quote.number}}`,
+`{{quote.total}}`, `{{quote.link}}` y `{{payment_link.title}}`. Los disparadores de anuncios añaden
+`{{listing.title}}`, `{{listing.link}}`, `{{listing.price}}` y `{{request.date}}`,
+`{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` y más.
+
+**Enviar una factura** cobra al contacto: un producto (o tu propia descripción), el importe y la
+moneda, enviada por correo y/o WhatsApp con los mensajes definidos en **Configuración → Pagos**. Los
+pasos posteriores pueden usar `{{invoice.link}}`. Consulta [Facturas](/es/guide/invoices/).
+
+**Enviar mensaje** también envía SMS: elige un canal de SMS. Una respuesta **STOP** da de baja al
+contacto de los SMS, y **START** lo vuelve a dar de alta.
+
+<Aside type="caution">
+  WhatsApp solo entrega texto libre dentro de las 24 horas siguientes al último mensaje del contacto.
+  Para llegar a los contactos después, usa un paso **Enviar plantilla de WhatsApp**.
+</Aside>
+
+## Condiciones, esperar respuesta y detener
+
+- **Condición (si / si no)** comprueba hasta 10 condiciones, con **todas** o **cualquiera** de ellas
+  verdaderas. Después ejecuta sus pasos **Sí** o **No**, y continúa con los pasos que tiene debajo.
+  Una condición puede estar dentro de otra, hasta 3 niveles de profundidad. Un flujo de trabajo tiene
+  como máximo 100 pasos en total.
+- **Esperar respuesta** espera hasta el tiempo que indiques y continúa en cuanto el contacto escribe
+  por cualquier canal. Pon después una condición **El contacto respondió es Sí / No** para decidir qué
+  viene a continuación.
+- **Detener flujo de trabajo** termina la ejecución ahí.
+
+Una condición puede comprobar:
+
+- una etiqueta;
+- correo, teléfono, nombre, empresa u origen;
+- un campo personalizado;
+- una respuesta de formulario o un campo de webhook, como `payload.budget`;
+- el responsable;
+- el embudo, la etapa, el estado o el valor de la oportunidad (la oportunidad del disparador o, si no,
+  la oportunidad más reciente del contacto);
+- el canal y el texto del mensaje;
+- si el contacto respondió;
+- la hora o el día de la semana, en la zona horaria de la subcuenta.
+
+Reglas: **es**, **no es**, **contiene**, **está vacío**, **es mayor que** y **es menor que** (para
+números y fechas). Un valor como `price, qeemat` significa cualquiera de ellos.
+
+## Ejecuciones
+
+La pestaña **Ejecuciones** lista todos los contactos que han pasado por el flujo de trabajo: en curso,
+en espera (con la hora del siguiente paso), completados o fallidos, con un registro paso a paso. El
+registro muestra qué rama siguió una ejecución y qué condiciones se cumplieron. Puedes **Detener
+ejecución** para un contacto.
+
+- Un contacto pasa por un flujo de trabajo **una sola vez**, salvo que **Permitir reentrada** esté
+  activado en la configuración del flujo de trabajo (entonces, como máximo 10 veces por hora).
+- Un paso fallido detiene esa ejecución.
+- No se envían mensajes a los contactos que se han dado de baja.
+- Editar un flujo de trabajo activo no cambia las ejecuciones en curso: cada ejecución conserva los
+  pasos con los que empezó.

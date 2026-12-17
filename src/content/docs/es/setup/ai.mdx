@@ -1,0 +1,67 @@
+---
+title: Claves de IA
+description: Conecta Claude o cualquier servicio de IA compatible con OpenAI al asistente de IA de BrandLoop CRM con tu propia clave.
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+El asistente de IA, los borradores de respuesta y los textos con IA usan **tu propia cuenta de IA**.
+El servicio de IA te factura el uso a ti. Las claves se guardan cifradas; solo se muestran los 4
+últimos caracteres.
+
+## Añadir un servicio de IA
+
+**Asistente de IA → Servicios de IA → Añadir servicio de IA** (administradores de la subcuenta). El
+propietario de la agencia puede añadir uno y marcar **Compartir con todas las subcuentas**: así todas
+las subcuentas pueden usarlo, y solo el propietario puede cambiarlo.
+
+### Claude
+
+<Steps>
+
+1. Crea una clave de API en la **Claude Console** (console.anthropic.com) y configura allí la
+   facturación.
+2. Tipo **Claude**. Deja vacía la dirección de la API para usar la API oficial de Claude.
+3. Pega la clave e introduce el modelo de chat, por ejemplo `claude-opus-5-5`, o `claude-haiku-5-5`
+   para un coste menor.
+4. Pulsa **Probar**.
+
+</Steps>
+
+### Servicios compatibles con OpenAI
+
+El tipo **Compatible con OpenAI** funciona con OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Ollama y
+otros servicios que ofrecen la misma API. Elige el servicio en la lista o introduce su **Dirección de
+la API**: la dirección que termina antes de `/chat/completions`. Introduce la clave y el nombre del
+modelo tal como lo escribe el servicio y pulsa **Probar**.
+
+| Servicio | Dirección de la API |
+| --- | --- |
+| OpenAI | `https://api.openai.com/v1` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| Groq | `https://api.groq.com/openai/v1` |
+| OpenRouter | `https://openrouter.ai/api/v1` |
+| DeepSeek | `https://api.deepseek.com/v1` |
+| Ollama (tu propio servidor) | `http://your-ollama-host:11434/v1` (no necesita clave) |
+
+### Búsqueda por significado (opcional)
+
+Las bases de conocimiento pequeñas se envían enteras a la IA. En las más grandes se busca por palabra
+clave y también **por significado** cuando el servicio tiene un **modelo de embeddings** (por ejemplo
+`text-embedding-3-small` en OpenAI). Configúralo en el servicio de IA y elígelo después en *Buscar por
+significado con* del asistente.
+
+## Controlar el coste
+
+- La pestaña **Uso** muestra tokens, coste estimado, ejecuciones por día, tipo y modelo.
+- La agencia fija un **límite mensual de tokens** para cada subcuenta en **Configuración →
+  Subcuentas**. Al llegar al límite, el asistente pasa las conversaciones al equipo; los
+  administradores reciben avisos al 80 % y al 100 %.
+- Un límite diario de respuestas por conversación evita los bucles.
+
+<Aside>
+  Muchos servicios también permiten fijar un límite de gasto mensual en su propia consola. Es una
+  buena segunda red de seguridad.
+</Aside>

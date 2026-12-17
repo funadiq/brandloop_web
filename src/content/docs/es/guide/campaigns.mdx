@@ -1,0 +1,61 @@
+---
+title: Campañas
+description: Envía una plantilla de WhatsApp, un SMS o un correo electrónico a muchos contactos a la vez en BrandLoop CRM, respetando las bajas.
+sidebar:
+  order: 9
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Campañas** (barra lateral, administradores) envía una plantilla de WhatsApp aprobada, un SMS o un
+correo electrónico a muchos contactos.
+
+## Crear una campaña
+
+1. **Canal y mensaje:** una plantilla de WhatsApp, un texto SMS, o un correo con asunto, texto de
+   vista previa y cuerpo.
+2. **Audiencia:** contactos con alguna o todas de ciertas etiquetas, menos los contactos con otras
+   etiquetas, más filtros opcionales (fuente, responsable, añadidos entre dos fechas, un campo
+   personalizado). La página muestra a cuántos llega y por qué quedan fuera los demás.
+3. **Prueba:** envíatela primero a tu propio número o correo. Las pruebas no cuentan.
+4. **Enviar ahora** o **Programar** para una hora en la zona horaria de la subcuenta.
+
+### Escribir el correo
+
+Un formato de texto sencillo, mostrado en un diseño con tu marca que funciona en teléfonos:
+
+| Escribe | Para obtener |
+| --- | --- |
+| `**bold**`, `*italic*` | **negrita**, *cursiva* |
+| `# Heading` | un encabezado |
+| `- item` | una lista |
+| `[link text](https://…)` | un enlace |
+| `[[Button\|https://…]]` | un botón |
+
+Campos de combinación: `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`,
+`{{contact.email}}`, `{{contact.phone}}`, `{{contact.company}}`, `{{custom.<key>}}`,
+`{{sub_account.name}}`, `{{campaign.unsubscribe_url}}`.
+
+### Escribir el SMS
+
+Elige **Campañas → Nueva campaña → SMS** y un canal SMS. El texto acepta los mismos campos de
+combinación. Por defecto se añade una línea *Responde STOP para darte de baja*, en el idioma de la
+subcuenta. Los contactos que se dieron de baja de los SMS quedan fuera.
+
+## Mientras se envía
+
+- **Ritmo:** mensajes por minuto (WhatsApp 60, correo 30 por defecto), modificable durante el envío.
+- **Pausar**, **Reanudar** o **Detener** en cualquier momento.
+- La audiencia queda fijada cuando empieza el envío.
+- Si el canal falla, la campaña se pausa y se avisa a quien la creó.
+
+## Informe
+
+Destinatarios, enviados, entregados, leídos, fallidos (con el motivo del proveedor) y omitidos. Cada
+destinatario enlaza con la conversación. El correo no tiene confirmaciones de entrega ni de lectura.
+
+<Aside title="Las bajas siempre se respetan">
+  Los contactos que se dieron de baja nunca se incluyen, y se omiten si se dan de baja a mitad de la
+  campaña. En WhatsApp y SMS, una respuesta que solo diga `STOP` da de baja y `START` vuelve a dar de
+  alta. Cada correo tiene un enlace de baja y el botón de baja con un clic de Gmail y Outlook.
+</Aside>

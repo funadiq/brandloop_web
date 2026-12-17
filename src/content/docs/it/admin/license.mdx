@@ -1,0 +1,84 @@
+---
+title: Licenza
+description: Attivare, verificare e spostare una licenza di BrandLoop CRM; cosa succede quando una prova o un abbonamento termina.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Ogni installazione ha bisogno di una chiave di licenza, che ha questo aspetto:
+`BL-XXXX-XXXX-XXXX-XXXX`. La ricevi via email dopo l'acquisto. Una nuova installazione funziona con
+una **prova di 14 giorni** con i limiti Starter (3 sottoaccount) finché non viene attivata una
+chiave.
+
+## Attiva una chiave
+
+- In **Impostazioni → Licenza** (titolare dell'agenzia): inserisci la chiave e premi **Attiva**,
+  oppure
+- sul server: `sudo brandloop license activate BL-…`, oppure
+- durante l'installazione: `install.sh --license BL-…`.
+
+Il server delle licenze lega la chiave al dominio dell'installazione. Una chiave funziona su un
+dominio di produzione (di più se il tuo piano lo prevede). I domini di staging e locali
+(`localhost`, `*.test`, `*.local`, indirizzi IP, sottodomini `staging.`, `dev.` o `test.`) sono extra
+gratuiti, fino a 3.
+
+La pagina Licenza mostra il piano e il tipo, l'intestatario della licenza, il dominio, i sottoaccount
+usati, la data "aggiornamenti fino al" (e per gli abbonamenti la data "pagato fino al"), e l'ultimo
+controllo.
+
+## Controllo giornaliero
+
+L'installazione contatta il server delle licenze circa una volta al giorno. Ogni risposta è firmata e
+valida per 30 giorni, quindi BrandLoop continua a funzionare quando il server delle licenze non è
+raggiungibile. Dopo una settimana senza risposta il titolare viene avvisato; verifica che il server
+possa raggiungere internet. **Verifica ora** nella pagina Licenza (o `brandloop license check`) chiede
+subito.
+
+## Quando la licenza non è attiva
+
+Se la prova termina, la chiave viene revocata o spostata, o non c'è stato alcun controllo per 30
+giorni:
+
+- **tutto continua a funzionare:** contatti, posta in arrivo, workflow e invii;
+- **i nuovi sottoaccount e gli aggiornamenti si fermano;**
+- il titolare vede un banner e riceve una notifica.
+
+## Abbonamenti (annuali e mensili)
+
+La pagina Licenza mostra il giorno "pagato fino al".
+
+- **Tolleranza:** per 7 giorni dopo quel giorno tutto continua a funzionare; i titolari ricevono una
+  notifica e un banner giallo.
+- **Sola lettura:** dopo i giorni di tolleranza, lo staff e le chiavi API possono accedere, guardare
+  ed esportare, ma non modificare nulla, e tutti vedono un banner rosso. I messaggi in arrivo, le
+  risposte ai moduli e le prenotazioni vengono comunque salvati. Non esce nulla: messaggi e post social
+  restano in attesa e partono dopo il rinnovo; workflow, campagne e promemoria vanno in pausa;
+  l'assistente IA non risponde.
+- **Funziona anche in sola lettura:** il profilo e la sicurezza di ogni utente, la licenza, i backup e
+  gli aggiornamenti.
+- **Rinnovo:** una volta rinnovato il tuo abbonamento, premi **Verifica ora**; la sola lettura viene
+  tolta subito.
+
+La data di fine fa parte della licenza firmata, quindi vale anche offline.
+
+## Licenze a vita e aggiornamenti
+
+Una licenza a vita non scade mai. Include ogni versione fino alla sua data "aggiornamenti fino al" (6
+mesi dopo l'acquisto, salvo diversa indicazione del tuo piano). Dopo quella data mantieni ciò che hai
+e ricevi comunque le correzioni di sicurezza per la tua linea di versioni per 18 mesi dopo la prima
+release di quella linea. Le nuove funzioni richiedono un rinnovo. Vedi
+[Aggiornamenti](/it/admin/updates/).
+
+## Spostare su un altro server o dominio
+
+1. Sul vecchio server: **Disattiva** nella pagina Licenza, oppure `sudo brandloop license deactivate`.
+2. Sul nuovo server: attiva la stessa chiave.
+
+Un server ripristinato da un backup **sullo stesso dominio** riprende la licenza da solo.
+
+<Aside>
+  Il passaggio da Starter ad Agency o Unlimited, o l'aggiunta di domini, si fa da parte nostra:
+  [contattaci](/it/contact/), poi premi **Verifica ora**.
+</Aside>

@@ -1,0 +1,46 @@
+---
+title: Google Analytics 4
+description: GA4-Website-Besuche in BrandLoop CRM neben Ihren Leads anzeigen, mit einem kostenlosen, schreibgeschützten Google-Dienstkonto.
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Der Tab **Website** auf der Seite **Links** zeigt GA4-Besuche neben den Leads, die BrandLoop über
+Formulare, Buchungsseiten und Chat erhält. Jedes Unterkonto nutzt sein eigenes Google-**Dienstkonto**:
+kostenlos, schreibgeschützt, ohne Google-Anmeldung oder App-Überprüfung.
+
+<Steps>
+
+1. Wählen oder erstellen Sie in der **Google Cloud Console** ein Projekt und aktivieren Sie dafür die
+   **Google Analytics Data API**.
+
+2. Erstellen Sie unter **IAM & Admin → Service accounts** ein Dienstkonto. Öffnen Sie es, gehen Sie
+   zu **Keys → Add key → Create new key**, wählen Sie **JSON** und laden Sie die Datei herunter.
+
+3. Fügen Sie unter **GA4 → Admin → Property access management** die E-Mail-Adresse des Dienstkontos
+   (sie endet auf `iam.gserviceaccount.com`) als **Viewer** hinzu.
+
+4. Notieren Sie die **Property-ID** (eine Zahl) aus **GA4 → Admin → Property details**.
+
+5. In BrandLoop als Admin des Unterkontos: **Links → Website**. Geben Sie die Property-ID ein und
+   laden Sie die Schlüsseldatei hoch.
+
+</Steps>
+
+BrandLoop prüft Schlüssel und Property mit einem kleinen Bericht, speichert den Schlüssel
+verschlüsselt und liest die letzten 90 Tage ein. Danach liest es alle 6 Stunden die letzten 3 Tage
+erneut, weil GA4 diese noch ändert.
+
+## Wie Leads zugeordnet werden
+
+Leads werden anhand der UTM-Werte ihres ersten Besuchs (Quelle, Medium, Kampagne) den GA4-Zeilen
+zugeordnet. Ein Google-Ads-Klick ohne UTM-Werte zählt als `google / cpc`. Verwenden Sie UTM-Werte in
+Ihren Links (die Kurzlinks von BrandLoop können sie hinzufügen), um die beste Zuordnung zu erhalten.
+
+## Wenn es nicht mehr funktioniert
+
+Wenn das Einlesen stoppt (Schlüssel gelöscht, Zugriff entzogen), zeigt der Tab den Grund an, und
+Admins erhalten die Warnung *Google Analytics wird nicht mehr gelesen*. Beheben Sie den Zugriff in
+Google oder laden Sie einen neuen Schlüssel hoch.

@@ -1,0 +1,103 @@
+---
+title: Auf einem Server installieren
+description: BrandLoop CRM mit einem Befehl auf einem Linux-VPS installieren; BrandLoop kümmert sich selbst um HTTPS.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Dies ist die Standardinstallation auf einem VPS: Der eigene Webserver von BrandLoop (Caddy) nutzt
+die Ports 80 und 443 und besorgt und erneuert das HTTPS-Zertifikat selbst. Verwenden Sie einen
+frischen VPS, auf dem sonst nichts auf diesen Ports läuft.
+
+## Bevor Sie beginnen
+
+- Ein Server, der die [Anforderungen](/de/requirements/) erfüllt, und SSH-Zugriff als `root` (oder
+  als Benutzer mit `sudo`).
+- Eine Domain oder Subdomain mit einem DNS-**A-Eintrag**, der auf die IP-Adresse des Servers zeigt.
+  Das Zertifikat wird ausgestellt, sobald die Domain auf den Server auflöst.
+- Das BrandLoop-Release-Paket, eine Datei mit einem Namen wie `brandloop-1.0.6.tar`, die Sie mit
+  Ihrer Lizenz oder Testversion erhalten.
+
+## 1. Docker installieren
+
+Wenn Docker noch nicht auf dem Server ist, installieren Sie Docker Engine und das Compose-Plugin nach
+[der Docker-Anleitung für Ihre Linux-Distribution](https://docs.docker.com/engine/install/). Prüfen
+Sie beides:
+
+```bash
+docker --version
+docker compose version
+```
+
+## 2. Das Paket entpacken
+
+Kopieren Sie das Paket auf den Server (zum Beispiel mit `scp` oder SFTP) und entpacken Sie es:
+
+```bash
+mkdir -p ~/brandloop-release && cd ~/brandloop-release
+tar xf /path/to/brandloop-1.0.6.tar
+```
+
+## 3. Das Installationsprogramm ausführen
+
+```bash
+sudo ./deploy/install.sh --domain crm.example.com --email you@example.com
+```
+
+- `--domain`: die Adresse Ihres CRM. Ohne `http://` und ohne Pfad.
+- `--email`: wohin Let's Encrypt Hinweise zum Zertifikat sendet.
+- Fügen Sie `--license BL-XXXX-XXXX-XXXX-XXXX` hinzu, um Ihren Lizenzschlüssel sofort zu aktivieren.
+  Sie können das auch später im Dashboard tun.
+
+Ohne Optionen fragt das Installationsprogramm nach Domain und E-Mail-Adresse.
+
+<Steps>
+
+1. **Prüft den Server:** Docker und Compose, 2 CPUs, 4 GB Arbeitsspeicher, 20 GB freier
+   Speicherplatz, freie Ports 80 und 443 und ob die Domain auf diesen Server zeigt. Eine
+   fehlgeschlagene Prüfung stoppt die Installation und sagt, was zu beheben ist.
+2. **Schreibt `/opt/brandloop/.env`** mit neuen zufälligen Passwörtern und Schlüsseln, nur für root
+   lesbar. Eine erneute Ausführung überschreibt sie nie.
+3. **Optimiert die Datenbank** für den Arbeitsspeicher des Servers.
+4. **Lädt die Images** aus dem Paket und **startet** alles. Zuerst laufen die
+   Datenbankmigrationen; das Installationsprogramm wartet, bis die App antwortet.
+5. **Installiert den Befehl `brandloop`** und den Update-Timer.
+
+</Steps>
+
+Am Ende gibt es die nächsten Schritte aus. Öffnen Sie `https://crm.example.com/setup` und fahren Sie
+mit [Nach der Installation](/de/install/first-setup/) fort.
+
+<Aside type="caution" title="Speichern Sie jetzt Ihre Schlüssel">
+  `/opt/brandloop/.env` enthält `ENCRYPTION_KEY`. Gespeicherte Integrationsschlüssel (WhatsApp,
+  E-Mail, KI, Social Media, Google) und alle Backups sind damit verschlüsselt. Ohne ihn lassen sie
+  sich nicht lesen, auch nicht von uns. Führen Sie `sudo brandloop show-keys` aus und bewahren Sie
+  die Ausgabe in einem Passwort-Manager auf, getrennt vom Server.
+</Aside>
+
+## Optionen des Installationsprogramms
+
+| Option | Was sie tut |
+| --- | --- |
+| `--domain <name>` | Domain für die App, z. B. `crm.example.com` |
+| `--email <address>` | E-Mail-Adresse für Zertifikatshinweise |
+| `--license <key>` | Diesen Lizenzschlüssel aktivieren, sobald die App läuft |
+| `--dir <path>` | Installationsordner (Standard `/opt/brandloop`) |
+| `--no-start` | Nur die Dateien schreiben; später mit `brandloop start` starten |
+| `--skip-checks` | Bei wenig CPU, Arbeitsspeicher, Speicherplatz oder belegten Ports warnen statt abbrechen |
+| `-y`, `--yes` | Nicht nachfragen; die angegebenen Optionen verwenden |
+| `-h`, `--help` | Alle Optionen auflisten |
+
+Fortgeschritten, nur für einen Server, auf dem auch ein anderer Webserver läuft:
+`--behind-proxy <port>`, `--memory <GB>` und `--cpus <n>`. Siehe
+[Fortgeschritten: hinter einem anderen Webserver](/de/install/behind-proxy/).
+
+## Erneut ausführen
+
+Das Installationsprogramm erneut auszuführen ist sicher. Es behält die Geheimnisse, die Daten und
+die zuvor gewählten Einstellungen (Proxy-Port, Speicher- und CPU-Grenzen), aktualisiert die Dateien
+und startet die App neu. Die Domain bleibt die installierte; um sie zu ändern, bearbeiten Sie
+`APP_DOMAIN`, `APP_URL` und `WEBAUTHN_RP_ID` in `/opt/brandloop/.env` und führen
+`brandloop restart` aus.

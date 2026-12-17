@@ -1,0 +1,49 @@
+---
+title: Guide d'administration
+description: Comment gérer une installation de BrandLoop CRM — agence, comptes clients, équipe, sécurité, licence, marque, sauvegardes et mises à jour.
+sidebar:
+  label: Vue d'ensemble
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Une installation de BrandLoop correspond à une **Agence**. L'agence gère autant de **Comptes clients**
+que sa licence le permet : un par client ou entreprise, chacun avec ses propres contacts, boîte de
+réception, canaux, workflows et équipe.
+
+Ce guide s'adresse aux personnes qui gèrent l'installation : le propriétaire de l'agence et les admins
+de l'agence. L'utilisation quotidienne des modules (boîte de réception, workflows, formulaires…) est
+décrite dans le guide de l'utilisateur.
+
+## Où trouver quoi
+
+Tout se trouve sous **Paramètres** dans la barre latérale. Ce que vous y voyez dépend de votre rôle.
+
+| Page | Qui | Quoi |
+| --- | --- | --- |
+| Agence | Propriétaire | Nom de l'agence, thème de couleurs par défaut, règles de double authentification, WhatsApp pour les codes de connexion, application Meta |
+| Comptes clients | Propriétaire, admin de l'agence | Ajouter, renommer, suspendre ; limites d'utilisation de l'IA ; export et import (propriétaire) |
+| Snapshots | Admins de l'agence | Modèles de comptes clients |
+| Équipe | Propriétaire, admins | Inviter des personnes, définir les rôles, désactiver des comptes |
+| Licence | Propriétaire | Clé, formule, domaine, date de fin des mises à jour |
+| Image de marque | Propriétaire | Vos propres nom, logo, icône et couleur (Agency et Unlimited) |
+| Facturation | Propriétaire, admin de l'agence | Formules, factures et paiement en ligne pour vos comptes clients |
+| Domaines, Image de marque de l'entreprise | Admins du compte client | Les domaines et la marque propres d'une entreprise |
+| Sauvegardes | Propriétaire | Planification, historique, téléchargements, copies externes, test de restauration |
+| Mises à jour | Propriétaire | Nouvelles versions, historique des mises à jour, correctifs de nuit |
+| Sécurité, Profil, Notifications | Tout le monde | Mot de passe, double authentification, sessions, alertes personnels |
+
+<CardGrid>
+  <LinkCard title="Équipe et rôles" href="/fr/admin/team/" />
+  <LinkCard title="Comptes clients" href="/fr/admin/sub-accounts/" />
+  <LinkCard title="Snapshots" href="/fr/admin/snapshots/" />
+  <LinkCard title="Déplacer un compte client" href="/fr/admin/moving-sub-accounts/" />
+  <LinkCard title="Paramètres et sécurité de l'agence" href="/fr/admin/agency/" />
+  <LinkCard title="Licence" href="/fr/admin/license/" />
+  <LinkCard title="Marque blanche" href="/fr/admin/branding/" />
+  <LinkCard title="Domaines personnalisés" href="/fr/admin/domains/" />
+  <LinkCard title="Facturer vos comptes clients" href="/fr/admin/billing/" />
+  <LinkCard title="Sauvegardes" href="/fr/admin/backups/" />
+  <LinkCard title="Mises à jour" href="/fr/admin/updates/" />
+</CardGrid>

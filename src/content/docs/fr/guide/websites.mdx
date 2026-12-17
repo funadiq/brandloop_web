@@ -1,0 +1,141 @@
+---
+title: Sites web et landing pages
+description: Créez un site web d’entreprise, des landing pages et un blog dans BrandLoop CRM à partir de sections et de modèles prêts à l’emploi, avec des analyses SEO, des données structurées et votre propre domaine.
+sidebar:
+  order: 11.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Sites web** dans la barre latérale (administrateurs du compte client) crée un petit site web ou une
+landing page à partir de sections prêtes à l’emploi. Les pages sont générées sur le serveur : elles se
+chargent vite et les moteurs de recherche les lisent bien. L’agence peut désactiver les sites web pour
+une entreprise dans sa formule (voir [Facturation](/fr/admin/billing/)).
+
+## Créer un site web
+
+1. **Sites web → Nouveau site web** et donnez-lui un nom.
+2. Sous **Partir de**, choisissez **Vierge** ou un modèle : **Clinique ou dentiste**, **Immobilier ou
+   promoteurs**, **Voyages et circuits**, **Agence ou services**, **Salon ou spa**, **Salle de sport
+   ou fitness** ou **École, académie ou soutien scolaire**.
+3. Un modèle ajoute les pages Accueil, À propos, Services (ou Cours, Formations) et Contact, une
+   landing page, ainsi que son apparence, son menu et son pied de page. Le salon ajoute une page
+   Galerie, la salle de sport une page Abonnement avec les prix et l’éducation une page Admissions.
+   Le texte est un exemple à modifier ; il n’y a pas de photos, ajoutez les vôtres. Le premier
+   formulaire et le premier calendrier de réservation de l’entreprise sont reliés là où ils
+   conviennent. L’immobilier, les voyages, le salon, la salle de sport et l’éducation ajoutent aussi
+   une liste d’exemples (brouillons) avec une section sur la page d’accueil qui l’affiche (voir
+   [Annonces](/fr/guide/listings/)).
+
+Une nouvelle entreprise qui part d’une configuration prête à l’emploi reçoit automatiquement le site
+web de son type (voir [Types d’entreprise](/fr/admin/business-types/)). L’entreprise propre de l’agence
+dispose aussi du modèle **Vendre votre CRM** et des **Sites de démo** (voir
+[Le site web de votre agence](/fr/admin/agency-website/)).
+
+Chaque page commence en **brouillon**. Rien n’est public tant que vous ne l’avez pas publié.
+
+Une entreprise peut avoir jusqu’à 10 sites web, 50 pages par site web et 40 sections par page.
+
+## L’éditeur de page
+
+- **À gauche :** les sections de la page. Montez-les ou descendez-les, dupliquez-les ou supprimez-les
+  (avec **Annuler**).
+- **Au centre :** un aperçu en direct sur ordinateur, tablette ou téléphone. Cliquez sur une section
+  pour la sélectionner.
+- **À droite :** les paramètres de la section sélectionnée.
+
+Les modifications sont enregistrées automatiquement une seconde après que vous avez cessé de taper,
+tant que tous les champs sont valides. Les champs qui posent problème deviennent rouges.
+
+### Sections
+
+Bannière, Services / fonctionnalités, À propos, Chiffres, Témoignages, Tarifs, FAQ, Galerie, Équipe,
+Logos, Vidéo, Appel à l’action, Formulaire, Réservation, Contact, Texte, Derniers articles et HTML
+personnalisé. La plupart ont deux ou trois mises en page. Chaque section a aussi un arrière-plan (par
+défaut, clair, couleur de marque, sombre ou une image), un espacement, un nom d’ancre pour les liens
+du menu, et peut être masquée sur les téléphones ou sur les ordinateurs.
+
+- **Formulaire** et **Réservation** affichent les formulaires et les calendriers de réservation de
+  l’entreprise. Réservation peut ouvrir la page de réservation ou l’afficher **dans la page**.
+- **Tarifs** reprend des prix **saisis ici** ou, dans l’entreprise propre de l’agence, les
+  **formules de l’agence** marquées « Afficher sur le site web » dans Facturation, avec les prix en
+  vigueur.
+- **Vidéo** accepte les liens YouTube (sans cookies) ou Vimeo.
+- **HTML personnalisé** s’exécute dans un cadre isolé : ses scripts ne peuvent accéder ni à la page ni
+  aux cookies du visiteur.
+- Les images proviennent de la médiathèque, d’un import ou d’une adresse `https://`.
+
+### Rédiger avec l’IA
+
+Chaque section (sauf HTML personnalisé) propose **Rédiger avec l’IA**. Décrivez l’entreprise en une ou
+deux lignes et l’IA rédige un nouveau texte pour cette section, dans la langue du site web. La mise en
+page, les images, les icônes et les liens restent inchangés, et **Annuler** rétablit l’ancien texte.
+Elle utilise le service d’IA du compte client (voir [Clés d’IA](/fr/setup/ai/)).
+
+## Publication et versions
+
+- **Publier** met le brouillon en ligne. Les modifications ultérieures restent dans le brouillon
+  jusqu’à ce que vous cliquiez sur **Publier les modifications**.
+- **Retirer du site** retire la page du site web.
+- **Versions** conserve les 20 dernières publications ; chacune peut être replacée dans le brouillon.
+- **Paramètres de la page :** titre, adresse (`about`, `services/dental` ; vide correspond à la page
+  d’accueil), mise en page (avec le menu et le pied de page du site web, ou **sans menu ni pied de
+  page** pour une landing page) et paramètres de recherche.
+
+## Paramètres du site web
+
+Nom, adresse et langue (l’une des sept ; l’ourdou et l’arabe se lisent de droite à gauche) ; l’apparence (couleur de marque
+ou la vôtre, police, coins, boutons) ; la barre de menu (logo, titre, liens, un bouton, fixe ou non) ;
+le pied de page (texte, liens, profils sociaux) ; les valeurs par défaut de recherche et de partage et
+l’icône du navigateur ; un bouton WhatsApp ; et votre ID Google Analytics 4 et votre Meta Pixel.
+
+**Entreprise** renseigne les informations de l’entreprise affichées par les moteurs de recherche :
+type (dentiste, clinique, agence immobilière, agence de voyages et plus), nom, téléphone, e-mail,
+adresse, horaires d’ouverture et gamme de prix.
+
+## Où le site web s’affiche
+
+- Sans domaine propre, un site web s’ouvre à `/p/<website>/` sur le domaine de l’agence ou de
+  l’entreprise.
+- Pour utiliser votre propre domaine, ajoutez-le dans **Paramètres → Domaines** et réglez **Affiche**
+  sur le site web (voir [Domaines personnalisés](/fr/admin/domains/)).
+
+## Moteurs de recherche et recherche par IA
+
+- **SEO** dans la barre d’outils de l’éditeur donne à la page une note sur 100, un aperçu de son
+  affichage dans Google et ce qu’il faut corriger : longueur du titre et de la description, un seul
+  titre principal, suffisamment de mots, descriptions des images, une image de partage, liens cassés,
+  titre identique à celui d’une autre page, et informations de l’entreprise sur la page d’accueil.
+- Chaque page en ligne contient des données schema.org (site web, entreprise, fil d’Ariane et FAQ)
+  pour les moteurs de recherche.
+- Chaque site web dispose de `sitemap.xml`, `robots.txt` et `llms.txt`, un court guide du site pour
+  les assistants IA (il peut être désactivé sous Recherche et partage).
+- Une page peut être masquée aux moteurs de recherche (**noindex**).
+
+## Blog
+
+L’onglet **Blog** d’un site web active le blog et liste ses articles.
+
+- **Nouvel article**, ou **Rédiger avec l’IA** : indiquez un sujet et quelques points, et l’IA rédige
+  un brouillon complet.
+- L’éditeur d’article propose des titres, le gras et l’italique, des liens, des listes, des citations,
+  des images de la médiathèque (avec une description) et des vidéos YouTube. Le panneau latéral règle
+  l’adresse, le résumé, l’image de couverture, la catégorie, l’auteur et les paramètres de recherche.
+- **Publiez** maintenant, **programmez** pour plus tard, ou **dépubliez**. Les modifications d’un
+  article en ligne sont mises en ligne lorsque vous publiez à nouveau.
+- Les catégories regroupent les articles. Supprimer une catégorie conserve ses articles.
+- Le site web reçoit `/blog`, une page par catégorie, une page par article avec des articles
+  similaires, et un flux RSS (`/rss.xml`). Un lien **Blog** est ajouté au menu.
+- La section **Derniers articles** affiche les articles les plus récents (tous ou d’une catégorie)
+  sur n’importe quelle page.
+
+## Visites
+
+L’onglet **Pages** affiche les visites des 30 derniers jours, au total et par page en ligne. Les
+visites sont comptées sans cookies et sans rien conserver sur le visiteur.
+
+<Aside>
+  Les snapshots incluent les sites web (leurs pages arrivent en brouillon), et déplacer un compte
+  client vers un autre serveur emporte ses sites web. Les articles de blog sont du contenu : les
+  snapshots les laissent donc de côté.
+</Aside>

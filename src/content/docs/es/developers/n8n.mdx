@@ -1,0 +1,103 @@
+---
+title: Nodo de n8n
+description: Usa el nodo de comunidad oficial n8n-nodes-brandloop para trabajar con BrandLoop CRM desde n8n, e iniciar flujos de trabajo de n8n a partir de eventos de BrandLoop.
+sidebar:
+  order: 4.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+[`n8n-nodes-brandloop`](https://www.npmjs.com/package/n8n-nodes-brandloop) es el nodo de comunidad
+oficial de n8n para BrandLoop. Añade dos nodos:
+
+- **BrandLoop:** trabaja con contactos, oportunidades, mensajes, flujos de trabajo y citas.
+- **BrandLoop Trigger:** inicia un flujo de trabajo de n8n cuando ocurre algo en BrandLoop (nuevo
+  contacto, formulario enviado, mensaje recibido, oportunidad ganada y más).
+
+## Instalación
+
+En n8n (autoalojado): **Settings → Community Nodes → Install**, introduce `n8n-nodes-brandloop`,
+marca la casilla e instala.
+
+Desde la línea de comandos (por ejemplo n8n en Docker o en modo cola), instálalo en la carpeta de
+nodos de n8n y luego reinicia n8n:
+
+```bash
+cd ~/.n8n/nodes
+npm install n8n-nodes-brandloop
+```
+
+## Credencial
+
+Crea una credencial **BrandLoop API**:
+
+| Campo | Valor |
+| --- | --- |
+| BrandLoop URL | La dirección en la que abres BrandLoop, por ejemplo `https://crm.example.com` |
+| API Key | BrandLoop → **Configuración → Claves de API** → Nueva clave (empieza por `blp_`). Consulta [Claves de API](/es/developers/api-keys/). |
+| Sub-Account ID | Solo para claves de agencia: la subcuenta en la que trabajar |
+
+Da a la clave solo los permisos que necesita el flujo de trabajo:
+
+| Para | Permisos |
+| --- | --- |
+| Contactos (con etiquetas y notas) | `contacts:read`, `contacts:write` |
+| Oportunidades | `opportunities:read`, `opportunities:write`, `pipelines:read` |
+| Enviar mensajes | `conversations:read`, `conversations:write`, `messages:send` |
+| Añadir un contacto a un flujo de trabajo | `workflows:read`, `workflows:write` |
+| Citas | `calendars:read`, `appointments:read`, `appointments:write` |
+| BrandLoop Trigger | `webhooks:read`, `webhooks:write` |
+
+**Test connection** comprueba la clave (con `GET /api/v1/api-keys/current`, que cualquier clave puede
+llamar) y muestra un error si la URL o la clave son incorrectas.
+
+## Nodo BrandLoop
+
+| Recurso | Operaciones |
+| --- | --- |
+| Contact | Create, **Create or Update** (busca coincidencia por correo o teléfono), Get, Get Many (búsqueda, etiqueta), Update, Delete, Add Tags, Remove Tags, Add Note |
+| Deal | Create, Get, Get for Contact, Update, Move to Stage, Delete |
+| Message | Send (WhatsApp, SMS, correo… desde un canal elegido; texto o plantilla de WhatsApp) |
+| Workflow | Add Contact (inicia un flujo de trabajo de BrandLoop para un contacto) |
+| Appointment | Create, Get, Cancel |
+
+Los pipelines, etapas, canales, flujos de trabajo y calendarios se eligen de listas cargadas desde
+BrandLoop.
+
+- Los valores de las oportunidades van en la unidad principal de la moneda (`1250.50`); BrandLoop
+  los guarda en céntimos.
+- En **Update** y **Create or Update**, *Tags* sustituye las etiquetas del contacto. Usa **Add Tags**
+  para conservar las existentes.
+- WhatsApp solo permite texto libre dentro de las 24 horas siguientes al último mensaje del
+  contacto; si no, envía una plantilla aprobada.
+- Los errores muestran el propio mensaje de BrandLoop, por ejemplo *Bad request: This contact has no
+  phone number for WhatsApp*.
+
+## BrandLoop Trigger
+
+Elige los eventos y activa el flujo de trabajo de n8n. n8n crea un webhook en BrandLoop
+(**Configuración → Webhooks**, con el nombre `n8n: <workflow name>`) y lo elimina cuando se desactiva
+el flujo de trabajo. Cada entrega se comprueba con el secreto de firma del webhook
+([Standard Webhooks](/es/developers/webhooks/), HMAC-SHA256, ventana de 5 minutos); cualquier otra
+cosa recibe `401`.
+
+La salida **Event Data** da los datos del evento (por ejemplo `contact`, `opportunity`, `message`)
+y además:
+
+- `_contactId`: el contacto al que se refiere el evento, listo para el siguiente paso de BrandLoop;
+- `_event`, `_eventId`, `_createdAt`.
+
+La salida **Full Event** da el evento completo tal como lo envió BrandLoop.
+
+## Cualquier otra cosa: nodo HTTP Request
+
+Para cualquier otra parte de la [API REST](/es/developers/rest-api/) (consulta `/api/docs` en tu
+instalación), usa el nodo **HTTP Request** de n8n con **Authentication → Predefined credential type →
+BrandLoop API**. Usa la misma credencial.
+
+<Aside type="caution">
+  **n8n en el mismo servidor o en una red privada:** BrandLoop no envía webhooks a direcciones
+  privadas o locales (`localhost`, `10.x`, `192.168.x`) salvo que se configure
+  `WEBHOOK_ALLOW_PRIVATE_HOSTS=true` en el `.env` de BrandLoop. Con n8n en su dirección HTTPS pública
+  no hace falta.
+</Aside>

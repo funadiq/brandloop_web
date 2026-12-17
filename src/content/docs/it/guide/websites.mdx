@@ -1,0 +1,138 @@
+---
+title: Siti web e landing page
+description: Crea un sito web aziendale, landing page e un blog in BrandLoop CRM partendo da sezioni pronte e modelli, con controlli SEO, markup schema e il tuo dominio.
+sidebar:
+  order: 11.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Siti web** nella barra laterale (amministratori del sottoaccount) crea un piccolo sito web o una
+landing page a partire da sezioni pronte. Le pagine vengono generate sul server, quindi si caricano
+velocemente e i motori di ricerca le leggono bene. L'agenzia può disattivare i siti web per
+un'attività nel suo piano (vedi [Fatturazione](/it/admin/billing/)).
+
+## Creare un sito web
+
+1. **Siti web → Nuovo sito web** e dagli un nome.
+2. In **Parti da**, scegli **Vuoto** o un modello: **Clinica o dentista**, **Immobiliare o
+   costruttori**, **Viaggi e tour**, **Agenzia o servizi**, **Salone o spa**, **Palestra o fitness**
+   oppure **Scuola, accademia o ripetizioni**.
+3. Un modello aggiunge le pagine Home, Chi siamo, Servizi (oppure Lezioni, Corsi) e Contatti, una
+   landing page, e il suo aspetto, menu e footer. Il salone aggiunge una pagina Galleria, la palestra
+   una pagina Abbonamenti con i prezzi e l'istruzione una pagina Iscrizioni. Il testo è un esempio da
+   modificare; non ci sono foto, aggiungi le tue. Il primo modulo e il primo calendario di
+   prenotazione dell'attività vengono collegati dove servono. Immobiliare, viaggi, salone, palestra e
+   istruzione aggiungono anche un elenco di esempi (bozze) con una sezione nella Home che lo mostra
+   (vedi [Annunci](/it/guide/listings/)).
+
+Una nuova attività che parte da una configurazione pronta riceve da sola il sito web del suo tipo
+(vedi [Tipi di attività](/it/admin/business-types/)). L'attività dell'agenzia stessa ha anche il
+modello **Vendi il tuo CRM** e i **Siti demo** (vedi
+[Il sito web della tua agenzia](/it/admin/agency-website/)).
+
+Ogni pagina parte come **bozza**. Nulla è pubblico finché non lo pubblichi.
+
+Un'attività può avere fino a 10 siti web, 50 pagine per sito e 40 sezioni per pagina.
+
+## L'editor di pagina
+
+- **A sinistra:** le sezioni della pagina. Spostale in su o in giù, duplicale o eliminale (con
+  **Annulla**).
+- **Al centro:** un'anteprima dal vivo come desktop, tablet o telefono. Fai clic su una sezione per
+  selezionarla.
+- **A destra:** le impostazioni della sezione selezionata.
+
+Le modifiche vengono salvate da sole un secondo dopo che smetti di scrivere, purché tutti i campi
+siano validi. I campi con un problema diventano rossi.
+
+### Sezioni
+
+Hero, Servizi / caratteristiche, Chi siamo, Numeri, Testimonianze, Prezzi, FAQ, Galleria, Team, Loghi,
+Video, Invito all'azione, Modulo, Prenotazione, Contatti, Testo, Ultimi articoli e HTML personalizzato.
+La maggior parte ha due o tre layout. Ogni sezione ha anche uno sfondo (predefinito, chiaro, colore
+del brand, scuro o un'immagine), la spaziatura, un nome di ancora per i link del menu, e può essere
+nascosta sui telefoni o sui computer.
+
+- **Modulo** e **Prenotazione** mostrano i moduli e i calendari di prenotazione dell'attività.
+  Prenotazione può aprire la pagina di prenotazione oppure mostrarla **nella pagina**.
+- **Prezzi** usa prezzi **scritti qui** oppure, nell'attività dell'agenzia stessa, i **piani
+  dell'agenzia** segnati "Mostra sul sito web" in Fatturazione, con i prezzi aggiornati.
+- **Video** accetta link YouTube (senza cookie) o Vimeo.
+- **HTML personalizzato** viene eseguito in un frame chiuso: i suoi script non possono raggiungere la
+  pagina né i cookie del visitatore.
+- Le immagini provengono dalla libreria media, da un caricamento o da un indirizzo `https://`.
+
+### Scrivere con l'IA
+
+Ogni sezione (tranne HTML personalizzato) ha **Scrivi con l’IA**. Descrivi l'attività in una o due
+righe e l'IA scrive un nuovo testo per quella sezione, nella lingua del sito web. Layout, immagini,
+icone e link restano invariati, e **Annulla** ripristina il testo precedente. Usa il servizio IA del
+sottoaccount (vedi [Chiavi IA](/it/setup/ai/)).
+
+## Pubblicazione e versioni
+
+- **Pubblica** mette online la bozza. Le modifiche successive restano nella bozza finché non scegli
+  **Pubblica modifiche**.
+- **Rimuovi dal sito** toglie la pagina dal sito web.
+- **Versioni** conserva le ultime 20 pubblicazioni; ognuna può essere reinserita nella bozza.
+- **Impostazioni pagina:** titolo, indirizzo (`about`, `services/dental`; vuoto è la home page),
+  layout (con menu e footer del sito, oppure **vuoto** per una landing page) e impostazioni di ricerca.
+
+## Impostazioni del sito web
+
+Nome, indirizzo e lingua (una delle sette; urdu e arabo si leggono da destra a sinistra); l'aspetto (colore del brand o
+uno tuo, carattere, angoli, pulsanti); la barra del menu (logo, titolo, link, un pulsante, fissa o
+no); il footer (testo, link, profili social); le impostazioni predefinite di ricerca e condivisione e
+la favicon; un pulsante WhatsApp; e il tuo ID Google Analytics 4 e il Meta Pixel.
+
+**Attività** compila i dati dell'attività che mostrano i motori di ricerca: tipo (dentista, clinica,
+agenzia immobiliare, agenzia di viaggi e altri), nome, telefono, email, indirizzo, orari di apertura e
+fascia di prezzo.
+
+## Dove viene mostrato il sito web
+
+- Senza un dominio proprio, un sito web si apre su `/p/<website>/` nel dominio dell'agenzia o
+  dell'attività.
+- Per usare il tuo dominio, aggiungilo in **Impostazioni → Domini** e imposta **Mostra** sul sito web
+  (vedi [Domini personalizzati](/it/admin/domains/)).
+
+## Motori di ricerca e ricerca IA
+
+- **SEO** nella barra degli strumenti dell'editor assegna alla pagina un punteggio su 100, un'anteprima
+  di come appare su Google e cosa correggere: lunghezza di titolo e descrizione, un unico titolo
+  principale, abbastanza parole, descrizioni delle immagini, un'immagine di condivisione, link
+  interrotti, lo stesso titolo di un'altra pagina e i dati dell'attività nella home page.
+- Ogni pagina online contiene dati schema.org (sito web, attività, breadcrumb e FAQ) per i motori di
+  ricerca.
+- Ogni sito web ha `sitemap.xml`, `robots.txt` e `llms.txt`, una breve guida al sito per gli
+  assistenti IA (si può disattivare in ricerca e condivisione).
+- Una pagina può essere nascosta ai motori di ricerca (**Nascondi ai motori di ricerca**, noindex).
+
+## Blog
+
+La scheda **Blog** di un sito web attiva il blog ed elenca i suoi articoli.
+
+- **Nuovo articolo**, oppure **Scrivi con l’IA**: indica un argomento e alcuni punti, e l'IA scrive
+  una bozza completa.
+- L'editor degli articoli ha titoli, grassetto e corsivo, link, elenchi, citazioni, immagini dalla
+  libreria media (con una descrizione) e video YouTube. Il pannello laterale imposta indirizzo,
+  riassunto, immagine di copertina, categoria, autore e impostazioni di ricerca.
+- **Pubblica** subito, **programma** per dopo oppure **annulla la pubblicazione**. Le modifiche a un
+  articolo online vanno online quando pubblichi di nuovo.
+- Le categorie raggruppano gli articoli. Eliminare una categoria mantiene i suoi articoli.
+- Il sito web ottiene `/blog`, una pagina per categoria, una pagina per articolo con articoli
+  correlati e un feed RSS (`/rss.xml`). Al menu viene aggiunto un link **Blog**.
+- La sezione **Ultimi articoli** mostra gli articoli più recenti (tutti o di una categoria) in
+  qualsiasi pagina.
+
+## Visite
+
+La scheda **Pagine** mostra le visite degli ultimi 30 giorni, in totale e per pagina online. Le visite
+vengono contate senza cookie e senza conservare nulla sul visitatore.
+
+<Aside>
+  Gli snapshot includono i siti web (le loro pagine arrivano come bozze), e spostare un sottoaccount
+  su un altro server porta con sé i suoi siti web. Gli articoli del blog sono contenuti, quindi gli
+  snapshot li escludono.
+</Aside>

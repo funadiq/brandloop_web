@@ -1,0 +1,94 @@
+---
+title: Copias de seguridad
+description: Copias de seguridad diarias cifradas, copias externas, restauración y traslado de BrandLoop CRM a un servidor nuevo.
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+BrandLoop hace cada día una copia de seguridad de la base de datos y de los archivos subidos de todas
+las subcuentas, cifrada con la `ENCRYPTION_KEY` del servidor. Las copias usan
+[restic](https://restic.net): cada copia solo guarda lo que cambió, así que las copias diarias siguen
+siendo pequeñas.
+
+## Configuración → Copias de seguridad
+
+Solo para el propietario de la agencia. La página muestra:
+
+- la última copia correcta, la siguiente y el tamaño del repositorio;
+- **Hacer copia ahora**;
+- **Programación:** una copia al día a la hora que elijas, y cuántas conservar (por defecto: 7
+  diarias, 4 semanales, 6 mensuales); si incluir los archivos subidos;
+- **Historial:** las últimas 30 copias. **Preparar descarga** convierte cualquier copia en un
+  archivo `.tar` que puedes descargar (se conserva 24 horas);
+- **Copias externas** y la **Prueba de restauración** (abajo).
+
+Las copias de seguridad hechas antes de una restauración o una actualización se conservan 30 días.
+Si falla una copia, una copia externa o la prueba de restauración, se avisa al propietario en la
+app, por correo electrónico y por push.
+
+<Aside type="caution" title="Las copias solo en el servidor no bastan">
+  Si se pierde el servidor, sus copias se pierden con él. Añade una copia externa, o descarga una
+  copia de vez en cuando. Y guarda la `ENCRYPTION_KEY` (`sudo brandloop show-keys`) en un lugar
+  seguro: sin ella no se puede leer ninguna copia.
+</Aside>
+
+## Copias externas
+
+**Configuración → Copias de seguridad → Copias externas**: añade uno o más destinos. Después de cada
+copia, las copias nuevas se copian allí, todavía cifradas, y se aplican las mismas reglas de
+conservación.
+
+- **Google Drive** (gratis hasta 15 GB): crea un cliente OAuth de tipo *Web application* en Google
+  Cloud Console, habilita la Google Drive API, añade la URI de redirección que muestra el diálogo, y
+  luego pega el ID y el secreto del cliente y permite el acceso. BrandLoop solo puede ver los archivos
+  que crea.
+- **SFTP:** otro servidor, un NAS o un PC de la oficina, con una contraseña o una clave privada.
+- **Compatible con S3:** Backblaze B2, Wasabi, Cloudflare R2, AWS S3 y otros (endpoint, bucket,
+  clave de acceso).
+
+## Prueba de restauración
+
+Una vez al mes BrandLoop comprueba parte de los datos guardados, restaura la copia más reciente de
+la base de datos en una base de datos temporal, cuenta sus tablas y la vuelve a eliminar. El
+resultado aparece en la página; **Probar ahora** la ejecuta al momento.
+
+## Restaurar
+
+Una restauración sustituye **todos** los datos por una copia. Se ejecuta en el servidor; antes se
+hace una copia de los datos actuales:
+
+```bash
+sudo brandloop backups                 # list them
+sudo brandloop restore latest          # or a backup id
+```
+
+Desde un archivo descargado o una carpeta copiada desde un destino externo:
+
+```bash
+sudo brandloop restore latest --file /path/to/brandloop-backup-….tar
+sudo brandloop restore latest --file /path/to/folder
+```
+
+La app se detiene, se sustituyen los datos y la app vuelve a arrancar. Si la copia es de una versión
+anterior, los cambios más recientes de la base de datos se aplican al arrancar.
+
+## Trasladar a un servidor nuevo
+
+<Steps>
+
+1. [Instala BrandLoop](/es/install/server/) en el servidor nuevo.
+2. Pon la `ENCRYPTION_KEY` del servidor antiguo en `/opt/brandloop/.env` del servidor nuevo, y luego
+   ejecuta `sudo brandloop restart`.
+3. Copia una copia descargada (o una carpeta externa) al servidor nuevo y ejecuta
+   `sudo brandloop restore latest --file …`.
+4. Apunta el DNS del dominio al servidor nuevo. En el mismo dominio la licencia se traslada sola;
+   para un dominio nuevo, desactívala primero en el servidor antiguo ([Licencia](/es/admin/license/)).
+
+</Steps>
+
+## En el servidor
+
+`brandloop status` muestra la antigüedad de la última copia correcta. `brandloop doctor` avisa
+cuando ninguna copia ha funcionado en 48 horas. `brandloop backup` hace una copia ahora y espera.

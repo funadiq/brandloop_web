@@ -1,0 +1,80 @@
+---
+title: Tipi di attività e configurazioni pronte
+description: Avvia ogni nuova attività in BrandLoop CRM dal suo tipo (clinica, immobiliare, viaggi, salone, palestra, scuola e altri) con pipeline, modulo, calendario, elenco e sito web pronti.
+sidebar:
+  order: 3.1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Ogni sottoaccount può indicare che tipo di attività è. Il tipo decide la **configurazione pronta** con
+cui parte una nuova attività, e quali tipi di [elenchi](/it/guide/listings/) le vengono proposti per
+primi.
+
+## I tipi
+
+| Tipo | Pipeline | Calendario di prenotazione | Elenco | Sito web |
+| --- | --- | --- | --- | --- |
+| **Clinica** | Pazienti: Nuova richiesta → Appuntamento prenotato → Visitato → Piano di cura → Vinto / Perso | Consulto | Trattamenti | Clinica |
+| **Dentista** | Pazienti: Nuova richiesta → Consulto prenotato → Piano di cura → In cura → Vinto / Perso | Controllo dentistico | Trattamenti | Clinica |
+| **Immobiliare** | Acquirenti e inquilini: Nuovo contatto → Contattato → Sopralluogo → Trattativa → Prenotato / Perso | Sopralluogo | Immobili (3 esempi, sopralluoghi attivi) | Immobiliare |
+| **Viaggi e tour** | Prenotazioni: Richiesta → Chiamata prenotata → Preventivo inviato → Acconto pagato → Viaggiato / Perso | Chiamata di pianificazione del viaggio | Tour (2 esempi, richieste di prenotazione attive) | Viaggi |
+| **Agenzia / servizi** | Opportunità: Nuovo contatto → Chiamata prenotata → Proposta inviata → Vinta / Persa | Chiamata conoscitiva | Servizi | Agenzia |
+| **Salone / spa** | Clienti: Nuova richiesta → Appuntamento prenotato → Visitato → Abituale / Perso | Appuntamento (45 min) | Trattamenti (3 esempi, prenotati sul calendario) | Salone |
+| **Palestra / fitness** | Iscritti: Nuovo contatto → Prova prenotata → Prova fatta → Iscritto / Perso | Lezione di prova gratuita (60 min) | Corsi (3 esempi) | Palestra |
+| **Istruzione / formazione** | Studenti: Richiesta → Orientamento prenotato → Orientato → Iscritto / Perso | Sessione di orientamento (30 min) | Corsi (2 esempi, richieste di iscrizione attive) | Istruzione |
+| **Altro** | La pipeline predefinita "Vendite" | Nessuno | Qualsiasi tipo | Nessuno |
+
+**Altro** accetta una tua parola per l'attività (ad esempio "Ristorante"). È solo un'etichetta:
+l'attività parte vuota, come prima, e le viene proposto ogni tipo di elenco.
+
+## Cosa aggiunge una configurazione pronta
+
+Nella lingua dell'attività (una qualsiasi delle sette):
+
+- la pipeline qui sopra, alcuni **campi personalizzati** (ad esempio budget e città per
+  l'immobiliare, obiettivo e abbonamento per una palestra, corso e telefono del tutore per una
+  scuola) e **tag**;
+- un **modulo di richiesta** con nome, email, telefono, una domanda specifica del tipo e un
+  messaggio;
+- un **calendario di prenotazione** (giorni feriali 9–17, sabato 10–14) che puoi modificare;
+- due **workflow**: un modulo compilato crea un'opportunità, invia un benvenuto e aggiunge
+  un'attività di chiamata; un appuntamento prenotato fa avanzare l'opportunità;
+- le **istruzioni dell'agente IA** per il suo tipo, con limiti propri: nessun consiglio medico,
+  dermatologico o alimentare, nessuna promessa su ammissioni o risultati;
+- un **elenco** con pipeline e fase già scelte, e per alcuni tipi elementi di esempio come **bozze**
+  senza prezzi;
+- un **sito web** dal modello del tipo, se l'agenzia ha attivato i siti web per l'attività e questa
+  non ne ha ancora uno (vedi [Siti web](/it/guide/websites/)).
+
+<Aside type="caution">
+  Niente parte da solo. I workflow arrivano come **bozze**, l'agente IA arriva **disattivato**, e i
+  messaggi non hanno ancora un canale. Una finestra elenca ciò che resta **da completare a mano**:
+  scegli un canale per il calendario e i workflow, scegli un provider IA, poi attivali.
+</Aside>
+
+## Aggiungi un'attività con il suo tipo
+
+1. **Impostazioni → Sottoaccount → Aggiungi**.
+2. Indica il nome, poi scegli il suo **Tipo di attività**.
+3. In **Parti da** scegli una di queste opzioni:
+   - **Configurazione pronta per …** (scelta per te quando selezioni un tipo);
+   - uno dei tuoi **snapshot** (gli snapshot dello stesso tipo sono elencati per primi);
+   - **Vuoto** (solo la pipeline "Vendite").
+4. **Crea**. Una finestra mostra cosa è stato aggiunto e cosa resta da completare.
+
+Quando scegli uno snapshot, viene applicato solo lo snapshot, non la configurazione pronta.
+
+## Cambia il tipo di un'attività
+
+Ogni riga dei sottoaccount mostra il suo tipo. **Tipo di attività** lo cambia. Seleziona **Aggiungi
+anche la configurazione pronta di questo tipo** per aggiungere anche la configurazione. Gli elementi
+con lo stesso nome vengono saltati, quindi aggiungerla due volte non cambia nulla. Le attività create
+prima che esistessero i tipi non hanno un tipo, e per loro non cambia nulla.
+
+## Snapshot e tipi
+
+Un nuovo [snapshot](/it/admin/snapshots/) ricorda il tipo dell'attività da cui è stato preso, e
+**Rinomina** può cambiarlo (o impostarlo su **Qualsiasi attività**). Quando aggiungi un'attività di
+quel tipo, i tuoi snapshot di quel tipo vengono proposti per primi: una volta che hai migliorato una
+configurazione, ad esempio per gli studi dentistici, usa il tuo snapshot invece di quello pronto.

@@ -1,0 +1,189 @@
+---
+title: Annunci
+description: Mostra immobili, progetti, pacchetti di viaggio, corsi e servizi sui tuoi siti web BrandLoop CRM, e trasforma richieste di informazioni, richieste di prenotazione e sopralluoghi in contatti e opportunità.
+sidebar:
+  order: 11.7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Annunci** nella barra laterale è dove un'attività tiene ciò che vende o affitta: immobili, progetti
+residenziali, pacchetti di viaggio, corsi, servizi o qualsiasi altra cosa. Ogni elenco appare su ogni
+sito web dell'attività, con una pagina per ogni elemento. I visitatori chiedono informazioni su un
+elemento, inviano una richiesta di prenotazione o prenotano un sopralluogo, e ognuna di queste azioni
+diventa un contatto e un'opportunità nel CRM.
+
+Gli annunci compaiono quando i siti web sono attivi per l'attività. Ogni membro del team può aggiungere
+e modificare elementi; gli amministratori creano gli elenchi e ne modificano le impostazioni.
+
+<Aside>
+BrandLoop mostra e vende. Non gestisce magazzino, non raccoglie ordini in un carrello e non organizza
+hotel e visti: se ne occupa il tuo team, che conferma personalmente ogni prenotazione.
+</Aside>
+
+## Creare un elenco
+
+1. **Nuovi annunci**, poi scegli cosa vuoi pubblicare:
+
+   | Tipo | Per | Campi propri |
+   | --- | --- | --- |
+   | **Immobili** | Case, appartamenti, terreni e negozi | Vendita o affitto, tipologia, superficie (sq ft, sq m, marla, kanal, sq yd), camere da letto, bagni, parcheggio, piano, arredato, caratteristiche, planimetrie, parte di un progetto |
+   | **Progetti** | Complessi residenziali ed edifici | Costruttore, stato (in arrivo, in costruzione, pronto), consegna, tipologie di unità, piano di pagamento, servizi |
+   | **Pacchetti di viaggio** | Umrah, Hajj, tour e viaggi | Destinazioni, giorni e notti, partenza da, programma giorno per giorno, hotel, incluso e non incluso, trasporto, visto |
+   | **Corsi** | Lezioni e corsi | In presenza o online, durata, livello, lingua, certificato, programma, edizioni |
+   | **Servizi** | Trattamenti e servizi | Durata in minuti e un calendario di prenotazione |
+   | **Altro** | Qualsiasi altra cosa | Le tue caratteristiche (etichetta e valore) |
+
+2. Dagli un **nome** e un **indirizzo web** (ad esempio `properties`). L'elenco si apre su
+   `/properties` nei tuoi siti web, e ogni elemento su `/properties/<item>`. L'indirizzo non può
+   coincidere con una pagina di un sito web o con il blog.
+
+I tipi adatti all'attività compaiono per primi (per un salone, Servizi; per una scuola, Corsi), gli
+altri sono sotto **Altri tipi**. Un'attività senza tipo li vede tutti. Vedi
+[Tipi di attività](/it/admin/business-types/).
+
+Un'attività può avere fino a 20 elenchi, con fino a 2.000 elementi ciascuno.
+
+All'interno di un elenco, le schede sono **Elementi**, **Richieste**, **Categorie** e **Impostazioni**.
+
+- Le **Categorie** raggruppano gli elementi (ad esempio *Umrah* e *Internazionali*, oppure
+  *Residenziale* e *Commerciale*). I visitatori possono filtrare per categoria.
+- **Impostazioni** (amministratori): la valuta dei nuovi elementi, la **pipeline e la fase** in cui
+  ogni richiesta diventa un'opportunità (oppure *Nessuna opportunità, solo contatto*), e chi riceve una
+  notifica per ogni richiesta.
+
+## Elementi
+
+**Nuovo elemento**, poi compila:
+
+- **Titolo** e **Breve descrizione** (mostrata sulle schede e nei risultati di ricerca).
+- **Foto:** fino a 40 dalla libreria media, ciascuna con una descrizione. La prima è la copertina.
+- **Dettagli:** i campi del tipo di elenco.
+- **Descrizione:** testo, titoli, elenchi, link, foto e video.
+- **Prezzo:** un importo, oppure vuoto per *Prezzo su richiesta*. Scegli se è il totale, a persona,
+  al mese o al piede quadrato, e se mostrarlo come *Da …*. Le **Opzioni di prezzo** aggiungono scelte
+  come Doppia, Tripla e Quadrupla, oppure Adulto e Bambino.
+- **Date di partenza** (pacchetti) o **Edizioni** (corsi): una data di inizio e, per le edizioni, i
+  giorni e gli orari (ad esempio *Lun–Mer 18–20*). Oppure seleziona *Date su richiesta* quando ogni
+  cliente sceglie la propria.
+- **Posizione:** città, zona, paese e indirizzo.
+- **Sul sito web:** disponibilità (Disponibile, Ultimi posti, Prenotato, Venduto, Chiuso), in evidenza,
+  categoria e indirizzo dell'elemento.
+- **Motori di ricerca:** il titolo, la descrizione e l'immagine di condivisione usati da Google e dai
+  social media.
+
+Le modifiche restano in **bozza** finché non scegli **Pubblica**. Da quel momento le nuove modifiche
+appaiono come *Online, modificato* finché non scegli **Pubblica modifiche**. Da **Altro**: **Annulla
+pubblicazione**, **Archivia**, **Crea una copia** o **Elimina**.
+
+### Scrivere con l'IA
+
+**Scrivi con l’IA** (sotto la breve descrizione) scrive la breve descrizione, la descrizione e i testi
+per i motori di ricerca a partire da dettagli, prezzi, date e posizione dell'elemento, nella lingua
+del sito web. Se vuoi, aggiungi cosa mettere in risalto (ad esempio *vicino al parco, famiglie*). I
+testi riempiono l'editor: controllali, poi salva. I testi di ricerca che hai già scritto vengono
+mantenuti.
+
+Usa il servizio IA dell'attività, impostato nella pagina **Assistente IA** (vedi
+[Assistente IA](/it/guide/ai-assistant/)).
+
+## Sui tuoi siti web
+
+- **Pagina dell'elenco** (`/<list>`): schede con foto, prezzo e caratteristiche principali, filtri
+  (categoria, città, prezzo, vendita o affitto, mese di partenza, disponibilità), ordinamento (più
+  recenti, prezzo crescente, prezzo decrescente) e paginazione. Funziona anche senza JavaScript.
+- **Pagina dell'elemento** (`/<list>/<item>`): foto con visualizzazione a schermo intero,
+  caratteristiche, prezzi e opzioni, date, programma giorno per giorno o syllabus, cosa è incluso, la
+  posizione, la descrizione, elementi simili e il modulo di richiesta o di prenotazione.
+- La sezione **Annunci** del sito web mostra gli elementi di un elenco in qualsiasi pagina: scegli
+  l'elenco, una categoria, solo in evidenza, quanti e il layout, con un pulsante *Vedi tutti*. Vedi
+  [Siti web](/it/guide/websites/).
+- Gli elementi sono nella `sitemap.xml` e nel `llms.txt` del sito, con dati schema.org per i motori
+  di ricerca.
+
+Compaiono solo gli elementi pubblicati. Se i siti web sono disattivati per l'attività, spariscono anche
+le pagine degli elenchi.
+
+## Richieste di informazioni
+
+Ogni pagina di elemento ha **Richiedi informazioni**: nome, email o telefono, un messaggio e, per
+pacchetti e corsi, l'opzione, la data e il numero di persone. È protetta dallo spam come i tuoi moduli.
+
+Una richiesta trova o aggiunge il **contatto** (origine *Richiesta su un annuncio*, con l'annuncio
+pubblicitario o il link da cui proviene), apre un'**opportunità** nella pipeline dell'elenco al prezzo
+dell'elemento, la aggiunge alla cronologia del contatto e avvisa le persone scelte nelle Impostazioni.
+Rispondi dalla conversazione del contatto.
+
+## Richieste di prenotazione (pacchetti di viaggio)
+
+Attiva **Impostazioni → Richieste di prenotazione**. Le pagine dei pacchetti ricevono allora una scheda
+**Prenota ora**: il visitatore sceglie la data del viaggio e quanti viaggiatori per ogni opzione di
+prezzo, e vede una stima. **Non viene incassato denaro.**
+
+1. La richiesta compare in **Richieste** come *Richiesta*, con un contatto e un'opportunità al valore
+   stimato.
+2. Il tuo team organizza il viaggio (hotel, trasporti, visti).
+3. **Conferma:** imposta il totale finale e l'acconto (precompilato dalle Impostazioni: una quota del
+   totale o un importo per viaggiatore), e una data di scadenza per il pagamento. Il cliente riceve una
+   vera **fattura** per l'acconto via email o WhatsApp, con promemoria. La richiesta è ora *In attesa
+   di acconto*.
+4. Quando l'acconto è pagato, online o segnato come pagato, la richiesta è **Confermata** e
+   l'opportunità passa alla fase scelta nelle Impostazioni. **Fattura il saldo** chiede il resto.
+
+**Rifiuta** (il viaggio non può essere organizzato) o **Annulla prenotazione** annulla le fatture non
+pagate e segna l'opportunità come persa. Il denaro già pagato va rimborsato manualmente.
+
+Il pagamento online si configura in **Impostazioni → Pagamenti** (vedi
+[Pagamenti online](/it/setup/payments/)). Senza di esso, la fattura mostra le tue istruzioni per
+bonifico o contanti e la segni tu come pagata.
+
+## Richieste di iscrizione (corsi)
+
+Gli stessi passaggi delle richieste di prenotazione: **Impostazioni → Richieste di iscrizione** dà alle
+pagine dei corsi una scheda **Iscriviti** dove il visitatore sceglie un'edizione o una data di inizio e
+il numero di studenti. Tu confermi con la quota (o un acconto per studente), e la fattura pagata
+conferma il posto.
+
+## Sopralluoghi (immobili e progetti)
+
+In **Impostazioni → Sopralluoghi**, scegli un **Calendario per i sopralluoghi**. Ogni pagina di
+elemento riceve allora **Prenota una visita**, che apre la pagina di prenotazione di quel calendario
+con il nome dell'elemento.
+
+Un sopralluogo prenotato aggiunge il contatto e un'opportunità, e compare in **Richieste** come
+*Sopralluogo*. Segue il suo appuntamento: se l'appuntamento viene annullato, lo è anche la richiesta; se
+viene spostato, si sposta anche la data della richiesta. Se il calendario chiede un pagamento alla
+prenotazione, il sopralluogo è confermato una volta pagato.
+
+## Servizi
+
+Un servizio può indicare un **Calendario di prenotazione**. La sua pagina ha allora **Prenota un
+appuntamento**, che apre la pagina di prenotazione di quel calendario. Senza calendario, i visitatori
+inviano una richiesta di informazioni.
+
+## Modelli di sito web
+
+Il modello **Immobiliare o costruttori** aggiunge un elenco **Immobili** con 3 immobili di esempio, e
+il modello **Viaggi e tour** un elenco **Tour** con 2 pacchetti di esempio (richieste di prenotazione
+attive). Il modello **Salone o spa** aggiunge **Trattamenti** (3 servizi), **Palestra o fitness**
+**Lezioni** (3 servizi) e **Scuola, accademia o ripetizioni** **Corsi** (2 corsi, richieste di
+iscrizione attive). Gli esempi sono **bozze** senza prezzi: modificali, aggiungi le tue foto e i tuoi
+prezzi, e pubblica. La pagina Home mostra l'elenco. Se l'attività ha già un elenco di quel tipo, il
+modello usa quello.
+
+## Automazione
+
+I **Workflow** possono partire con *Richiesta su un annuncio*, *Prenotazione richiesta*, *Prenotazione
+confermata*, *Richiesta di prenotazione rifiutata*, *Prenotazione annullata* e *Sopralluogo prenotato*,
+per un elenco o per tutti. I messaggi possono usare `{{listing.title}}`, `{{listing.link}}`,
+`{{listing.price}}`, `{{request.date}}`, `{{request.return_date}}`, `{{request.people}}`,
+`{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` e `{{request.reason}}`. Vedi
+[Workflow](/it/guide/workflows/).
+
+I webhook in uscita inviano `listing.published`, `listing.enquiry`, `listing.booking_requested`,
+`listing.booking_confirmed`, `listing.booking_declined`, `listing.booking_cancelled` e
+`listing.visit_booked` (vedi [Webhook in uscita](/it/developers/webhooks/)).
+
+Gli **Snapshot** copiano ogni elenco con le sue impostazioni e categorie, ma non i suoi elementi (vedi
+[Snapshot](/it/admin/snapshots/)). Spostare un sottoaccount su un'altra installazione copia tutto,
+elementi e richieste compresi.

@@ -1,0 +1,71 @@
+---
+title: Aggiornamenti
+description: Come funzionano gli aggiornamenti di BrandLoop CRM — dalla dashboard o dal server, con un backup prima e ripristino automatico.
+sidebar:
+  order: 8
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Gli aggiornamenti arrivano dal server delle licenze e richiedono una licenza attiva. Ogni versione è
+firmata e verificata prima di essere installata.
+
+## Dalla dashboard
+
+**Impostazioni → Aggiornamenti** (titolare dell'agenzia) mostra la versione installata e le versioni
+più recenti, contrassegnate come *Correzioni* o *Funzionalità*. **Aggiorna a x.y.z** chiede al server
+di installarla; il timer di aggiornamento del server la avvia entro un minuto. L'app resta ferma per
+uno o due minuti e la pagina torna da sola.
+
+Le versioni non incluse nella tua licenza sono contrassegnate con *Richiede il rinnovo della
+licenza*.
+
+Se la pagina dice che il timer di aggiornamento non è in esecuzione, esegui sul server:
+
+```bash
+sudo systemctl enable --now brandloop-updater.timer
+```
+
+Senza systemd, aggiungi una riga cron che esegua `brandloop update --pending` ogni minuto.
+
+## Dal server
+
+```bash
+sudo brandloop update --check      # newer releases, and which ones your license includes
+sudo brandloop update              # install the newest included release (asks first; --yes to skip)
+sudo brandloop update --to 1.4.2   # install a given release
+```
+
+## Cosa fa un aggiornamento
+
+<Steps>
+
+1. **Controllo:** almeno 3 GB di disco libero e un'app in buono stato.
+2. **Download** della versione e verifica della dimensione e del checksum.
+3. **Arresto** dell'app e creazione di un backup (conservato 30 giorni).
+4. **Installazione** della nuova versione; vengono applicate le modifiche al database, poi un
+   controllo di salute.
+5. **In caso di errore, ritorno automatico:** la vecchia versione, e il database e i file dal
+   backup, poi un avvio e un controllo di salute.
+
+</Steps>
+
+Ogni aggiornamento (dalla dashboard, dalle correzioni notturne o dal server) è elencato in
+**Cronologia** con il suo esito e la parte finale del suo log. I log completi sono in
+`/opt/brandloop/updates/`.
+
+## Correzioni notturne
+
+Disattivate per impostazione predefinita. Con **Installa automaticamente le correzioni di notte**
+attivo, una versione di sole correzioni della versione che usi (ad esempio 1.4.2 su 1.4.x) si installa
+verso le 03:00 UTC, con lo stesso backup e ripristino. Le nuove funzionalità si installano sempre a
+mano. Una correzione non riuscita una volta non viene ritentata da sola.
+
+## Cosa include la tua licenza
+
+- Ogni versione fino alla data "aggiornamenti fino al" della licenza (abbonamenti: finché pagati).
+- Dopo quella data, le correzioni di sicurezza (x.y.**z**) per la linea di versioni che usi, per 18
+  mesi dopo la prima release di quella linea.
+- Le nuove funzionalità (x.**y**) richiedono un rinnovo.
+
+Quando la licenza non è attiva, gli aggiornamenti si fermano e tutto il resto continua a funzionare.

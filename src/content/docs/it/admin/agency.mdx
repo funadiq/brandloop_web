@@ -1,0 +1,60 @@
+---
+title: Impostazioni e sicurezza dell'agenzia
+description: Nome dell'agenzia, tema predefinito, regole per i due fattori e codici di accesso via WhatsApp in BrandLoop CRM.
+sidebar:
+  order: 4
+---
+
+**Impostazioni → Agenzia** (titolare dell'agenzia).
+
+## Nome e tema
+
+- **Nome dell'agenzia.**
+- **Tema colori predefinito**, e se gli utenti possono **scegliere il proprio tema**. Quando non
+  possono, tutti ricevono il tema dell'agenzia.
+
+## Regole per i due fattori
+
+**Richiedi due fattori per i ruoli** imposta, per ogni ruolo:
+
+- **Obbligatorio:** le persone con quel ruolo devono configurare un secondo passaggio prima di
+  poter continuare.
+- **Solo metodi sicuri:** vale solo un'app di autenticazione o una passkey, non i codici via email o
+  WhatsApp.
+
+Il titolare dell'agenzia e gli amministratori dell'agenzia usano sempre metodi sicuri.
+
+Metodi che ogni utente può configurare in **Impostazioni → Sicurezza**:
+
+| Metodo | Note |
+| --- | --- |
+| App di autenticazione | Google Authenticator, Microsoft Authenticator, 1Password o simili. Sicuro |
+| Passkey | Face ID, Touch ID, Windows Hello o una chiave di sicurezza. Sicuro |
+| Codice via email | Un codice a 6 cifre via email |
+| Codice WhatsApp | Un codice a 6 cifre su WhatsApp, una volta che l'agenzia ha configurato i codici di accesso WhatsApp (sotto) |
+| Codici di backup | Ognuno funziona una volta; conservali offline |
+
+Gli utenti vedono anche le loro **sessioni attive** e possono disconnettere gli altri dispositivi. I
+nuovi accessi e le modifiche ai due fattori inviano sempre un avviso di sicurezza.
+
+## WhatsApp per codici di accesso e avvisi
+
+Facoltativo. Gli utenti possono poi verificare il loro numero WhatsApp, accedere con codici WhatsApp e
+ricevere avvisi su WhatsApp.
+
+1. Collega un numero WhatsApp in un sottoaccount (**Impostazioni → Canali**) e sincronizza i suoi
+   modelli.
+2. In WhatsApp Manager, crea e fai approvare due modelli:
+   - un modello **AUTHENTICATION** con una variabile per il codice e un pulsante per copiare il
+     codice;
+   - un modello **UTILITY** con una variabile che contiene il testo dell'avviso.
+3. In **Impostazioni → Agenzia → WhatsApp per codici di accesso e avvisi**, scegli il numero ed
+   entrambi i modelli, e invia a te stesso un avviso di prova.
+
+Meta addebita ogni messaggio sul tuo account WhatsApp Business, quindi gli avvisi WhatsApp sono
+disattivati per impostazione predefinita per ogni utente.
+
+## App Meta
+
+Facebook e Instagram (pianificatore social, commenti, messaggi diretti) usano un'unica app Meta per
+tutta l'agenzia, inserita qui dal titolare. Vedi [Facebook e Instagram](/it/setup/facebook-instagram/).

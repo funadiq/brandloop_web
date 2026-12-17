@@ -1,0 +1,195 @@
+---
+title: Annonces
+description: Présentez des biens, des projets, des forfaits de voyage, des formations et des prestations sur vos sites web BrandLoop CRM, et transformez les demandes, les demandes de réservation et les visites sur place en contacts et en opportunités.
+sidebar:
+  order: 11.7
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Annonces** dans la barre latérale est l’endroit où une entreprise conserve ce qu’elle vend ou loue :
+biens, programmes immobiliers, forfaits de voyage, formations, prestations ou toute autre chose. Chaque
+liste s’affiche sur tous les sites web de l’entreprise, avec une page par élément. Les visiteurs posent
+une question sur un élément, envoient une demande de réservation ou réservent une visite sur place, et
+chacune de ces actions devient un contact et une opportunité dans le CRM.
+
+Les annonces apparaissent lorsque les sites web sont activés pour l’entreprise. Chaque membre de
+l’équipe peut ajouter et modifier des éléments ; les administrateurs créent les listes et modifient
+leurs paramètres.
+
+<Aside>
+BrandLoop présente et vend. Il ne gère pas de stock, ne prend pas de commandes dans un panier et
+n’organise ni hôtels ni visas : c’est votre équipe qui s’en charge, et qui confirme elle-même chaque
+réservation.
+</Aside>
+
+## Créer une liste
+
+1. **Nouvelles annonces**, puis choisissez ce que vous allez proposer :
+
+   | Type | Pour | Ses propres champs |
+   | --- | --- | --- |
+   | **Biens** | Maisons, appartements, terrains et commerces | Vente ou location, type, surface (pi², m², marla, kanal, yd²), chambres, salles de bain, stationnement, étage, meublé, équipements, plans, rattachement à un projet |
+   | **Projets** | Programmes immobiliers et immeubles | Promoteur, statut (à venir, en construction, livré), livraison, types de logements, plan de paiement, équipements |
+   | **Forfaits de voyage** | Omra, Hajj, circuits et voyages | Destinations, jours et nuits, lieu de départ, programme jour par jour, hôtels, inclus et non inclus, transport, visa |
+   | **Formations** | Cours et formations | En présentiel ou en ligne, durée, niveau, langue, certificat, programme, sessions |
+   | **Prestations** | Soins et prestations | Durée en minutes et un calendrier de réservation |
+   | **Autre** | Tout le reste | Vos propres caractéristiques (libellé et valeur) |
+
+2. Donnez-lui un **nom** et une **adresse sur le site web** (par exemple `properties`). La liste
+   s’ouvre à `/properties` sur vos sites web, et chaque élément à `/properties/<item>`. L’adresse ne
+   peut pas être identique à celle d’une page d’un site web ou du blog.
+
+Les types adaptés à l’entreprise apparaissent en premier (pour un salon, Prestations ; pour une école,
+Formations), et les autres se trouvent sous **Autres types**. Une entreprise sans type les voit tous.
+Voir [Types d’entreprise](/fr/admin/business-types/).
+
+Une entreprise peut avoir jusqu’à 20 listes, avec jusqu’à 2 000 éléments chacune.
+
+Dans une liste, les onglets sont **Éléments**, **Demandes**, **Catégories** et **Paramètres**.
+
+- Les **Catégories** regroupent les éléments (par exemple *Omra* et *International*, ou
+  *Résidentiel* et *Commercial*). Les visiteurs filtrent par catégorie.
+- **Paramètres** (administrateurs) : la devise des nouveaux éléments, le **pipeline et l’étape** où
+  chaque demande devient une opportunité (ou *Pas d’opportunité, contact uniquement*), et les personnes
+  qui reçoivent une notification pour chaque demande.
+
+## Éléments
+
+**Nouvel élément**, puis renseignez :
+
+- **Titre** et **Brève description** (affichée sur les cartes et dans les résultats de recherche).
+- **Photos :** jusqu’à 40 depuis la médiathèque, chacune avec une description. La première sert de
+  couverture.
+- **Détails :** les champs du type de la liste.
+- **Description :** texte, titres, listes, liens, photos et vidéos.
+- **Prix :** un montant, ou vide pour *Prix sur demande*. Indiquez s’il s’agit du total, d’un prix par
+  personne, par mois ou par pi², et s’il faut l’afficher sous la forme *À partir de …*. Les **Options
+  de prix** ajoutent des choix comme Double, Triple et Quadruple, ou Adulte et Enfant.
+- **Dates de départ** (forfaits) ou **Sessions** (formations) : une date de début, et pour les
+  sessions les jours et horaires (par exemple *Lun–Mer 18 h–20 h*). Ou cochez *Dates sur demande*
+  lorsque chaque client choisit.
+- **Emplacement :** ville, quartier, pays et adresse.
+- **Sur le site web :** disponibilité (Disponible, Plus que quelques-uns, Réservé, Vendu, Fermé), mise
+  en vedette, catégorie et adresse de l’élément.
+- **Moteurs de recherche :** le titre, la description et l’image de partage utilisés par Google et
+  les réseaux sociaux.
+
+Les modifications restent en **brouillon** jusqu’à ce que vous cliquiez sur **Publier**. Ensuite, les
+nouvelles modifications apparaissent comme *En ligne, modifié* jusqu’à ce que vous choisissiez
+**Publier les modifications**. Depuis **Plus** : **Dépublier**, **Archiver**, **Dupliquer** ou
+**Supprimer**.
+
+### Rédiger avec l’IA
+
+**Rédiger avec l’IA** (sous la brève description) rédige la brève description, la description et les
+textes pour les moteurs de recherche à partir des détails, des prix, des dates et de l’emplacement de
+l’élément, dans la langue du site web. Ajoutez si vous le souhaitez les points à mettre en avant (par
+exemple *près du parc, familles*). Les textes remplissent l’éditeur : vérifiez-les, puis enregistrez.
+Les textes pour les moteurs de recherche que vous avez déjà rédigés sont conservés.
+
+Il utilise le propre service d’IA de l’entreprise, défini sur la page **Assistant IA** (voir
+[Assistant IA](/fr/guide/ai-assistant/)).
+
+## Sur vos sites web
+
+- **Page de liste** (`/<list>`) : des cartes avec photo, prix et principales caractéristiques, des
+  filtres (catégorie, ville, prix, vente ou location, mois de départ, disponibilité), un tri (plus
+  récents, prix croissant, prix décroissant) et une pagination. Elle fonctionne aussi sans JavaScript.
+- **Page d’élément** (`/<list>/<item>`) : photos avec affichage plein écran, caractéristiques, prix et
+  options, dates, programme jour par jour ou contenu de la formation, ce qui est inclus,
+  l’emplacement, la description, des éléments similaires, et le formulaire de demande ou de
+  réservation.
+- La section de site web **Annonces** affiche les éléments d’une liste sur n’importe quelle page :
+  choisissez la liste, une catégorie, uniquement les éléments en vedette, leur nombre et la
+  disposition, avec un bouton *Tout voir*. Voir [Sites web](/fr/guide/websites/).
+- Les éléments figurent dans le `sitemap.xml` et le `llms.txt` du site web, avec des données
+  schema.org pour les moteurs de recherche.
+
+Seuls les éléments publiés s’affichent. Si les sites web sont désactivés pour l’entreprise, les pages
+de liste disparaissent aussi.
+
+## Demandes
+
+Chaque page d’élément propose **Demander des informations** : nom, e-mail ou téléphone, un message,
+et pour les forfaits et les formations l’option, la date et le nombre de personnes. Elle est protégée
+contre le spam comme vos formulaires.
+
+Une demande retrouve ou ajoute le **contact** (source *Demande sur une annonce*, avec la publicité ou
+le lien d’origine), ouvre une **opportunité** dans le pipeline de la liste au prix de l’élément,
+l’ajoute à l’historique du contact et prévient les personnes choisies dans les Paramètres. Répondez
+depuis la conversation du contact.
+
+## Demandes de réservation (forfaits de voyage)
+
+Activez **Paramètres → Demandes de réservation**. Les pages des forfaits reçoivent alors un onglet
+**Réserver** : le visiteur choisit la date du voyage et le nombre de voyageurs pour chaque option de
+prix, et voit une estimation. **Aucun argent n’est encaissé.**
+
+1. La demande apparaît sous **Demandes** avec le statut *Demandée*, avec un contact et une opportunité
+   au montant estimé.
+2. Votre équipe organise le voyage (hôtels, transport, visas).
+3. **Confirmer :** fixez le total définitif et l’acompte (prérempli depuis les Paramètres : une part du
+   total, ou un montant par voyageur), ainsi qu’une date limite de paiement. Le client reçoit une
+   véritable **facture** pour l’acompte par e-mail ou WhatsApp, avec des relances. La demande est
+   désormais *En attente d’acompte*.
+4. Lorsque l’acompte est payé, en ligne ou marqué comme payé, la demande est **Confirmée** et
+   l’opportunité passe à l’étape choisie dans les Paramètres. **Facturer le solde** demande le reste.
+
+**Refuser** (le voyage ne peut pas être organisé) ou **Annuler la réservation** annule les factures
+impayées et marque l’opportunité comme perdue. L’argent déjà payé est remboursé manuellement.
+
+Le paiement en ligne se configure dans **Paramètres → Paiements** (voir
+[Paiements en ligne](/fr/setup/payments/)). Sans lui, la facture affiche vos instructions de virement
+ou de paiement en espèces et vous la marquez comme payée.
+
+## Demandes d’inscription (formations)
+
+Les mêmes étapes que pour les demandes de réservation : **Paramètres → Demandes d’inscription** donne
+aux pages des formations un onglet **S’inscrire** où le visiteur choisit une session ou une date de
+début et le nombre d’élèves. Vous confirmez avec les frais (ou un acompte par élève), et la facture
+payée confirme la place.
+
+## Visites sur place (biens et projets)
+
+Dans **Paramètres → Visites sur place**, choisissez un **Calendrier des visites**. Chaque page
+d’élément propose alors **Réserver une visite**, qui ouvre la page de réservation de ce calendrier
+avec le nom de l’élément.
+
+Une visite réservée ajoute le contact et une opportunité, et apparaît sous **Demandes** comme *Visite
+sur place*. Elle suit son rendez-vous : si le rendez-vous est annulé, la demande l’est aussi ; s’il est
+déplacé, la date de la demande change également. Si le calendrier demande un paiement lors de la
+réservation, la visite est confirmée une fois payée.
+
+## Prestations
+
+Une prestation peut indiquer un **Calendrier de réservation**. Sa page propose alors **Prendre
+rendez-vous**, qui ouvre la page de réservation de ce calendrier. Sans calendrier, les visiteurs
+envoient une demande.
+
+## Modèles de sites web
+
+Le modèle **Immobilier ou promoteurs** ajoute une liste **Biens** avec 3 biens d’exemple, et le modèle
+**Voyages et circuits** une liste **Circuits** avec 2 forfaits d’exemple (demandes de réservation
+activées). Le modèle **Salon ou spa** ajoute **Soins** (3 prestations), **Salle de sport ou fitness**
+ajoute **Cours** (3 prestations) et **École, académie ou soutien scolaire** ajoute **Formations**
+(2 formations, demandes d’inscription activées). Les exemples sont des **brouillons** sans prix :
+modifiez-les, ajoutez vos photos et vos prix, et publiez. La page d’accueil affiche la liste. Si
+l’entreprise possède déjà une liste de ce type, le modèle l’utilise.
+
+## Automatisation
+
+Les **Workflows** peuvent démarrer sur *Demande sur une annonce*, *Réservation demandée*,
+*Réservation confirmée*, *Demande de réservation refusée*, *Réservation annulée* et *Visite sur place
+réservée*, pour une liste ou pour toutes. Les messages peuvent utiliser `{{listing.title}}`,
+`{{listing.link}}`, `{{listing.price}}`, `{{request.date}}`, `{{request.return_date}}`,
+`{{request.people}}`, `{{request.total}}`, `{{request.advance}}`, `{{request.pay_link}}` et
+`{{request.reason}}`. Voir [Workflows](/fr/guide/workflows/).
+
+Les webhooks sortants envoient `listing.published`, `listing.enquiry`, `listing.booking_requested`,
+`listing.booking_confirmed`, `listing.booking_declined`, `listing.booking_cancelled` et
+`listing.visit_booked` (voir [Webhooks sortants](/fr/developers/webhooks/)).
+
+Les **Snapshots** copient chaque liste avec ses paramètres et ses catégories, mais pas ses éléments
+(voir [Snapshots](/fr/admin/snapshots/)). Déplacer un compte client vers une autre installation copie
+tout, éléments et demandes compris.

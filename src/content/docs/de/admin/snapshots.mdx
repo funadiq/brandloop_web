@@ -1,0 +1,55 @@
+---
+title: Snapshots
+description: Bewahren Sie die Einrichtung eines Unterkontos in BrandLoop CRM als Vorlage auf und richten Sie damit einen neuen Kunden in Minuten ein.
+sidebar:
+  order: 3.3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Ein **Snapshot** ist die Einrichtung eines Unterkontos, als Vorlage aufbewahrt, um einen neuen Kunden in
+Minuten einzurichten. Snapshots finden Sie unter **Einstellungen → Snapshots** (Agentur-Admins).
+
+## Was kopiert wird
+
+| Kopiert | Nie kopiert |
+| --- | --- |
+| Pipelines und Stufen, Workflows, Formulare, Kalender, benutzerdefinierte Felder, Tags, Websites, Listen (Einstellungen und Kategorien jeder Liste, nicht ihre Elemente), die Anweisungen und Regeln des KI-Agenten und (falls angehakt) die KI-Wissensdatenbank | Kontakte, Unterhaltungen, Deals, Termine, Kanäle, Schlüssel und Personen |
+
+## Einen Snapshot erstellen
+
+**Neuer Snapshot**, dann wählen Sie das zu kopierende Unterkonto. Meist ist das ein leeres
+„Vorlagen“-Unterkonto, das eigens dafür angelegt wurde.
+
+## Einen Snapshot verwenden
+
+- **Beim Hinzufügen eines Unterkontos:** Wählen Sie den Snapshot unter **Starten mit**. Das neue
+  Unterkonto hat dann keine Standard-Pipeline „Vertrieb“. Ein Snapshot merkt sich die
+  Unternehmensart, aus der er erstellt wurde, und Snapshots der Art des neuen Unternehmens stehen oben
+  (siehe [Unternehmensarten](/de/admin/business-types/)). **Umbenennen** kann die Art eines Snapshots
+  ändern.
+- **Bei einem bestehenden Unterkonto:** **In ein Unterkonto übernehmen**. Elemente mit gleichem Namen
+  werden übersprungen und nichts Vorhandenes wird geändert, sodass ein zweimal übernommener Snapshot
+  nichts hinzufügt.
+
+Verknüpfungen folgen den Kopien: Formular, Kalender, Pipeline und Stufe eines Workflows verweisen auf
+die neuen Kopien, und Formulare und Kalender erhalten neue öffentliche Links.
+
+## Manuell abschließen
+
+Kanäle, Personen, Social-Media-Konten und der KI-Anbieter werden geleert und unter **Manuell
+abzuschließen** aufgelistet. Workflows kommen als **Entwürfe** und der KI-Agent kommt **ausgeschaltet**,
+sodass nichts läuft, bis Sie es geprüft haben.
+
+## Einen Snapshot in eine andere Installation übertragen
+
+**Datei herunterladen** liefert eine Datei `*.brandloop-snapshot.json`, die **Datei importieren** in
+einer anderen BrandLoop-Installation liest.
+
+<Aside>
+  Eine Snapshot-Datei ist höchstens 5 MB groß. Eine Datei aus einer neueren BrandLoop-Version wird
+  abgelehnt: Aktualisieren Sie zuerst die Zielinstallation.
+</Aside>
+
+Um ein ganzes Unterkonto mit seinen Daten zu übertragen, siehe
+[Ein Unterkonto verschieben](/de/admin/moving-sub-accounts/).

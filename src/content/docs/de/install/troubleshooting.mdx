@@ -1,0 +1,52 @@
+---
+title: Fehlerbehebung
+description: Lösungen für häufige Installationsprobleme mit BrandLoop CRM — Ports, DNS, Zertifikate, E-Mail und Speicherplatz.
+sidebar:
+  order: 6
+---
+
+Beginnen Sie mit:
+
+```bash
+sudo brandloop doctor
+sudo brandloop status
+sudo brandloop logs api
+```
+
+`doctor` listet jedes gefundene Problem mit der Lösung auf. Die folgenden Fälle sind die häufigsten.
+
+## Das Installationsprogramm bricht ab
+
+| Meldung | Lösung |
+| --- | --- |
+| *Docker is not installed* / *not running* | Installieren Sie Docker Engine oder starten Sie es: `systemctl start docker` |
+| *Docker Compose v2 is missing* | Installieren Sie das Paket `docker-compose-plugin` |
+| *At least 2 CPUs / 4 GB of memory / 20 GB of free disk is needed* | Verwenden Sie einen größeren Server. `--skip-checks` installiert trotzdem, aber die App kann langsam sein oder stoppen |
+| *Port 80 (or 443) is in use* | Ein anderes Programm (oft ein Webserver wie Apache oder Nginx) belegt den Port. Verwenden Sie einen frischen VPS oder stoppen Sie dieses Programm. Wenn Sie es behalten müssen, siehe [Fortgeschritten: hinter einem anderen Webserver](/de/install/behind-proxy/) |
+| *Run it as root* | Verwenden Sie `sudo` |
+
+## Die Domain zeigt einen Fehler oder kein Zertifikat
+
+- Der DNS-**A-Eintrag** der Domain muss auf den Server zeigen. Prüfen Sie das auf dem Server mit
+  `getent hosts crm.example.com`. Neue Einträge können eine Weile brauchen, bis sie sich verbreiten.
+- Die Ports 80 und 443 müssen in der Firewall des Servers und des Anbieters offen sein: Das
+  Zertifikat wird über sie ausgestellt.
+- `brandloop logs caddy` zeigt Zertifikatsfehler.
+
+## Keine E-Mails zum Zurücksetzen des Passworts oder Einladungen
+
+- `SMTP_*` in `/opt/brandloop/.env` muss ausgefüllt sein, danach `brandloop restart`.
+- Der Absender muss auf der eigenen Domain des Mailservers liegen (SPF). `doctor` warnt, wenn das
+  nicht der Fall ist.
+
+## Die App ist langsam oder stoppt
+
+- `brandloop status` zeigt den Speicherplatz. Bei weniger als 15 % frei räumen Sie auf, zum
+  Beispiel mit `docker image prune`.
+- Prüfen Sie den Arbeitsspeicher: 4 GB sind das Minimum. Geben Sie BrandLoop auf einem geteilten
+  Server mit `--memory` einen festen Anteil.
+
+## Immer noch nicht gelöst
+
+Senden Sie die Ausgabe von `sudo brandloop doctor` und `sudo brandloop logs api` an den
+[Support](/de/contact/). Senden Sie nicht `.env` oder die Ausgabe von `show-keys`.

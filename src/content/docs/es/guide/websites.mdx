@@ -1,0 +1,140 @@
+---
+title: Sitios web y páginas de aterrizaje
+description: Crea un sitio web de negocio, páginas de aterrizaje y un blog en BrandLoop CRM a partir de secciones y plantillas listas, con comprobaciones SEO, marcado schema y tu propio dominio.
+sidebar:
+  order: 11.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Sitios web** en la barra lateral (administradores de la subcuenta) crea un sitio web pequeño o una
+página de aterrizaje a partir de secciones listas. Las páginas se generan en el servidor, así que
+cargan rápido y los buscadores las leen bien. La agencia puede desactivar los sitios web para un
+negocio en su plan (consulta [Facturación](/es/admin/billing/)).
+
+## Crear un sitio web
+
+1. **Sitios web → Nuevo sitio web** y dale un nombre.
+2. En **Empezar desde**, elige **En blanco** o una plantilla: **Clínica o dentista**, **Inmobiliaria o
+   constructora**, **Viajes y tours**, **Agencia o servicios**, **Salón o spa**, **Gimnasio o fitness**
+   o **Escuela, academia o tutorías**.
+3. Una plantilla añade las páginas Inicio, Sobre nosotros, Servicios (o Clases, Cursos) y Contacto,
+   una página de aterrizaje, y su aspecto, menú y pie de página. La de salón añade una página Galería,
+   la de gimnasio una página Membresía con precios y la de educación una página Admisiones. El texto
+   es un ejemplo para cambiar; no hay fotos, añade las tuyas. El primer formulario y el primer
+   calendario de reservas del negocio se enlazan donde encajan. Inmobiliaria, viajes, salón, gimnasio
+   y educación también añaden una lista de ejemplos (borradores) con una sección en Inicio que la
+   muestra (consulta [Anuncios](/es/guide/listings/)).
+
+Un negocio nuevo que empieza con una configuración lista recibe automáticamente el sitio web de su
+tipo (consulta [Tipos de negocio](/es/admin/business-types/)). El propio negocio de la agencia también
+tiene la plantilla **Vende tu CRM** y **Sitios de demo** (consulta
+[El sitio web de tu agencia](/es/admin/agency-website/)).
+
+Cada página empieza como **borrador**. Nada es público hasta que lo publicas.
+
+Un negocio puede tener hasta 10 sitios web, 50 páginas por sitio web y 40 secciones por página.
+
+## El editor de páginas
+
+- **Izquierda:** las secciones de la página. Súbelas o bájalas, cópialas o elimínalas (con
+  **Deshacer**).
+- **Centro:** una vista previa en vivo como ordenador, tableta o teléfono. Haz clic en una sección
+  para seleccionarla.
+- **Derecha:** la configuración de la sección seleccionada.
+
+Los cambios se guardan solos un segundo después de que dejas de escribir, siempre que todos los
+campos sean válidos. Los campos con algún problema se ponen en rojo.
+
+### Secciones
+
+Portada, Servicios / características, Sobre nosotros, Cifras, Testimonios, Precios, Preguntas
+frecuentes, Galería, Equipo, Logotipos, Vídeo, Llamada a la acción, Formulario, Reserva, Contacto,
+Texto, Últimas entradas y HTML personalizado. La mayoría tiene dos o tres diseños. Cada sección tiene
+además un fondo (predeterminado, claro, de marca, oscuro o una imagen), espaciado, un nombre de ancla
+para los enlaces del menú, y se puede ocultar en teléfonos o en ordenadores.
+
+- **Formulario** y **Reserva** muestran los propios formularios y calendarios de reservas del
+  negocio. Reserva puede abrir la página de reservas o mostrarla **en la página**.
+- **Precios** usa precios **escritos aquí** o, en el propio negocio de la agencia, los **planes de la
+  agencia** marcados como "Mostrar en el sitio web" en Facturación, con precios actualizados.
+- **Vídeo** admite enlaces de YouTube (sin cookies) o Vimeo.
+- **HTML personalizado** se ejecuta en un marco cerrado: sus scripts no pueden acceder a la página ni a
+  las cookies del visitante.
+- Las imágenes vienen de la biblioteca de medios, de una subida o de una dirección `https://`.
+
+### Escribir con IA
+
+Cada sección (excepto HTML personalizado) tiene **Escribir con IA**. Describe el negocio en una o dos
+líneas y la IA escribe un texto nuevo para esa sección, en el idioma del sitio web. El diseño, las
+imágenes, los iconos y los enlaces se quedan como están, y **Deshacer** recupera el texto anterior.
+Usa el servicio de IA de la subcuenta (consulta [Claves de IA](/es/setup/ai/)).
+
+## Publicación y versiones
+
+- **Publicar** pone el borrador en línea. Los cambios posteriores se quedan en el borrador hasta que
+  pulsas **Publicar cambios**.
+- **Retirar del sitio** quita la página del sitio web.
+- **Versiones** guarda las últimas 20 publicaciones; cualquiera de ellas se puede devolver al
+  borrador.
+- **Configuración de la página:** título, dirección (`about`, `services/dental`; vacío es la página de
+  inicio), diseño (con el menú y el pie de página del sitio web, o **en blanco** para una página de
+  aterrizaje) y la configuración de búsqueda.
+
+## Configuración del sitio web
+
+Nombre, dirección e idioma (cualquiera de los siete; el urdu y el árabe se leen de derecha a izquierda); el aspecto (color de marca
+o uno propio, fuente, esquinas, botones); la barra de menú (logotipo, título, enlaces, un botón, fija o
+no); el pie de página (texto, enlaces, perfiles sociales); valores predeterminados de búsqueda y
+compartir, y favicon; un botón de WhatsApp; y tu ID de Google Analytics 4 y el Meta Pixel.
+
+**Negocio** rellena los datos del negocio que muestran los buscadores: tipo (dentista, clínica,
+inmobiliaria, agencia de viajes y más), nombre, teléfono, correo, dirección, horario y rango de
+precios.
+
+## Dónde se muestra el sitio web
+
+- Sin dominio propio, un sitio web se abre en `/p/<website>/` en el dominio de la agencia o del
+  negocio.
+- Para usar tu propio dominio, añádelo en **Configuración → Dominios** y pon el sitio web en
+  **Muestra** (consulta [Dominios personalizados](/es/admin/domains/)).
+
+## Buscadores y búsqueda con IA
+
+- **SEO** en la barra de herramientas del editor da a la página una puntuación sobre 100, una vista
+  previa de cómo se ve en Google y qué corregir: longitud del título y la descripción, un único título
+  principal, suficientes palabras, descripciones de las imágenes, una imagen para compartir, enlaces
+  rotos, el mismo título que otra página y los datos del negocio en la página de inicio.
+- Cada página publicada incluye datos de schema.org (sitio web, negocio, ruta de navegación y
+  preguntas frecuentes) para los buscadores.
+- Cada sitio web tiene `sitemap.xml`, `robots.txt` y `llms.txt`, una breve guía del sitio para los
+  asistentes de IA (se puede desactivar en búsqueda y compartir).
+- Una página se puede ocultar a los buscadores (**noindex**).
+
+## Blog
+
+La pestaña **Blog** de un sitio web activa el blog y lista sus entradas.
+
+- **Nueva entrada**, o **Escribir con IA**: indica un tema y algunos puntos, y la IA escribe un
+  borrador completo.
+- El editor de entradas tiene títulos, negrita y cursiva, enlaces, listas, citas, imágenes de la
+  biblioteca de medios (con descripción) y vídeos de YouTube. El panel lateral define la dirección,
+  el resumen, la imagen de portada, la categoría, el autor y la configuración de búsqueda.
+- **Publicar** ahora, **programar** para más tarde o **despublicar**. Los cambios en una entrada
+  publicada se ponen en línea cuando vuelves a publicar.
+- Las categorías agrupan las entradas. Al eliminar una categoría, sus entradas se conservan.
+- El sitio web obtiene `/blog`, una página por categoría, una página por entrada con entradas
+  relacionadas y un feed RSS (`/rss.xml`). Se añade un enlace **Blog** al menú.
+- La sección **Últimas entradas** muestra las entradas más recientes (todas o de una categoría) en
+  cualquier página.
+
+## Visitas
+
+La pestaña **Páginas** muestra las visitas de los últimos 30 días, en total y por página publicada.
+Las visitas se cuentan sin cookies y sin guardar nada sobre el visitante.
+
+<Aside>
+  Los snapshots incluyen los sitios web (sus páginas llegan como borradores), y al mover una subcuenta
+  a otro servidor sus sitios web se van con ella. Las entradas del blog son contenido, así que los
+  snapshots las dejan fuera.
+</Aside>

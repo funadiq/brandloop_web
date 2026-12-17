@@ -1,0 +1,82 @@
+---
+title: Types d'entreprise et configurations prêtes
+description: Démarrez chaque nouvelle entreprise dans BrandLoop CRM à partir de son type (clinique, immobilier, voyage, salon, salle de sport, école et plus) avec un pipeline, un formulaire, un calendrier, une liste et un site web prêts.
+sidebar:
+  order: 3.1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Chaque compte client peut indiquer son type d'entreprise. Le type détermine la **configuration prête**
+avec laquelle démarre une nouvelle entreprise, et les types de [listes](/fr/guide/listings/) qui lui
+sont proposés en premier.
+
+## Les types
+
+| Type | Pipeline | Calendrier de réservation | Liste | Site web |
+| --- | --- | --- | --- | --- |
+| **Clinique** | Patients : Nouvelle demande → Rendez-vous réservé → Venu → Plan de traitement → Gagné / Perdu | Consultation | Soins | Clinique |
+| **Dentiste** | Patients : Nouvelle demande → Consultation réservée → Plan de traitement → En traitement → Gagné / Perdu | Contrôle dentaire | Soins | Clinique |
+| **Immobilier** | Acheteurs et locataires : Nouveau prospect → Contacté → Visite sur place → Négociation → Réservé / Perdu | Visite sur place | Biens (3 exemples, visites sur place activées) | Immobilier |
+| **Voyages et circuits** | Réservations : Demande → Appel réservé → Devis envoyé → Acompte payé → Voyagé / Perdu | Appel de préparation du voyage | Circuits (2 exemples, demandes de réservation activées) | Voyage |
+| **Agence / services** | Opportunités : Nouveau prospect → Appel réservé → Proposition envoyée → Gagné / Perdu | Appel de découverte | Services | Agence |
+| **Salon / spa** | Clients : Nouvelle demande → Rendez-vous réservé → Venu → Habitué / Perdu | Rendez-vous (45 min) | Soins (3 exemples, réservés sur le calendrier) | Salon |
+| **Salle de sport / fitness** | Membres : Nouveau prospect → Essai réservé → Essai effectué → Membre / Perdu | Cours d'essai gratuit (60 min) | Cours (3 exemples) | Salle de sport |
+| **Éducation / soutien** | Élèves : Demande → Entretien d'orientation réservé → Orienté → Inscrit / Perdu | Entretien d'orientation (30 min) | Formations (2 exemples, demandes d'inscription activées) | Éducation |
+| **Autre chose** | Le pipeline « Sales » par défaut | Aucun | Tout type | Aucun |
+
+**Autre chose** reprend votre propre mot pour l'entreprise (par exemple « Restaurant »). Ce n'est
+qu'une étiquette : l'entreprise démarre vide, comme avant, et tous les types de liste lui sont
+proposés.
+
+## Ce qu'ajoute une configuration prête
+
+Dans la langue de l'entreprise (l’une des sept) :
+
+- le pipeline ci-dessus, quelques **champs personnalisés** (par exemple budget et ville pour
+  l'immobilier, objectif et abonnement pour une salle de sport, formation et téléphone du tuteur pour
+  une école) et des **Tags** ;
+- un **formulaire de demande** avec nom, e-mail, téléphone, une question propre au type et un message ;
+- un **Calendrier de réservation** (en semaine 9 h–17 h, samedi 10 h–14 h) que vous pouvez modifier ;
+- deux **Workflows** : un formulaire rempli crée une opportunité, envoie un message de bienvenue et
+  ajoute une tâche d'appel ; un rendez-vous réservé fait avancer l'opportunité ;
+- les **instructions de l'agent IA** pour son type, avec leurs propres limites : pas de conseil
+  médical, dermatologique ou diététique, pas de promesse d'admission ou de résultats ;
+- une **Liste** dont le pipeline et l'étape sont déjà choisis, et pour certains types des exemples en
+  **Brouillon** sans prix ;
+- un **Site web** issu du modèle du type, si l'agence a activé les sites web pour l'entreprise et
+  qu'elle n'en a pas encore (voir [Sites web](/fr/guide/websites/)).
+
+<Aside type="caution">
+  Rien ne s'exécute tout seul. Les workflows arrivent en **Brouillon**, l'agent IA arrive
+  **Désactivé**, et les messages n'ont pas encore de canal. Une boîte de dialogue liste ce qui reste
+  **À terminer manuellement** : choisissez un canal pour le calendrier et les workflows, choisissez un
+  fournisseur d'IA, puis activez-les.
+</Aside>
+
+## Ajouter une entreprise avec son type
+
+1. **Paramètres → Comptes clients → Ajouter**.
+2. Indiquez le nom, puis choisissez son **Type d'entreprise**.
+3. Sous **Partir de**, choisissez l'une des options :
+   - **Configuration prête pour …** (choisie pour vous quand vous sélectionnez un type) ;
+   - l'un de vos **Snapshots** (les snapshots du même type sont listés en premier) ;
+   - **Vide** (uniquement le pipeline « Sales »).
+4. **Créer**. Une boîte de dialogue montre ce qui a été ajouté et ce qui reste à terminer.
+
+Quand un snapshot est choisi, seul le snapshot est appliqué, pas la configuration prête.
+
+## Changer le type d'une entreprise
+
+Chaque ligne de compte client affiche son type. **Type d'entreprise** le modifie. Cochez **Ajouter
+aussi la configuration prête de ce type** pour ajouter également la configuration. Les éléments
+portant le même nom sont ignorés : l'ajouter deux fois ne change donc rien. Les entreprises créées
+avant l'existence des types n'ont pas de type, et rien ne change pour elles.
+
+## Snapshots et types
+
+Un nouveau [snapshot](/fr/admin/snapshots/) mémorise le type de l'entreprise dont il a été tiré, et
+**Renommer** peut le changer (ou le régler sur **Toute entreprise**). Quand vous ajoutez une entreprise
+de ce type, vos propres snapshots de ce type sont proposés en premier : une fois que vous avez amélioré
+une configuration pour, disons, les cabinets dentaires, utilisez votre snapshot au lieu de la
+configuration prête.

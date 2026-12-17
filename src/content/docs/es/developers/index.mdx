@@ -1,0 +1,32 @@
+---
+title: Resumen para desarrolladores
+description: Conecta tu propio código, n8n, Zapier o Make a BrandLoop CRM — claves de API, API REST, webhooks y elementos incrustados.
+sidebar:
+  label: Resumen
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Cada instalación de BrandLoop tiene las mismas herramientas para conectar otros sistemas:
+
+<CardGrid>
+  <LinkCard title="Claves de API" href="/es/developers/api-keys/" description="Claves con permisos limitados por subcuenta o para la agencia." />
+  <LinkCard title="API REST" href="/es/developers/rest-api/" description="JSON sobre HTTPS, con una referencia OpenAPI completa en tu instalación." />
+  <LinkCard title="Webhooks salientes" href="/es/developers/webhooks/" description="Eventos a tu URL, firmados con Standard Webhooks." />
+  <LinkCard title="Nodo de n8n" href="/es/developers/n8n/" description="Los nodos oficiales de BrandLoop para n8n." />
+  <LinkCard title="Iniciar un flujo de trabajo con un webhook" href="/es/developers/inbound-webhooks/" description="Una URL secreta a la que cualquier sistema puede hacer POST." />
+  <LinkCard title="Widget de chat y formularios incrustados" href="/es/developers/embeds/" description="Código para pegar en cualquier sitio web." />
+</CardGrid>
+
+## Dirección base
+
+Todas las direcciones de la API están en tu propia instalación:
+
+```
+https://your-crm.example.com/api/v1/
+```
+
+Tu instalación sirve la referencia completa y siempre actualizada de cada endpoint en
+**`https://your-crm.example.com/api/docs`** (Swagger UI), con el archivo OpenAPI en
+`/api/docs/openapi.json`. Esta documentación explica los conceptos; la referencia lista cada campo.

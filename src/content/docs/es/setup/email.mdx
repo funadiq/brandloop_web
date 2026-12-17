@@ -1,0 +1,58 @@
+---
+title: "Correo: IMAP, SMTP y SPF"
+description: Conecta buzones a la bandeja de entrada de BrandLoop y consigue que el correo del sistema y de las campañas llegue a la bandeja de entrada en lugar de al spam.
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop usa el correo en dos sitios:
+
+- **Correo del sistema** para restablecer contraseñas, invitaciones y avisos: una cuenta SMTP para
+  toda la instalación, configurada en el servidor. Consulta
+  [Después de instalar](/es/install/first-setup/#configurar-el-correo-del-sistema).
+- **Canales de correo**: buzones que cada subcuenta conecta en su bandeja de entrada, por IMAP (para
+  leer) y SMTP (para enviar). Las campañas de correo se envían desde ellos.
+
+## Conectar un buzón
+
+En la subcuenta: **Configuración → Canales → Conectar canal → Correo electrónico**.
+
+1. Elige el **proveedor**: Gmail, Outlook (Microsoft 365), Zoho u *Otro (servidor propio)*.
+2. Introduce la dirección, el servidor y el puerto **IMAP** (entrante) y el servidor y el puerto
+   **SMTP** (saliente). *Usar SSL/TLS desde el inicio* es para los puertos 993 y 465.
+3. Introduce la contraseña. Marca *SMTP usa el mismo usuario y contraseña* cuando sea así.
+
+BrandLoop revisa el buzón cada minuto (**Revisar ahora** lo hace al momento). El correo que ya estaba
+en el buzón no se importa; el correo nuevo aparece en la bandeja de entrada, y las respuestas se
+envían desde el buzón.
+
+| Proveedor | Qué hacer primero |
+| --- | --- |
+| **Gmail / Google Workspace** | Activa la verificación en dos pasos y crea una **contraseña de aplicación** en la cuenta de Google. La contraseña normal no funciona. IMAP `imap.gmail.com:993`, SMTP `smtp.gmail.com:465` |
+| **Outlook / Microsoft 365** | El administrador de Microsoft 365 debe permitir **IMAP** y **SMTP AUTH** para el buzón. Algunas cuentas solo permiten el inicio de sesión moderno y todavía no se pueden conectar de esta forma |
+| **Zoho Mail** | Activa el acceso IMAP en la configuración de Zoho Mail. Con la verificación en dos pasos, usa una contraseña específica de aplicación |
+| **Otro (tu proveedor)** | Tu proveedor indica la configuración en "IMAP/SMTP" o "configuración del cliente de correo". A menudo `mail.your-domain` con los puertos 993 y 465 |
+
+## SPF, DKIM y DMARC
+
+Los servidores receptores comprueban que el correo viene realmente de tu dominio. Sin estos
+registros, el correo acaba en spam o se rechaza.
+
+- **SPF:** un registro DNS TXT en tu dominio que indica quién puede enviar en su nombre, por ejemplo
+  `v=spf1 include:_spf.google.com ~all` para Google Workspace. Tu proveedor de correo te da el valor
+  exacto. Un dominio tiene **un solo** registro SPF; añade los nuevos remitentes a él en lugar de
+  crear un segundo.
+- **DKIM:** una clave de firma que tu proveedor de correo te da como registro DNS. Actívala en el
+  proveedor.
+- **DMARC:** un registro TXT en `_dmarc.your-domain`, por ejemplo `v=DMARC1; p=none; rua=mailto:you@your-domain`.
+
+Envía siempre desde una dirección del propio dominio del servidor de correo. Un remitente de otro
+dominio no pasa SPF; para el correo del sistema, `brandloop doctor` avisa de ello.
+
+<Aside type="tip">
+  Cada correo de campaña tiene un enlace para darse de baja y las cabeceras de baja con un clic que
+  Gmail y Outlook muestran como un botón. Las campañas nunca envían correos a los contactos dados de
+  baja.
+</Aside>

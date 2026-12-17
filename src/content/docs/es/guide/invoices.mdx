@@ -1,0 +1,141 @@
+---
+title: Facturas, presupuestos y enlaces de pago
+description: Factura a tus clientes desde BrandLoop CRM — facturas, presupuestos que aceptan online, enlaces de pago, recordatorios y pago online en la cuenta propia del negocio.
+sidebar:
+  order: 9.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Facturas** en la barra lateral es donde un negocio factura a sus propios clientes. Los clientes
+pagan online en la cuenta de pago **propia del negocio** (Stripe, Square, Mollie, Tap, o PayFast,
+JazzCash y Easypaisa para PKR), o en efectivo o por transferencia bancaria que tú registras. Los
+administradores lo configuran una vez en **Configuración → Pagos** (consulta
+[Pagos online](/es/setup/payments/)).
+
+La página tiene cinco pestañas: **Facturas**, **Periódicas**, **Presupuestos**, **Enlaces de pago** y
+**Productos y servicios**.
+Arriba: lo que se debe, lo que está vencido y lo que se pagó en los últimos 30 días.
+
+## Productos y servicios
+
+Una lista de lo que vendes, con nombre, precio, moneda e impuesto. Elige un producto al escribir una
+factura, un presupuesto o un enlace de pago y su línea se rellena.
+
+## Facturas
+
+1. **Nuevo → Factura**, elige el contacto y añade líneas (o elige productos).
+2. Fija la moneda, un descuento, el impuesto (nombre y %), la fecha de vencimiento y las notas. El
+   total se calcula mientras escribes; el impuesto se añade después del descuento.
+3. La factura es un **Borrador** hasta que la envías: el cliente no puede verla, y puedes cambiarla o
+   eliminarla.
+4. **Enviar** le da un número (tu propio prefijo, por ejemplo `INV-000001`) y un enlace para el
+   cliente. Sale por **correo electrónico** y/o **WhatsApp** a través de los propios canales del
+   negocio. Sin canal puedes crear igualmente el enlace y compartirlo tú mismo.
+
+Después de enviarla, solo se pueden cambiar la fecha de vencimiento y las notas. Para cualquier otra
+cosa, usa **Anular** y crea una nueva.
+
+En una factura también puedes **Registrar un pago** (efectivo, transferencia bancaria, también pagos
+parciales), quitar un pago registrado por error, copiar el enlace, e imprimirla o guardarla como PDF.
+
+Los **Recordatorios** salen solos antes, el día y después del vencimiento (por defecto 3 días antes,
+el mismo día y 3 días después).
+
+## Facturas periódicas y planes de pago a plazos
+
+**Nuevo → Factura periódica** envía la misma factura una y otra vez: una cuota mensual de gimnasio,
+una cuota escolar mensual, una iguala. **Nuevo → Plan de pago a plazos** divide un total en facturas
+iguales: la matrícula de un curso en 3 partes, una propiedad en 12.
+
+Ambos se escriben como una factura (contacto, líneas, descuento, impuesto), y además:
+
+- un **Nombre**, por ejemplo *Cuota mensual*;
+- la **Fecha de la primera factura**: hoy o más adelante, en la zona horaria del negocio. Hoy envía
+  la primera al momento;
+- **Cada** N semanas, meses o años;
+- para una factura periódica, cuándo **Termina**: nunca, después de un número de facturas, o en una
+  fecha;
+- para un plan de pago a plazos, **cuántos plazos** (de 2 a 60). El total después de su descuento se
+  reparte por igual y el último absorbe el redondeo ($333.33, $333.33, $333.34). Cada plazo es una
+  línea, *Matrícula del curso — Plazo 2 de 3*, con el impuesto añadido en cada uno;
+- **vence a los** cuántos días (vacío: como en la configuración de tus facturas), y si se envía por
+  **correo electrónico** y/o **WhatsApp**.
+
+En su día cada factura se crea, se numera y se envía como cualquier otra, con los recordatorios
+habituales, y el cliente paga cada una por separado. Una factura mensual que empieza el día 31 llega
+el último día de los meses más cortos, y luego otra vez el 31.
+
+La pestaña **Periódicas** las lista con el cliente, la frecuencia, la próxima fecha e importe, cuántas
+se han creado y el estado: **Activa**, **En pausa**, **Terminada** o **Detenida**. Si una no se pudo
+enviar (por ejemplo, sin canal de correo), el motivo aparece bajo su nombre. Desde su menú:
+
+- **Facturas:** las facturas que ha creado. Esas facturas enlazan de vuelta a ella, y un plazo
+  muestra *2 / 6* junto a su número.
+- **Editar:** los cambios se aplican desde la siguiente factura, y puedes mover la próxima fecha. Una
+  vez creado el primer plazo, los importes y el número de plazos quedan fijados.
+- **Pausar** y **Reanudar:** no se envía nada mientras está en pausa. Si su próxima fecha aún no ha
+  llegado, conserva esa fecha. Si ya ha pasado, una factura periódica pasa a su siguiente fecha según
+  su propio calendario, y un plan de pago a plazos envía el siguiente plazo hoy, y el resto sigue a
+  partir de ahí.
+- **Detener** la termina definitivamente.
+
+La página del contacto muestra las activas y en pausa. Si se elimina el contacto, se detienen solas.
+
+<Aside>
+  Los clientes pagan cada factura ellos mismos (Pagar ahora, efectivo o transferencia bancaria). Las
+  tarjetas guardadas no se cobran automáticamente.
+</Aside>
+
+## Lo que ve el cliente
+
+El enlace abre la factura sin iniciar sesión, en cualquiera de los siete idiomas. El cliente puede imprimirla y
+**Pagar ahora**: en la página o el formulario de tarjeta del servicio de pago, o, para facturas en
+PKR, con PayFast, JazzCash o Easypaisa. Vuelve a la factura, que ya muestra el pago.
+
+## Presupuestos
+
+Un presupuesto (estimación) se escribe como una factura, con una fecha **Válido hasta** (30 días por
+defecto).
+
+- **Enviar** le da su propio número (`QUO-000001`) y un enlace. El cliente lo lee y lo **acepta**
+  escribiendo su nombre, o lo **rechaza** con un motivo opcional.
+- Un presupuesto aceptado se convierte al momento en una factura, que el cliente puede pagar en el
+  acto.
+- También puedes **marcarlo como aceptado** (cuando el cliente dijo que sí por teléfono) o
+  **Retirar**. Pasada su fecha ya no se puede aceptar.
+- Estado: Borrador, Enviado, Caducado, Aceptado, Rechazado o Retirado.
+
+Los números de presupuesto, la validez, las condiciones y los mensajes están en **Configuración →
+Pagos → Facturas**.
+
+## Enlaces de pago
+
+Un enlace de pago es un importe fijo que cualquiera puede pagar, tantas veces como haga falta.
+Compártelo en WhatsApp, redes sociales o tu sitio web.
+
+- Fija un nombre, una descripción, una moneda y un importe (o un producto), y si hace falta un
+  número de teléfono.
+- El cliente indica un nombre y un correo o teléfono, y luego paga. Se le busca o se le añade como
+  contacto, y recibe su propia factura, numerada una vez pagada.
+- La lista muestra cuántos pagos recibió cada enlace y cuánto. **Archivar** cierra un enlace.
+- Si el pago online no está configurado para la moneda del enlace, la página lo indica y no acepta
+  pagos.
+
+## Automatización
+
+- Las facturas, los presupuestos y los enlaces de pago aparecen en la **cronología** del contacto:
+  enviado, pagado, vencido, anulado, aceptado, rechazado.
+- Los **Flujos de trabajo** pueden iniciarse con *Factura pagada*, *Factura vencida*, *Presupuesto
+  aceptado*, *Presupuesto rechazado* o *Enlace de pago pagado*, y el paso **Enviar una factura**
+  factura a un contacto (consulta [Flujos de trabajo](/es/guide/workflows/)).
+- Los **calendarios de reservas** pueden cobrar un anticipo o el precio completo cuando alguien
+  reserva (consulta [Calendario](/es/guide/calendar/#pago-al-reservar)).
+- Cada factura que crea una factura periódica o un plan de pago a plazos dispara los mismos
+  disparadores; `{{invoice.installment}}` da *2 / 6* (vacío para otras facturas).
+- Los [webhooks salientes](/es/developers/webhooks/) envían los mismos eventos a otros sistemas.
+
+<Aside>
+  Quién ve qué: los miembros del equipo pueden ver y escribir facturas, presupuestos y enlaces de
+  pago. Solo los administradores de la subcuenta cambian **Configuración → Pagos**.
+</Aside>

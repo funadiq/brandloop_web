@@ -1,0 +1,54 @@
+---
+title: Dépannage
+description: Solutions aux problèmes courants d’installation de BrandLoop CRM — ports, DNS, certificats, e-mail et disque.
+sidebar:
+  order: 6
+---
+
+Commencez par :
+
+```bash
+sudo brandloop doctor
+sudo brandloop status
+sudo brandloop logs api
+```
+
+`doctor` liste chaque problème trouvé avec sa solution. Les cas ci-dessous sont les plus courants.
+
+## Le programme d’installation s’arrête
+
+| Message | Solution |
+| --- | --- |
+| *Docker is not installed* / *not running* | Installez Docker Engine, ou démarrez-le : `systemctl start docker` |
+| *Docker Compose v2 is missing* | Installez le paquet `docker-compose-plugin` |
+| *At least 2 CPUs / 4 GB of memory / 20 GB of free disk is needed* | Utilisez un serveur plus puissant. `--skip-checks` installe quand même, mais l’application risque d’être lente ou de s’arrêter |
+| *Port 80 (or 443) is in use* | Un autre programme (souvent un serveur web comme Apache ou Nginx) utilise le port. Utilisez un VPS neuf, ou arrêtez ce programme. Si vous devez le conserver, voir [Avancé : derrière un autre serveur web](/fr/install/behind-proxy/) |
+| *Run it as root* | Utilisez `sudo` |
+
+## Le domaine affiche une erreur ou n’a pas de certificat
+
+- L’**enregistrement A** DNS du domaine doit pointer vers le serveur. Vérifiez avec
+  `getent hosts crm.example.com` sur le serveur. La propagation des nouveaux enregistrements peut
+  prendre un certain temps.
+- Les ports 80 et 443 doivent être ouverts dans le pare-feu du serveur et dans celui de l’hébergeur :
+  le certificat est délivré par ces ports.
+- `brandloop logs caddy` affiche les erreurs de certificat.
+
+## Aucun e-mail de réinitialisation de mot de passe ni d’invitation
+
+- Les variables `SMTP_*` de `/opt/brandloop/.env` doivent être renseignées, puis exécutez
+  `brandloop restart`.
+- L’expéditeur doit être sur le domaine propre au serveur de messagerie (SPF). `doctor` vous avertit
+  si ce n’est pas le cas.
+
+## L’application est lente ou s’arrête
+
+- `brandloop status` affiche le disque. En dessous de 15 % d’espace libre, faites du ménage, par
+  exemple avec `docker image prune`.
+- Vérifiez la mémoire : 4 Go est le minimum. Sur un serveur partagé, attribuez à BrandLoop une part
+  fixe avec `--memory`.
+
+## Toujours bloqué ?
+
+Envoyez le résultat de `sudo brandloop doctor` et de `sudo brandloop logs api` au
+[support](/fr/contact/). N’envoyez pas `.env` ni le résultat de `show-keys`.

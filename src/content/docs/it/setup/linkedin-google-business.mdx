@@ -1,0 +1,62 @@
+---
+title: LinkedIn e Google Business Profile
+description: Configura l'app LinkedIn dell'agenzia e l'accesso a Google Business Profile per il planner social di BrandLoop.
+sidebar:
+  order: 3.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Oltre a Facebook e Instagram, il planner social pubblica su **LinkedIn** (profili personali e Pagine
+aziendali) e su **Google Business Profile** (sedi dell'attività), e ne raccoglie commenti e
+recensioni. Il proprietario dell'agenzia configura le app una volta; ogni sottoaccount collega poi i
+propri account.
+
+## App LinkedIn (proprietario dell'agenzia)
+
+<Steps>
+
+1. Su **linkedin.com/developers**, crea un'app per l'agenzia.
+2. Aggiungi i prodotti **Sign In with LinkedIn using OpenID Connect** e **Share on LinkedIn**. Bastano
+   per i profili personali.
+3. In BrandLoop, apri **Impostazioni → Agenzia**. La scheda **LinkedIn** mostra l'**URL di
+   reindirizzamento** e le autorizzazioni richieste. Aggiungi l'URL di reindirizzamento all'app
+   LinkedIn.
+4. Incolla il **Client ID** e il **Client secret** dell'app nella scheda e salva.
+5. Per le Pagine aziendali, richiedi la **Community Management API** su LinkedIn. Quando LinkedIn ha
+   approvato l'app, attiva **Pagine aziendali** nella scheda.
+
+</Steps>
+
+## Google Business Profile (proprietario dell'agenzia)
+
+Google Business Profile accede con l'app Google dell'agenzia usata per la
+[sincronizzazione calendario](/it/setup/calendar-sync/). Configura prima quell'app.
+
+<Steps>
+
+1. In Google Cloud, attiva le **Business Profile APIs** per quell'app. Google deve prima approvare
+   l'accesso.
+2. Aggiungi agli URI di reindirizzamento dell'app l'URL di reindirizzamento Google mostrato nella
+   scheda LinkedIn in **Impostazioni → Agenzia** (`/api/v1/social/oauth/google/callback`).
+
+</Steps>
+
+## Collegare gli account (amministratori del sottoaccount)
+
+In **Social → Account** c'è un pulsante di collegamento per ogni app configurata.
+
+- **LinkedIn** elenca il tuo profilo e le Pagine aziendali che amministri.
+- **Google** elenca le sedi dell'attività.
+
+Scegli quelli usati da questo sottoaccount.
+
+## Token e ricollegamento
+
+I token sono conservati crittografati e rinnovati prima della scadenza. I token LinkedIn senza refresh
+token durano **60 giorni**; poi l'account mostra **Ricollega**.
+
+<Aside>
+  LinkedIn e Google Business Profile accettano solo post nel feed (niente reel né storie). I profili
+  personali LinkedIn non forniscono numeri dei post né commenti; le Pagine aziendali sì.
+</Aside>

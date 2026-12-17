@@ -1,0 +1,154 @@
+---
+title: Facturer vos comptes clients
+description: Facturez les entreprises que vous gérez dans BrandLoop CRM — formules, factures automatiques, rappels, paiement en ligne, cartes enregistrées et suspension des comptes impayés.
+sidebar:
+  order: 6.8
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Une agence peut facturer ses entreprises (comptes clients) dans BrandLoop : formules, une facture par
+période, rappels, paiement en ligne ou manuel, et une suspension lorsqu'une facture reste impayée.
+Cela se configure dans **Paramètres → Facturation** par le propriétaire de l'agence et les admins de
+l'agence.
+
+## Paramètres
+
+- **Facturer les entreprises :** active ou désactive la facturation. La désactiver lève toutes les
+  suspensions.
+- Vos coordonnées sur les factures (nom, adresse, e-mail, téléphone, numéro fiscal), le préfixe des
+  numéros de facture (`INV-000001`) et les **Modalités de paiement** (compte bancaire, etc.), imprimées
+  sur chaque facture impayée.
+- **Délai de paiement (jours)** (7 par défaut), **Jours de grâce** avant une suspension (7) et
+  **jours de rappel** (3 jours avant, le jour même, 3 jours après).
+- **Taux de taxe :** les vôtres, par exemple *GST 16%*. La taxe s'ajoute au prix.
+- **Paiements en ligne :** votre propre compte Stripe, Square, Mollie ou Tap, et PayFast, JazzCash ou
+  Easypaisa pour le PKR (voir [Paiements en ligne](/fr/setup/payments/)).
+
+## Formules
+
+Une formule a un prix mensuel ou annuel, des frais de mise en service facultatifs, des jours d'essai,
+un taux de taxe, et ce qu'elle comprend :
+
+- **Sites web** activés ou non ;
+- **Image de marque propre** activée ou non (le nom et le logo de l'entreprise sur son domaine) ;
+- une limite mensuelle de **jetons IA**.
+
+**Afficher sur le site web** place la formule, avec son prix à jour, sur les sites web de
+l'entreprise propre de l'agence. Voir [Le site web de votre agence](/fr/admin/agency-website/). Avec
+l'[inscription autonome](#inscription-autonome) activée, son bouton y ouvre votre page d'inscription.
+
+Ces règles s'appliquent dès qu'une entreprise reçoit la formule et changent quand sa formule change.
+Une formule déjà utilisée ne peut pas être supprimée, seulement archivée. Un nouveau prix s'applique à
+partir de la facture suivante.
+
+## Entreprises
+
+L'onglet **Entreprises** liste chaque entreprise avec sa formule, la date de sa prochaine facture et ce
+qu'elle doit, et en haut : le chiffre d'affaires mensuel, le montant dû, le montant en retard et le
+nombre d'entreprises suspendues.
+
+- **Définir la formule :** choisissez la formule, l'e-mail de facturation et la date de première
+  facture, et s'il faut ignorer les frais de mise en service.
+- **Nouvelle facture** pour un montant ponctuel.
+- **Annuler en fin de période** ou **annuler maintenant**, et **Reprendre**.
+- Une entreprise avec une carte enregistrée affiche *Carte enregistrée*.
+
+## Factures
+
+- Une facture est créée au **début** de chaque période (paiement d'avance). Les périodes comptent à
+  partir du jour où la formule a été définie, par exemple du 15 au 15. Les frais de mise en service ne
+  figurent que sur la première facture.
+- Les nouvelles factures, les rappels et les reçus partent vers l'e-mail de facturation de
+  l'entreprise ; les admins de l'entreprise reçoivent aussi une notification.
+- Sur une facture : afficher et imprimer (PDF), **Enregistrer un paiement** (paiements partiels
+  compris), **Accorder un délai** (une nouvelle échéance ; les rappels recommencent et toute suspension
+  est levée), renvoyer, **Débiter la carte enregistrée**, et **Annuler** (seulement avant tout
+  paiement).
+
+## Paiement en ligne et cartes enregistrées
+
+Avec un service de paiement connecté, chaque facture ouverte a un bouton **Payer maintenant** pour
+l'entreprise. Au moment de payer, ou avec **Enregistrer une carte** sur sa page Facturation, une
+entreprise peut conserver une carte (avec Mollie, aussi un compte bancaire). Ses factures suivantes
+sont alors débitées automatiquement à leur date, jusqu'à 3 tentatives à 3 jours d'intervalle. Si un
+débit échoue, l'entreprise reçoit un e-mail avec la raison et l'agence une notification.
+
+PayFast, JazzCash et Easypaisa n'acceptent que **Payer maintenant**, pour les factures en PKR.
+
+## Inscription autonome
+
+Les entreprises peuvent s'inscrire elles-mêmes depuis votre site web et payer avant l'ouverture de
+leur compte. Dans **Paramètres → Facturation → Paramètres**, avec la facturation activée :
+
+- **Les entreprises peuvent s'inscrire elles-mêmes depuis votre site web** (désactivé par défaut).
+  Désactivé : la page d'inscription indique que les inscriptions sont fermées.
+- **Les essais gratuits démarrent sans paiement** (désactivé par défaut). Désactivé : l'inscription ne
+  donne pas d'essai ; la première période est payée immédiatement, et votre site web et la page
+  d'inscription n'affichent pas d'essai. Activé : l'essai d'une formule démarre dès que l'e-mail est
+  confirmé, et l'entreprise s'ouvre aussitôt.
+
+La page d'inscription est `/signup` sur votre propre adresse, par exemple
+`https://app.youragency.com/signup`. Elle propose les formules marquées **Afficher sur le site web**.
+Sur [votre site web](/fr/admin/agency-website/), le bouton de chaque formule l'ouvre avec cette
+formule choisie.
+
+1. Le visiteur choisit une formule et l'activité de son entreprise, puis indique le nom de
+   l'entreprise, son nom, son e-mail et un mot de passe. Un contrôle anti-spam, un champ caché et des
+   limites de fréquence tiennent les robots à l'écart.
+2. Il reçoit un e-mail avec un lien, valable 48 heures. Si l'adresse a déjà un compte, il reçoit à la
+   place un e-mail « connectez-vous », pour que personne ne puisse savoir quelles adresses ont un compte.
+3. Le lien crée l'entreprise avec la [configuration prête](/fr/admin/business-types/) de son type
+   (workflows en brouillon, IA désactivée), en fait l'admin, lui attribue la formule et crée la
+   première facture (frais de mise en service et première période). Il est connecté et arrive sur
+   **Facturation**.
+4. Tant que cette facture n'est pas payée, l'entreprise est **En attente de paiement** : ses membres
+   ne voient que la Facturation et leurs propres paramètres, l'API répond `signup_pending`, et aucun
+   workflow, aucune diffusion ni aucune réponse IA ne s'exécute pour elle.
+5. Dès qu'elle est payée en totalité, via **Payer maintenant** ou enregistrée par vous, l'entreprise
+   s'ouvre aussitôt.
+
+Impayée après 48 heures, l'entreprise est supprimée, avec la personne si elle n'a pas d'autre accès,
+et sa place dans votre licence est libérée. Les inscriptions dont l'e-mail n'a jamais été confirmé sont
+oubliées après 48 heures.
+
+Ce que vous voyez :
+
+- une notification pour chaque inscription, puis à nouveau lors du paiement ;
+- **En attente de paiement** ou **Inscrit** à côté de l'entreprise dans **Paramètres → Comptes
+  clients**. **Activer** ouvre une entreprise en attente sans paiement ;
+- dans votre propre entreprise (voir [Le site web de votre agence](/fr/admin/agency-website/)), la
+  personne en tant que contact avec le tag `signup` et une opportunité dans votre pipeline Clients (ou
+  votre premier pipeline), passée en gagnée lorsqu'elle paie.
+
+<Aside type="caution">
+  Chaque entreprise inscrite occupe un compte client de votre licence, même pendant qu'elle attend le
+  paiement. Quand la licence est pleine, l'inscription s'arrête avant tout paiement, et vous recevez
+  une notification.
+</Aside>
+
+## Suspension
+
+Quand une facture reste impayée après son échéance plus les jours de grâce, l'entreprise est
+**suspendue** :
+
+- ses membres ne peuvent ouvrir que la **Facturation** et leurs propres profil, sécurité et
+  notifications ; l'API répond `billing_hold` (aussi pour les clés API) ;
+- les workflows, diffusions et réponses IA s'arrêtent ;
+- ses sites web, formulaires, pages de réservation et messages entrants continuent de fonctionner ;
+- l'équipe de l'agence n'est jamais suspendue.
+
+L'entreprise voit un avertissement avant la suspension et un avis clair pendant celle-ci. La
+suspension est levée dès que la facture est payée, et un reçu est envoyé par e-mail.
+
+## Ce que voit l'entreprise
+
+Les admins de l'entreprise ont **Facturation** dans la barre latérale : leur formule, leur prochaine
+facture, ce qu'ils doivent, comment payer, leurs factures à afficher et imprimer, **Payer maintenant**,
+et leur carte enregistrée (la changer ou la supprimer).
+
+<Aside>
+  Déplacer un compte client vers un autre serveur n'emporte pas sa facturation. Les limites des
+  formules couvrent les sites web, l'image de marque et les jetons IA ; elles ne limitent ni les
+  utilisateurs ni les contacts.
+</Aside>

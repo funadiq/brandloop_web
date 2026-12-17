@@ -1,0 +1,150 @@
+---
+title: Fatturare i tuoi sottoaccount
+description: Fattura le attività che gestisci in BrandLoop CRM — piani, fatture automatiche, promemoria, pagamento online, carte salvate e blocco degli account non pagati.
+sidebar:
+  order: 6.8
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un'agenzia può fatturare le sue attività (sottoaccount) dentro BrandLoop: piani, una fattura per
+ogni periodo, promemoria, pagamento online o manuale, e un blocco quando una fattura resta non
+pagata. Si configura in **Impostazioni → Fatturazione** dal titolare dell'agenzia e dagli
+amministratori dell'agenzia.
+
+## Impostazioni
+
+- **Fattura le attività:** attiva o disattiva la fatturazione. Disattivandola si rimuove ogni blocco.
+- I tuoi dati sulle fatture (nome, indirizzo, email, telefono, partita IVA), il prefisso del numero di
+  fattura (`INV-000001`) e **Come pagare** (conto bancario e così via), stampato su ogni fattura non
+  pagata.
+- **Giorni per pagare** (7 per impostazione predefinita), **giorni di tolleranza** prima di un blocco
+  (7) e **giorni dei promemoria** (3 giorni prima, il giorno stesso, 3 giorni dopo).
+- **Aliquote:** le tue, ad esempio *GST 16%*. L'imposta si aggiunge al prezzo.
+- **Pagamenti online:** il tuo account Stripe, Square, Mollie o Tap, e PayFast, JazzCash o
+  Easypaisa per PKR (vedi [Pagamenti online](/it/setup/payments/)).
+
+## Piani
+
+Un piano ha un prezzo mensile o annuale, un costo di attivazione facoltativo, giorni di prova,
+un'aliquota e ciò che include:
+
+- **Siti web** attivi o no;
+- **branding proprio** attivo o no (nome e logo dell'attività sul suo dominio);
+- un limite mensile di **token IA**.
+
+**Mostra sul sito web** mette il piano, con il suo prezzo aggiornato, sui siti web dell'attività
+propria dell'agenzia. Vedi [Il sito web della tua agenzia](/it/admin/agency-website/). Con la
+[registrazione autonoma](#registrazione-autonoma) attiva, il suo pulsante lì apre la tua pagina di
+registrazione.
+
+Queste regole si applicano non appena un'attività riceve il piano, e cambiano quando cambia il suo
+piano. Un piano che è stato usato almeno una volta non può essere eliminato, solo archiviato. Un
+nuovo prezzo vale dalla fattura successiva.
+
+## Attività
+
+La scheda **Attività** elenca ogni attività con il suo piano, la data della prossima fattura e
+quanto deve, e in alto: ricavi mensili, quanto è dovuto, quanto è scaduto e quante sono bloccate.
+
+- **Imposta piano:** scegli il piano, l'email di fatturazione e la data della prima fattura, e se
+  saltare il costo di attivazione.
+- **Nuova fattura** per un addebito una tantum.
+- **Annulla a fine periodo** o **annulla ora**, e **riprendi**.
+- Un'attività con una carta salvata mostra *Carta salvata*.
+
+## Fatture
+
+- Una fattura viene creata all'**inizio** di ogni periodo (pagamento anticipato). I periodi si
+  contano dal giorno in cui è stato impostato il piano, ad esempio dal 15 al 15. Il costo di
+  attivazione è solo sulla prima fattura.
+- Nuove fatture, promemoria e ricevute vanno all'email di fatturazione dell'attività; anche gli
+  amministratori dell'attività ricevono una notifica.
+- Su una fattura: visualizza e stampa (PDF), **registra un pagamento** (anche pagamenti parziali),
+  **concedi più tempo** (una nuova scadenza; i promemoria ripartono e qualsiasi blocco viene tolto),
+  invia di nuovo, **addebita sulla carta salvata** e **annulla** (solo prima di qualsiasi pagamento).
+
+## Pagamento online e carte salvate
+
+Con un servizio di pagamento collegato, ogni fattura aperta ha **Paga ora** per l'attività. Al
+momento del pagamento, o con **Salva una carta** nella sua pagina Fatturazione, un'attività può
+salvare una carta (con Mollie, anche un conto bancario). Le sue fatture successive vengono poi
+addebitate da sole alla loro data, con fino a 3 tentativi a 3 giorni di distanza. Se un addebito non
+riesce, l'attività riceve un'email con il motivo e l'agenzia una notifica.
+
+PayFast, JazzCash ed Easypaisa accettano solo **Paga ora**, per le fatture in PKR.
+
+## Registrazione autonoma
+
+Le attività possono registrarsi da sole dal tuo sito web e pagare prima che il loro account si apra.
+In **Impostazioni → Fatturazione → Impostazioni**, con la fatturazione attiva:
+
+- **Le attività possono registrarsi da sole dal tuo sito web** (disattivato per impostazione
+  predefinita). Disattivato: la pagina di registrazione dice che le registrazioni sono chiuse.
+- **Le prove gratuite iniziano senza pagamento** (disattivato per impostazione predefinita).
+  Disattivato: la registrazione non dà alcuna prova; il primo periodo si paga subito, e il tuo sito
+  web e la pagina di registrazione non mostrano prove. Attivato: la prova di un piano inizia appena
+  l'email è confermata, e l'attività si apre subito.
+
+La pagina di registrazione è `/signup` sul tuo indirizzo, ad esempio
+`https://app.youragency.com/signup`. Offre i piani segnati con **Mostra sul sito web**. Sul
+[tuo sito web](/it/admin/agency-website/) il pulsante di ogni piano la apre con quel piano già
+scelto.
+
+1. Il visitatore sceglie un piano e cosa fa la sua attività, e indica il nome dell'attività, il suo
+   nome, email e password. Un controllo antispam, un campo nascosto e limiti di frequenza tengono
+   fuori i bot.
+2. Riceve un'email con un link, valido 48 ore. Se l'indirizzo ha già un account, riceve invece
+   un'email "accedi", così nessuno può scoprire quali indirizzi hanno un account.
+3. Il link crea l'attività con la [configurazione pronta](/it/admin/business-types/) del suo tipo
+   (workflow come bozze, IA disattivata), lo rende suo amministratore, assegna il piano e crea la
+   prima fattura (costo di attivazione e primo periodo). La persona è collegata e arriva su
+   **Fatturazione**.
+4. Finché quella fattura non è pagata l'attività è **in attesa di pagamento**: le sue persone vedono
+   solo Fatturazione e le proprie impostazioni, l'API risponde `signup_pending`, e nessun workflow,
+   invio di massa o risposta IA viene eseguito per essa.
+5. Una volta pagata per intero, con **Paga ora** o registrata da te, l'attività si apre subito.
+
+Se non è pagata dopo 48 ore, l'attività viene rimossa, insieme alla sua persona se questa non ha
+altri accessi, e il suo posto nella tua licenza torna libero. Le registrazioni la cui email non è mai
+stata confermata vengono dimenticate dopo 48 ore.
+
+Cosa vedi:
+
+- una notifica per ogni registrazione, e di nuovo quando paga;
+- **In attesa di pagamento** o **Registrato** accanto all'attività in **Impostazioni →
+  Sottoaccount**. **Attiva** apre un'attività in attesa senza pagamento;
+- nella tua attività (vedi [Il sito web della tua agenzia](/it/admin/agency-website/)), la persona
+  come contatto con il tag `signup` e un'opportunità nella tua pipeline Clienti (o nella tua prima
+  pipeline), spostata su vinta quando paga.
+
+<Aside type="caution">
+  Ogni attività registrata occupa un sottoaccount della tua licenza, anche mentre attende il
+  pagamento. Quando la licenza è piena, la registrazione si ferma prima che qualcuno paghi, e ricevi
+  una notifica.
+</Aside>
+
+## Blocco
+
+Quando una fattura è ancora non pagata dopo la scadenza più i giorni di tolleranza, l'attività viene
+**bloccata**:
+
+- le sue persone possono aprire solo **Fatturazione** e il proprio profilo, la sicurezza e le
+  notifiche; l'API risponde `billing_hold` (anche per le chiavi API);
+- workflow, invii di massa e risposte IA si fermano;
+- i suoi siti web, moduli, pagine di prenotazione e messaggi in arrivo continuano a funzionare;
+- lo staff dell'agenzia non viene mai bloccato.
+
+L'attività vede un avviso prima del blocco e una comunicazione chiara durante il blocco. Il blocco
+viene tolto nel momento in cui la fattura è pagata, e una ricevuta viene inviata via email.
+
+## Cosa vede l'attività
+
+Gli amministratori dell'attività hanno **Fatturazione** nella barra laterale: il loro piano, la
+prossima fattura, quanto devono, come pagare, le loro fatture da visualizzare e stampare, **Paga
+ora** e la carta salvata (da cambiare o rimuovere).
+
+<Aside>
+  Spostare un sottoaccount su un altro server non porta con sé la sua fatturazione. I limiti del piano
+  riguardano siti web, branding e token IA; non limitano utenti o contatti.
+</Aside>

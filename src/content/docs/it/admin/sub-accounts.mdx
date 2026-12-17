@@ -1,0 +1,65 @@
+---
+title: Sottoaccount
+description: Aggiungi e gestisci le attività che un'agenzia gestisce in BrandLoop CRM.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un sottoaccount è un'attività: un cliente della tua agenzia, o la tua azienda. Ognuno ha i propri
+contatti, pipeline, posta in arrivo e canali, workflow, calendari, moduli, campagne, assistente IA,
+account social, link, chiavi API e webhook. I dati non si mescolano mai tra sottoaccount.
+
+## Aggiungi un sottoaccount
+
+**Impostazioni → Sottoaccount**, poi aggiungine uno con nome, tipo di attività, fuso orario, valuta
+e lingua. Le persone vi accedono tramite [Team](/it/admin/team/). Il selettore in cima alla barra
+laterale passa da un sottoaccount all'altro.
+
+Il tipo di attività porta una **configurazione pronta** (pipeline, campi, modulo, calendario di
+prenotazione, workflow come bozze, istruzioni IA, un elenco e un sito web). Puoi anche partire da uno
+dei tuoi snapshot, o da vuoto. Vedi [Tipi di attività](/it/admin/business-types/) e
+[Snapshot](/it/admin/snapshots/).
+
+Un sottoaccount può essere l'**attività propria dell'agenzia** (solo il titolare dell'agenzia): i suoi
+siti web possono mostrare i tuoi piani, i siti demo e il modello "Vendi il tuo CRM". Vedi
+[Il sito web della tua agenzia](/it/admin/agency-website/).
+
+Quanti puoi averne dipende dalla licenza:
+
+| Licenza | Sottoaccount |
+| --- | --- |
+| Prova | 3 |
+| Starter | 3 |
+| Agency | 25 |
+| Unlimited | Nessun limite |
+
+Al limite, l'aggiunta di un altro viene rifiutata finché la licenza non viene aggiornata. Quando la
+licenza non è attiva, i sottoaccount esistenti continuano a funzionare ma non se ne possono
+aggiungere di nuovi. Vedi [Licenza](/it/admin/license/).
+
+## Sospendi un sottoaccount
+
+**Sospendi** chiude un sottoaccount al suo team, ad esempio quando un cliente smette di pagarti: i
+suoi utenti non possono più aprirlo. Il titolare e gli amministratori dell'agenzia invece sì.
+**Attiva** lo riapre. I suoi dati vengono conservati.
+
+## Sposta un sottoaccount su un altro server
+
+Il titolare dell'agenzia può **Esportare** un sottoaccount con tutti i suoi dati e file, e
+**Importarlo** su un altro server BrandLoop. Vedi [Spostare un sottoaccount](/it/admin/moving-sub-accounts/).
+
+## Limiti di utilizzo IA
+
+Se viene usato l'assistente IA, l'agenzia può impostare un **limite mensile di token** per ogni
+sottoaccount nella stessa pagina, e vede l'utilizzo di ogni sottoaccount nel mese corrente. Al
+limite, l'assistente passa le nuove conversazioni al team; gli amministratori ricevono avvisi all'80 %
+e al 100 %. Il titolare dell'agenzia può anche condividere un unico servizio IA con tutti i
+sottoaccount.
+
+<Aside type="tip">
+  Un nuovo sottoaccount mostra una checklist **Per iniziare** nella sua dashboard: contatti,
+  un'opportunità, un canale, un calendario di prenotazione, un modulo e un workflow. Si spunta da sola
+  e può essere nascosta.
+</Aside>

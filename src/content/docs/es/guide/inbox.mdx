@@ -1,0 +1,73 @@
+---
+title: Bandeja de entrada
+description: Responde a mensajes de WhatsApp, SMS, correo electrónico, chat web, Messenger e Instagram desde una bandeja de entrada compartida en BrandLoop CRM.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+La **Bandeja de entrada** reúne en un solo lugar todas las conversaciones de la subcuenta: WhatsApp,
+SMS, correo electrónico, chat web, Facebook Messenger y mensajes directos de Instagram. Los mensajes
+nuevos y las respuestas aparecen en vivo para todo el equipo.
+
+Los administradores conectan los canales en **Configuración → Canales** (consulta las
+[guías de configuración](/es/setup/)).
+
+## La lista
+
+- Pestañas: **Todas**, **Mías**, **Sin asignar**; **Abiertas** y **Cerradas**.
+- Busca por nombre o número.
+- Cada conversación muestra el canal, el último mensaje y los mensajes sin leer.
+
+## Responder
+
+Escribe en el cuadro y pulsa **Enviar**. Puedes adjuntar archivos, y una imagen o un archivo puede
+llevar un pie.
+
+- **Correo electrónico:** un asunto (déjalo vacío para responder en el mismo hilo) y el mensaje;
+  `Ctrl+Enter` envía. Los correos pueden mostrarse con formato o como texto sin formato.
+- **✨ Escribir un borrador con IA** rellena el cuadro con una respuesta sugerida a partir del
+  conocimiento del asistente de IA. No se envía nada hasta que pulsas Enviar.
+- Las marcas de los mensajes muestran **Enviando → Enviado → Entregado → Leído**, o **Fallido** con
+  el motivo.
+
+## La ventana de 24 horas de WhatsApp
+
+WhatsApp permite respuestas libres durante las 24 horas siguientes al último mensaje del cliente; el
+cuadro muestra hasta cuándo. Después, solo se puede enviar una **Plantilla** aprobada: elige
+**Plantilla**, rellena sus valores, revisa la vista previa y envía.
+
+<Aside>
+  En Messenger e Instagram, las respuestas se permiten durante 24 horas, y después hasta 7 días como
+  miembro del equipo. Pasados 7 días, espera a que la persona vuelva a escribir.
+</Aside>
+
+## SMS
+
+Un administrador conecta los canales SMS en **Configuración → Canales** (consulta [SMS](/es/setup/sms/)).
+
+- El SMS es **solo texto**, hasta 1600 caracteres.
+- El cuadro muestra cuántas partes de SMS ocupa el texto: 160 caracteres por parte, o 70 para urdu,
+  árabe o emojis.
+- Un cliente que responde **STOP** se da de baja de los SMS (WhatsApp va aparte); **START** lo vuelve
+  a dar de alta.
+
+## Asignar y cerrar
+
+- **Asignar** una conversación a un miembro del equipo, o **Asignarme**. La persona recibe una
+  notificación.
+- **Cerrar** una conversación cuando esté terminada, y **Reabrir** cuando haga falta.
+- **Abrir contacto** muestra los datos y el historial del cliente.
+
+## El asistente de IA en la bandeja de entrada
+
+Cuando el asistente de IA responde en un canal, sus respuestas se marcan con **IA**. Si pasa la
+conversación (el cliente pide una persona, o no sabe la respuesta), se detiene y se avisa al equipo.
+Una respuesta del personal también lo pausa; **Dejar responder a la IA** lo vuelve a activar en la
+conversación.
+
+## Visitantes del chat web
+
+Un chat web muestra la página en la que empezó el visitante y cuándo estuvo activo por última vez.
+Un correo escrito por un visitante se muestra, pero no está verificado.

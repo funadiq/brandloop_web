@@ -1,0 +1,49 @@
+---
+title: Guida per amministratori
+description: Come gestire un'installazione di BrandLoop CRM — agenzia, sottoaccount, team, sicurezza, licenza, branding, backup e aggiornamenti.
+sidebar:
+  label: Panoramica
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Un'installazione di BrandLoop è un'**agenzia**. L'agenzia gestisce un numero qualsiasi di
+**sottoaccount** (entro la sua licenza): uno per ogni cliente o attività, ognuno con i propri
+contatti, posta in arrivo, canali, workflow e team.
+
+Questa guida è per chi gestisce l'installazione: il titolare dell'agenzia e gli amministratori
+dell'agenzia. Come usare ogni giorno i moduli (posta in arrivo, workflow, moduli…) è spiegato nella
+guida utente.
+
+## Dove trovare le cose
+
+Tutto si trova in **Impostazioni** nella barra laterale. Quello che vedi lì dipende dal tuo ruolo.
+
+| Pagina | Chi | Cosa |
+| --- | --- | --- |
+| Agenzia | Titolare | Nome dell'agenzia, tema colori predefinito, regole per i due fattori, WhatsApp per i codici di accesso, app Meta |
+| Sottoaccount | Titolare, amministratore dell'agenzia | Aggiungi, rinomina, sospendi; limiti di utilizzo IA; esportazione e importazione (titolare) |
+| Snapshot | Amministratori dell'agenzia | Modelli di sottoaccount |
+| Team | Titolare, amministratori | Invita persone, imposta ruoli, disattiva account |
+| Licenza | Titolare | Chiave, piano, dominio, aggiornamenti fino al |
+| Branding | Titolare | Il tuo nome, logo, icona e colore (Agency e Unlimited) |
+| Fatturazione | Titolare, amministratore dell'agenzia | Piani, fatture e pagamento online per i tuoi sottoaccount |
+| Domini, Branding dell'attività | Amministratori del sottoaccount | I domini e il marchio propri di un'attività |
+| Backup | Titolare | Pianificazione, cronologia, download, copie esterne, test di ripristino |
+| Aggiornamenti | Titolare | Nuove versioni, cronologia degli aggiornamenti, correzioni notturne |
+| Sicurezza, Profilo, Notifiche | Tutti | Propria password, due fattori, sessioni, avvisi |
+
+<CardGrid>
+  <LinkCard title="Team e ruoli" href="/it/admin/team/" />
+  <LinkCard title="Sottoaccount" href="/it/admin/sub-accounts/" />
+  <LinkCard title="Snapshot" href="/it/admin/snapshots/" />
+  <LinkCard title="Spostare un sottoaccount" href="/it/admin/moving-sub-accounts/" />
+  <LinkCard title="Impostazioni e sicurezza dell'agenzia" href="/it/admin/agency/" />
+  <LinkCard title="Licenza" href="/it/admin/license/" />
+  <LinkCard title="Branding white-label" href="/it/admin/branding/" />
+  <LinkCard title="Domini personalizzati" href="/it/admin/domains/" />
+  <LinkCard title="Fatturare i tuoi sottoaccount" href="/it/admin/billing/" />
+  <LinkCard title="Backup" href="/it/admin/backups/" />
+  <LinkCard title="Aggiornamenti" href="/it/admin/updates/" />
+</CardGrid>

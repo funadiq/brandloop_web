@@ -1,0 +1,78 @@
+---
+title: Domini personalizzati
+description: Dai a ogni attività il suo dominio in BrandLoop CRM — per le sue pagine pubbliche, il suo sito web e una dashboard con il proprio marchio, con HTTPS automatico.
+sidebar:
+  order: 6.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Ogni sottoaccount può usare i propri domini, ad esempio `go.clinic.com`. Un dominio può mostrare la
+**dashboard** dell'attività (con le sue pagine pubbliche: moduli, pagine di prenotazione, link brevi,
+il widget di chat) oppure uno dei suoi **siti web**. Un sottoaccount può avere fino a 10 domini.
+
+I domini dei sottoaccount non contano tra i domini di produzione della licenza: conta solo il dominio
+dell'agenzia.
+
+## Aggiungi un dominio
+
+**Impostazioni → Domini** (amministratori del sottoaccount):
+
+1. Scrivi il dominio e scegli **Aggiungi dominio**.
+2. Aggiungi il record DNS mostrato nella pagina, presso il provider DNS dell'attività:
+   - un sottodominio (`go.clinic.com`): un **CNAME** verso il dominio dell'agenzia;
+   - un dominio principale (`clinic.com`): un **record A** verso l'IP del server dell'agenzia.
+3. Scegli **Verifica**. BrandLoop controlla il DNS e mostra **Verificato**, oppure il motivo (record
+   non trovato, punta altrove, un errore DNS).
+
+Il certificato HTTPS viene creato da solo alla prima visita, e il dominio mostra poi **HTTPS
+attivo**. Solo il dominio dell'agenzia e i domini verificati ricevono un certificato, così nessun
+altro può puntare un dominio sul tuo server e ottenerne uno.
+
+## Cosa mostra un dominio
+
+**Mostra** imposta a cosa serve ogni dominio:
+
+- **Dashboard:** la dashboard e le pagine pubbliche dell'attività. Il dominio **principale** (il
+  primo, o quello che scegli con **Imposta come principale**) viene usato, una volta verificato, in
+  ogni link che BrandLoop crea per l'attività: link a moduli e prenotazioni, link di gestione delle
+  prenotazioni, link di approvazione per i clienti, link brevi (`/go/…`) e link di disiscrizione
+  nelle email delle campagne.
+- **Un sito web:** quel sito web, alla radice del dominio (vedi [Siti web](/it/guide/websites/)).
+  Moduli, pagine di prenotazione e link brevi funzionano comunque su di esso.
+
+Un dominio apre solo le pagine della propria attività; la pagina di un'altra attività lì risulta
+*non trovata*.
+
+## Una dashboard con il proprio marchio
+
+Sul dominio proprio di un'attività, le sue persone accedono e lavorano solo in quell'attività, con il
+marchio dell'attività:
+
+- **Impostazioni → Branding dell'attività:** nome, loghi, icona, colore e contatto assistenza, come
+  il [branding white-label](/it/admin/branding/) dell'agenzia. Ciò che resta vuoto usa quello
+  dell'agenzia.
+- Richiede una licenza **Agency** o **Unlimited**. Il titolare e gli amministratori dell'agenzia
+  possono sempre modificarlo; gli amministratori dell'attività solo se l'agenzia attiva **Consenti
+  agli amministratori di questa attività di modificarlo**.
+- Il marchio compare solo sui domini propri dell'attività: pagina di accesso, dashboard, scheda del
+  browser, l'app installata sul telefono e le email inviate da lì (reimpostazione password, codici di
+  accesso). Sul dominio dell'agenzia tutto resta dell'agenzia.
+- Lì possono accedere solo le persone con accesso a quell'attività. Le impostazioni dell'agenzia
+  (sottoaccount, team, licenza…) non vengono mostrate lì; usa per esse il dominio dell'agenzia.
+
+<Aside type="caution">
+  Le **passkey** appartengono a un solo dominio. Una passkey creata sul dominio dell'agenzia non
+  funziona sul dominio di un'attività, e viceversa. Aggiungi una passkey su ogni dominio che usi,
+  oppure usa un'app di autenticazione o i codici via email o WhatsApp, che funzionano ovunque.
+</Aside>
+
+## Dietro Apache o Nginx
+
+Se BrandLoop funziona [dietro un proxy](/it/install/behind-proxy/), le porte 80 e 443 appartengono ad
+Apache o Nginx, quindi BrandLoop non può ottenere i certificati da solo. Aggiungi lì anche ogni
+dominio personalizzato (in cPanel, come alias o dominio aggiuntivo del dominio BrandLoop, così
+AutoSSL gli fornisce un certificato), e inoltralo alla stessa porta con `ProxyPreserveHost On`
+(Apache) o `proxy_set_header Host $host` (Nginx).
+
+Spostare un sottoaccount su un altro server non porta con sé i suoi domini: aggiungili di nuovo lì.

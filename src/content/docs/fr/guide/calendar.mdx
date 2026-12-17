@@ -1,0 +1,76 @@
+---
+title: Calendrier et pages de réservation
+description: Laissez les clients réserver des rendez-vous sur des pages de réservation publiques, avec des rappels, et gérez la semaine de l'équipe dans BrandLoop CRM.
+sidebar:
+  order: 7
+---
+
+## Calendriers de réservation (admins)
+
+**Paramètres → Calendriers** : un calendrier est un service réservable, par exemple *Consultation,
+30 minutes*. Pour chacun, définissez :
+
+- la durée et les horaires hebdomadaires, dans le fuseau horaire propre au calendrier, et les dates
+  avec d'autres horaires ;
+- les temps tampons avant et après, le préavis minimum, jusqu'à quand à l'avance on peut réserver, et
+  une limite quotidienne ;
+- un hôte facultatif (un membre de l'équipe) ;
+- la confirmation et jusqu'à 5 rappels (par exemple 1 jour et 1 heure avant), par e-mail, modèle
+  WhatsApp ou SMS. Avec un canal SMS, vous pouvez aussi envoyer une confirmation par SMS après la
+  réservation. Les textes acceptent des champs comme `{{appointment.date}}`, `{{appointment.time}}` et
+  `{{appointment.manage_url}}`.
+
+## Paiement à la réservation
+
+Un calendrier peut demander un acompte ou le prix total avant de confirmer une réservation : dans les
+paramètres du calendrier, activez **Payer à la réservation** et définissez le montant, la devise et la
+durée pendant laquelle le créneau est retenu (de 10 minutes à 24 heures, 30 minutes par défaut). Le
+paiement en ligne dans cette devise doit d'abord être configuré dans **Paramètres → Paiements** (voir
+[Paiements en ligne](/fr/setup/payments/)).
+
+- La page de réservation indique le montant payé maintenant, et le bouton affiche **Continuer vers le
+  paiement**.
+- La réservation retient le créneau et mène le client à la page de paiement. Une fois le paiement
+  effectué, la réservation est confirmée et la confirmation et les rappels partent comme d'habitude.
+- S'il n'est pas payé à temps, la réservation est annulée (*Non payé à temps*) et le créneau est de
+  nouveau libre.
+- Les réservations faites par l'équipe, l'API ou l'assistant IA ne nécessitent aucun paiement.
+
+## La page de réservation
+
+Chaque calendrier a une page publique à l'adresse `/book/<link>`. Partagez-la sur votre site web, sur
+WhatsApp ou sur les réseaux sociaux.
+
+- Les visiteurs choisissent un créneau libre **dans leur propre fuseau horaire** et laissent un nom et
+  un e-mail ou un téléphone.
+- Le contact est retrouvé ou créé, et reçoit la confirmation.
+- Deux personnes ne peuvent jamais prendre le même créneau, et les réservations d'un hôte dans
+  d'autres calendriers bloquent les mêmes créneaux.
+- Le lien de la confirmation permet au contact de **déplacer ou annuler** le rendez-vous, jusqu'au
+  début du préavis minimum.
+
+## Le calendrier de l'équipe
+
+**Calendrier** dans la barre latérale affiche les rendez-vous du compte client semaine par semaine.
+
+- **Nouveau rendez-vous** réserve pour un contact, y compris en dehors des horaires du calendrier (mais
+  jamais par-dessus une autre réservation).
+- Ouvrez un rendez-vous pour le reprogrammer ou l'annuler, ou le marquer **Terminé** ou **Absent**.
+- Des workflows peuvent démarrer quand un rendez-vous est réservé ou annulé.
+
+## Connecter votre calendrier Google ou Outlook
+
+Chaque membre de l'équipe peut connecter son propre calendrier dans **Paramètres → Profil →
+Calendriers connectés** : **Connecter Google Calendar** ou **Connecter Outlook**. L'agence le configure
+une seule fois (voir [Synchronisation des calendriers](/fr/setup/calendar-sync/)).
+
+- Choisissez le calendrier dans lequel vont vos réservations (ou aucun), et les calendriers vérifiés
+  pour les conflits.
+- **Créneaux occupés :** quand vous êtes l'hôte d'un calendrier, les créneaux occupés de vos
+  calendriers connectés bloquent ces créneaux sur la page de réservation et pour l'assistant IA. Les
+  événements marqués comme disponibles ne bloquent pas. L'équipe peut toujours réserver par-dessus.
+- **Réservations :** chaque réservation dont vous êtes l'hôte est ajoutée à votre calendrier comme
+  événement. Déplacer, annuler ou terminer la réservation, ou modifier ses notes, met à jour ou
+  supprime l'événement.
+- Si la connexion cesse de fonctionner, le calendrier affiche **À reconnecter**. La déconnexion laisse
+  les événements déjà ajoutés.

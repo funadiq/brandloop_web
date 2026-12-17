@@ -1,0 +1,75 @@
+---
+title: Calendario e pagine di prenotazione
+description: Lascia che i clienti prenotino appuntamenti su pagine di prenotazione pubbliche, con promemoria, e gestisci la settimana del team in BrandLoop CRM.
+sidebar:
+  order: 7
+---
+
+## Calendari di prenotazione (amministratori)
+
+**Impostazioni → Calendari**: un calendario è un servizio che si può prenotare, ad esempio
+*Consulto, 30 minuti*. Per ognuno imposta:
+
+- durata e orari settimanali, nel fuso orario del calendario, e date con orari diversi;
+- margini prima e dopo, preavviso minimo, con quanto anticipo si può prenotare, e un limite
+  giornaliero;
+- un host facoltativo (un membro del team);
+- la conferma e fino a 5 promemoria (ad esempio 1 giorno e 1 ora prima), via email, modello WhatsApp
+  o SMS. Con un canale SMS, puoi anche inviare una conferma via SMS dopo la prenotazione. I testi
+  accettano campi come `{{appointment.date}}`, `{{appointment.time}}` e
+  `{{appointment.manage_url}}`.
+
+## Pagamento alla prenotazione
+
+Un calendario può chiedere un acconto o il prezzo intero prima che una prenotazione sia confermata:
+nelle impostazioni del calendario, attiva **Pagamento alla prenotazione** e imposta l'importo, la
+valuta e per quanto tempo l'orario resta riservato (da 10 minuti a 24 ore, 30 minuti per
+impostazione predefinita). Il pagamento online per quella valuta deve essere prima configurato in
+**Impostazioni → Pagamenti** (vedi [Pagamenti online](/it/setup/payments/)).
+
+- La pagina di prenotazione indica quanto si paga subito, e il pulsante dice **Procedi al
+  pagamento**.
+- La prenotazione riserva l'orario e porta il cliente alla pagina di pagamento. Una volta pagata, la
+  prenotazione è confermata e la conferma e i promemoria partono come al solito.
+- Se non viene pagata in tempo, la prenotazione viene annullata (*Non pagata in tempo*) e l'orario
+  torna libero.
+- Le prenotazioni fatte dal team, dall'API o dall'assistente IA non richiedono pagamento.
+
+## La pagina di prenotazione
+
+Ogni calendario ha una pagina pubblica su `/book/<link>`. Condividila sul tuo sito web, su WhatsApp o
+sui social.
+
+- I visitatori scelgono un orario libero **nel proprio fuso orario** e lasciano un nome e un'email o
+  un telefono.
+- Il contatto viene trovato o creato, e riceve la conferma.
+- Due persone non possono mai prendere lo stesso orario, e le prenotazioni di un host in altri
+  calendari bloccano gli stessi orari.
+- Il link nella conferma permette al contatto di **spostare o annullare** l'appuntamento, fino
+  all'inizio del preavviso minimo.
+
+## Il calendario del team
+
+**Calendario** nella barra laterale mostra gli appuntamenti del sottoaccount una settimana alla volta.
+
+- **Nuovo appuntamento** prenota per un contatto, anche fuori dagli orari del calendario (ma mai
+  sopra un'altra prenotazione).
+- Apri un appuntamento per riprogrammarlo o annullarlo, o segnarlo come **completato** o **assente**.
+- I workflow possono partire quando un appuntamento viene prenotato o annullato.
+
+## Collega il tuo calendario Google o Outlook
+
+Ogni membro del team può collegare il proprio calendario in **Impostazioni → Profilo → Calendari
+collegati**: **Collega Google Calendar** o **Collega Outlook**. L'agenzia lo configura una volta
+(vedi [Sincronizzazione del calendario](/it/setup/calendar-sync/)).
+
+- Scegli in quale calendario vanno le tue prenotazioni (o nessuno), e quali calendari vengono
+  controllati per i conflitti.
+- **Impegni:** quando sei l'host di un calendario, gli impegni nei tuoi calendari collegati bloccano
+  quegli orari nella pagina di prenotazione e per l'assistente IA. Gli eventi segnati come liberi non
+  bloccano. Lo staff può comunque prenotare sopra di essi.
+- **Prenotazioni:** ogni prenotazione di cui sei host viene aggiunta al tuo calendario come evento.
+  Spostare, annullare o completare la prenotazione, o modificarne le note, aggiorna o rimuove
+  l'evento.
+- Se l'accesso smette di funzionare, il calendario mostra **Ricollega**. Scollegarlo lascia gli eventi
+  già aggiunti.

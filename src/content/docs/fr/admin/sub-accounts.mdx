@@ -1,0 +1,67 @@
+---
+title: Comptes clients
+description: Ajoutez et gérez les entreprises qu'une agence fait tourner dans BrandLoop CRM.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Un compte client correspond à une entreprise : un client de votre agence, ou votre propre société.
+Chacun a ses propres contacts, pipelines, boîte de réception et canaux, workflows, calendriers,
+formulaires, campagnes, assistant IA, comptes sociaux, liens, clés API et webhooks. Les données ne se
+mélangent jamais entre comptes clients.
+
+## Ajouter un compte client
+
+**Paramètres → Comptes clients**, puis ajoutez-en un avec son nom, son type d'entreprise, son fuseau
+horaire, sa devise et sa langue. Les personnes y accèdent via [Équipe](/fr/admin/team/). Le sélecteur
+en haut de la barre latérale permet de passer d'un compte client à l'autre.
+
+Le type d'entreprise apporte une **configuration prête** (pipeline, champs, formulaire, calendrier de
+réservation, workflows en brouillon, instructions IA, une liste et un site web). Vous pouvez aussi
+partir de l'un de vos snapshots, ou de zéro. Voir [Types d'entreprise](/fr/admin/business-types/) et
+[Snapshots](/fr/admin/snapshots/).
+
+Un compte client peut être l'**Entreprise propre de l'agence** (propriétaire de l'agence uniquement) :
+ses sites web peuvent afficher vos formules, des sites de démo et le modèle « Vendre votre CRM ». Voir
+[Le site web de votre agence](/fr/admin/agency-website/).
+
+Le nombre possible dépend de la licence :
+
+| Licence | Comptes clients |
+| --- | --- |
+| Essai | 3 |
+| Starter | 3 |
+| Agency | 25 |
+| Unlimited | Sans limite |
+
+À la limite, l'ajout d'un compte supplémentaire est refusé jusqu'à la mise à niveau de la licence.
+Quand la licence n'est pas active, les comptes clients existants continuent de fonctionner mais aucun
+nouveau ne peut être ajouté. Voir [Licence](/fr/admin/license/).
+
+## Suspendre un compte client
+
+**Suspendre** ferme un compte client à sa propre équipe, par exemple quand un client cesse de vous
+payer : ses utilisateurs ne peuvent plus l'ouvrir. Le propriétaire et les admins de l'agence le peuvent
+toujours. **Activer** le rouvre. Ses données sont conservées.
+
+## Déplacer un compte client vers un autre serveur
+
+Le propriétaire de l'agence peut **Exporter** un compte client avec toutes ses données et tous ses
+fichiers, et l'**Importer** sur un autre serveur BrandLoop. Voir
+[Déplacer un compte client](/fr/admin/moving-sub-accounts/).
+
+## Limites d'utilisation de l'IA
+
+Si l'assistant IA est utilisé, l'agence peut fixer une **limite mensuelle de jetons** pour chaque
+compte client sur la même page, et voit la consommation de chaque compte client ce mois-ci. À la
+limite, l'assistant transmet les nouvelles conversations à l'équipe ; les admins reçoivent des alertes
+à 80 % et 100 %. Le propriétaire de l'agence peut aussi partager un même service d'IA avec tous les
+comptes clients.
+
+<Aside type="tip">
+  Un nouveau compte client affiche une liste **Premiers pas** sur son tableau de bord : contacts, une
+  opportunité, un canal, un calendrier de réservation, un formulaire et un workflow. Elle se coche
+  d'elle-même et peut être masquée.
+</Aside>

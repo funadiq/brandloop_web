@@ -1,0 +1,69 @@
+---
+title: Updates
+description: So funktionieren Updates von BrandLoop CRM — über das Dashboard oder den Server, mit vorherigem Backup und automatischem Rollback.
+sidebar:
+  order: 8
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Updates kommen vom Lizenzserver und erfordern eine aktive Lizenz. Jede Version ist signiert und wird vor
+der Installation geprüft.
+
+## Über das Dashboard
+
+**Einstellungen → Updates** (Agenturinhaber) zeigt die installierte Version und neuere Versionen,
+gekennzeichnet als *Fehlerbehebungen* oder *Funktionen*. **Auf x.y.z aktualisieren** bittet den Server,
+sie zu installieren; der Update-Timer des Servers startet sie innerhalb einer Minute. Die App ist ein
+bis zwei Minuten nicht erreichbar, und die Seite kommt von selbst zurück.
+
+Versionen, die Ihre Lizenz nicht enthält, sind mit *Erfordert Lizenzverlängerung* gekennzeichnet.
+
+Meldet die Seite, dass der Update-Timer nicht läuft, führen Sie auf dem Server aus:
+
+```bash
+sudo systemctl enable --now brandloop-updater.timer
+```
+
+Ohne systemd fügen Sie eine Cron-Zeile hinzu, die jede Minute `brandloop update --pending` ausführt.
+
+## Über den Server
+
+```bash
+sudo brandloop update --check      # newer releases, and which ones your license includes
+sudo brandloop update              # install the newest included release (asks first; --yes to skip)
+sudo brandloop update --to 1.4.2   # install a given release
+```
+
+## Was ein Update tut
+
+<Steps>
+
+1. **Prüfen:** mindestens 3 GB freier Speicherplatz und eine funktionsfähige App.
+2. **Herunterladen** der Version und Prüfen von Größe und Prüfsumme.
+3. **Stoppen** der App und Erstellen eines Backups (30 Tage aufbewahrt).
+4. **Installieren** der neuen Version; Datenbankänderungen laufen, dann eine Funktionsprüfung.
+5. **Bei jedem Fehler automatisch zurück:** die alte Version und die Datenbank und Dateien aus dem
+   Backup, dann ein Start und eine Funktionsprüfung.
+
+</Steps>
+
+Jedes Update (über das Dashboard, die nächtlichen Korrekturen oder den Server) wird unter **Verlauf**
+mit seinem Ergebnis und dem Ende seines Protokolls aufgeführt. Vollständige Protokolle liegen in
+`/opt/brandloop/updates/`.
+
+## Nächtliche Korrekturen
+
+Standardmäßig aus. Ist **Fehlerbehebungen nachts automatisch installieren** eingeschaltet, wird eine
+reine Fehlerbehebungsversion Ihrer laufenden Version (zum Beispiel 1.4.2 bei 1.4.x) gegen 03:00 UTC
+installiert, mit demselben Backup und Rollback. Neue Funktionen werden immer von Hand installiert. Eine
+Korrektur, die einmal fehlgeschlagen ist, wird nicht automatisch erneut versucht.
+
+## Was Ihre Lizenz enthält
+
+- Jede Version bis zum Datum „Updates bis“ der Lizenz (Abonnements: solange bezahlt).
+- Nach diesem Datum Sicherheitskorrekturen (x.y.**z**) für Ihre Versionslinie, 18 Monate ab der ersten
+  Version dieser Linie.
+- Neue Funktionen (x.**y**) erfordern eine Verlängerung.
+
+Ist die Lizenz nicht aktiv, stoppen Updates, und alles andere funktioniert weiter.

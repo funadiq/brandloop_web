@@ -1,0 +1,94 @@
+---
+title: Backups
+description: Tägliche verschlüsselte Backups, externe Kopien, Wiederherstellung und Umzug von BrandLoop CRM auf einen neuen Server.
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+BrandLoop sichert jeden Tag die Datenbank und die hochgeladenen Dateien aller Unterkonten,
+verschlüsselt mit dem `ENCRYPTION_KEY` des Servers. Backups verwenden [restic](https://restic.net):
+Jedes Backup speichert nur, was sich geändert hat, daher bleiben tägliche Backups klein.
+
+## Einstellungen → Backups
+
+Nur für den Agenturinhaber. Die Seite zeigt:
+
+- das letzte erfolgreiche Backup, das nächste und die Größe des Repositorys;
+- **Jetzt sichern**;
+- **Zeitplan:** ein Backup pro Tag zu einer Uhrzeit Ihrer Wahl und wie viele aufbewahrt werden
+  (Standard: 7 tägliche, 4 wöchentliche, 6 monatliche); ob hochgeladene Dateien enthalten sind;
+- **Verlauf:** die letzten 30 Backups. **Download vorbereiten** macht aus jedem Backup eine
+  `.tar`-Datei zum Herunterladen (24 Stunden aufbewahrt);
+- **Externe Kopien** und den **Wiederherstellungstest** (unten).
+
+Sicherheits-Backups vor einer Wiederherstellung oder einem Update werden 30 Tage aufbewahrt. Wenn ein
+Backup, eine externe Kopie oder der Wiederherstellungstest fehlschlägt, wird der Inhaber in der App,
+per E-Mail und per Push benachrichtigt.
+
+<Aside type="caution" title="Backups nur auf dem Server reichen nicht">
+  Geht der Server verloren, sind seine Backups mit ihm verloren. Fügen Sie eine externe Kopie hinzu
+  oder laden Sie ab und zu ein Backup herunter. Und bewahren Sie `ENCRYPTION_KEY`
+  (`sudo brandloop show-keys`) sicher auf: Ohne ihn kann kein Backup gelesen werden.
+</Aside>
+
+## Externe Kopien
+
+**Einstellungen → Backups → Externe Kopien**: Fügen Sie ein oder mehrere Ziele hinzu. Nach jedem
+Backup werden die neuen Backups dorthin kopiert, weiterhin verschlüsselt, und es gelten dieselben
+Aufbewahrungsregeln.
+
+- **Google Drive** (kostenlos bis 15 GB): Erstellen Sie in der Google Cloud Console einen OAuth-Client
+  vom Typ *Web application*, aktivieren Sie die Google Drive API, fügen Sie die im Dialog angezeigte
+  Redirect-URI hinzu, fügen Sie dann Client-ID und Secret ein und erlauben Sie den Zugriff. BrandLoop
+  sieht nur die Dateien, die es selbst erstellt.
+- **SFTP:** ein anderer Server, ein NAS oder ein Büro-PC, mit Passwort oder privatem Schlüssel.
+- **S3-kompatibel:** Backblaze B2, Wasabi, Cloudflare R2, AWS S3 und andere (Endpoint, Bucket,
+  Access Key).
+
+## Wiederherstellungstest
+
+Einmal im Monat prüft BrandLoop einen Teil der gespeicherten Daten, stellt das neueste
+Datenbank-Backup in einer Testdatenbank wieder her, zählt ihre Tabellen und löscht sie wieder. Das
+Ergebnis steht auf der Seite; **Jetzt testen** führt ihn sofort aus.
+
+## Wiederherstellen
+
+Eine Wiederherstellung ersetzt **alle** Daten durch ein Backup. Sie läuft auf dem Server; die aktuellen
+Daten werden vorher gesichert:
+
+```bash
+sudo brandloop backups                 # list them
+sudo brandloop restore latest          # or a backup id
+```
+
+Aus einer heruntergeladenen Datei oder einem Ordner, der von einem externen Ziel kopiert wurde:
+
+```bash
+sudo brandloop restore latest --file /path/to/brandloop-backup-….tar
+sudo brandloop restore latest --file /path/to/folder
+```
+
+Die App stoppt, die Daten werden ersetzt und die App startet wieder. Stammt das Backup von einer
+älteren Version, laufen die neueren Datenbankänderungen beim Start.
+
+## Umzug auf einen neuen Server
+
+<Steps>
+
+1. [Installieren Sie BrandLoop](/de/install/server/) auf dem neuen Server.
+2. Tragen Sie den `ENCRYPTION_KEY` des alten Servers in `/opt/brandloop/.env` des neuen Servers ein
+   und führen Sie dann `sudo brandloop restart` aus.
+3. Kopieren Sie ein heruntergeladenes Backup (oder einen externen Ordner) auf den neuen Server und
+   führen Sie `sudo brandloop restore latest --file …` aus.
+4. Richten Sie das DNS der Domain auf den neuen Server. Bei derselben Domain zieht die Lizenz von
+   selbst mit um; bei einer neuen Domain deaktivieren Sie sie zuerst auf dem alten Server
+   ([Lizenz](/de/admin/license/)).
+
+</Steps>
+
+## Auf dem Server
+
+`brandloop status` zeigt das Alter des letzten erfolgreichen Backups. `brandloop doctor` warnt, wenn
+48 Stunden lang kein Backup funktioniert hat. `brandloop backup` sichert sofort und wartet.

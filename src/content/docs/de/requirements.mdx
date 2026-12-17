@@ -1,0 +1,63 @@
+---
+title: Anforderungen
+description: Was Sie für BrandLoop CRM brauchen — einen Linux-VPS mit Docker, eine Domain und Ihre eigenen Schlüssel für die Dienste, die Sie verbinden.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop ist selbst gehostet: Es läuft auf einem Server, den Sie kontrollieren. Das
+Installationsprogramm prüft den Server und richtet alles mit einem Befehl ein.
+
+## Server
+
+| | Minimum |
+| --- | --- |
+| Server | Ein Linux-VPS oder dedizierter Server mit Root-Zugriff (Ubuntu oder Debian empfohlen) |
+| Software | Docker Engine mit dem Compose-v2-Plugin |
+| CPU | 2 vCPU |
+| Arbeitsspeicher | 4 GB |
+| Festplatte | 20 GB frei |
+| Netzwerk | Ports 80 und 443 frei (BrandLoop besorgt und erneuert das HTTPS-Zertifikat selbst) |
+| Domain | Eine Domain oder Subdomain, deren DNS-A-Eintrag auf den Server zeigt |
+
+<Aside type="caution" title="Ein VPS, kein Shared Hosting">
+  BrandLoop braucht einen eigenen VPS (oder dedizierten Server) mit Root-Zugriff. Shared Webhosting,
+  etwa ein cPanel-Hosting-Konto, kann es nicht ausführen. Ein frischer VPS, auf dem nur Docker
+  installiert ist, ist die einfachste und empfohlene Einrichtung.
+</Aside>
+
+HTTPS-Zertifikate werden automatisch erstellt und erneuert. Datenbank, Cache und Hintergrund-Worker
+laufen alle in Docker auf demselben Server.
+
+## E-Mail für das System
+
+Passwort-Zurücksetzungen, Einladungen und Warnungen brauchen ein SMTP-Postfach, zum Beispiel
+`noreply@your-domain` bei Ihrem Mail-Anbieter. Senden Sie von einer Adresse auf derselben Domain wie
+der Mailserver, sonst markieren empfangende Server die Mail womöglich als Spam.
+
+## Ihre eigenen Schlüssel (BYOK)
+
+BrandLoop verkauft keine kostenpflichtigen Dienste weiter. Jeder Dienst, den Sie nutzen möchten, wird
+mit Ihrem eigenen Konto verbunden, und Sie bezahlen den Anbieter direkt. Schlüssel werden
+verschlüsselt auf Ihrem Server gespeichert.
+
+| Um zu nutzen | Brauchen Sie |
+| --- | --- |
+| WhatsApp-Posteingang, Vorlagen, Kampagnen | Eine Meta-App mit der WhatsApp Cloud API und einer Telefonnummer |
+| Facebook und Instagram (Posts, Kommentare, Direktnachrichten) | Eine Meta-App mit Facebook Login for Business, für echte Kunden durch das App Review |
+| E-Mail-Kanäle | Ein IMAP- und SMTP-Postfach für jede Adresse |
+| KI-Assistent | Einen Schlüssel für Claude oder eine beliebige OpenAI-kompatible API (oder Ihren eigenen Ollama-Server) |
+| Bericht zu Google Analytics 4 | Ein kostenloses Google-Cloud-Dienstkonto mit Betrachter-Zugriff auf die Property |
+| Externe Backups (optional) | Google Drive, einen SFTP-Server oder S3-kompatiblen Speicher |
+
+Am ersten Tag ist nichts davon nötig: Beginnen Sie mit Kontakten, Pipelines, Webchat, Formularen und
+Buchungen und verbinden Sie Kanäle, wenn Sie bereit sind. Siehe die
+[Einrichtungsanleitungen](/de/setup/) für jeden Dienst.
+
+Bereit? Siehe [Installation](/de/install/).
+
+## Browser
+
+Das Dashboard funktioniert in aktuellen Versionen von Chrome, Edge, Firefox und Safari, auf Desktop
+und Mobilgeräten. Es lässt sich als App installieren, und Push-Benachrichtigungen funktionieren auf
+iPhone und iPad ab iOS 16.4, wenn es zum Home-Bildschirm hinzugefügt wurde.

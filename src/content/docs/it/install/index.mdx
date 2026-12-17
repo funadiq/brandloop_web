@@ -1,0 +1,59 @@
+---
+title: Panoramica dell'installazione
+description: Come funziona un'installazione di BrandLoop CRM, e i passaggi da un server vuoto al primo accesso.
+sidebar:
+  label: Panoramica
+  order: 1
+---
+
+import { Steps, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+BrandLoop CRM gira sul tuo server Linux con Docker. Un unico programma di installazione configura
+tutto: l'app, il database, la cache, il worker in background e HTTPS. Non serve conoscere Docker per
+usarlo.
+
+## Cosa viene installato
+
+Tutto gira in container Docker su un unico server, dalla cartella `/opt/brandloop`:
+
+| Servizio | Cosa fa |
+| --- | --- |
+| `caddy` | Web server davanti: certificati HTTPS (Let's Encrypt), rinnovati automaticamente |
+| `web` | La dashboard (ciò che il tuo team usa nel browser) |
+| `api` | L'API, le pagine pubbliche, i webhook e gli aggiornamenti in tempo reale |
+| `worker` | Processi in background: invii, workflow, promemoria, backup, il controllo giornaliero della licenza |
+| `postgres` | Il database (PostgreSQL 17), raggiungibile solo all'interno del server |
+| `valkey` | Cache e coda dei processi, raggiungibile solo all'interno del server |
+
+Il programma di installazione aggiunge anche il [comando `brandloop`](/it/install/cli/) per le
+attività quotidiane, e un timer che avvia gli aggiornamenti che richiedi dalla dashboard.
+
+## Passaggi
+
+<Steps>
+
+1. **Procurati un server** che soddisfi i [requisiti](/it/requirements/): Linux, 2 vCPU, 4 GB di
+   memoria, 20 GB di disco libero, accesso root.
+
+2. **Punta un dominio** (ad esempio `crm.your-agency.com`) al server con un **record A** DNS.
+
+3. **Installa Docker** Engine e il plugin Compose v2.
+
+4. **Esegui il programma di installazione** con il tuo dominio.
+
+5. **Apri `https://your-domain/setup`** e crea l'account del proprietario dell'agenzia.
+
+6. **Completa la prima configurazione:** email di sistema, chiave di licenza, chiavi conservate al
+   sicuro, firewall e backup.
+
+</Steps>
+
+<CardGrid>
+  <LinkCard title="Installare su un server" href="/it/install/server/" description="L'installazione standard, con HTTPS gestito da BrandLoop." />
+  <LinkCard title="Dopo l'installazione" href="/it/install/first-setup/" description="Account del proprietario, email di sistema, licenza, chiavi, firewall." />
+  <LinkCard title="Il comando brandloop" href="/it/install/cli/" description="Stato, log, riavvio, doctor, backup, aggiornamenti." />
+</CardGrid>
+
+La configurazione standard è un VPS che esegue solo BrandLoop. Se il tuo server esegue già un altro
+web server (Apache, Nginx, un pannello di hosting), vedi
+[Avanzato: dietro un altro web server](/it/install/behind-proxy/).

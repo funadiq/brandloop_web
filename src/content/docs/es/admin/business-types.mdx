@@ -1,0 +1,80 @@
+---
+title: Tipos de negocio y configuraciones listas
+description: Empieza cada negocio nuevo en BrandLoop CRM a partir de su tipo (clínica, inmobiliaria, viajes, salón, gimnasio, escuela y más) con un pipeline, formulario, calendario, lista y sitio web listos.
+sidebar:
+  order: 3.1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Cada subcuenta puede indicar qué tipo de negocio es. El tipo decide la **configuración lista** con la
+que empieza un negocio nuevo, y qué tipos de [listados](/es/guide/listings/) se le ofrecen primero.
+
+## Los tipos
+
+| Tipo | Pipeline | Calendario de reservas | Lista | Sitio web |
+| --- | --- | --- | --- | --- |
+| **Clínica** | Pacientes: Nueva consulta → Cita reservada → Visitado → Plan de tratamiento → Ganado / Perdido | Consulta | Tratamientos | Clínica |
+| **Dentista** | Pacientes: Nueva consulta → Consulta reservada → Plan de tratamiento → En tratamiento → Ganado / Perdido | Revisión dental | Tratamientos | Clínica |
+| **Inmobiliaria** | Compradores e inquilinos: Nuevo lead → Contactado → Visita al inmueble → Negociación → Reservado / Perdido | Visita al inmueble | Propiedades (3 ejemplos, visitas activadas) | Inmobiliaria |
+| **Viajes y tours** | Reservas: Consulta → Llamada reservada → Presupuesto enviado → Anticipo pagado → Viajó / Perdido | Llamada para planificar el viaje | Tours (2 ejemplos, solicitudes de reserva activadas) | Viajes |
+| **Agencia / servicios** | Oportunidades: Nuevo lead → Llamada reservada → Propuesta enviada → Ganado / Perdido | Llamada de descubrimiento | Servicios | Agencia |
+| **Salón / spa** | Clientes: Nueva consulta → Cita reservada → Visitado → Habitual / Perdido | Cita (45 min) | Tratamientos (3 ejemplos, reservados en el calendario) | Salón |
+| **Gimnasio / fitness** | Socios: Nuevo lead → Prueba reservada → Prueba hecha → Socio / Perdido | Clase de prueba gratuita (60 min) | Clases (3 ejemplos) | Gimnasio |
+| **Educación / tutorías** | Alumnos: Consulta → Orientación reservada → Orientado → Inscrito / Perdido | Sesión de orientación (30 min) | Cursos (2 ejemplos, solicitudes de inscripción activadas) | Educación |
+| **Otro** | El pipeline predeterminado "Ventas" | Ninguno | Cualquier tipo | Ninguno |
+
+**Otro** acepta tu propia palabra para el negocio (por ejemplo "Restaurante"). Es solo una etiqueta:
+el negocio empieza vacío, como antes, y se le ofrecen todos los tipos de lista.
+
+## Qué añade una configuración lista
+
+En el idioma del negocio (cualquiera de los siete):
+
+- el pipeline de arriba, algunos **campos personalizados** (por ejemplo presupuesto y ciudad para
+  inmobiliaria, objetivo y membresía para un gimnasio, curso y teléfono del tutor para una escuela) y
+  **etiquetas**;
+- un **formulario de consulta** con nombre, correo electrónico, teléfono, una pregunta propia de su
+  tipo y un mensaje;
+- un **calendario de reservas** (días laborables 9–5, sábado 10–2) que puedes cambiar;
+- dos **flujos de trabajo**: un formulario rellenado crea una oportunidad, envía una bienvenida y
+  añade una tarea de llamada; una cita reservada hace avanzar la oportunidad;
+- las **instrucciones del agente de IA** para su tipo, con sus propios límites: ningún consejo
+  médico, de piel ni de dieta, ninguna promesa sobre admisión ni resultados;
+- una **lista** con su pipeline y etapa ya elegidos, y para algunos tipos elementos de ejemplo como
+  **borradores** sin precios;
+- un **sitio web** a partir de la plantilla del tipo, si la agencia tiene los sitios web activados
+  para el negocio y aún no tiene ninguno (consulta [Sitios web](/es/guide/websites/)).
+
+<Aside type="caution">
+  Nada se ejecuta solo. Los flujos de trabajo llegan como **borradores**, el agente de IA llega
+  **desactivado**, y los mensajes aún no tienen canal. Un diálogo lista lo que queda **por terminar
+  manualmente**: elige un canal para el calendario y los flujos de trabajo, elige un proveedor de IA,
+  y luego actívalos.
+</Aside>
+
+## Añadir un negocio con su tipo
+
+1. **Configuración → Subcuentas → Añadir**.
+2. Indica el nombre y luego elige su **Tipo de negocio**.
+3. En **Empezar desde** elige una opción:
+   - **Configuración lista para …** (se elige por ti cuando escoges un tipo);
+   - uno de tus **Snapshots** (los snapshots del mismo tipo aparecen primero);
+   - **Vacío** (solo el pipeline "Ventas").
+4. **Crear**. Un diálogo muestra lo que se añadió y lo que queda por terminar.
+
+Cuando se elige un snapshot, solo se aplica el snapshot, no la configuración lista.
+
+## Cambiar el tipo de un negocio
+
+Cada fila de subcuenta muestra su tipo. **Tipo de negocio** lo cambia. Marca **Añadir también la
+configuración lista de este tipo** para añadir también la configuración. Los elementos con el mismo
+nombre se omiten, así que añadirla dos veces no cambia nada. Los negocios creados antes de que
+existieran los tipos no tienen tipo, y nada cambia para ellos.
+
+## Snapshots y tipos
+
+Un [snapshot](/es/admin/snapshots/) nuevo recuerda el tipo del negocio del que se tomó, y **Cambiar
+nombre** puede cambiarlo (o ponerlo en **Cualquier negocio**). Cuando añades un negocio de ese tipo,
+tus propios snapshots de ese tipo se ofrecen primero: una vez que hayas mejorado una configuración
+para, por ejemplo, clínicas dentales, usa tu snapshot en lugar de la configuración lista.

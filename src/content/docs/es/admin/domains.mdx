@@ -1,0 +1,79 @@
+---
+title: Dominios personalizados
+description: Da a cada negocio su propio dominio en BrandLoop CRM — para sus páginas públicas, su sitio web y un panel con su marca, con HTTPS automático.
+sidebar:
+  order: 6.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Cada subcuenta puede usar sus propios dominios, por ejemplo `go.clinic.com`. Un dominio puede mostrar
+el **panel** del negocio (con sus páginas públicas: formularios, páginas de reserva, enlaces cortos,
+el widget de chat) o uno de sus **sitios web**. Una subcuenta puede tener hasta 10 dominios.
+
+Los dominios de las subcuentas no cuentan para los dominios de producción de la licencia: solo
+cuenta el dominio propio de la agencia.
+
+## Añadir un dominio
+
+**Configuración → Dominios** (administradores de la subcuenta):
+
+1. Escribe el dominio y elige **Añadir dominio**.
+2. Añade el registro DNS que muestra la página, en el proveedor de DNS del negocio:
+   - un subdominio (`go.clinic.com`): un **CNAME** al dominio de la agencia;
+   - un dominio raíz (`clinic.com`): un **registro A** a la IP del servidor de la agencia.
+3. Elige **Verificar**. BrandLoop comprueba el DNS y muestra **Verificado**, o el motivo por el que
+   no (registro no encontrado, apunta a otro sitio, un error de DNS).
+
+El certificado HTTPS se crea solo en la primera visita, y el dominio muestra entonces **HTTPS
+activo**. Solo el dominio de la agencia y los dominios verificados reciben un certificado, así que
+nadie más puede apuntar un dominio a tu servidor y obtener uno.
+
+## Qué muestra un dominio
+
+**Muestra** indica para qué sirve cada dominio:
+
+- **Panel:** el panel del negocio y sus páginas públicas. El dominio **principal** (el primero, o el
+  que elijas con **Hacer principal**) se usa en todos los enlaces que BrandLoop crea para el negocio
+  una vez verificado: enlaces de formularios y de reserva, enlaces para gestionar reservas, enlaces
+  de aprobación de clientes, enlaces cortos (`/go/…`) y enlaces de baja en los correos de campañas.
+- **Un sitio web:** ese sitio web, en la raíz del dominio (consulta
+  [Sitios web](/es/guide/websites/)). Los formularios, las páginas de reserva y los enlaces cortos
+  siguen funcionando en él.
+
+Un dominio solo abre las páginas de su propio negocio; la página de otro negocio *no se encuentra*
+allí.
+
+## Un panel con la marca del negocio
+
+En el dominio propio de un negocio, sus personas inician sesión y trabajan solo en ese negocio, bajo
+la marca propia del negocio:
+
+- **Configuración → Marca del negocio:** nombre, logotipos, icono, color y contacto de soporte, como
+  la [marca blanca](/es/admin/branding/) de la agencia. Lo que quede vacío usa lo de la agencia.
+- Requiere una licencia **Agency** o **Unlimited**. El propietario y los administradores de la
+  agencia siempre pueden cambiarla; los administradores del propio negocio solo si la agencia activa
+  **Permitir que los administradores de este negocio la cambien**.
+- La marca solo se muestra en los dominios propios del negocio: página de inicio de sesión, panel,
+  pestaña del navegador, la app de teléfono instalada y los correos enviados desde allí
+  (restablecimiento de contraseña, códigos de inicio de sesión). En el dominio de la agencia todo
+  sigue siendo de la agencia.
+- Solo las personas con acceso a ese negocio pueden iniciar sesión allí. La configuración de la
+  agencia (subcuentas, equipo, licencia…) no se muestra allí; usa para ella el dominio propio de la
+  agencia.
+
+<Aside type="caution">
+  Las **passkeys** pertenecen a un solo dominio. Una passkey creada en el dominio de la agencia no
+  funciona en el dominio de un negocio, ni al revés. Añade una passkey en cada dominio que uses, o
+  usa una app de autenticación o códigos por correo o WhatsApp, que funcionan en todas partes.
+</Aside>
+
+## Detrás de Apache o Nginx
+
+Si BrandLoop funciona [detrás de un proxy](/es/install/behind-proxy/), los puertos 80 y 443
+pertenecen a Apache o Nginx, así que BrandLoop no puede obtener certificados por sí mismo. Añade
+también allí cada dominio personalizado (en cPanel, como alias o dominio adicional del dominio de
+BrandLoop, para que AutoSSL le dé un certificado), y redirígelo al mismo puerto con
+`ProxyPreserveHost On` (Apache) o `proxy_set_header Host $host` (Nginx).
+
+Trasladar una subcuenta a otro servidor no se lleva sus dominios: vuelve a añadirlos allí.

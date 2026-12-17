@@ -1,0 +1,92 @@
+---
+title: Backup
+description: Backup giornalieri cifrati, copie esterne, ripristino e trasferimento di BrandLoop CRM su un nuovo server.
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+BrandLoop esegue ogni giorno il backup del database e dei file caricati di tutti i sottoaccount,
+cifrato con la `ENCRYPTION_KEY` del server. I backup usano [restic](https://restic.net): ogni backup
+salva solo ciò che è cambiato, quindi i backup giornalieri restano piccoli.
+
+## Impostazioni → Backup
+
+Solo il titolare dell'agenzia. La pagina mostra:
+
+- l'ultimo backup riuscito, il prossimo e la dimensione del repository;
+- **Esegui backup ora**;
+- **Pianificazione:** un backup al giorno all'ora che scegli, e quanti conservarne (predefinito:
+  7 giornalieri, 4 settimanali, 6 mensili); se includere i file caricati;
+- **Cronologia:** gli ultimi 30 backup. **Prepara download** trasforma qualsiasi backup in un file
+  `.tar` che puoi scaricare (conservato 24 ore);
+- **Copie esterne** e il **test di ripristino** (sotto).
+
+I backup di sicurezza fatti prima di un ripristino o di un aggiornamento vengono conservati per 30
+giorni. Se un backup, una copia esterna o il test di ripristino non riesce, il titolare viene avvisato
+nell'app, via email e con una notifica push.
+
+<Aside type="caution" title="I backup solo sul server non bastano">
+  Se il server va perso, i suoi backup vanno persi con esso. Aggiungi una copia esterna, o scarica un
+  backup ogni tanto. E conserva la `ENCRYPTION_KEY` (`sudo brandloop show-keys`) in un luogo sicuro:
+  senza di essa nessun backup può essere letto.
+</Aside>
+
+## Copie esterne
+
+**Impostazioni → Backup → Copie esterne**: aggiungi una o più destinazioni. Dopo ogni backup i nuovi
+backup vengono copiati lì, sempre cifrati, e valgono le stesse regole di conservazione.
+
+- **Google Drive** (gratuito fino a 15 GB): crea un client OAuth di tipo *Applicazione web* in Google
+  Cloud Console, abilita la Google Drive API, aggiungi l'URI di reindirizzamento mostrato nella
+  finestra, poi incolla l'ID client e il segreto e consenti l'accesso. BrandLoop può vedere solo i
+  file che crea.
+- **SFTP:** un altro server, un NAS o un PC d'ufficio, con una password o una chiave privata.
+- **Compatibile S3:** Backblaze B2, Wasabi, Cloudflare R2, AWS S3 e altri (endpoint, bucket, chiave
+  di accesso).
+
+## Test di ripristino
+
+Una volta al mese BrandLoop controlla una parte dei dati salvati, ripristina il backup del database
+più recente in un database temporaneo, ne conta le tabelle e lo elimina di nuovo. Il risultato è
+sulla pagina; **Esegui test ora** lo avvia subito.
+
+## Ripristino
+
+Un ripristino sostituisce **tutti** i dati con un backup. Si esegue sul server; prima viene fatto il
+backup dei dati attuali:
+
+```bash
+sudo brandloop backups                 # list them
+sudo brandloop restore latest          # or a backup id
+```
+
+Da un file scaricato o da una cartella copiata da una destinazione esterna:
+
+```bash
+sudo brandloop restore latest --file /path/to/brandloop-backup-….tar
+sudo brandloop restore latest --file /path/to/folder
+```
+
+L'app si ferma, i dati vengono sostituiti e l'app riparte. Se il backup è di una versione precedente,
+le modifiche più recenti al database vengono applicate all'avvio.
+
+## Trasferimento su un nuovo server
+
+<Steps>
+
+1. [Installa BrandLoop](/it/install/server/) sul nuovo server.
+2. Metti la `ENCRYPTION_KEY` del vecchio server nel file `/opt/brandloop/.env` del nuovo server, poi
+   esegui `sudo brandloop restart`.
+3. Copia un backup scaricato (o una cartella esterna) sul nuovo server ed esegui
+   `sudo brandloop restore latest --file …`.
+4. Punta il DNS del dominio al nuovo server. Sullo stesso dominio la licenza si sposta da sola; per un
+   nuovo dominio, disattivala prima sul vecchio server ([Licenza](/it/admin/license/)).
+
+</Steps>
+
+## Sul server
+
+`brandloop status` mostra l'età dell'ultimo backup riuscito. `brandloop doctor` avvisa quando nessun
+backup è riuscito nelle ultime 48 ore. `brandloop backup` esegue subito il backup e attende.

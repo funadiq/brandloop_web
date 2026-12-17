@@ -1,0 +1,62 @@
+---
+title: Campagnes
+description: Envoyez un modèle WhatsApp, un SMS ou un e-mail à de nombreux contacts à la fois dans BrandLoop CRM, en respectant les désinscriptions.
+sidebar:
+  order: 9
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Les **Campagnes** (barre latérale, admins) envoient un modèle WhatsApp approuvé, un SMS ou un e-mail à
+de nombreux contacts.
+
+## Créer une campagne
+
+1. **Canal et message :** un modèle WhatsApp, un texte SMS, ou un e-mail avec objet, texte d'aperçu et
+   corps.
+2. **Audience :** les contacts ayant certains tags (l'un ou tous), moins les contacts ayant d'autres
+   tags, plus des filtres facultatifs (source, responsable, ajouté entre deux dates, un champ
+   personnalisé). La page indique combien de contacts sont atteints et pourquoi d'autres sont exclus.
+3. **Test :** envoyez-la d'abord à votre propre numéro ou e-mail. Les tests ne sont pas comptés.
+4. **Envoyer maintenant** ou **Programmer** pour une heure dans le fuseau horaire du compte client.
+
+### Rédiger l'e-mail
+
+Un format texte simple, affiché dans une mise en page à votre marque qui fonctionne sur téléphone :
+
+| Saisie | Résultat |
+| --- | --- |
+| `**bold**`, `*italic*` | **gras**, *italique* |
+| `# Heading` | un titre |
+| `- item` | une liste |
+| `[link text](https://…)` | un lien |
+| `[[Button\|https://…]]` | un bouton |
+
+Champs de fusion : `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`,
+`{{contact.email}}`, `{{contact.phone}}`, `{{contact.company}}`, `{{custom.<key>}}`,
+`{{sub_account.name}}`, `{{campaign.unsubscribe_url}}`.
+
+### Rédiger le SMS
+
+Choisissez **Campagnes → Nouvelle campagne → SMS** et un canal SMS. Le texte accepte les mêmes champs
+de fusion. Par défaut, une ligne *Répondez STOP pour vous désinscrire* est ajoutée, dans la langue du
+compte client. Les contacts désinscrits des SMS sont exclus.
+
+## Pendant l'envoi
+
+- **Rythme :** messages par minute (WhatsApp 60, e-mail 30 par défaut), modifiable pendant l'envoi.
+- **Mettre en pause**, **Reprendre** ou **Arrêter** à tout moment.
+- L'audience est figée au début de l'envoi.
+- Si le canal tombe en panne, la campagne se met en pause et son créateur est prévenu.
+
+## Rapport
+
+Destinataires, envoyés, distribués, lus, en échec (avec la raison du fournisseur) et ignorés. Chaque
+destinataire renvoie à la conversation. L'e-mail n'a pas d'accusés de distribution ni de lecture.
+
+<Aside title="Les désinscriptions sont toujours respectées">
+  Les contacts désinscrits ne sont jamais inclus, et sont ignorés s'ils se désinscrivent en cours de
+  campagne. Sur WhatsApp et par SMS, une réponse contenant uniquement `STOP` désinscrit et `START`
+  réinscrit. Chaque e-mail comporte un lien de désinscription et le bouton de désinscription en un clic
+  dans Gmail et Outlook.
+</Aside>

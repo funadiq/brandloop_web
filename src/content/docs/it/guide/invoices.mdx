@@ -1,0 +1,141 @@
+---
+title: Fatture, preventivi e link di pagamento
+description: Fattura i tuoi clienti da BrandLoop CRM — fatture, preventivi che accettano online, link di pagamento, promemoria e pagamento online sul conto proprio dell'attività.
+sidebar:
+  order: 9.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+**Fatture** nella barra laterale è dove un'attività fattura i propri clienti. I clienti pagano online
+sul conto di pagamento **proprio dell'attività** (Stripe, Square, Mollie, Tap, oppure PayFast,
+JazzCash ed Easypaisa per PKR), oppure in contanti o con bonifico bancario che registri tu. Gli
+amministratori lo configurano una volta in **Impostazioni → Pagamenti** (vedi
+[Pagamenti online](/it/setup/payments/)).
+
+La pagina ha cinque schede: **Fatture**, **Ricorrenti**, **Preventivi**, **Link di pagamento** e
+**Prodotti e servizi**.
+In alto: quanto è dovuto, quanto è scaduto e quanto è stato pagato negli ultimi 30 giorni.
+
+## Prodotti e servizi
+
+Un elenco di ciò che vendi, con nome, prezzo, valuta e imposta. Scegli un prodotto quando scrivi una
+fattura, un preventivo o un link di pagamento e la sua riga viene compilata.
+
+## Fatture
+
+1. **Nuovo → Fattura**, scegli il contatto e aggiungi le righe (o scegli i prodotti).
+2. Imposta la valuta, uno sconto, l'imposta (nome e %), la scadenza e le note. Il totale viene
+   calcolato mentre scrivi; l'imposta si aggiunge dopo lo sconto.
+3. La fattura è una **bozza** finché non la invii: il cliente non può vederla, e puoi modificarla o
+   eliminarla.
+4. **Invia** le assegna un numero (il tuo prefisso, ad esempio `INV-000001`) e un link per il
+   cliente. Parte via **email** e/o **WhatsApp** tramite i canali propri dell'attività. Senza un
+   canale puoi comunque creare il link e condividerlo tu.
+
+Dopo l'invio, si possono cambiare solo la scadenza e le note. Per qualsiasi altra cosa, **Annulla** la
+fattura e creane una nuova.
+
+Su una fattura puoi anche **registrare un pagamento** (contanti, bonifico, anche pagamenti parziali),
+rimuovere un pagamento registrato per errore, copiare il link, e stamparla o salvarla come PDF.
+
+I **promemoria** partono da soli prima, il giorno stesso e dopo la scadenza (per impostazione
+predefinita 3 giorni prima, il giorno stesso e 3 giorni dopo).
+
+## Fatture ricorrenti e piani rateali
+
+**Nuovo → Fattura ricorrente** invia la stessa fattura più e più volte: un abbonamento mensile in
+palestra, una retta scolastica mensile, un compenso fisso. **Nuovo → Piano rateale** divide un totale
+in fatture uguali: la quota di un corso in 3 parti, un immobile in 12.
+
+Entrambi si scrivono come una fattura (contatto, righe, sconto, imposta), più:
+
+- un **nome**, ad esempio *Abbonamento mensile*;
+- la **data della prima fattura**: oggi o dopo, nel fuso orario dell'attività. Oggi invia subito la
+  prima;
+- **ogni** N settimane, mesi o anni;
+- per una fattura ricorrente, quando **termina**: mai, dopo un numero di fatture, o in una data;
+- per un piano rateale, **quante rate** (da 2 a 60). Il totale dopo lo sconto viene diviso in parti
+  uguali e l'ultima rata assorbe l'eventuale arrotondamento ($333.33, $333.33, $333.34). Ogni rata è
+  una riga, *Quota del corso — Rata 2 di 3*, con l'imposta aggiunta su ciascuna;
+- **scadenza dopo** quanti giorni (vuoto: come nelle impostazioni delle fatture), e se inviare via
+  **email** e/o **WhatsApp**.
+
+Nel suo giorno ogni fattura viene creata, numerata e inviata come qualsiasi altra, con i soliti
+promemoria, e il cliente paga ognuna separatamente. Una fattura mensile che inizia il 31 arriva
+l'ultimo giorno dei mesi più corti, poi di nuovo il 31.
+
+La scheda **Ricorrenti** li elenca con il cliente, la frequenza, la prossima data e l'importo, quante
+fatture sono state create e lo stato: **Attivo**, **In pausa**, **Terminato** o **Interrotto**. Se
+una non ha potuto essere inviata (ad esempio senza canale email), il motivo compare sotto il nome.
+Dal suo menu:
+
+- **Fatture:** le fatture che ha creato. Quelle fatture rimandano a esso, e una rata mostra *2 / 6*
+  accanto al suo numero.
+- **Modifica:** le modifiche valgono dalla fattura successiva, e puoi spostare la prossima data. Una
+  volta creata la prima rata, gli importi e il numero di rate sono fissi.
+- **Metti in pausa** e **Riprendi:** non viene inviato nulla durante la pausa. Se la prossima data non
+  è ancora arrivata, la mantiene. Se è passata, una fattura ricorrente passa alla data successiva del
+  suo calendario, e un piano rateale invia oggi la rata successiva, con le altre a seguire da lì.
+- **Interrompi** lo termina definitivamente.
+
+La pagina del contatto mostra quelli attivi e in pausa. Se il contatto viene eliminato, si interrompe
+da solo.
+
+<Aside>
+  I clienti pagano ogni fattura da soli (Paga ora, contanti o bonifico). Le carte salvate non vengono
+  addebitate automaticamente.
+</Aside>
+
+## Cosa vede il cliente
+
+Il link apre la fattura senza accesso, in una qualsiasi delle sette lingue. Il cliente può stamparla e usare
+**Paga ora**: sulla pagina o nel modulo carta del servizio di pagamento, oppure, per le fatture in PKR,
+con PayFast, JazzCash o Easypaisa. Torna poi alla fattura, che ora mostra il pagamento.
+
+## Preventivi
+
+Un preventivo si scrive come una fattura, con una data **Valido fino al** (30 giorni per impostazione
+predefinita).
+
+- **Invia** gli assegna un proprio numero (`QUO-000001`) e un link. Il cliente lo legge e lo
+  **accetta** scrivendo il proprio nome, oppure lo **rifiuta** con un motivo facoltativo.
+- Un preventivo accettato diventa subito una fattura, che il cliente può pagare sul momento.
+- Puoi anche **segnarlo come accettato** (quando il cliente ha detto sì al telefono) o **ritirarlo**.
+  Dopo la sua data non può più essere accettato.
+- Stato: Bozza, Inviato, Scaduto, Accettato, Rifiutato o Ritirato.
+
+Numeri, validità, condizioni e messaggi dei preventivi sono in **Impostazioni → Pagamenti →
+Fatture**.
+
+## Link di pagamento
+
+Un link di pagamento è un importo fisso che chiunque può pagare, tutte le volte che serve.
+Condividilo su WhatsApp, sui social o sul tuo sito web.
+
+- Imposta un nome, una descrizione, la valuta e l'importo (o un prodotto), e se serve un numero di
+  telefono.
+- Il cliente indica un nome e un'email o un telefono, poi paga. Viene trovato o aggiunto come
+  contatto, e riceve una propria fattura, numerata una volta pagata.
+- L'elenco mostra quanti pagamenti ha ricevuto ogni link e per quale importo. **Archivia** chiude un
+  link.
+- Se il pagamento online non è configurato per la valuta del link, la pagina lo indica e non accetta
+  pagamenti.
+
+## Automazione
+
+- Fatture, preventivi e link di pagamento compaiono nella **cronologia** del contatto: inviati,
+  pagati, scaduti, annullati, accettati, rifiutati.
+- I **workflow** possono partire con *Fattura pagata*, *Fattura scaduta*, *Preventivo accettato*,
+  *Preventivo rifiutato* o *Link di pagamento pagato*, e il passaggio **Invia una fattura** fattura un
+  contatto (vedi [Workflow](/it/guide/workflows/)).
+- I **calendari di prenotazione** possono incassare un acconto o il prezzo intero al momento della
+  prenotazione (vedi [Calendario](/it/guide/calendar/#pagamento-alla-prenotazione)).
+- Ogni fattura creata da una fattura ricorrente o da un piano rateale attiva gli stessi trigger;
+  `{{invoice.installment}}` restituisce *2 / 6* (vuoto per le altre fatture).
+- I [webhook in uscita](/it/developers/webhooks/) inviano gli stessi eventi ad altri sistemi.
+
+<Aside>
+  Chi vede cosa: i membri del team possono vedere e scrivere fatture, preventivi e link di pagamento.
+  Solo gli amministratori del sottoaccount modificano **Impostazioni → Pagamenti**.
+</Aside>

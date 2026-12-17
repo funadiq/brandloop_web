@@ -1,0 +1,67 @@
+---
+title: Subcuentas
+description: Añade y gestiona los negocios que una agencia gestiona en BrandLoop CRM.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Una subcuenta es un negocio: un cliente de tu agencia, o tu propia empresa. Cada una tiene sus
+propios contactos, pipelines, bandeja de entrada y canales, flujos de trabajo, calendarios,
+formularios, campañas, asistente de IA, cuentas sociales, enlaces, claves de API y webhooks. Los
+datos nunca se mezclan entre subcuentas.
+
+## Añadir una subcuenta
+
+**Configuración → Subcuentas**, y luego añade una con su nombre, tipo de negocio, zona horaria,
+moneda e idioma. Las personas obtienen acceso a ella mediante [Equipo](/es/admin/team/). El selector
+de la parte superior de la barra lateral cambia entre subcuentas.
+
+El tipo de negocio trae una **configuración lista** (pipeline, campos, formulario, calendario de
+reservas, flujos de trabajo como borradores, instrucciones de IA, una lista y un sitio web). También
+puedes empezar desde uno de tus snapshots, o vacía. Consulta
+[Tipos de negocio](/es/admin/business-types/) y [Snapshots](/es/admin/snapshots/).
+
+Una subcuenta puede ser el **Negocio propio de la agencia** (solo el propietario de la agencia): sus
+sitios web pueden mostrar tus planes, sitios de demo y la plantilla "Vende tu CRM". Consulta
+[El sitio web de tu agencia](/es/admin/agency-website/).
+
+Cuántas puedes tener depende de la licencia:
+
+| Licencia | Subcuentas |
+| --- | --- |
+| Prueba | 3 |
+| Starter | 3 |
+| Agency | 25 |
+| Unlimited | Sin límite |
+
+Al llegar al límite, se rechaza añadir otra hasta que se mejore la licencia. Cuando la licencia no
+está activa, las subcuentas existentes siguen funcionando pero no se pueden añadir nuevas. Consulta
+[Licencia](/es/admin/license/).
+
+## Suspender una subcuenta
+
+**Suspender** cierra una subcuenta a su propio equipo, por ejemplo cuando un cliente deja de pagarte:
+sus usuarios ya no pueden abrirla. El propietario y los administradores de la agencia sí pueden.
+**Activar** la vuelve a abrir. Sus datos se conservan.
+
+## Trasladar una subcuenta a otro servidor
+
+El propietario de la agencia puede **Exportar** una subcuenta con todos sus datos y archivos, e
+importarla con **Importar** en otro servidor de BrandLoop. Consulta
+[Trasladar una subcuenta](/es/admin/moving-sub-accounts/).
+
+## Límites de uso de IA
+
+Si se usa el asistente de IA, la agencia puede fijar un **límite mensual de tokens** para cada
+subcuenta en la misma página, y ve el uso de cada subcuenta este mes. Al llegar al límite, el
+asistente pasa las conversaciones nuevas al equipo; los administradores reciben avisos al 80 % y al
+100 %. El propietario de la agencia también puede compartir un servicio de IA con todas las
+subcuentas.
+
+<Aside type="tip">
+  Una subcuenta nueva muestra una lista **Primeros pasos** en su panel: contactos, una oportunidad, un
+  canal, un calendario de reservas, un formulario y un flujo de trabajo. Se va marcando sola y se
+  puede ocultar.
+</Aside>

@@ -1,0 +1,83 @@
+---
+title: Eigene Domains
+description: Geben Sie jedem Unternehmen in BrandLoop CRM seine eigene Domain — für seine öffentlichen Seiten, seine Website und ein Dashboard mit eigener Marke, mit automatischem HTTPS.
+sidebar:
+  order: 6.5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Jedes Unterkonto kann eigene Domains verwenden, zum Beispiel `go.clinic.com`. Eine Domain kann
+entweder das **Dashboard** des Unternehmens zeigen (mit seinen öffentlichen Seiten: Formulare,
+Buchungsseiten, Kurzlinks, das Chat-Widget) oder eine seiner **Websites**. Ein Unterkonto kann bis zu
+10 Domains haben.
+
+Domains von Unterkonten zählen nicht zu den Produktionsdomains der Lizenz: Nur die eigene Domain der
+Agentur zählt.
+
+## Eine Domain hinzufügen
+
+**Einstellungen → Domains** (Admins des Unterkontos):
+
+1. Geben Sie die Domain ein und wählen Sie **Domain hinzufügen**.
+2. Legen Sie beim DNS-Anbieter des Unternehmens den DNS-Eintrag an, den die Seite anzeigt:
+   - eine Subdomain (`go.clinic.com`): ein **CNAME** auf die Domain der Agentur;
+   - eine Hauptdomain (`clinic.com`): ein **A-Record** auf die Server-IP der Agentur.
+3. Wählen Sie **Prüfen**. BrandLoop prüft das DNS und zeigt **Bestätigt** oder den Grund, warum nicht
+   (Eintrag nicht gefunden, zeigt woanders hin, ein DNS-Fehler).
+
+Das HTTPS-Zertifikat wird beim ersten Aufruf automatisch erstellt, und die Domain zeigt dann **HTTPS
+aktiv**. Nur die Domain der Agentur und bestätigte Domains erhalten ein Zertifikat, sodass niemand
+sonst eine Domain auf Ihren Server richten und eines bekommen kann.
+
+## Was eine Domain zeigt
+
+**Zeigt** legt fest, wofür jede Domain da ist:
+
+- **Dashboard:** das Dashboard und die öffentlichen Seiten des Unternehmens. Die **primäre** Domain
+  (die erste oder die, die Sie mit **Als primär festlegen** wählen) wird, sobald sie bestätigt ist, in
+  jedem Link verwendet, den BrandLoop für das Unternehmen erstellt: Formular- und Buchungslinks, Links
+  zum Verwalten von Buchungen, Freigabelinks für Kunden, Kurzlinks (`/go/…`) und Abmeldelinks in
+  Kampagnen-E-Mails.
+- **Eine Website:** diese Website, im Stammverzeichnis der Domain (siehe
+  [Websites](/de/guide/websites/)). Formulare, Buchungsseiten und Kurzlinks funktionieren dort
+  weiterhin.
+
+Eine Domain öffnet nur die Seiten ihres eigenen Unternehmens; die Seite eines anderen Unternehmens wird
+dort *nicht gefunden*.
+
+## Ein Dashboard mit eigener Marke
+
+Auf der eigenen Domain eines Unternehmens melden sich seine Personen an und arbeiten nur in diesem
+Unternehmen, unter der eigenen Marke des Unternehmens:
+
+- **Einstellungen → Unternehmens-Branding:** Name, Logos, Symbol, Farbe und Support-Kontakt, wie
+  beim [White-Label-Branding](/de/admin/branding/) der Agentur. Leer gelassene Felder übernehmen die
+  Werte der Agentur.
+- Es erfordert eine Lizenz **Agency** oder **Unlimited**. Der Agenturinhaber und die Admins können es
+  immer ändern; die eigenen Admins des Unternehmens nur, wenn die Agentur **Admins dieses Unternehmens
+  dürfen es ändern** einschaltet.
+- Die Marke erscheint nur auf den eigenen Domains des Unternehmens: Anmeldeseite, Dashboard,
+  Browser-Tab, die installierte Telefon-App und von dort gesendete E-Mails (Passwort zurücksetzen,
+  Anmeldecodes). Auf der Domain der Agentur bleibt alles bei der Agentur.
+- Nur Personen mit Zugang zu diesem Unternehmen können sich dort anmelden. Agentur-Einstellungen
+  (Unterkonten, Team, Lizenz …) werden dort nicht angezeigt; verwenden Sie dafür die eigene Domain der
+  Agentur.
+
+<Aside type="caution">
+  **Passkeys** gehören zu einer Domain. Ein auf der Domain der Agentur erstellter Passkey funktioniert
+  nicht auf der Domain eines Unternehmens und umgekehrt. Fügen Sie auf jeder Domain, die Sie verwenden,
+  einen Passkey hinzu, oder verwenden Sie eine Authenticator-App, E-Mail- oder WhatsApp-Codes, die
+  überall funktionieren.
+</Aside>
+
+## Hinter Apache oder Nginx
+
+Läuft BrandLoop [hinter einem Proxy](/de/install/behind-proxy/), gehören die Ports 80 und 443 Apache
+oder Nginx, sodass BrandLoop selbst keine Zertifikate beziehen kann. Fügen Sie jede eigene Domain auch
+dort hinzu (in cPanel als Alias- oder Addon-Domain der BrandLoop-Domain, damit AutoSSL ihr ein
+Zertifikat gibt), und leiten Sie sie mit `ProxyPreserveHost On` (Apache) bzw.
+`proxy_set_header Host $host` (Nginx) an denselben Port weiter.
+
+Wird ein Unterkonto auf einen anderen Server verschoben, werden seine Domains nicht mitgenommen: Fügen
+Sie sie dort erneut hinzu.

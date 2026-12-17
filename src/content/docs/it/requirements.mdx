@@ -1,0 +1,62 @@
+---
+title: Requisiti
+description: Cosa serve per eseguire BrandLoop CRM — un VPS Linux con Docker, un dominio e le tue chiavi per i servizi che colleghi.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+BrandLoop è self-hosted: gira su un server sotto il tuo controllo. Il programma di installazione
+controlla il server e configura tutto con un solo comando.
+
+## Server
+
+| | Minimo |
+| --- | --- |
+| Server | Un VPS Linux o un server dedicato con accesso root (consigliati Ubuntu o Debian) |
+| Software | Docker Engine con il plugin Compose v2 |
+| CPU | 2 vCPU |
+| Memoria | 4 GB |
+| Disco | 20 GB liberi |
+| Rete | Porte 80 e 443 libere (BrandLoop ottiene e rinnova da solo il certificato HTTPS) |
+| Dominio | Un dominio o sottodominio il cui record A DNS punta al server |
+
+<Aside type="caution" title="Un VPS, non un hosting condiviso">
+  BrandLoop ha bisogno di un VPS proprio (o di un server dedicato) con accesso root. Un web hosting
+  condiviso, come un account di hosting cPanel, non può eseguirlo. Un VPS nuovo con solo Docker
+  installato è la configurazione più semplice e consigliata.
+</Aside>
+
+I certificati HTTPS vengono creati e rinnovati automaticamente. Il database, la cache e il worker in
+background girano tutti in Docker sullo stesso server.
+
+## Email di sistema
+
+Reimpostazione delle password, inviti e avvisi richiedono una casella SMTP, ad esempio
+`noreply@your-domain` presso il tuo provider di posta. Invia da un indirizzo dello stesso dominio del
+server di posta, altrimenti i server destinatari potrebbero segnare la posta come spam.
+
+## Le tue chiavi (BYOK)
+
+BrandLoop non rivende alcun servizio a pagamento. Ogni servizio che vuoi usare viene collegato con il
+tuo account, e paghi direttamente il provider. Le chiavi sono conservate crittografate sul tuo server.
+
+| Per usare | Ti serve |
+| --- | --- |
+| Posta in arrivo, modelli e campagne WhatsApp | Un'app Meta con la WhatsApp Cloud API e un numero di telefono |
+| Facebook e Instagram (post, commenti, messaggi diretti) | Un'app Meta con Facebook Login for Business, approvata tramite App Review per i clienti reali |
+| Canali email | Una casella IMAP e SMTP per ogni indirizzo |
+| Assistente IA | Una chiave per Claude o per qualsiasi API compatibile con OpenAI (o il tuo server Ollama) |
+| Report Google Analytics 4 | Un account di servizio Google Cloud gratuito con accesso Visualizzatore alla proprietà |
+| Backup esterni (facoltativi) | Google Drive, un server SFTP o uno storage compatibile con S3 |
+
+Il primo giorno non serve nulla di tutto questo: inizia con contatti, pipeline, chat web, moduli e
+prenotazioni, e collega i canali quando sei pronto. Vedi le [guide di configurazione](/it/setup/) per
+ogni servizio.
+
+Pronto? Vedi [Installazione](/it/install/).
+
+## Browser
+
+La dashboard funziona nelle versioni attuali di Chrome, Edge, Firefox e Safari, su desktop e mobile.
+Può essere installata come app, e le notifiche push funzionano su iPhone e iPad da iOS 16.4 quando
+viene aggiunta alla schermata Home.

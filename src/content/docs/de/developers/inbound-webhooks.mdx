@@ -1,0 +1,71 @@
+---
+title: Einen Workflow per Webhook starten
+description: Geben Sie einem BrandLoop-CRM-Workflow eine eigene geheime URL und starten Sie ihn über ein Website-Formular, n8n, Zapier oder Make.
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Ein Workflow mit dem Auslöser **Webhook empfangen** erhält eine eigene geheime URL. Jedes System, das
+einen `POST` senden kann (ein Website-Formular, n8n, Zapier, Make, Ihr eigener Code), kann ihn starten.
+Kein API-Schlüssel nötig: Die URL selbst ist das Geheimnis.
+
+## Einrichten
+
+1. **Workflows → Neuer Workflow**, Auslöser **Webhook empfangen**.
+2. Kopieren Sie die URL aus den Auslöser-Einstellungen. Sie sieht aus wie
+   `https://your-crm/api/v1/hooks/whk_…`.
+3. Fügen Sie die Schritte hinzu, dann **Veröffentlichen**.
+
+## Eine Anfrage senden
+
+```bash
+curl -X POST "https://your-crm.example.com/api/v1/hooks/whk_…" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"sana@example.com","name":"Sana Malik","message":"Need a checkup"}'
+```
+
+JSON- und url-codierte Formular-Bodies funktionieren beide, sodass ein einfaches HTML-Formular direkt
+dorthin senden kann.
+
+## Der Kontakt
+
+- Der Kontakt wird über **E-Mail oder Telefon** gefunden oder erstellt (Quelle `webhook`). Leere Namen
+  eines bekannten Kontakts werden ergänzt.
+- Schlüssel wie `email`, `phone`, `mobile`, `name` und `first_name` werden automatisch erkannt, auch
+  verschachtelt. Für andere Schlüssel wählen Sie das Feld in den Auslöser-Einstellungen: Die zuletzt
+  empfangene Anfrage wird dort angezeigt, auch bevor der Workflow veröffentlicht ist.
+- Ein Body ohne E-Mail oder Telefon wird abgelehnt.
+
+## Die Daten in Schritten verwenden
+
+Jedes Feld des Bodys ist in den Schritten ein Platzhalter:
+
+```text
+{{payload.message}}
+{{payload.data.city}}
+```
+
+## Antworten
+
+| Status | Body | Bedeutung |
+| --- | --- | --- |
+| `202` | `{"status":"started","contactId":"…","runId":"…"}` | Der Workflow wurde gestartet |
+| `202` | `{"status":"skipped",…}` | Nicht gestartet, zum Beispiel weil der Kontakt ihn schon durchlaufen hat und der erneute Eintritt aus ist |
+| `409` | problem+json | Der Workflow ist nicht veröffentlicht |
+| `422` | problem+json | Der Body hat keine E-Mail und kein Telefon |
+| `429` | problem+json | Mehr als 120 Anfragen pro Minute an diese URL |
+
+<Aside type="caution">
+  Halten Sie die URL geheim. **Neue URL** in den Auslöser-Einstellungen ersetzt sie sofort; die alte
+  URL funktioniert nicht mehr.
+</Aside>
+
+## Andere Wege, einen Workflow zu starten
+
+- Auslöser **Manuell**: Fügen Sie einen Kontakt im Tab **Durchläufe** des Workflows hinzu, oder per
+  API: `POST /api/v1/workflows/{id}/enroll` mit `{"contactId": "…"}` und der Berechtigung
+  `workflows:write`.
+- Eingebaute Auslöser: Kontakt erstellt, Tag hinzugefügt, Deal-Ereignisse, Nachricht empfangen,
+  Formular gesendet, Termin gebucht oder abgesagt, Social-Media-Kommentar empfangen.

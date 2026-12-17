@@ -1,0 +1,82 @@
+---
+title: Déplacer un compte client
+description: Exportez un compte client BrandLoop CRM avec toutes ses données et tous ses fichiers, et importez-le sur un autre serveur.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Le propriétaire de l'agence peut déplacer un compte client vers un autre serveur BrandLoop (ou le
+copier sur le même). **Exporter** place un compte client, avec toutes ses données et tous ses fichiers,
+dans un seul fichier que lit **Importer**. Les deux se trouvent sous **Paramètres → Comptes clients**.
+
+## Ce que contient le fichier
+
+| Dans le fichier | Laissé de côté |
+| --- | --- |
+| Configuration (pipelines, workflows, formulaires, calendriers, champs personnalisés, tags, agent IA, base de connaissances), contacts, notes, tâches, opportunités, conversations et messages, rendez-vous, réponses aux formulaires, campagnes, publications et commentaires sociaux, liens courts, médias et fichiers envoyés | L'historique propre à ce serveur : journal d'audit, notifications, livraisons de webhooks, journaux d'exécution des workflows, compteurs de consommation et clés API |
+
+## Exporter
+
+<Steps>
+
+1. **Paramètres → Comptes clients → Exporter** sur le compte client.
+2. Choisissez un **Mot de passe** d'au moins 10 caractères. Les clés des canaux, des réseaux sociaux,
+   de l'IA et autres sont chiffrées avec lui dans le fichier.
+3. L'export s'exécute en arrière-plan. Quand il est prêt, téléchargez le fichier
+   (`*.brandloop-sub-account.tar.gz`). Il reste disponible **24 heures**.
+
+</Steps>
+
+## Importer
+
+<Steps>
+
+1. Sur le serveur cible : **Paramètres → Comptes clients → Importer**.
+2. Envoyez le fichier et saisissez le même mot de passe. Les clés fonctionnent alors sans nouvelle
+   connexion.
+3. Une fois l'import terminé, lisez la liste de ce qui a été modifié à l'arrivée et des personnes à
+   inviter.
+
+</Steps>
+
+Un mauvais mot de passe arrête l'import avant toute écriture. Le fichier envoyé est conservé 3 jours :
+**Réessayer** n'oblige donc pas à le renvoyer.
+
+- **Toujours un nouveau compte client.** Un import ne modifie jamais un compte existant. Chaque
+  enregistrement reçoit un nouvel identifiant, et les liens entre eux suivent. La licence doit
+  permettre un compte client de plus.
+- **Les personnes** sont rapprochées par e-mail. Un utilisateur ayant le même e-mail sur le serveur
+  cible reçoit le même rôle ; les autres sont listés après l'import, pour être invités. Les mots de
+  passe ne sont jamais transférés.
+
+## Sécurisé à l'arrivée
+
+- Les campagnes programmées sont mises en pause, et les publications programmées repassent en
+  brouillon.
+- Un canal dont le numéro ou la boîte mail est déjà connecté sur ce serveur est désactivé.
+- Les adresses de réservation et de formulaire, les codes de liens courts et les liens secrets
+  (déclencheurs de webhook, liens d'approbation et de réservation) déjà utilisés ici en reçoivent de
+  nouveaux.
+- Sur le même serveur, la copie ignore les rappels de rendez-vous en attente (l'original les envoie
+  toujours).
+
+Chacun de ces points est listé sous l'import terminé.
+
+## Après un changement de serveur
+
+Indiquez chez Meta, Google et LinkedIn les adresses de webhook et de connexion (redirection) du nouveau
+serveur, et vérifiez les canaux et les comptes sociaux.
+
+## Taille et espace disque
+
+Les exports et les fichiers envoyés sont conservés dans le dossier des sauvegardes
+(`BACKUP_DIR/transfers`) : laissez donc un espace disque libre d'environ **deux fois la taille du
+compte client**. Un fichier fait au maximum **20 Go**, et un fichier issu d'une version plus récente de
+BrandLoop est refusé.
+
+<Aside type="caution">
+  L'import envoie tout le fichier en un seul envoi. Si BrandLoop fonctionne derrière Apache ou Nginx,
+  autorisez-y les envois volumineux : voir [Derrière un autre serveur web](/fr/install/behind-proxy/).
+</Aside>

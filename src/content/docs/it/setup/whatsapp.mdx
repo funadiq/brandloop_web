@@ -1,0 +1,82 @@
+---
+title: WhatsApp Cloud API
+description: Collega un numero WhatsApp Business a BrandLoop CRM con la tua app Meta e la WhatsApp Cloud API ufficiale.
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+BrandLoop usa la **WhatsApp Cloud API** ufficiale di Meta. Ogni sottoaccount collega il proprio
+numero con la propria app Meta. Meta ti fattura per conversazione sul tuo account WhatsApp Business.
+
+## Cosa ti serve
+
+- Un account Meta Business (business.facebook.com).
+- Un numero di telefono non in uso nell'app WhatsApp o WhatsApp Business (oppure uno che sposti da
+  lì).
+- L'accesso a developers.facebook.com con quell'attività.
+
+## 1. Creare l'app Meta
+
+<Steps>
+
+1. Su **developers.facebook.com**, crea un'app di tipo **Business** e collegala al tuo account Meta
+   Business.
+2. Aggiungi all'app il prodotto **WhatsApp**.
+3. In **WhatsApp → API Setup**, aggiungi e verifica il tuo numero di telefono. Annota il **Phone number
+   ID** e il **WhatsApp Business Account ID**.
+4. Copia l'**App secret** da **App settings → Basic**.
+
+</Steps>
+
+## 2. Creare un token di accesso permanente
+
+Il token temporaneo della pagina API Setup scade entro un giorno. Creane uno che non scada:
+
+<Steps>
+
+1. In **Meta Business Settings → Users → System users**, aggiungi un utente di sistema (ruolo
+   *Admin*).
+2. Assegnagli la tua app e il tuo WhatsApp Business Account, con controllo completo.
+3. **Generate new token** per l'app, con le autorizzazioni `whatsapp_business_messaging` e
+   `whatsapp_business_management`, e senza scadenza.
+
+</Steps>
+
+## 3. Collegare in BrandLoop
+
+<Steps>
+
+1. Nel sottoaccount: **Impostazioni → Canali → Collega WhatsApp**.
+2. Inserisci un nome (ad esempio *WhatsApp principale*), il **Phone number ID**, il **WhatsApp
+   Business Account ID**, il **token di accesso permanente** e l'**App secret**.
+3. BrandLoop mostra un **URL di callback** e un **Token di verifica**.
+4. Nella tua app Meta: **WhatsApp → Configuration → Webhook → Edit**. Incolla entrambi i valori, premi
+   **Verify and save**, poi iscriviti al campo **messages**.
+
+</Steps>
+
+Invia un messaggio al numero dal tuo telefono: compare nella posta in arrivo, e le risposte partono da
+BrandLoop. Le spunte di consegna e lettura tornano tramite lo stesso webhook.
+
+## 4. Modelli
+
+Fuori dalla finestra di 24 ore dall'ultimo messaggio di un cliente, WhatsApp consente solo **modelli
+approvati**. Creali in **WhatsApp Manager** e attendi l'approvazione di Meta, poi premi **Sincronizza
+modelli** sul canale in BrandLoop. I modelli vengono usati per campagne, passaggi dei workflow e
+promemoria degli appuntamenti.
+
+Per i codici di accesso e gli avvisi allo staff su WhatsApp, vedi
+[Impostazioni dell'agenzia](/it/admin/agency/).
+
+<Aside type="caution">
+  Tieni riservati l'app secret e il token. Se vengono divulgati, creane di nuovi in Meta, poi usa
+  **Sostituisci token** sul canale.
+</Aside>
+
+## Disiscrizioni
+
+Un cliente che invia solo `STOP` (anche *unsubscribe* e gli equivalenti in urdu e arabo) viene
+disiscritto dalle campagne WhatsApp; `START` lo iscrive di nuovo. I contatti disiscritti non ricevono
+mai messaggi da campagne o workflow.

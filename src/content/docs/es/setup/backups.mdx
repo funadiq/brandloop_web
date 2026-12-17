@@ -1,0 +1,58 @@
+---
+title: Copias de seguridad externas
+description: Copia las copias de seguridad cifradas de BrandLoop CRM a Google Drive, un servidor SFTP o un almacenamiento compatible con S3.
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Las copias de seguridad se guardan en el servidor. Una **copia externa** las mantiene a salvo si se
+pierde el servidor. Después de cada copia de seguridad, los datos nuevos se copian a cada destino,
+todavía cifrados con la `ENCRYPTION_KEY` del servidor, y se aplican las mismas reglas de
+conservación.
+
+Como propietario de la agencia: **Configuración → Copias de seguridad → Copias externas → Añadir un
+destino**. Puedes añadir más de uno.
+
+## Google Drive
+
+Gratis hasta 15 GB. BrandLoop solo puede ver los archivos que crea (el permiso `drive.file`).
+
+<Steps>
+
+1. En **Google Cloud Console**, elige o crea un proyecto y activa la **Google Drive API**.
+2. En **APIs & Services → OAuth consent screen**, configura la pantalla de consentimiento (tipo
+   *External*; basta con tu propio correo como usuario de prueba).
+3. En **Credentials → Create credentials → OAuth client ID**, elige **Web application**.
+4. Añade el URI de redirección que muestra el diálogo de BrandLoop:
+   `https://your-crm/api/v1/backup-destinations/google/callback`.
+5. Pega el **ID de cliente** y el **secreto de cliente** en BrandLoop y permite el acceso con la cuenta
+   de Google en cuyo Drive deben guardarse las copias de seguridad.
+
+</Steps>
+
+## SFTP
+
+Otro servidor, un NAS o un PC de oficina. Introduce el host, el puerto, el usuario y una contraseña o
+una clave privada, y la carpeta. Lo mejor es un usuario aparte que solo pueda escribir en su propia
+carpeta. Los datos se cifran antes de salir del servidor.
+
+## Almacenamiento compatible con S3
+
+Backblaze B2, Wasabi, Cloudflare R2, AWS S3 y otros. Crea en tu proveedor un **bucket** y una **clave
+de acceso** limitada a ese bucket, e introduce después el endpoint, la región, el bucket, una carpeta
+opcional dentro del bucket, el ID de la clave de acceso y la clave de acceso secreta.
+
+| Proveedor | Ejemplo de endpoint |
+| --- | --- |
+| Backblaze B2 | `s3.us-west-004.backblazeb2.com` |
+| Wasabi | `s3.eu-central-1.wasabisys.com` |
+| Cloudflare R2 | `<account id>.r2.cloudflarestorage.com` |
+| AWS S3 | `s3.<region>.amazonaws.com` |
+
+<Aside type="caution">
+  La copia externa no sirve de nada sin `ENCRYPTION_KEY`. Guárdala (de `sudo brandloop show-keys`) en
+  un gestor de contraseñas. Para restaurar desde una copia externa, consulta
+  [Copias de seguridad](/es/admin/backups/).
+</Aside>

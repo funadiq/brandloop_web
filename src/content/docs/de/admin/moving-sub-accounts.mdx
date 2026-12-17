@@ -1,0 +1,79 @@
+---
+title: Ein Unterkonto verschieben
+description: Exportieren Sie ein BrandLoop-CRM-Unterkonto mit allen Daten und Dateien und importieren Sie es auf einem anderen Server.
+sidebar:
+  order: 3.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Der Agenturinhaber kann ein Unterkonto auf einen anderen BrandLoop-Server verschieben (oder auf
+demselben kopieren). **Exportieren** packt ein Unterkonto mit allen Daten und Dateien in eine einzige
+Datei, die **Importieren** liest. Beides finden Sie unter **Einstellungen → Unterkonten**.
+
+## Was in der Datei steckt
+
+| In der Datei | Nicht enthalten |
+| --- | --- |
+| Einrichtung (Pipelines, Workflows, Formulare, Kalender, benutzerdefinierte Felder, Tags, KI-Agent, Wissensdatenbank), Kontakte, Notizen, Aufgaben, Deals, Unterhaltungen und Nachrichten, Termine, Formularantworten, Kampagnen, Social-Media-Beiträge und Kommentare, Kurzlinks, Medien und hochgeladene Dateien | Verlauf, der zu diesem Server gehört: Audit-Log, Benachrichtigungen, Webhook-Zustellungen, Workflow-Ausführungsprotokolle, Nutzungszähler und API-Schlüssel |
+
+## Export
+
+<Steps>
+
+1. **Einstellungen → Unterkonten → Exportieren** beim Unterkonto.
+2. Wählen Sie ein **Passwort** mit mindestens 10 Zeichen. Kanal-, Social-, KI- und andere Schlüssel
+   werden damit in der Datei verschlüsselt.
+3. Der Export läuft im Hintergrund. Wenn er fertig ist, laden Sie die Datei herunter
+   (`*.brandloop-sub-account.tar.gz`). Sie bleibt **24 Stunden** verfügbar.
+
+</Steps>
+
+## Import
+
+<Steps>
+
+1. Auf dem Zielserver: **Einstellungen → Unterkonten → Importieren**.
+2. Laden Sie die Datei hoch und geben Sie dasselbe Passwort ein. Die Schlüssel funktionieren dann, ohne
+   dass Sie neu verbinden müssen.
+3. Wenn der Import fertig ist, lesen Sie die Liste dessen, was bei der Ankunft geändert wurde und wen
+   Sie einladen sollten.
+
+</Steps>
+
+Ein falsches Passwort stoppt den Import, bevor etwas geschrieben wird. Der Upload wird 3 Tage
+aufbewahrt, sodass **Erneut versuchen** keinen erneuten Upload braucht.
+
+- **Immer ein neues Unterkonto.** Ein Import ändert nie ein bestehendes. Jeder Datensatz erhält eine
+  neue ID, und die Verknüpfungen zwischen ihnen werden mitgeführt. Die Lizenz muss ein weiteres
+  Unterkonto erlauben.
+- **Personen** werden per E-Mail zugeordnet. Ein Benutzer mit derselben E-Mail auf dem Zielserver
+  erhält dieselbe Rolle; die anderen werden nach dem Import zum Einladen aufgelistet. Passwörter werden
+  nie übertragen.
+
+## Bei der Ankunft abgesichert
+
+- Geplante Kampagnen werden pausiert, und geplante Beiträge werden wieder zu Entwürfen.
+- Ein Kanal, dessen Nummer oder Postfach auf diesem Server bereits verbunden ist, wird ausgeschaltet.
+- Buchungs- und Formularadressen, Kurzlink-Codes und geheime Links (Webhook-Trigger, Freigabe- und
+  Buchungslinks), die hier bereits verwendet werden, erhalten neue.
+- Auf demselben Server überspringt die Kopie ausstehende Terminerinnerungen (das Original sendet sie
+  weiterhin).
+
+Jeder dieser Punkte wird unter dem abgeschlossenen Import aufgelistet.
+
+## Nach dem Serverwechsel
+
+Setzen Sie die Webhook- und Anmeldeadressen (Redirect) bei Meta, Google und LinkedIn auf den neuen
+Server und prüfen Sie die Kanäle und Social-Media-Konten.
+
+## Größe und Speicherplatz
+
+Exporte und Uploads werden im Backup-Ordner (`BACKUP_DIR/transfers`) aufbewahrt; lassen Sie daher
+freien Speicherplatz von etwa **der doppelten Größe des Unterkontos**. Eine Datei ist höchstens
+**20 GB** groß, und eine Datei aus einer neueren BrandLoop-Version wird abgelehnt.
+
+<Aside type="caution">
+  Der Import sendet die ganze Datei in einem Upload. Läuft BrandLoop hinter Apache oder Nginx, erlauben
+  Sie dort große Uploads: siehe [Hinter einem anderen Webserver](/de/install/behind-proxy/).
+</Aside>

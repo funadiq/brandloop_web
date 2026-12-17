@@ -1,0 +1,49 @@
+---
+title: Guía de administración
+description: Cómo gestionar una instalación de BrandLoop CRM — agencia, subcuentas, equipo, seguridad, licencia, marca, copias de seguridad y actualizaciones.
+sidebar:
+  label: Resumen
+  order: 1
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Una instalación de BrandLoop es una **agencia**. La agencia gestiona cualquier número de
+**subcuentas** (dentro de su licencia): una por cada cliente o negocio, cada una con sus propios
+contactos, bandeja de entrada, canales, flujos de trabajo y equipo.
+
+Esta guía es para quienes gestionan la instalación: el propietario y los administradores de la
+agencia. Cómo usar los módulos en el día a día (bandeja de entrada, flujos de trabajo,
+formularios…) está en la guía de usuario.
+
+## Dónde encontrar las cosas
+
+Todo está en **Configuración** en la barra lateral. Lo que ves allí depende de tu rol.
+
+| Página | Quién | Qué |
+| --- | --- | --- |
+| Agencia | Propietario | Nombre de la agencia, tema de color predeterminado, reglas de verificación en dos pasos, WhatsApp para códigos de inicio de sesión, app de Meta |
+| Subcuentas | Propietario, administrador de la agencia | Añadir, cambiar nombre, suspender; límites de uso de IA; exportar e importar (propietario) |
+| Snapshots | Administradores de la agencia | Plantillas de subcuentas |
+| Equipo | Propietario, administradores | Invitar personas, asignar roles, desactivar cuentas |
+| Licencia | Propietario | Clave, plan, dominio, actualizaciones hasta |
+| Marca | Propietario | Tu propio nombre, logotipo, icono y color (Agency y Unlimited) |
+| Facturación | Propietario, administrador de la agencia | Planes, facturas y pago online para tus subcuentas |
+| Dominios, Marca del negocio | Administradores de la subcuenta | Los dominios y la marca propios de un negocio |
+| Copias de seguridad | Propietario | Programación, historial, descargas, copias externas, prueba de restauración |
+| Actualizaciones | Propietario | Versiones nuevas, historial de actualizaciones, correcciones nocturnas |
+| Seguridad, Perfil, Notificaciones | Todos | Contraseña propia, verificación en dos pasos, sesiones, avisos |
+
+<CardGrid>
+  <LinkCard title="Equipo y roles" href="/es/admin/team/" />
+  <LinkCard title="Subcuentas" href="/es/admin/sub-accounts/" />
+  <LinkCard title="Snapshots" href="/es/admin/snapshots/" />
+  <LinkCard title="Trasladar una subcuenta" href="/es/admin/moving-sub-accounts/" />
+  <LinkCard title="Configuración y seguridad de la agencia" href="/es/admin/agency/" />
+  <LinkCard title="Licencia" href="/es/admin/license/" />
+  <LinkCard title="Marca blanca" href="/es/admin/branding/" />
+  <LinkCard title="Dominios personalizados" href="/es/admin/domains/" />
+  <LinkCard title="Facturar a tus subcuentas" href="/es/admin/billing/" />
+  <LinkCard title="Copias de seguridad" href="/es/admin/backups/" />
+  <LinkCard title="Actualizaciones" href="/es/admin/updates/" />
+</CardGrid>

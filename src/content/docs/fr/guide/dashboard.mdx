@@ -1,0 +1,36 @@
+---
+title: Tableau de bord
+description: La page d'accueil de BrandLoop CRM — chiffres clés, travail du jour, les 30 derniers jours et étapes de configuration.
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Le tableau de bord est la première page après la connexion. Il affiche le compte client actuel.
+
+- **Quatre chiffres clés** en haut.
+- **Aujourd'hui :** vos tâches ouvertes à échéance ou en retard, les rendez-vous du jour et les
+  conversations non lues.
+- **30 derniers jours :** les nouveaux contacts et la valeur des opportunités gagnées, une barre par
+  jour.
+- **Activité récente** et **Opportunités par étape**.
+
+## Premiers pas (admins)
+
+Un nouveau compte client affiche six étapes de configuration qui se cochent d'elles-mêmes : ajouter
+des contacts, une opportunité, un canal, un calendrier de réservation, un formulaire et un workflow.
+Masquez la carte quand vous n'en avez plus besoin.
+
+## Données d'exemple (admins)
+
+Sur un compte client sans contacts, **Ajouter des données d'exemple** insère des enregistrements
+d'exemple pour faire des essais : 14 contacts (avec des adresses `@example.com` et des numéros de
+téléphone fictifs), 10 opportunités sur 30 jours, 4 tâches et 3 notes. Aucun workflow, webhook ni
+notification ne s'exécute pour eux. **Supprimer les données d'exemple** efface les contacts d'exemple
+et tout ce qui leur est rattaché.
+
+<Aside type="tip">
+  Les données d'exemple sont un moyen sûr d'apprendre l'application avant d'y mettre vos vrais
+  contacts.
+</Aside>
