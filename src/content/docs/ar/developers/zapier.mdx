@@ -1,0 +1,77 @@
+---
+title: Zapier
+description: اربط BrandLoop CRM بآلاف التطبيقات عبر Zapier — مشغّلات فورية وإجراءات وعمليات بحث، مع تسجيل الدخول عبر OAuth 2.0.
+sidebar:
+  order: 4.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+يعمل تطبيق **BrandLoop CRM** لـ Zapier مع كل تثبيت لـ BrandLoop. تسجّل الدخول بعنوان BrandLoop
+وحسابك الخاصين بك؛ دون مفتاح API لنسخه.
+
+<Aside>
+ما دام التطبيق غير موجود بعد في قائمة تطبيقات Zapier العامة، فإنه يُشارك عبر رابط دعوة.
+[اطلبه منا](/ar/contact/). ويمكن لمالك وكالتك إيقاف Zapier من **الإعدادات ← تطبيقات OAuth**.
+</Aside>
+
+## الاتصال
+
+<Steps>
+
+1. في Zap، اختر **BrandLoop CRM** ثم **Sign in**.
+
+2. أدخل **BrandLoop address**، أي العنوان الذي تفتح عليه BrandLoop، مثل
+   `https://crm.example.com` (دون شرطة مائلة في النهاية).
+
+3. سجّل الدخول إلى BrandLoop إذا طُلب منك، واختر **النشاط التجاري** وانقر **السماح**
+   (انظر [ما يراه الأشخاص](/ar/developers/oauth/#ما-يراه-الأشخاص)).
+
+4. يُسمّى الاتصال باسم النشاط التجاري. ولنشاط تجاري آخر، أضف اتصالًا آخر.
+
+</Steps>
+
+## المشغّلات
+
+فورية: تشغيل Zap ينشئ [خطاف ويب](/ar/developers/webhooks/) في BrandLoop، وإيقافه يحذفه. ويُتحقق
+من توقيع كل تسليم.
+
+New Contact · Contact Updated · Tag Added to Contact · Form Submitted · New Deal · Deal Stage Changed
+· Deal Won · Deal Lost · New Appointment · Message Received · Invoice Paid · New Listing Enquiry ·
+New Listing Booking Request
+
+عند إعداد مشغّل، يعرض Zapier أحدث ثلاثة أحداث حقيقية من ذلك النوع، أو مثالًا مصطنعًا إذا لم يكن
+هناك أي حدث بعد.
+
+## الإجراءات
+
+| الإجراء | ما يفعله |
+| --- | --- |
+| Create or Update Contact | يجد جهة الاتصال بالبريد الإلكتروني أو الهاتف ويحدّثها، أو يضيفها |
+| Add Tags to Contact / Remove Tags from Contact | باسم الوسم؛ وتُنشأ الأسماء الجديدة |
+| Add Note to Contact | يضيف ملاحظة إلى السجل الزمني |
+| Create Task | مهمة لجهة الاتصال، مع تاريخ استحقاق |
+| Create Deal | في مسار البيع والمرحلة اللذين تختارهما؛ والقيمة بعملتك |
+| Move Deal to Stage | مراحل الربح والخسارة تغلق الصفقة |
+| Send Message | WhatsApp أو البريد الإلكتروني أو SMS من إحدى قنواتك: نص، أو قالب WhatsApp |
+| Add Contact to Workflow | يبدأ مسار عمل لجهة الاتصال الآن |
+
+عمليات البحث: **Find Contact** (بالبريد الإلكتروني أو الهاتف، مع خيار الإنشاء إذا لم توجد) و**Find
+Deal** (أحدث صفقات جهة الاتصال). وتُختار مسارات البيع والمراحل والوسوم ومسارات العمل والقنوات من قوائم.
+
+<Aside type="caution">
+لا يسمح WhatsApp بالنص الحر إلا خلال 24 ساعة من آخر رسالة لجهة الاتصال. وخارج هذه النافذة، أرسل
+قالبًا معتمدًا.
+</Aside>
+
+## الصلاحيات
+
+يطلب Zapier عرض وتعديل جهات الاتصال والصفقات والمحادثات ومسارات العمل، وإرسال الرسائل، وإدارة
+خطافات الويب. ولا يمكنه أبدًا أن يفعل أكثر مما يستطيعه الشخص الذي ربطه. أزله في أي وقت من
+**الإعدادات ← الأمان ← التطبيقات المتصلة**.
+
+## للشركة التي تنشر التطبيق
+
+كود التطبيق موجود في مستودع BrandLoop (`packages/zapier-brandloop`، بترخيص MIT). ويُرفع إلى Zapier
+بأدوات Zapier نفسها، التي تخضع لاتفاقية Zapier Platform Agreement؛ ويحتوي ملف README في ذلك المجلد على
+الخطوات. ولا تثبّت الوكالات والأنشطة التجارية أي شيء.

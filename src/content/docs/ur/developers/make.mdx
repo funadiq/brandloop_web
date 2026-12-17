@@ -1,0 +1,76 @@
+---
+title: Make
+description: "Make کے scenarios میں BrandLoop CRM استعمال کریں: Watch Events فوری ٹریگر، ایکشنز، تلاش اور Make an API Call، OAuth 2.0 سائن اِن کے ساتھ۔"
+sidebar:
+  order: 4.7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Make (make.com) کے لیے **BrandLoop CRM** ایپ ہر BrandLoop انسٹال کے ساتھ کام کرتی ہے۔ آپ اپنے BrandLoop
+پتے اور اکاؤنٹ سے سائن اِن کرتے ہیں؛ کوئی API key کاپی نہیں کرنی پڑتی۔
+
+<Aside>
+جب تک ایپ Make کی پبلک ایپس کی فہرست میں نہیں آتی، یہ ایک دعوتی لنک سے شیئر کی جاتی ہے۔
+اس کے لیے [ہم سے پوچھیں](/ur/contact/)۔ آپ کا ایجنسی مالک **ترتیبات ← OAuth ایپس** میں Make بند کر سکتا ہے۔
+</Aside>
+
+## جوڑیں
+
+<Steps>
+
+1. کسی scenario میں **BrandLoop CRM** ماڈیول شامل کریں اور **Create a connection** پر کلک کریں۔
+
+2. اپنا **BrandLoop پتہ** لکھیں، مثلاً `https://crm.example.com` (آخر میں سلیش کے بغیر)۔
+
+3. اگر پوچھا جائے تو BrandLoop میں سائن اِن کریں، **کاروبار** چنیں اور **اجازت دیں** پر کلک کریں۔
+
+</Steps>
+
+**Show advanced settings** میں آپ اس ایپ کا Client ID اور secret لکھ سکتے ہیں جو آپ کی ایجنسی نے
+[OAuth ایپس](/ur/developers/oauth/#oauth-ایپس-ایجنسی-مالک) میں درج کی ہو۔ عام طور پر انہیں خالی چھوڑ دیں۔
+
+## Watch Events (فوری ٹریگر)
+
+ایک **Event** چنیں: نیا کانٹیکٹ، کانٹیکٹ اپ ڈیٹ یا حذف ہوا، ٹیگ لگا، فارم جمع ہوا، نئی ڈیل، ڈیل اپ ڈیٹ
+ہوئی، مرحلہ بدلا، جیتی یا ہاری گئی، اپائنٹمنٹ بک ہوئی، وقت بدلا یا منسوخ ہوئی، پیغام آیا یا گیا، گفتگو
+سونپی گئی، بند ہوئی یا کسی انسان کے حوالے کی گئی، ورک فلو یا مہم مکمل ہوئی، انوائس بھیجی گئی، ادا ہوئی یا
+واجب الادا ہو گئی، محفوظ کارڈ سے چارج ناکام ہوا، کوٹیشن منظور ہوئی، پیمنٹ لنک ادا ہوا، لسٹنگ کی انکوائری،
+بکنگ کی درخواست آئی یا تصدیق ہوئی، سوشل پوسٹ شائع ہوئی، سوشل کمنٹ آیا۔
+
+scenario محفوظ کرنے سے BrandLoop میں اس event کے لیے ایک [webhook](/ur/developers/webhooks/) بنتا ہے؛
+ٹریگر حذف کرنے سے وہ ہٹ جاتا ہے۔ ہر bundle میں `id`، `type`، `created_at`، `sub_account_id` اور `data`
+ہوتے ہیں (وہی envelope جو BrandLoop webhooks کا ہے)۔
+
+## ایکشنز اور تلاش
+
+| ماڈیول | یہ کیا کرتا ہے |
+| --- | --- |
+| Create or Update a Contact | ای میل یا فون سے ملاتا ہے؛ ٹیگز موجودہ ٹیگز میں شامل ہوتے ہیں۔ آؤٹ پٹ `action`: `created` یا `updated` |
+| Get a Contact | ID سے |
+| Add Tags to a Contact / Remove Tags from a Contact | ٹیگ کے نام سے، چھوٹے بڑے حروف کا فرق نہیں |
+| Add a Note to a Contact | ٹائم لائن میں نوٹ شامل کرتا ہے |
+| Create a Task | آخری تاریخ کے ساتھ ایک کام |
+| Create a Deal | پائپ لائن اور مرحلہ فہرستوں سے؛ قیمت سینٹس میں (1250.50 یعنی 125050) |
+| Move a Deal to a Stage | جیتے اور ہارے ہوئے مراحل ڈیل بند کر دیتے ہیں |
+| Send a Message | آپ کے کسی چینل سے متن، یا WhatsApp ٹیمپلیٹ |
+| Add a Contact to a Workflow | ورک فلو ابھی شروع کرتا ہے |
+| Search Contacts | نام، ای میل یا فون، اور ٹیگ سے |
+| List a Contact's Deals | کانٹیکٹ کی ڈیلز |
+| Make an API Call | اسی جوڑ کے ساتھ [REST API](/ur/developers/rest-api/) کی کوئی بھی request، مثلاً `GET /contacts` |
+
+<Aside type="caution">
+WhatsApp آزاد متن کی اجازت صرف کانٹیکٹ کے آخری پیغام کے 24 گھنٹے کے اندر دیتا ہے۔ اس کے بعد کوئی
+منظور شدہ ٹیمپلیٹ بھیجیں۔
+</Aside>
+
+## اجازتیں
+
+Make وہی اجازتیں مانگتا ہے جو Zapier۔ یہ اس شخص سے زیادہ کبھی کچھ نہیں کر سکتا جس نے اسے جوڑا۔
+اسے کسی بھی وقت **ترتیبات ← سیکیورٹی ← جڑی ہوئی ایپس** سے ہٹائیں۔
+
+## ایپ شائع کرنے والی کمپنی کے لیے
+
+ایپ کی definitions BrandLoop ریپوزٹری میں ہیں (`packages/make-brandloop`، MIT)، Make کے app editor کے ہر
+ٹیب کے لیے ایک JSON فائل۔ اس فولڈر کی README میں Make میں ایپ بنانے کا طریقہ درج ہے۔
+ایجنسیوں اور کاروباروں کو کچھ انسٹال نہیں کرنا پڑتا۔

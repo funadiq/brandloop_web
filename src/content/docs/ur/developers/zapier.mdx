@@ -1,0 +1,77 @@
+---
+title: Zapier
+description: "Zapier کے ذریعے BrandLoop CRM کو ہزاروں ایپس سے جوڑیں: فوری ٹریگرز، ایکشنز اور تلاش، OAuth 2.0 سائن اِن کے ساتھ۔"
+sidebar:
+  order: 4.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Zapier کے لیے **BrandLoop CRM** ایپ ہر BrandLoop انسٹال کے ساتھ کام کرتی ہے۔ آپ اپنے BrandLoop پتے
+اور اکاؤنٹ سے سائن اِن کرتے ہیں؛ کوئی API key کاپی نہیں کرنی پڑتی۔
+
+<Aside>
+جب تک ایپ Zapier کی پبلک ایپس کی فہرست میں نہیں آتی، یہ ایک دعوتی لنک سے شیئر کی جاتی ہے۔
+اس کے لیے [ہم سے پوچھیں](/ur/contact/)۔ آپ کا ایجنسی مالک **ترتیبات ← OAuth ایپس** میں Zapier بند کر سکتا ہے۔
+</Aside>
+
+## جوڑیں
+
+<Steps>
+
+1. کسی Zap میں **BrandLoop CRM** چنیں اور **Sign in** پر کلک کریں۔
+
+2. اپنا **BrandLoop پتہ** لکھیں، وہی جس پر آپ BrandLoop کھولتے ہیں، مثلاً
+   `https://crm.example.com` (آخر میں سلیش کے بغیر)۔
+
+3. اگر پوچھا جائے تو BrandLoop میں سائن اِن کریں، **کاروبار** چنیں اور **اجازت دیں** پر کلک کریں
+   (دیکھیں [لوگ کیا دیکھتے ہیں](/ur/developers/oauth/#لوگ-کیا-دیکھتے-ہیں))۔
+
+4. جوڑ کا نام کاروبار کے نام پر ہوتا ہے۔ کسی دوسرے کاروبار کے لیے ایک اور جوڑ شامل کریں۔
+
+</Steps>
+
+## ٹریگرز
+
+فوری: Zap چالو کرنے سے BrandLoop میں ایک [webhook](/ur/developers/webhooks/) بنتا ہے، اور اسے بند کرنے
+سے وہ ہٹ جاتا ہے۔ ہر ڈیلیوری کا دستخط جانچا جاتا ہے۔
+
+New Contact · Contact Updated · Tag Added to Contact · Form Submitted · New Deal · Deal Stage Changed
+· Deal Won · Deal Lost · New Appointment · Message Received · Invoice Paid · New Listing Enquiry ·
+New Listing Booking Request
+
+ٹریگر سیٹ کرتے وقت Zapier اس قسم کے آپ کے تین تازہ ترین اصل events دکھاتا ہے، یا اگر ابھی کوئی نہ ہو تو
+ایک فرضی مثال۔
+
+## ایکشنز
+
+| ایکشن | یہ کیا کرتا ہے |
+| --- | --- |
+| Create or Update Contact | کانٹیکٹ کو ای میل یا فون سے ڈھونڈ کر اپ ڈیٹ کرتا ہے، یا نیا شامل کرتا ہے |
+| Add Tags to Contact / Remove Tags from Contact | ٹیگ کے نام سے؛ نئے نام بن جاتے ہیں |
+| Add Note to Contact | ٹائم لائن میں نوٹ شامل کرتا ہے |
+| Create Task | کانٹیکٹ کے لیے ایک کام، آخری تاریخ کے ساتھ |
+| Create Deal | آپ کی چنی ہوئی پائپ لائن اور مرحلے میں؛ قیمت آپ کی کرنسی میں |
+| Move Deal to Stage | جیتے اور ہارے ہوئے مراحل ڈیل بند کر دیتے ہیں |
+| Send Message | آپ کے کسی چینل سے WhatsApp، ای میل یا SMS: متن، یا WhatsApp ٹیمپلیٹ |
+| Add Contact to Workflow | کانٹیکٹ کے لیے ابھی ایک ورک فلو شروع کرتا ہے |
+
+تلاش: **Find Contact** (ای میل یا فون سے، "create if not found" کے ساتھ) اور **Find Deal** (کانٹیکٹ کی
+تازہ ترین ڈیلز)۔ پائپ لائنز، مراحل، ٹیگز، ورک فلوز اور چینلز فہرستوں سے چنے جاتے ہیں۔
+
+<Aside type="caution">
+WhatsApp آزاد متن کی اجازت صرف کانٹیکٹ کے آخری پیغام کے 24 گھنٹے کے اندر دیتا ہے۔ اس کے بعد کوئی
+منظور شدہ ٹیمپلیٹ بھیجیں۔
+</Aside>
+
+## اجازتیں
+
+Zapier کانٹیکٹس، ڈیلز، گفتگو اور ورک فلوز دیکھنے اور بدلنے، پیغام بھیجنے اور webhooks سنبھالنے کی اجازت
+مانگتا ہے۔ یہ اس شخص سے زیادہ کبھی کچھ نہیں کر سکتا جس نے اسے جوڑا۔ اسے کسی بھی وقت
+**ترتیبات ← سیکیورٹی ← جڑی ہوئی ایپس** سے ہٹائیں۔
+
+## ایپ شائع کرنے والی کمپنی کے لیے
+
+ایپ کا کوڈ BrandLoop ریپوزٹری میں ہے (`packages/zapier-brandloop`، MIT)۔ اسے Zapier کے اپنے ٹولز سے
+Zapier پر بھیجا جاتا ہے، جو Zapier Platform Agreement کے تحت آتے ہیں؛ اس فولڈر کی README میں طریقہ درج ہے۔
+ایجنسیوں اور کاروباروں کو کچھ انسٹال نہیں کرنا پڑتا۔

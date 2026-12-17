@@ -25,6 +25,9 @@ curl https://your-crm.example.com/api/v1/contacts \
 
 سب اکاؤنٹ کی ہمیشہ اپنے ہی سب اکاؤنٹ میں کام کرتی ہے؛ کوئی دوسرا `X-Sub-Account-Id` رد کر دیا جاتا ہے۔
 
+[OAuth](/ur/developers/oauth/) سے جڑنے والی ایپس اپنا access token (`blo_…`) اسی طرح بھیجتی ہیں؛
+یہ صرف اسی کاروبار میں کام کرتا ہے جو اس شخص نے چنا۔
+
 ## کانٹیکٹ بنائیں
 
 ```bash
@@ -45,6 +48,22 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 `customFields`، `emailOptOut`، `whatsappOptOut`۔ `PATCH /contacts/{id}` یہی فیلڈز لیتا ہے، سب
 اختیاری۔
 
+## کانٹیکٹ بنائیں یا اپ ڈیٹ کریں
+
+`POST /contacts/upsert` یہی فیلڈز لیتا ہے اور اسے `email` یا `phone` چاہیے۔ اگر کسی کانٹیکٹ کی وہی ای میل یا
+فون ہو تو وہ اپ ڈیٹ ہوتا ہے (آپ کے بھیجے ہوئے ٹیگز اس کے ٹیگز میں شامل ہو جاتے ہیں)؛ ورنہ نیا شامل ہوتا ہے۔
+جواب میں کانٹیکٹ آتا ہے، `"action": "created"` یا `"action": "updated"` کے ساتھ۔
+
+ٹیگز کو نام سے شامل کرنے یا ہٹانے کے لیے، چھوٹے بڑے حروف کا فرق کیے بغیر:
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts/6f1c…/tags \
+  -H "Authorization: Bearer blp_…" -H "Content-Type: application/json" \
+  -d '{ "tags": ["vip", "webinar"] }'
+```
+
+`POST /contacts/{id}/tags/remove` یہی body لیتا ہے۔ دونوں جواب میں کانٹیکٹ لوٹاتے ہیں۔
+
 ## فہرستیں اور صفحہ بندی
 
 فہرستیں آئٹمز کا ایک صفحہ اور اگلے صفحے کے لیے ایک cursor لوٹاتی ہیں:
@@ -61,7 +80,7 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 
 | شعبہ | Paths (`/api/v1` کے تحت) | Scopes |
 | --- | --- | --- |
-| کانٹیکٹس | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| کانٹیکٹس | `contacts`, `contacts/upsert`, `contacts/{id}`, `…/tags`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
 | ڈیلز | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
 | ان باکس | `conversations`، پیغامات | `conversations:*`, `messages:send` |
 | ورک فلوز | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
@@ -78,7 +97,7 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 | رپورٹس | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`؛ ایجنسی کیز کے لیے `agency/reports/overview` | `reports:read`؛ overview کے لیے `sub_accounts:read` |
 | اسنیپ شاٹس (ایجنسی کیز) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | سب اکاؤنٹ کی منتقلی | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | ایجنسی مالک |
-| خود key | `api-keys/current`: key کا اپنا نام، scopes اور سب اکاؤنٹ | کوئی بھی key |
+| خود key | `api-keys/current`: key (یا OAuth token) کا اپنا نام، scopes اور سب اکاؤنٹ | کوئی بھی key |
 
 صحیح paths اور فیلڈز کے لیے اپنی انسٹال پر حوالہ دیکھیں۔
 

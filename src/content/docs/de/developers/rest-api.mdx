@@ -26,6 +26,9 @@ curl https://your-crm.example.com/api/v1/contacts \
 Ein Unterkonto-Schlüssel arbeitet immer in seinem eigenen Unterkonto; eine andere `X-Sub-Account-Id`
 wird abgelehnt.
 
+Apps, die sich über [OAuth](/de/developers/oauth/) verbinden, senden ihr Access-Token (`blo_…`) auf
+dieselbe Weise; es funktioniert nur in dem Unternehmen, das die Person gewählt hat.
+
 ## Einen Kontakt erstellen
 
 ```bash
@@ -46,6 +49,23 @@ Felder: `firstName`, `lastName`, `email`, `phone`, `companyName`, `source`, `own
 `customFields`, `emailOptOut`, `whatsappOptOut`. `PATCH /contacts/{id}` nimmt dieselben Felder, alle
 optional.
 
+## Einen Kontakt erstellen oder aktualisieren
+
+`POST /contacts/upsert` nimmt dieselben Felder und braucht eine `email` oder ein `phone`. Gibt es einen
+Kontakt mit dieser E-Mail oder Telefonnummer, wird er aktualisiert (die gesendeten Tags werden zu seinen
+Tags hinzugefügt); andernfalls wird er angelegt. Die Antwort ist der Kontakt mit `"action": "created"`
+oder `"action": "updated"`.
+
+Um Tags nach Namen hinzuzufügen oder zu entfernen, unabhängig von Groß- und Kleinschreibung:
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts/6f1c…/tags \
+  -H "Authorization: Bearer blp_…" -H "Content-Type: application/json" \
+  -d '{ "tags": ["vip", "webinar"] }'
+```
+
+`POST /contacts/{id}/tags/remove` nimmt denselben Body. Beide antworten mit dem Kontakt.
+
 ## Listen und Paginierung
 
 Listen liefern eine Seite mit Elementen und einen Cursor für die nächste Seite:
@@ -62,7 +82,7 @@ außerdem `q` (Suche), `tag` und `ownerUserId`.
 
 | Bereich | Pfade (unter `/api/v1`) | Berechtigungen |
 | --- | --- | --- |
-| Kontakte | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| Kontakte | `contacts`, `contacts/upsert`, `contacts/{id}`, `…/tags`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
 | Deals | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
 | Posteingang | `conversations`, Nachrichten | `conversations:*`, `messages:send` |
 | Workflows | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
@@ -79,7 +99,7 @@ außerdem `q` (Suche), `tag` und `ownerUserId`.
 | Berichte | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`; `agency/reports/overview` für Agentur-Schlüssel | `reports:read`; `sub_accounts:read` für die Übersicht |
 | Snapshots (Agentur-Schlüssel) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | Übertragung von Unterkonten | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | Agenturinhaber |
-| Der Schlüssel selbst | `api-keys/current`: Name, Berechtigungen und Unterkonto des Schlüssels | Jeder Schlüssel |
+| Der Schlüssel selbst | `api-keys/current`: Name, Berechtigungen und Unterkonto des Schlüssels (oder OAuth-Tokens) | Jeder Schlüssel |
 
 Prüfen Sie die Referenz auf Ihrer Installation für die genauen Pfade und Felder.
 

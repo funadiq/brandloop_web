@@ -25,6 +25,9 @@ curl https://your-crm.example.com/api/v1/contacts \
 
 A sub-account key always works in its own sub-account; another `X-Sub-Account-Id` is refused.
 
+Apps that connect with [OAuth](/developers/oauth/) send their access token (`blo_…`) the same way;
+it works only in the business the person chose.
+
 ## Create a contact
 
 ```bash
@@ -45,6 +48,22 @@ Fields: `firstName`, `lastName`, `email`, `phone`, `companyName`, `source`, `own
 `customFields`, `emailOptOut`, `whatsappOptOut`. `PATCH /contacts/{id}` takes the same fields, all
 optional.
 
+## Create or update a contact
+
+`POST /contacts/upsert` takes the same fields and needs an `email` or a `phone`. If a contact has that
+email or phone, it is updated (the tags you send are added to its tags); if not, it is added. The
+answer is the contact with `"action": "created"` or `"action": "updated"`.
+
+To add or take off tags by name, whatever their case:
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts/6f1c…/tags \
+  -H "Authorization: Bearer blp_…" -H "Content-Type: application/json" \
+  -d '{ "tags": ["vip", "webinar"] }'
+```
+
+`POST /contacts/{id}/tags/remove` takes the same body. Both answer with the contact.
+
 ## Lists and paging
 
 Lists return a page of items and a cursor for the next page:
@@ -61,7 +80,7 @@ sets the page size (contacts: up to 200, default 50). Contact lists also take `q
 
 | Area | Paths (under `/api/v1`) | Scopes |
 | --- | --- | --- |
-| Contacts | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| Contacts | `contacts`, `contacts/upsert`, `contacts/{id}`, `…/tags`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
 | Deals | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
 | Inbox | `conversations`, messages | `conversations:*`, `messages:send` |
 | Workflows | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
@@ -78,7 +97,7 @@ sets the page size (contacts: up to 200, default 50). Contact lists also take `q
 | Reports | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`; `agency/reports/overview` for agency keys | `reports:read`; `sub_accounts:read` for the overview |
 | Snapshots (agency keys) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | Sub-account transfers | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | Agency owner |
-| The key itself | `api-keys/current`: the key's own name, scopes and sub-account | Any key |
+| The key itself | `api-keys/current`: the key's (or OAuth token's) name, scopes and sub-account | Any key |
 
 Check the reference on your install for the exact paths and fields.
 

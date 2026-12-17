@@ -1,0 +1,109 @@
+---
+title: OAuth apps and connected apps
+description: Let Zapier, Make or your own app act in BrandLoop CRM with the person's own sign-in — consent screen, connected apps, OAuth apps for the agency, and the OAuth 2.0 flow for developers.
+sidebar:
+  order: 2.5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Besides [API keys](/developers/api-keys/), BrandLoop lets other apps connect with **OAuth 2.0**:
+the person signs in to BrandLoop, picks a business and clicks **Allow**. Nobody copies a key. This
+is how [Zapier](/developers/zapier/) and [Make](/developers/make/) connect, and your agency can
+register its own or a partner's apps the same way.
+
+## What people see
+
+When an app sends someone to BrandLoop, they see, for example, **"Zapier wants to connect"** with:
+
+- **Business:** the one business the app will work in (if they have more than one, they choose).
+- **Zapier will be able to:** what it asked for, in plain words ("See and change contacts", "Send
+  WhatsApp, email and SMS messages" and so on).
+- **Allow** or **Cancel**. After Allow they go back to the app.
+
+An app can never do more than the person who connected it: if their role cannot see invoices, the
+app cannot either, even if it asked. If the person later loses a permission or leaves the team, the
+app loses it too.
+
+## Connected apps
+
+- **Your own:** **Settings → Security → Connected apps** lists the apps you allowed, with the
+  business, when you connected them and when they were last used. **Remove** stops an app at once.
+- **A business's:** business admins see every app anyone on the team connected under
+  **Settings → API keys → Connected apps**, and can remove any of them.
+- Connecting an app sends you a security notification (it cannot be turned off).
+
+## OAuth apps (agency owner)
+
+**Settings → OAuth apps** is for the agency owner.
+
+- **Zapier and Make** are built in. Each has a switch; turning one off ends all its connections at
+  once (people can connect again when it is turned back on).
+- **Your apps:** **Add app** registers your own or a partner's app:
+
+| Field | |
+| --- | --- |
+| App name, Website, Logo URL | Shown on the consent screen |
+| Redirect URLs | One per line, exactly as the app sends them. `https` only (`http` only for localhost). |
+| It has a server | Ticked: the app gets a **client secret** (shown once; **New secret** makes another). Not ticked (a mobile or browser app): no secret, and it must use PKCE. |
+| What it may ask for | The permissions the app may request. Agency-wide permissions (sub-accounts) are never available. |
+
+Give the developer the **Client ID**, the secret and the **Addresses for developers** shown on the
+page. Turn an app **Off** to pause it, or delete it to end every connection.
+
+## For developers: the OAuth 2.0 flow
+
+Authorization code flow ([RFC 6749](https://www.rfc-editor.org/rfc/rfc6749)), with
+[PKCE](https://www.rfc-editor.org/rfc/rfc7636) (`S256`) required for apps without a secret and
+accepted for all.
+
+| | Address on the install |
+| --- | --- |
+| Authorize | `https://your-crm.example.com/oauth/authorize` |
+| Token | `https://your-crm.example.com/api/v1/oauth/token` |
+| Revoke | `https://your-crm.example.com/api/v1/oauth/revoke` |
+
+<Steps>
+
+1. Send the person to **Authorize** with `response_type=code`, `client_id`, `redirect_uri`,
+   `scope` (space-separated, for example `contacts:read contacts:write`), `state`, and for PKCE
+   `code_challenge` and `code_challenge_method=S256`.
+
+2. BrandLoop sends them back to `redirect_uri?code=…&state=…`. Check `state`. The code works once,
+   for 10 minutes.
+
+3. Exchange the code (form or JSON body; client secret in the body or as HTTP Basic). Do **not**
+   send an `Authorization: Bearer` header to the token address.
+
+   ```bash
+   curl -X POST https://your-crm.example.com/api/v1/oauth/token \
+     -d grant_type=authorization_code -d code=… -d redirect_uri=… \
+     -d client_id=… -d client_secret=… -d code_verifier=…
+   ```
+
+   ```json
+   { "access_token": "blo_…", "token_type": "Bearer", "expires_in": 3600,
+     "refresh_token": "blr_…", "scope": "contacts:read contacts:write" }
+   ```
+
+4. Call the [REST API](/developers/rest-api/) with `Authorization: Bearer blo_…`. The token works
+   only in the business the person chose; no `X-Sub-Account-Id` is needed.
+   `GET /api/v1/api-keys/current` returns that business's `id` and `name`.
+
+5. Before the hour is up, refresh with `grant_type=refresh_token`, `refresh_token`, `client_id`
+   (and the secret). Every refresh returns a **new** refresh token; keep it and drop the old one.
+
+</Steps>
+
+- Refresh tokens last 90 days from their last use.
+- Using an old refresh token a second time ends the whole connection (it looks like a stolen
+  token): the person has to connect again.
+- `POST /api/v1/oauth/revoke` with `token` (and the client credentials) ends the connection, for
+  example when someone disconnects your app.
+- Errors from the token and revoke addresses follow OAuth (`{"error": "invalid_grant",
+  "error_description": "…"}`); errors from the API are [problem details](/developers/rest-api/#errors).
+
+<Aside>
+OAuth tokens follow the same rate limits, permissions and business rules as API keys, including a
+suspended business or one on billing hold.
+</Aside>

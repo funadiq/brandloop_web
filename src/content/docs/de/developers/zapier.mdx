@@ -1,0 +1,79 @@
+---
+title: Zapier
+description: Verbinden Sie BrandLoop CRM mit Zapier mit Tausenden von Apps — sofortige Auslöser, Aktionen und Suchen, angemeldet mit OAuth 2.0.
+sidebar:
+  order: 4.6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Die App **BrandLoop CRM** für Zapier funktioniert mit jeder BrandLoop-Installation. Sie melden sich mit
+Ihrer eigenen BrandLoop-Adresse und Ihrem Konto an; kein API-Schlüssel muss kopiert werden.
+
+<Aside>
+Solange die App noch nicht in der öffentlichen App-Liste von Zapier steht, wird sie über einen
+Einladungslink geteilt. [Fragen Sie uns](/de/contact/) danach. Ihr Agenturinhaber kann Zapier unter
+**Einstellungen → OAuth-Apps** ausschalten.
+</Aside>
+
+## Verbinden
+
+<Steps>
+
+1. Wählen Sie in einem Zap **BrandLoop CRM** und **Sign in**.
+
+2. Geben Sie Ihre **BrandLoop-Adresse** ein, also die, unter der Sie BrandLoop öffnen, zum Beispiel
+   `https://crm.example.com` (ohne Schrägstrich am Ende).
+
+3. Melden Sie sich bei BrandLoop an, falls nötig, wählen Sie das **Unternehmen** und klicken Sie auf
+   **Erlauben** (siehe [was Nutzer sehen](/de/developers/oauth/#was-nutzer-sehen)).
+
+4. Die Verbindung trägt den Namen des Unternehmens. Für ein anderes Unternehmen fügen Sie eine weitere
+   Verbindung hinzu.
+
+</Steps>
+
+## Trigger
+
+Sofort: Wenn Sie einen Zap einschalten, wird ein [Webhook](/de/developers/webhooks/) in BrandLoop
+erstellt, und beim Ausschalten wird er entfernt. Die Signatur jeder Zustellung wird geprüft.
+
+New Contact · Contact Updated · Tag Added to Contact · Form Submitted · New Deal · Deal Stage Changed
+· Deal Won · Deal Lost · New Appointment · Message Received · Invoice Paid · New Listing Enquiry ·
+New Listing Booking Request
+
+Wenn Sie einen Trigger einrichten, zeigt Zapier Ihre drei neuesten echten Ereignisse dieser Art oder,
+falls es noch keine gibt, ein erfundenes Beispiel.
+
+## Aktionen
+
+| Aktion | Was sie tut |
+| --- | --- |
+| Create or Update Contact | Findet den Kontakt per E-Mail oder Telefon und aktualisiert ihn, oder legt ihn an |
+| Add Tags to Contact / Remove Tags from Contact | Nach Tag-Name; neue Namen werden angelegt |
+| Add Note to Contact | Fügt der Zeitleiste eine Notiz hinzu |
+| Create Task | Eine Aufgabe für den Kontakt, mit Fälligkeitsdatum |
+| Create Deal | In der gewählten Pipeline und Stufe; der Wert in Ihrer Währung |
+| Move Deal to Stage | Gewonnen- und Verloren-Stufen schließen den Deal |
+| Send Message | WhatsApp, E-Mail oder SMS über einen Ihrer Kanäle: Text oder eine WhatsApp-Vorlage |
+| Add Contact to Workflow | Startet sofort einen Workflow für den Kontakt |
+
+Suchen: **Find Contact** (per E-Mail oder Telefon, mit „create if not found“) und **Find Deal** (die
+neuesten Deals des Kontakts). Pipelines, Stufen, Tags, Workflows und Kanäle werden aus Listen gewählt.
+
+<Aside type="caution">
+WhatsApp erlaubt freien Text nur innerhalb von 24 Stunden nach der letzten Nachricht des Kontakts.
+Außerhalb dieses Fensters senden Sie eine genehmigte Vorlage.
+</Aside>
+
+## Berechtigungen
+
+Zapier fragt an, Kontakte, Deals, Unterhaltungen und Workflows anzusehen und zu ändern, Nachrichten zu
+senden und Webhooks zu verwalten. Es kann nie mehr tun als die Person, die es verbunden hat. Entfernen
+Sie es jederzeit unter **Einstellungen → Sicherheit → Verbundene Apps**.
+
+## Für das Unternehmen, das die App veröffentlicht
+
+Der Code der App liegt im BrandLoop-Repository (`packages/zapier-brandloop`, MIT). Er wird mit den
+eigenen Werkzeugen von Zapier zu Zapier übertragen, die dem Zapier Platform Agreement unterliegen; die
+README in diesem Ordner beschreibt die Schritte. Agenturen und Unternehmen installieren nichts.

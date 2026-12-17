@@ -25,6 +25,9 @@ curl https://your-crm.example.com/api/v1/contacts \
 
 يعمل مفتاح الحساب الفرعي دائمًا في حسابه الفرعي؛ ويُرفض أي `X-Sub-Account-Id` آخر.
 
+ترسل التطبيقات التي تتصل عبر [OAuth](/ar/developers/oauth/) رمز الوصول الخاص بها (`blo_…`) بالطريقة نفسها؛
+ولا يعمل إلا في النشاط التجاري الذي اختاره الشخص.
+
 ## إنشاء جهة اتصال
 
 ```bash
@@ -45,6 +48,22 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 `customFields`، `emailOptOut`، `whatsappOptOut`. يقبل `PATCH /contacts/{id}` الحقول نفسها، وكلها
 اختيارية.
 
+## إنشاء جهة اتصال أو تحديثها
+
+يقبل `POST /contacts/upsert` الحقول نفسها ويحتاج إلى `email` أو `phone`. إذا كانت هناك جهة اتصال بهذا
+البريد الإلكتروني أو الهاتف، فإنها تُحدَّث (وتُضاف الوسوم التي ترسلها إلى وسومها)؛ وإلا فتُضاف جهة جديدة.
+والاستجابة هي جهة الاتصال مع `"action": "created"` أو `"action": "updated"`.
+
+لإضافة وسوم أو إزالتها بالاسم، بغض النظر عن حالة الأحرف:
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/contacts/6f1c…/tags \
+  -H "Authorization: Bearer blp_…" -H "Content-Type: application/json" \
+  -d '{ "tags": ["vip", "webinar"] }'
+```
+
+يقبل `POST /contacts/{id}/tags/remove` المحتوى نفسه. وكلاهما يجيب بجهة الاتصال.
+
 ## القوائم والصفحات
 
 تُرجع القوائم صفحة من العناصر ومؤشرًا (cursor) للصفحة التالية:
@@ -61,7 +80,7 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 
 | المجال | المسارات (تحت `/api/v1`) | الصلاحيات |
 | --- | --- | --- |
-| جهات الاتصال | `contacts`, `contacts/{id}`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
+| جهات الاتصال | `contacts`, `contacts/upsert`, `contacts/{id}`, `…/tags`, `…/notes`, `…/tasks`, `…/timeline`, `tags`, `custom-fields` | `contacts:*` |
 | الصفقات | `pipelines`, `opportunities` | `pipelines:*`, `opportunities:*` |
 | صندوق الوارد | `conversations`، الرسائل | `conversations:*`, `messages:send` |
 | مسارات العمل | `workflows`, `workflows/{id}/enroll` | `workflows:*` |
@@ -78,7 +97,7 @@ curl -X POST https://your-crm.example.com/api/v1/contacts \
 | التقارير | `reports/{sales\|leads\|team\|conversations\|appointments\|workflows}`, `reports/me`؛ و`agency/reports/overview` لمفاتيح الوكالة | `reports:read`؛ و`sub_accounts:read` للنظرة العامة |
 | اللقطات (مفاتيح الوكالة) | `agency/snapshots`, `…/import`, `…/{id}/download`, `…/{id}/apply` | `sub_accounts:*` |
 | نقل الحسابات الفرعية | `agency/transfers`, `agency/sub-accounts/{id}/export`, `agency/transfers/import` | مالك الوكالة |
-| المفتاح نفسه | `api-keys/current`: اسم المفتاح وصلاحياته وحسابه الفرعي | أي مفتاح |
+| المفتاح نفسه | `api-keys/current`: اسم المفتاح (أو رمز OAuth) وصلاحياته وحسابه الفرعي | أي مفتاح |
 
 راجع المرجع على تثبيتك لمعرفة المسارات والحقول بدقة.
 

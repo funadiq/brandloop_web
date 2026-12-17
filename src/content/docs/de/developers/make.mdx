@@ -1,0 +1,83 @@
+---
+title: Make
+description: Verwenden Sie BrandLoop CRM in Make-Szenarien — den sofortigen Auslöser Watch Events, Aktionen, Suchen und Make an API Call, angemeldet mit OAuth 2.0.
+sidebar:
+  order: 4.7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Die App **BrandLoop CRM** für Make (make.com) funktioniert mit jeder BrandLoop-Installation. Sie melden
+sich mit Ihrer eigenen BrandLoop-Adresse und Ihrem Konto an; kein API-Schlüssel muss kopiert werden.
+
+<Aside>
+Solange die App noch nicht in der öffentlichen App-Liste von Make steht, wird sie über einen
+Einladungslink geteilt. [Fragen Sie uns](/de/contact/) danach. Ihr Agenturinhaber kann Make unter
+**Einstellungen → OAuth-Apps** ausschalten.
+</Aside>
+
+## Verbinden
+
+<Steps>
+
+1. Fügen Sie einem Szenario ein Modul **BrandLoop CRM** hinzu und klicken Sie auf **Create a
+   connection**.
+
+2. Geben Sie Ihre **BrandLoop-Adresse** ein, zum Beispiel `https://crm.example.com` (ohne Schrägstrich
+   am Ende).
+
+3. Melden Sie sich bei BrandLoop an, falls nötig, wählen Sie das **Unternehmen** und klicken Sie auf
+   **Erlauben**.
+
+</Steps>
+
+Unter **Show advanced settings** können Sie Client-ID und Secret einer App eingeben, die Ihre Agentur
+unter [OAuth-Apps](/de/developers/oauth/#oauth-apps-agenturinhaber) registriert hat. Normalerweise
+lassen Sie diese Felder leer.
+
+## Watch Events (sofortiger Auslöser)
+
+Wählen Sie ein **Event**: neuer Kontakt, Kontakt aktualisiert oder gelöscht, Tag hinzugefügt, Formular
+gesendet, neuer Deal, Deal aktualisiert, Stufe geändert, gewonnen oder verloren, Termin gebucht,
+verschoben oder abgesagt, Nachricht empfangen oder gesendet, Unterhaltung zugewiesen, geschlossen oder an
+einen Menschen übergeben, Workflow oder Kampagne abgeschlossen, Rechnung gesendet, bezahlt oder
+überfällig, Belastung einer gespeicherten Karte fehlgeschlagen, Angebot angenommen, Zahlungslink bezahlt,
+Anfrage zu einem Eintrag, Buchung angefragt oder bestätigt, Social-Media-Beitrag veröffentlicht,
+Social-Media-Kommentar empfangen.
+
+Beim Speichern des Szenarios wird für dieses Ereignis ein [Webhook](/de/developers/webhooks/) in
+BrandLoop erstellt; das Löschen des Triggers entfernt ihn. Jedes Bundle enthält `id`, `type`,
+`created_at`, `sub_account_id` und `data` (derselbe Umschlag wie bei BrandLoop-Webhooks).
+
+## Aktionen und Suchen
+
+| Modul | Was es tut |
+| --- | --- |
+| Create or Update a Contact | Abgleich per E-Mail oder Telefon; Tags werden zu den vorhandenen hinzugefügt. Gibt `action` aus: `created` oder `updated` |
+| Get a Contact | Nach ID |
+| Add Tags to a Contact / Remove Tags from a Contact | Nach Tag-Name, Groß-/Kleinschreibung egal |
+| Add a Note to a Contact | Fügt der Zeitleiste eine Notiz hinzu |
+| Create a Task | Eine Aufgabe mit Fälligkeitsdatum |
+| Create a Deal | Pipeline und Stufe aus Listen; Wert in Cent (1250.50 ist 125050) |
+| Move a Deal to a Stage | Gewonnen- und Verloren-Stufen schließen den Deal |
+| Send a Message | Text oder eine WhatsApp-Vorlage, über einen Ihrer Kanäle |
+| Add a Contact to a Workflow | Startet den Workflow sofort |
+| Search Contacts | Nach Name, E-Mail oder Telefon und Tag |
+| List a Contact's Deals | Die Deals des Kontakts |
+| Make an API Call | Jede Anfrage an die [REST API](/de/developers/rest-api/) mit derselben Verbindung, zum Beispiel `GET /contacts` |
+
+<Aside type="caution">
+WhatsApp erlaubt freien Text nur innerhalb von 24 Stunden nach der letzten Nachricht des Kontakts.
+Außerhalb dieses Fensters senden Sie eine genehmigte Vorlage.
+</Aside>
+
+## Berechtigungen
+
+Make fragt dieselben Berechtigungen an wie Zapier. Es kann nie mehr tun als die Person, die es
+verbunden hat. Entfernen Sie es jederzeit unter **Einstellungen → Sicherheit → Verbundene Apps**.
+
+## Für das Unternehmen, das die App veröffentlicht
+
+Die Definitionen der App liegen im BrandLoop-Repository (`packages/make-brandloop`, MIT), eine
+JSON-Datei pro Tab des App-Editors von Make. Die README in diesem Ordner beschreibt die Schritte, um die
+App in Make zu erstellen. Agenturen und Unternehmen installieren nichts.
